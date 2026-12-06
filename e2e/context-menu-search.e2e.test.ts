@@ -1,5 +1,4 @@
 import { expect as playwrightExpect } from '@playwright/test';
-import { execSync } from 'node:child_process';
 import path from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, it, expect as vitestExpect } from 'vitest';
@@ -29,8 +28,6 @@ describe('Chem-Pal context-menu search', () => {
   let extensionId: string;
 
   beforeAll(async () => {
-    execSync('pnpm build:e2e', { cwd: path.resolve(__dirname, '..'), stdio: 'inherit' });
-
     context = await launchExtensionContext(buildDir);
 
     const swTarget = context.serviceWorkers().length

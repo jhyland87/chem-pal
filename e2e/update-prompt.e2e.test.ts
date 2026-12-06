@@ -1,5 +1,4 @@
 import { expect as playwrightExpect } from '@playwright/test';
-import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
@@ -24,11 +23,6 @@ async function launchWithExtension(): Promise<{ context: BrowserContext; extensi
     : await context.waitForEvent('serviceworker');
   return { context, extensionId: swTarget.url().split('/')[2] };
 }
-
-// Built once for the whole file; each suite then loads it in its own profile.
-beforeAll(() => {
-  execSync('pnpm build:e2e', { cwd: repoRoot, stdio: 'inherit' });
-}, 180_000);
 
 describe('Chem-Pal update prompt', () => {
   let context: BrowserContext;

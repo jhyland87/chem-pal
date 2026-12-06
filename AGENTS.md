@@ -50,8 +50,7 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
   hand-edit it; `src/suppliers/__tests__/supplierMeta.test.ts` fails if it goes stale.
 
 Both fingerprint their inputs and **skip** when nothing changed (stamps in
-`node_modules/.cache/chempal/`), so repeated builds — and the per-file rebuilds in the E2E
-suite — no-op instead of regenerating. Force with `FORCE_LOGO_GEN=1` /
+`node_modules/.cache/chempal/`), so repeated builds no-op instead of regenerating. Force with `FORCE_LOGO_GEN=1` /
 `FORCE_SUPPLIER_META=1`, or `pnpm run generate-logo-files --force` /
 `pnpm run generate-supplier-meta --force`. Both outputs are deterministic, so a genuine
 regeneration normally produces no `git` churn; if it does, an input actually changed and the

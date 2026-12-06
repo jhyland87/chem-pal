@@ -1,5 +1,4 @@
 import { expect as playwrightExpect } from '@playwright/test';
-import { execSync } from 'node:child_process';
 import path from 'node:path';
 import type { BrowserContext, Page, Route } from 'playwright';
 import { afterAll, beforeAll, describe, it, expect as vitestExpect } from 'vitest';
@@ -41,7 +40,6 @@ describe('Chem-Pal price alerts', () => {
   beforeAll(async () => {
     // Lets context.route intercept what the service worker requests.
     process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
-    execSync('pnpm build:e2e', { cwd: path.resolve(__dirname, '..'), stdio: 'inherit' });
     context = await launchExtensionContext(buildDir);
     await context.route(shopifyUrl, fulfillShopify);
     // The worker's events too, so a test run never reaches PostHog.

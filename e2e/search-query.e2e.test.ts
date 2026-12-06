@@ -1,5 +1,4 @@
 import { expect as playwrightExpect } from '@playwright/test';
-import { execSync } from 'node:child_process';
 import path from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { HEADED, launchExtensionContext } from './helpers/launchOptions';
@@ -15,13 +14,6 @@ describe('Chem-Pal search query', () => {
   let extensionId: string;
 
   beforeAll(async () => {
-    // Build the extension the way users get it: --mode=production, so the suite
-    // exercises the minified bundle with dev-only branches tree-shaken out.
-    execSync('pnpm build:e2e', {
-      cwd: path.resolve(__dirname, '..'),
-      stdio: 'inherit',
-    });
-
     // Launch Chrome with the extension loaded
     // Devtools can't open headlessly, so that flag is only useful in headed runs.
     context = await launchExtensionContext(buildDir, {
