@@ -79,14 +79,14 @@ function manifestPlugin(target: string): Plugin {
  * @source
  */
 function serviceWorkerBuildPlugin(options: {
-  browser: string;
+  outDir: string;
   mode: string;
   isProd: boolean;
   isAggregate: boolean;
   isAnalyze: boolean;
   isE2e: boolean;
 }): Plugin {
-  const { browser, mode, isProd, isAggregate, isAnalyze, isE2e } = options;
+  const { outDir, mode, isProd, isAggregate, isAnalyze, isE2e } = options;
   return {
     name: 'chem-pal-service-worker',
     apply: 'build',
@@ -110,7 +110,7 @@ function serviceWorkerBuildPlugin(options: {
           drop: isProd ? ['debugger'] : [],
         },
         build: {
-          outDir: browser === 'firefox' ? 'build-firefox' : 'build',
+          outDir,
           emptyOutDir: false,
           sourcemap: !isProd,
           minify: isProd ? 'esbuild' : false,
@@ -134,6 +134,9 @@ export default ({ mode }: { mode: string }) => {
   // "production" (realistic JSX/React/minify behavior) while still letting
   // analytics.ts's trackEvent tell an e2e build apart from a real one.
   const isE2e = process.env.CHEMPAL_E2E === '1';
+  // CHEMPAL_OUT_DIR lets an e2e suite that needs its own bundle build beside
+  // the shared one instead of overwriting it.
+  const outDir = process.env.CHEMPAL_OUT_DIR ?? (browser === 'firefox' ? 'build-firefox' : 'build');
 
   // The manifest is emitted by manifestPlugin (derived per-browser); only the
   // dev-only mock service worker is statically copied.
@@ -212,7 +215,7 @@ export default ({ mode }: { mode: string }) => {
       react(),
       graphqlLoader(),
       manifestPlugin(browser),
-      serviceWorkerBuildPlugin({ browser, mode, isProd, isAggregate, isAnalyze, isE2e }),
+      serviceWorkerBuildPlugin({ outDir, mode, isProd, isAggregate, isAnalyze, isE2e }),
       viteStaticCopy({
         targets: staticCopyTargets,
       }),
@@ -252,7 +255,7 @@ export default ({ mode }: { mode: string }) => {
         resolveDependencies: (_filename, deps, { hostType }) => (hostType === 'html' ? [] : deps),
       },
       chunkSizeWarningLimit: 1000,
-      outDir: browser === 'firefox' ? 'build-firefox' : 'build',
+      outDir,
       rollupOptions: {
         external: ['chrome', 'data/currency', 'data/quantity', 'data/types', 'data/helpers'],
         input: {

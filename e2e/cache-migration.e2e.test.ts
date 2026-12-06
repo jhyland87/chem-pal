@@ -8,7 +8,10 @@ import { afterAll, beforeAll, beforeEach, describe, it, expect as vitestExpect }
 import { setupMockRoutes } from './helpers/mockRoutes';
 
 const repoRoot = path.resolve(__dirname, '..');
-const buildDir = path.resolve(repoRoot, 'build');
+// Its own output directory: this bundle carries the fixture step below, so it
+// must not replace the shared build/ the other suites load.
+const BUILD_DIR_NAME = 'build-e2e-migration';
+const buildDir = path.resolve(repoRoot, BUILD_DIR_NAME);
 const mockResponsesDir = path.resolve(__dirname, 'mock-requests/responses');
 
 // The app version baked into the build (from package.json). applyPendingMigrations
@@ -40,7 +43,11 @@ describe('Chem-Pal cache migration', () => {
     rmSync(fixtureStepPath, { force: true });
     writeFileSync(fixtureStepPath, FIXTURE_STEP);
 
-    execSync('pnpm build:e2e', { cwd: repoRoot, stdio: 'inherit' });
+    execSync('pnpm build:e2e', {
+      cwd: repoRoot,
+      stdio: 'inherit',
+      env: { ...process.env, CHEMPAL_OUT_DIR: BUILD_DIR_NAME },
+    });
 
     context = await launchExtensionContext(buildDir);
 

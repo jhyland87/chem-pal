@@ -1,8 +1,8 @@
 name: Cross-platform
 
 # Verifies the repo builds and tests on all three developer platforms, not just
-# the Linux runners the other workflows use. Its ubuntu leg supersedes
-# chrome-e2e.yml; that workflow is retired once this one is proven green.
+# the Linux runners the other workflows use. Its ubuntu leg also carries the
+# Firefox lint and load smoke test.
 
 on:
   push:
@@ -67,6 +67,10 @@ jobs:
       - name: Build the app (Firefox)
         run: pnpm run build:firefox
 
+      - name: Lint the Firefox extension (web-ext)
+        if: runner.os == 'Linux'
+        run: pnpm run lint:firefox
+
       # vmThreads holds a lot of files open at once. macOS runners ship a 256
       # soft limit and a hard cap the kernel enforces via kern.maxfilesperproc,
       # so asking for a flat 65536 can fail and silently leave the limit at 256
@@ -109,3 +113,12 @@ jobs:
       - name: Run Chrome E2E tests
         if: runner.os != 'Windows'
         run: pnpm run test:e2e:chrome
+
+      # Installs the build as a temporary add-on over Firefox's remote debugging
+      # protocol and asserts it loads and its background script runs.
+      - name: Install Playwright Firefox
+        if: runner.os == 'Linux'
+        run: pnpm exec playwright install --with-deps firefox
+      - name: Run Firefox load smoke test
+        if: runner.os == 'Linux'
+        run: pnpm run test:e2e:firefox
