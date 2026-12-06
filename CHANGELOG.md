@@ -13,6 +13,8 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-06
+
 ### Added
 
 - Price reduction alerts: right-click a product in the results and choose **Enable price reduction
