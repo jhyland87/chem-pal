@@ -117,7 +117,9 @@
     "https://hyper-fuels.myshopify.com/*",
     "https://diychemicals.com/*",
     "https://alliancechemical.com/*",
-    "https://alliance-chemical-store.myshopify.com/*"
+    "https://alliance-chemical-store.myshopify.com/*",
+    "https://www.chemicalshop.com.au/*",
+    "https://australianchemicalshop.myshopify.com/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

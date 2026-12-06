@@ -13,6 +13,7 @@ export { SupplierAmbeed } from './SupplierAmbeed';
 export { SupplierAsesChem } from './SupplierAsesChem';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
+export { SupplierChemicalShop } from './SupplierChemicalShop';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';

@@ -22,6 +22,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - **Settings → Advanced** now has a check interval and a minimum price drop for price alerts.
 - Usage statistics now count price alerts added, removed and triggered, with the supplier and the size
   of the drop but never the product. Turn them off with **Share usage data** in Settings.
+- New supplier: ChemicalShop.
 
 ### Changed
 

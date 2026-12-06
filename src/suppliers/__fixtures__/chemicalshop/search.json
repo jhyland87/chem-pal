@@ -1,0 +1,541 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "eyJsYXN0X2lkIjo3NDkxMDQwODA0OTI5LCJsYXN0X3ZhbHVlIjoxLjE4NzI2NTQsIm9mZnNldCI6M30="
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/7491049029697",
+            "handle": "sodium-propionate",
+            "title": "Sodium Propionate",
+            "vendor": "AustralianChemicalShop",
+            "productType": "",
+            "tags": [],
+            "descriptionHtml": "<p>Product Name: Sodium Propionate<br></p>\n<p>Purity Grade: Food Grade</p>\n<p>CAS Number: <span>137-40-6</span><br></p>\n<p>Size: 0.02<span> </span>mm in average</p>\n<p>Appearance: white color fine powder<br></p>\n<p>Other Features: Hydrophilic</p>\n<p> </p>\n<p> </p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.chemicalshop.com.au/products/sodium-propionate",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "18.5",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "3660.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920998637633",
+                    "title": "100 gram",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "18.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 gram"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920998670401",
+                    "title": "1 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "56.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920998703169",
+                    "title": "10 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "468.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920998735937",
+                    "title": "100 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "3660.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 kg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7559407763521",
+            "handle": "sodium-ascorbate",
+            "title": "Sodium Ascorbate",
+            "vendor": "AustralianChemicalShop",
+            "productType": "",
+            "tags": [],
+            "descriptionHtml": "<div><span>High-Purity Sodium Ascorbate – Buffered, Bioavailable Vitamin C for Superior Support</span></div>\n<div><span><br></span></div>\n<div><span>Our Sodium Ascorbate Powder is a pharmaceutical-grade, non-acidic form of Vitamin C designed for enhanced gastrointestinal tolerance and optimal absorption. It provides powerful antioxidant protection and supports immune system function, collagen synthesis, and cellular health.</span></div>\n<div><span><br></span></div>\n<div><span>Key Features:</span></div>\n<div><span> • 99%+ Pure Sodium Ascorbate – Laboratory-tested for purity and quality.</span></div>\n<div><span> • Buffered Form – Gentle on the stomach compared to ascorbic acid.</span></div>\n<div><span> • High Bioavailability – Rapid absorption for effective systemic support.</span></div>\n<div><span> • Vegan, Non-GMO, and Gluten-Free – Free from artificial additives and allergens.</span></div>\n<div><span> • Fine, Highly Soluble Powder – Easily dissolves in water, juice, or other beverages.</span></div>\n<div><span><br></span></div>\n<div><span>Specifications:</span></div>\n<div><span> • Chemical Name: Sodium L-ascorbate</span></div>\n<div><span> • Molecular Formula: C₆H₇NaO₆</span></div>\n<div><span> • Molecular Weight: 198.11 g/mol</span></div>\n<div><span> • CAS Number: 134-03-2</span></div>\n<div><span> • Appearance: White to light yellow crystalline powder</span></div>\n<div><span> • Solubility: Freely soluble in water</span></div>\n<div><span><br></span></div>\n<div><span>Applications:</span></div>\n<div><span> • Daily dietary Vitamin C supplementation</span></div>\n<div><span> • Antioxidant and immune system support</span></div>\n<div><span> • Formulation in nutraceuticals and functional foods</span></div>\n<div><span> • Laboratory and research use</span></div>\n<div><span><br></span></div>\n<div><span>Recommended Use:</span></div>\n<div><span>Dissolve 1/4 teaspoon (~1g) in water or preferred beverage, or as directed by a healthcare professional.</span></div>\n<div><span><br></span></div>\n<div><span>Packaging Options:</span></div>\n<div><span> • 500g Resealable Pouch</span></div>\n<div><span> • 1kg Bulk Resealable Pouch</span></div>\n<div><span><br></span></div>\n<div><span>Storage Instructions:</span></div>\n<div><span>Store in a cool, dry place away from direct sunlight. Reseal after opening to maintain freshness.</span></div>\n<div><span><br></span></div>\n<div><span>Why Choose Our Sodium Ascorbate?</span></div>\n<div><span> • Manufactured under GMP standards</span></div>\n<div><span> • Independently laboratory-tested for identity and purity</span></div>\n<div><span> • Fast and secure shipping with freshness guarantee</span></div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.chemicalshop.com.au/products/sodium-ascorbate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/files/Image_20250427084828_150x150_crop_center.jpg?v=1745708207",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "10.0",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "1250.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/26964079902785",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/files/Image_20250427084828.jpg?v=1745708207",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42145063108673",
+                    "title": "100 gram",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "10.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 gram"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42145063141441",
+                    "title": "1 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "29.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42145063174209",
+                    "title": "10 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "190.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42145063206977",
+                    "title": "100 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "1250.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 kg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/6913816952897",
+            "handle": "sodium-citrate",
+            "title": "Sodium Citrate",
+            "vendor": "AustralianChemicalShop",
+            "productType": "",
+            "tags": [],
+            "descriptionHtml": "<p>Product Name: Sodium Citrate<br></p>\n<p>Purity Grade: Food Grade</p>\n<p>CAS Number: 68-04-2<br></p>\n<p>Size: 100 micrometre in average</p>\n<p>Appearance: clear fine powder<br></p>\n<p>Other Features: Hydrophilic</p>\n<p> </p>\n<p>Introducing our Sodium Citrate: Elevate Your Culinary Experience!<span class=\"br\"></span><br> Looking to take your cooking and baking skills to the next level? Look no further than our Sodium Citrate, the secret ingredient that will revolutionize your recipes! Made from high-quality citric acid, this versatile powder is a must-have for any home chef or passionate baker.<span class=\"br\"></span><br> Why is Sodium Citrate so special? It acts as a powerful emulsifier, ensuring smooth and creamy textures for your sauces, dressings, and dairy-based creations. Say goodbye to clumpy cheese sauces and hello to velvety, indulgent delights that will impress your guests and tantalize your taste buds.<span class=\"br\"></span><br> But that's not all! Our Sodium Citrate also enhances food safety by preventing the growth of harmful bacteria and maintaining optimal pH balance. It's the ideal choice for preserving your favorite food items, extending their shelf life, and keeping them fresh for longer.<span class=\"br\"></span><br> Whether you're a professional chef or an adventurous home cook, our Sodium Citrate is a game-changer for your culinary pursuits. So, why wait? Grab your jar of Sodium Citrate today and unlock a world of endless flavor possibilities!</p>\n<p> </p>\n<br>\n<p>Sodium citrate, also known as trisodium citrate or citric acid trisodium salt, is a white crystalline powder with a salty, sour taste. It is derived from citric acid, which is naturally found in citrus fruits such as oranges and lemons. Sodium citrate is commonly used as a food additive due to its preservative, emulsifying, and flavor-enhancing properties.</p>\n<h2>Applications in the Food Industry</h2>\n<p><strong>1. Food Preservation</strong><span class=\"br\"></span><br> Sodium citrate acts as a reliable preservative in numerous food products, extending their shelf life by inhibiting the growth of bacteria and mold. It is commonly used in processed meats, cheese, sauces, and other condiments to maintain their freshness.<span class=\"br\"></span><br> <strong>2. Emulsification</strong><span class=\"br\"></span><br> Due to its emulsifying properties, sodium citrate can stabilize and improve the texture of various food products. It helps prevent oil and water from separating, resulting in creamy and well-blended formulations. This makes it a popular ingredient in processed cheese, ice cream, mayonnaise, and salad dressings.<span class=\"br\"></span><br> <strong>3. Flavor Enhancement</strong><span class=\"br\"></span><br> With its mild acidity, sodium citrate can enhance and balance the flavors of a wide range of food products. It is commonly used in carbonated beverages, jellies, and other confections to add a tangy taste. Furthermore, sodium citrate can reduce the bitterness of certain ingredients, making it an ideal choice for some medications and dietary supplements.</p>\n<h2>Pharmaceutical and Medical Applications</h2>\n<p><strong>1. pH Buffer</strong><span class=\"br\"></span><br> Sodium citrate is widely used as a pH buffer in many pharmaceutical formulations, including tablets, syrups, and injections. It helps to maintain the optimal pH range, ensuring the stability and effectiveness of medications.<span class=\"br\"></span><br> <strong>2. Anticoagulant</strong><span class=\"br\"></span><br> In the medical field, sodium citrate is commonly used as an anticoagulant in blood collection tubes. It prevents clotting by binding calcium ions, allowing for accurate and safe blood testing procedures.<span class=\"br\"></span><br> <strong>3. Kidney Stone Prevention</strong><span class=\"br\"></span><br> Sodium citrate can also aid in preventing the formation of certain types of kidney stones. It helps to increase urine pH levels, reducing the risk of crystal formation and subsequent stone development.</p>\n<h2>Industrial Applications</h2>\n<p><strong>1. Cleaning Agent</strong><span class=\"br\"></span><br> Sodium citrate's chelating properties make it an effective cleaning agent in various industries. It helps remove mineral deposits and prevents the buildup of limescale in pipes and equipment. It is widely used in the cleaning of boilers, water systems, and evaporative coolers.<span class=\"br\"></span><br> <strong>2. Detergent Additive</strong><span class=\"br\"></span><br> In the detergent industry, sodium citrate serves as an additive to improve the effectiveness of laundry and dishwashing products. It assists in removing hard water ions, enhancing the cleaning performance and preventing the redeposition of dirt and stains.<span class=\"br\"></span><br> <strong>3. Electroplating</strong><span class=\"br\"></span><br> Sodium citrate is used in electroplating applications as a complexing agent. It helps control metal ion solutions, enhancing the electroplating process and ensuring uniform coating.</p>\n<h2>Environmental Applications</h2>\n<p><strong>1. Water Treatment</strong><span class=\"br\"></span><br> Sodium citrate plays a vital role in water treatment processes due to its ability to sequester metal ions. It helps remove heavy metals and other contaminants, improving water quality and safety.<span class=\"br\"></span><br> <strong>2. Chelation Therapy</strong><span class=\"br\"></span><br> In the medical field, sodium citrate is used as a chelating agent in treatments for heavy metal poisoning. It forms stable complexes with toxic metal ions, facilitating their elimination from the body.</p>\n<br>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.chemicalshop.com.au/products/sodium-citrate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/products/SodiumCitrate_150x150_crop_center.png?v=1666864373",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "10.0",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "950.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/22915169091649",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/products/SodiumCitrate.png?v=1666864373",
+                      "width": 2064,
+                      "height": 2586
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/40261524488257",
+                    "title": "100 gram",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "10.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 gram"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/40261524521025",
+                    "title": "1 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "30.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/40261524553793",
+                    "title": "10 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "150.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/40261524586561",
+                    "title": "100 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "950.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 kg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7491040804929",
+            "handle": "sodium-bentonite-clay",
+            "title": "Sodium Bentonite Clay",
+            "vendor": "AustralianChemicalShop",
+            "productType": "",
+            "tags": [],
+            "descriptionHtml": "<p>Product Name: Sodium Bentonite Clay<br></p>\n<p>Purity Grade: Analytical Grade</p>\n<p>CAS Number: <span>1302-78-9</span></p>\n<p>Size: 10 micrometre in average</p>\n<p>Appearance: Offwhite to light grey powder</p>\n<p>Other Features: Hydrophilic</p>\n<p> </p>\n<h1><br></h1>\n<p>Sodium bentonite clay is a natural clay that is formed from volcanic ash and gets its name from the largest known deposit located in Fort Benton, Wyoming. This unique clay is known for its ability to absorb toxins and impurities from the skin and body, making it a popular ingredient in skincare products, detoxifying masks, and dietary supplements.</p>\n<h3>How Does Sodium Bentonite Clay Work?</h3>\n<p>When sodium bentonite clay comes into contact with water, it swells and forms a porous paste that is able to absorb toxins, heavy metals, and other impurities from the skin and body. This process helps to unclog pores, reduce inflammation, and promote overall skin health.</p>\n<h4>What Are the Benefits of Using Sodium Bentonite Clay?</h4>\n<ul>\n<li>\n<strong>Clears Acne:</strong><span> </span>Sodium bentonite clay has powerful antibacterial properties that can help to reduce acne breakouts and improve the overall appearance of the skin.</li>\n<li>\n<strong>Detoxifies the Body:</strong><span> </span>By drawing out toxins and impurities, sodium bentonite clay can help to detoxify the body and promote overall well-being.</li>\n<li>\n<strong>Fights Bloating:</strong><span> </span>When taken internally, sodium bentonite clay can help to alleviate bloating and improve digestion by absorbing excess gas in the digestive tract.</li>\n<li>\n<strong>Soothes Irritated Skin:</strong><span> </span>Whether you have eczema, psoriasis, or sunburn, sodium bentonite clay can help to soothe and calm irritated skin.</li>\n<li>\n<strong>Improves Hair Health:</strong><span> </span>Sodium bentonite clay can be used as a hair mask to detoxify the scalp, remove buildup, and promote healthy hair growth.</li>\n</ul>\n<h3>The Best Way to Use Sodium Bentonite Clay</h3>\n<p>To experience the full benefits of sodium bentonite clay, it is important to use it correctly. Here are some tips on how to incorporate sodium bentonite clay into your daily routine:</p>\n<ol>\n<li>\n<strong>Facial Mask:</strong><span> </span>Mix sodium bentonite clay with water or apple cider vinegar to create a paste, apply to clean skin, leave on for 10-15 minutes, and rinse off with warm water.</li>\n<li>\n<strong>Body Detox:</strong><span> </span>Add sodium bentonite clay to your bathwater or create a body wrap to help draw out toxins and impurities from the skin.</li>\n<li>\n<strong>Internal Detox:</strong><span> </span>Mix sodium bentonite clay with water or juice and drink on an empty stomach to help detoxify the body from the inside out.</li>\n</ol>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.chemicalshop.com.au/products/sodium-bentonite-clay",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/files/IMG-2631_150x150_crop_center.png?v=1771900546",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "11.0",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "1180.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/28942864744513",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0574/5360/9025/files/IMG-2631.png?v=1771900546",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920953352257",
+                    "title": "100 gram",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "11.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 gram"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920953385025",
+                    "title": "1 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "35.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920953417793",
+                    "title": "10 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "178.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/41920953450561",
+                    "title": "100 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "1180.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "100 kg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 133
+    }
+  }
+}

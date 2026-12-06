@@ -140,6 +140,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierChemicalShop: {
+    displayName: 'ChemicalShop',
+    country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierChemsavers: {
     displayName: 'Chemsavers',
     country: 'US',

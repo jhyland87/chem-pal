@@ -35,6 +35,7 @@ export { SupplierBioFuranChem } from './SupplierBioFuranChem';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolina } from './SupplierCarolina';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
+export { SupplierChemicalShop } from './SupplierChemicalShop';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
