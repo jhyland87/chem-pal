@@ -135,7 +135,8 @@
     "https://cqconcepts.com/*",
     "https://www.dutchchems.com/*",
     "https://asisscientific.com.au/*",
-    "https://www.dudadiesel.com/*"
+    "https://www.dudadiesel.com/*",
+    "https://unitednuclear.com/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

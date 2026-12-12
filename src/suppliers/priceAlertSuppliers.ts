@@ -38,4 +38,5 @@ export { SupplierSkylighter } from './SupplierSkylighter';
 export { SupplierStellarChemical } from './SupplierStellarChemical';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
+export { SupplierUnitedNuclear } from './SupplierUnitedNuclear';
 export { SupplierVWR } from './SupplierVWR';

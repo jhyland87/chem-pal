@@ -25,6 +25,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: Seattle Pottery Supply.
 - New supplier: Skylighter.
 - New supplier: Stellar Chemical.
+- New supplier: United Nuclear (chemicals and metals only).
 
 ### Fixed
 

@@ -348,6 +348,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'international',
     supportsPriceAlerts: true,
   },
+  SupplierUnitedNuclear: {
+    displayName: 'United Nuclear',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierVWR: {
     displayName: 'VWR',
     country: 'US',
