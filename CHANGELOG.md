@@ -16,7 +16,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 ### Changed
 
 - Result rows now get a light highlight when you hover over them, in both light and dark mode.
-- The keyboard shortcut help shows Backspace as ⌫.
+- The keyboard shortcut help shows Backspace as ⌫, Enter as ⏎ and Escape as ␛.
 
 ### Fixed
 

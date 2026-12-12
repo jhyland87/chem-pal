@@ -77,9 +77,10 @@ const SEQUENCE_SYMBOLS: Record<string, string> = {
   arrowdown: '↓',
   arrowleft: '←',
   arrowright: '→',
-  escape: 'Esc',
-  enter: 'Enter',
+  escape: '␛',
+  enter: '⏎',
   backspace: '⌫',
+  delete: '␡',
   ' ': 'Space',
 };
 
