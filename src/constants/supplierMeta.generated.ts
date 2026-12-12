@@ -194,6 +194,13 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'US',
     shipping: 'domestic',
   },
+  SupplierDudaDiesel: {
+    displayName: 'Duda Diesel',
+    country: 'US',
+    shipping: 'international',
+    shipsTo: ['US', 'CA'],
+    supportsPriceAlerts: true,
+  },
   SupplierFtfScientific: {
     displayName: 'FTF Scientific',
     country: 'US',

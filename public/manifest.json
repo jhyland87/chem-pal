@@ -125,7 +125,8 @@
     "https://chemmarkt.de/*",
     "https://bumbum-io.myshopify.com/*",
     "https://cqconcepts.com/*",
-    "https://asisscientific.com.au/*"
+    "https://asisscientific.com.au/*",
+    "https://www.dudadiesel.com/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

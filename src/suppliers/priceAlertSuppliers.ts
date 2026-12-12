@@ -21,6 +21,7 @@ export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
 export { SupplierCqConcepts } from './SupplierCqConcepts';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
+export { SupplierDudaDiesel } from './SupplierDudaDiesel';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
 export { SupplierHyperFuels } from './SupplierHyperFuels';
 export { SupplierLaballey } from './SupplierLaballey';

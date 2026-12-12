@@ -19,6 +19,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: ASIS Scientific.
 - New supplier: ChemMarkt.
 - New supplier: CQ Concepts.
+- New supplier: Duda Diesel (chemicals only).
 
 ### Fixed
 
