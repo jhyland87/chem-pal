@@ -16,6 +16,7 @@ export { SupplierAsisScientific } from './SupplierAsisScientific';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
 export { SupplierChemicalShop } from './SupplierChemicalShop';
+export { SupplierChemMarkt } from './SupplierChemMarkt';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';

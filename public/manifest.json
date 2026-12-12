@@ -122,6 +122,8 @@
     "https://australianchemicalshop.myshopify.com/*",
     "https://artcraftchemicals.com/*",
     "https://artcraftchemicals.myshopify.com/*",
+    "https://chemmarkt.de/*",
+    "https://bumbum-io.myshopify.com/*",
     "https://asisscientific.com.au/*"
   ],
   "content_security_policy": {

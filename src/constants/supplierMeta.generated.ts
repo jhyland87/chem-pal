@@ -159,6 +159,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierChemMarkt: {
+    displayName: 'ChemMarkt',
+    country: 'PL',
+    shipping: 'international',
+    supportsPriceAlerts: true,
+  },
   SupplierChemsavers: {
     displayName: 'Chemsavers',
     country: 'US',

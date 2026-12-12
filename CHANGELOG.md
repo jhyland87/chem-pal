@@ -17,6 +17,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 - New supplier: ArtCraft Chemicals.
 - New supplier: ASIS Scientific.
+- New supplier: ChemMarkt.
 
 ### Fixed
 
