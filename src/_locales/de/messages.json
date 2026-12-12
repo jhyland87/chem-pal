@@ -597,6 +597,32 @@
     "placeholders": { "count": { "content": "$1" } },
     "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
   },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Automatisch deaktiviert: Die Anfragen schlagen wiederholt fehl.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Automatisch deaktiviert: Der Anbieter begrenzt oder blockiert Anfragen.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Automatisch deaktiviert: Die Antworten konnten nicht gelesen werden.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Nächster automatischer Versuch: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Wird bei der nächsten Suche erneut versucht.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Nach wiederholten Fehlern deaktiviert: $suppliers$. In den Einstellungen wieder aktivieren.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
   "settings_supplier_disabled_count": {
     "message": "$count$ deaktiviert",
     "placeholders": { "count": { "content": "$1" } },

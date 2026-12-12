@@ -14,7 +14,10 @@ const mocks = vi.hoisted(() => ({
   suppliersExcludedBySearchFilters: vi.fn(),
   countriesForSuppliers: vi.fn(),
   fulfillableShippingRanges: vi.fn(),
+  autoDisabled: {} as Record<string, unknown>,
 }));
+
+vi.mock('@/hooks/useSupplierHealth', () => ({ useSupplierHealth: () => mocks.autoDisabled }));
 
 vi.mock('@/constants/supplierMeta', () => ({
   supplierShippingMeta: mocks.supplierShippingMeta,
@@ -129,6 +132,17 @@ describe('ColumnDrawerSection', () => {
       fireEvent.mouseDown(screen.getByRole('combobox'));
       const betaOption = screen.getByRole('option', { name: 'Beta' });
       expect(betaOption).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('leaves out suppliers switched off by the user or automatically', () => {
+      mocks.autoDisabled = { SupplierBeta: { failures: 3 } };
+      setContext({ userSettings: { suppliers: { disabled: ['SupplierAlpha'] } } });
+      renderSection('supplier', config);
+      mocks.autoDisabled = {};
+
+      fireEvent.mouseDown(screen.getByRole('combobox'));
+      expect(screen.queryByRole('option', { name: 'Alpha' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('option', { name: 'Beta' })).not.toBeInTheDocument();
     });
 
     it('adds a picked supplier through setSelectedSuppliers', () => {

@@ -86,6 +86,12 @@ You have a few ways to control this:
 - **Permanently** — in **Settings → Supplier Status**, switch a supplier off to
   remove it from *all* searches and from the supplier filters entirely.
 
+A supplier whose searches keep failing (its site is down, it is limiting or blocking
+your requests, or its pages changed and can no longer be read) is switched off
+automatically after three failed searches in a row. It is tried again later by itself,
+and you can switch it back on at any time in
+[Settings → Supplier Status](Settings#supplier-status).
+
 ## Price alerts
 
 [Price reduction alerts](Price-Tracking#price-alerts) work for these suppliers:

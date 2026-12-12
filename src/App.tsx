@@ -2,7 +2,11 @@ import { defaultSettings } from '@/../config.json';
 import { APP_ACTION, CACHE, DRAWER_INDEX, PANEL } from '@/constants/common';
 import { AppContext, useAppContext } from '@/context';
 import { emitSearchEvent, SearchEvent } from '@/events/searchEvents';
-import { playAdvancedModeSound, resetAdvancedSettings } from '@/helpers/advancedMode';
+import {
+  activeAdvancedSettings,
+  playAdvancedModeSound,
+  resetAdvancedSettings,
+} from '@/helpers/advancedMode';
 import { useModeAnalytics } from '@/hooks/useModeAnalytics';
 import { useDebugApi } from '@/hooks/useDebugApi';
 import { useJustUpdated } from '@/hooks/useJustUpdated';
@@ -242,6 +246,7 @@ function App() {
     {
       advanced: advancedMode,
       translator: advancedMode && (appState.userSettings?.translatorMode ?? false),
+      advancedSettings: activeAdvancedSettings(appState.userSettings ?? {}),
     },
     'popup',
   );

@@ -1,7 +1,7 @@
 import { IDB_STORE } from '@/constants/common';
 import { SUPPLIER_CLASS_NAMES } from '@/constants/suppliers';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock the icon barrels to avoid ENFILE from the full @mui/icons-material import.
 vi.mock('@mui/icons-material/Delete', () => ({ default: () => <span /> }));
@@ -31,9 +31,13 @@ const mocks = vi.hoisted(() => ({
   getIdbStorageBreakdown: vi.fn(),
   storageClear: vi.fn(),
   priceAlerts: [] as unknown[],
+  autoDisabled: {} as Record<string, unknown>,
+  reenableSupplier: vi.fn(),
 }));
 
 vi.mock('@/hooks/usePriceAlerts', () => ({ usePriceAlerts: () => mocks.priceAlerts }));
+vi.mock('@/hooks/useSupplierHealth', () => ({ useSupplierHealth: () => mocks.autoDisabled }));
+vi.mock('@/helpers/supplierHealth', () => ({ reenableSupplier: mocks.reenableSupplier }));
 vi.mock('@/helpers/permissions', () => ({
   hasNotificationPermission: vi.fn().mockResolvedValue(true),
   requestNotificationPermission: vi.fn().mockResolvedValue(true),
@@ -291,6 +295,53 @@ describe('SettingsPanel', () => {
         expect.objectContaining({ suppliers: expect.objectContaining({ disabled: [supplier] }) }),
       ),
     );
+  });
+
+  describe('automatically disabled suppliers', () => {
+    const supplier = SUPPLIER_CLASS_NAMES[0];
+
+    beforeEach(() => {
+      mocks.reenableSupplier.mockClear();
+      mocks.autoDisabled = {
+        [supplier]: {
+          failures: 3,
+          reason: 'throttled',
+          lastFailureAt: 1,
+          disabledAt: 1,
+          retryAt: 2,
+        },
+      };
+    });
+
+    afterEach(() => {
+      mocks.autoDisabled = {};
+    });
+
+    it('shows the supplier as off, with the reason and its place in the count', () => {
+      setContext(baseSettings({ suppliers: { disabled: [] } }));
+      render(<SettingsPanel />);
+      openSection('settings_section_supplier_status');
+
+      const supplierSwitch = document.querySelector(
+        `input[name="${supplier}"]`,
+      ) as HTMLInputElement;
+      expect(supplierSwitch.checked).toBe(false);
+      expect(
+        screen.getByText('settings_supplier_auto_throttled settings_supplier_auto_retry_due'),
+      ).toBeTruthy();
+      expect(screen.getByText('settings_supplier_disabled_count:1')).toBeTruthy();
+    });
+
+    it('switching it back on clears its failure record and leaves the deny-list alone', () => {
+      const ctx = setContext(baseSettings({ suppliers: { disabled: [] } }));
+      render(<SettingsPanel />);
+      openSection('settings_section_supplier_status');
+
+      fireEvent.click(document.querySelector(`input[name="${supplier}"]`) as HTMLInputElement);
+
+      expect(mocks.reenableSupplier).toHaveBeenCalledWith(supplier);
+      expect(ctx.setUserSettings).not.toHaveBeenCalled();
+    });
   });
 
   it('clears the supplier caches and confirms when Clear Cache is pressed', async () => {

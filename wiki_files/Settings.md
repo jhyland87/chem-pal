@@ -59,6 +59,22 @@ that scrolls within the section. Turning one off removes it from **all** searche
 and from the supplier filters. Use this to
 permanently exclude suppliers you never want to see.
 
+ChemPal also switches a supplier off by itself when it keeps failing: three searches
+in a row in which every request to it failed, it limited or blocked your requests, or
+its responses could not be read. A search that simply finds no matches does not count,
+and neither does one where nearly every supplier fails at once (that points at your
+connection, not at them). The status bar tells you when this happens, and the supplier
+appears here switched off with the reason and the time of its next automatic retry.
+
+- **It comes back by itself.** After a waiting period (30 minutes when the supplier
+  is limiting requests, 6 hours when requests fail, a day when its responses can't be
+  read) the next search tries it again. If that works it is switched back on; if not,
+  the wait doubles, up to a week.
+- **An extension update** switches every such supplier back on, since the update may
+  contain the fix.
+- **You can switch it back on** here at any time, which also clears its record of
+  failures.
+
 ## Advanced
 
 | Setting | What it does |

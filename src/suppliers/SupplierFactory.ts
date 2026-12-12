@@ -683,7 +683,12 @@ export class SupplierFactory<P extends Product> {
           if (!isAbortError(e)) errors.push({ error: e, supplier });
         } finally {
           status ??= this.classifyCompletion(resultCount, supplier.stoppedEarly);
-          outcomes.push({ supplier: supplier.supplierName, status, resultCount });
+          outcomes.push({
+            supplier: supplier.supplierName,
+            status,
+            resultCount,
+            tally: supplier.searchTally,
+          });
           doneCount++;
           this.suppliersCompleted = doneCount;
         }

@@ -22,7 +22,11 @@ import {
   updateHistoryResultCount,
   isSupplierOutcomeList,
   logSupplierOutcomes,
+  noteSupplierHealth,
 } from '../useSearch';
+import { supplierHealth as healthConfig } from '@/../config.json';
+import { supplierDisplayNames } from '@/constants/supplierMeta';
+import { SUPPLIER_CLASS_NAMES } from '@/constants/suppliers';
 
 vi.mock('@/helpers/pubchem', () => ({
   suggestAlternativeSearch: vi.fn(),
@@ -49,6 +53,45 @@ describe('useSearch helpers', () => {
 
   afterAll(() => {
     restoreChromeStorageMock();
+  });
+
+  describe('noteSupplierHealth', () => {
+    const supplier = supplierDisplayNames()[SUPPLIER_CLASS_NAMES[0]];
+    const tally = {
+      requestsSucceeded: 0,
+      requestsFailed: 2,
+      parseErrors: 0,
+      rateLimitedRequests: 0,
+    };
+    const failed = [{ supplier, status: 'failed' as const, resultCount: 0, tally }];
+
+    it('tells the user only on the search that switches a supplier off', async () => {
+      const flash = vi.fn();
+      for (let i = 1; i < healthConfig.failureThreshold; i++) {
+        await noteSupplierHealth(failed, flash);
+      }
+      expect(flash).not.toHaveBeenCalled();
+
+      await noteSupplierHealth(failed, flash);
+      expect(flash).toHaveBeenCalledTimes(1);
+      expect(flash).toHaveBeenCalledWith(expect.stringContaining(supplier), healthConfig.noticeMs);
+    });
+
+    it('stays quiet for a supplier that found nothing without errors', async () => {
+      const flash = vi.fn();
+      const empty = [
+        {
+          supplier,
+          status: 'empty' as const,
+          resultCount: 0,
+          tally: { ...tally, requestsSucceeded: 1, requestsFailed: 0 },
+        },
+      ];
+      for (let i = 0; i < healthConfig.failureThreshold * 2; i++) {
+        await noteSupplierHealth(empty, flash);
+      }
+      expect(flash).not.toHaveBeenCalled();
+    });
   });
 
   describe('classifyAbortReason', () => {

@@ -6,9 +6,15 @@ import {
   isShippingRange,
   type SupplierOutcome,
 } from '@/constants/common';
-import { supplierShippingMeta } from '@/constants/supplierMeta';
+import { supplierDisplayNames, supplierShippingMeta } from '@/constants/supplierMeta';
 import { SUPPLIER_CLASS_NAMES, isSupplierClassName } from '@/constants/suppliers';
-import { analytics as analyticsConfig, search as searchConfig } from '@/../config.json';
+import {
+  analytics as analyticsConfig,
+  search as searchConfig,
+  supplierHealth as healthConfig,
+} from '@/../config.json';
+import { useStatusBar } from '@/components/StatusBar';
+import { loadSupplierHealth, recordSearchHealth, suppliersToSkip } from '@/helpers/supplierHealth';
 import { useAppContext } from '@/context';
 import { SearchEvent, emitSearchEvent, type SearchOutcomeDetail } from '@/events/searchEvents';
 import { getErrorMessage } from '@/helpers/exceptions';
@@ -123,6 +129,30 @@ export function isSupplierOutcomeList(value: unknown): value is SupplierOutcome[
       'resultCount' in item &&
       typeof item.resultCount === 'number',
   );
+}
+
+/**
+ * Records the search against each supplier's run of failures, and tells the user in the
+ * status bar when that switched a supplier off.
+ * @param outcomes - How each supplier's part of the search ended.
+ * @param flash - Shows a temporary status bar message.
+ * @returns A promise that resolves once the search is recorded.
+ * @example
+ * ```ts
+ * await noteSupplierHealth(factory.supplierOutcomes, flashStatusText);
+ * // status bar: "Turned off after repeated errors: Ambeed. Re-enable in Settings."
+ * ```
+ * @source
+ */
+export async function noteSupplierHealth(
+  outcomes: readonly SupplierOutcome[],
+  flash: (text: string, durationMs?: number) => void,
+): Promise<void> {
+  const { disabled } = await recordSearchHealth(outcomes);
+  if (disabled.length === 0) return;
+  const displayNames = supplierDisplayNames();
+  const names = disabled.map(({ supplier }) => displayNames[supplier] ?? supplier).join(', ');
+  flash(i18n('search_supplier_auto_disabled', [names]), healthConfig.noticeMs);
 }
 
 /**
@@ -460,6 +490,7 @@ function hasActiveFilters(filters: SearchFilters, userSettings: UserSettings): b
  */
 export function useSearch() {
   const appContext = useAppContext();
+  const { flashStatusText } = useStatusBar();
   const fetchControllerRef = useRef<AbortController>(new AbortController());
   // Guard to prevent the mount useEffect from triggering duplicate searches
   // when dependencies change (e.g. suppliers array getting a new reference
@@ -781,6 +812,11 @@ export function useSearch() {
         // popup needs a supplier *implementation*, and a static import would put all
         // ~36 supplier classes (plus SupplierBase and its graphql/zod/fuzzball deps)
         // in the startup bundle for a hook that mostly renders cached results.
+        // Leave out suppliers switched off for failing repeatedly, until their retry is due.
+        const health = await loadSupplierHealth();
+        const autoDisabled = suppliersToSkip(health, Date.now(), health.version).filter(
+          isSupplierClassName,
+        );
         const { SupplierFactory: SupplierFactoryClass } = await import(
           '@/suppliers/SupplierFactory'
         );
@@ -806,7 +842,7 @@ export function useSearch() {
           hideRestrictedProducts: appContext.userSettings.search?.hideRestrictedProducts ?? true,
           disabledSuppliers: noSuppliersLeft
             ? [...SUPPLIER_CLASS_NAMES]
-            : appContext.userSettings.suppliers?.disabled,
+            : [...(appContext.userSettings.suppliers?.disabled ?? []), ...autoDisabled],
         });
 
         // Execute the search for all suppliers.
@@ -1071,6 +1107,7 @@ export function useSearch() {
         setSupplierOutcomes(outcomes);
         void saveSupplierOutcomes(outcomes);
         logSupplierOutcomes(outcomes);
+        void noteSupplierHealth(outcomes, flashStatusText);
         // Stop tagging logs with this search, unless a newer search has already replaced it.
         if (Logger.getContext()?.trace_id === traceId) {
           Logger.setContext(undefined);
@@ -1083,7 +1120,12 @@ export function useSearch() {
         void flushPendingPriceHistory();
       }
     },
-    [appContext.userSettings, appContext.selectedSuppliers, appContext.searchFilters],
+    [
+      appContext.userSettings,
+      appContext.selectedSuppliers,
+      appContext.searchFilters,
+      flashStatusText,
+    ],
   );
 
   const executeSearch = useCallback(

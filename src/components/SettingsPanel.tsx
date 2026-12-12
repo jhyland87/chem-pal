@@ -6,7 +6,7 @@ import {
 } from '@/../config.json';
 import { PriceAlertsPanel } from '@/components/PriceAlertsPanel';
 import { useAppContext } from '@/components/SearchPanel/hooks/useContext';
-import { ACTION_TYPE, IDB_STORE } from '@/constants/common';
+import { ACTION_TYPE, IDB_STORE, SUPPLIER_FAILURE_REASON } from '@/constants/common';
 import { COUNTRIES } from '@/constants/countries';
 import { CURRENCIES } from '@/constants/currency';
 import { FUZZ_SCORER_NAMES } from '@/constants/fuzzScorers';
@@ -23,7 +23,9 @@ import { formatBytes, formatTimestamp, getLanguageName, toFiniteNumber } from '@
 // would pull every supplier implementation into the options-page bundle.
 import { showReportDialog } from '@/components/ReportDialog';
 import { SUPPLIER_CLASS_NAMES } from '@/constants/suppliers';
+import { reenableSupplier, type SupplierHealthRecord } from '@/helpers/supplierHealth';
 import { usePriceAlerts } from '@/hooks/usePriceAlerts';
+import { useSupplierHealth } from '@/hooks/useSupplierHealth';
 import {
   clearAllCaches,
   clearExcludedProducts,
@@ -106,6 +108,39 @@ const countryFilter = createFilterOptions<{ code: string; name: string }>({
 const currencyFilter = createFilterOptions<{ code: string; symbol: string }>({
   stringify: (option) => `${option.code} ${option.symbol}`,
 });
+
+/** Message key explaining each reason a supplier was switched off automatically. */
+const AUTO_DISABLED_REASON_KEYS = {
+  [SUPPLIER_FAILURE_REASON.REQUESTS_FAILED]: 'settings_supplier_auto_requests_failed',
+  [SUPPLIER_FAILURE_REASON.THROTTLED]: 'settings_supplier_auto_throttled',
+  [SUPPLIER_FAILURE_REASON.PARSE_FAILED]: 'settings_supplier_auto_parse_failed',
+} as const;
+
+/**
+ * Explains, under a supplier's name, why it was switched off automatically and when it
+ * will be tried again.
+ * @param record - The supplier's failure record, if it is switched off.
+ * @param now - The current time, in epoch milliseconds.
+ * @returns The explanation, or `undefined` for a supplier that isn't switched off.
+ * @example
+ * ```ts
+ * describeAutoDisabled({ failures: 3, reason: 'throttled', lastFailureAt: 1, disabledAt: 1, retryAt: 9e12 });
+ * // => "Turned off automatically: the supplier is limiting or blocking requests. Next automatic retry: Mar 26, 2:15 PM."
+ * ```
+ * @source
+ */
+function describeAutoDisabled(
+  record: SupplierHealthRecord | undefined,
+  now: number = Date.now(),
+): string | undefined {
+  if (record === undefined) return undefined;
+  const reason = i18n(AUTO_DISABLED_REASON_KEYS[record.reason]);
+  const retry =
+    record.retryAt === undefined || record.retryAt <= now
+      ? i18n('settings_supplier_auto_retry_due')
+      : i18n('settings_supplier_auto_retry', [formatTimestamp(record.retryAt)]);
+  return `${reason} ${retry}`;
+}
 
 /**
  * Compute a factor that scales a store's serialized JSON size up to its real
@@ -411,12 +446,23 @@ export default function SettingsPanel() {
   const currentSettings = formState || appContext.userSettings;
   const selectedRemoteLogLevels =
     currentSettings.remoteLogLevels ?? DEFAULT_SETTINGS.remoteLogLevels ?? [];
-  const disabledSupplierCount = (currentSettings.suppliers?.disabled ?? []).length;
+  // Suppliers switched off automatically for failing repeatedly, kept apart from the
+  // user's own deny-list so the list can say why each is off.
+  const autoDisabled = useSupplierHealth();
+  const disabledSupplierCount = new Set<string>([
+    ...(currentSettings.suppliers?.disabled ?? []),
+    ...Object.keys(autoDisabled),
+  ]).size;
 
   // Toggles a supplier's disabled state. Switch on = enabled, so toggling off adds the
   // supplier's class name to the disabled deny-list and toggling on removes it.
+  // Switching an automatically disabled supplier back on clears its failure record.
   const handleSupplierToggle = (supplierClassName: SupplierClassName) => () => {
     const disabled = currentSettings.suppliers?.disabled ?? [];
+    if (supplierClassName in autoDisabled) {
+      void reenableSupplier(supplierClassName);
+      if (!disabled.includes(supplierClassName)) return;
+    }
     const next = disabled.includes(supplierClassName)
       ? disabled.filter((name) => name !== supplierClassName)
       : [...disabled, supplierClassName];
@@ -1166,12 +1212,16 @@ export default function SettingsPanel() {
                 key={supplierClassName}
                 className={styles['settings-panel__helper-on-hover']}
               >
-                <ListItemText primary={supplierClassName.replace(/^Supplier/, '')} />
+                <ListItemText
+                  primary={supplierClassName.replace(/^Supplier/, '')}
+                  secondary={describeAutoDisabled(autoDisabled[supplierClassName])}
+                />
                 <FormControlLabel
                   control={
                     <Switch
                       checked={
-                        !(currentSettings.suppliers?.disabled ?? []).includes(supplierClassName)
+                        !(currentSettings.suppliers?.disabled ?? []).includes(supplierClassName) &&
+                        !(supplierClassName in autoDisabled)
                       }
                       onChange={handleSupplierToggle(supplierClassName)}
                       name={supplierClassName}

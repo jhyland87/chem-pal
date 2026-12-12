@@ -97,6 +97,10 @@ sends an event to PostHog when you:
 - **add or remove a price alert, or one finds a price drop** — including the supplier's
   name and, for a drop, its size as a percentage and how many of the product's prices
   went down, but never which product it was;
+- **have a supplier switched off for failing, or switched back on** — including the
+  supplier's name, the kind of failure (failed requests, limited requests, or unreadable
+  responses), how many searches in a row failed, and whether it came back by itself or
+  you switched it on;
 - **encounter an error** — including the extension version, the error type, and a
   short, truncated error message and a technical stack trace (code locations inside
   ChemPal itself, not personal data);
