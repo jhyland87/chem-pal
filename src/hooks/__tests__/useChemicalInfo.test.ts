@@ -36,13 +36,6 @@ import {
   wikipediaUrl,
 } from '../useChemicalInfo';
 
-/** A promise plus the function that resolves it. */
-function deferred<T>() {
-  let resolve: (value: T) => void = () => undefined;
-  const promise = new Promise<T>((done) => (resolve = done));
-  return { promise, resolve };
-}
-
 /** Renders the hook and waits for the load to finish. */
 async function loadInfo(term: string | undefined) {
   const rendered = renderHook(({ value }) => useChemicalInfo(value), {
@@ -228,7 +221,7 @@ describe('useChemicalInfo', () => {
   });
 
   it('shows PubChem data while OSHA is still loading', async () => {
-    const osha = deferred<unknown>();
+    const osha = Promise.withResolvers<unknown>();
     mocks.lookupOshaChemical.mockReturnValue(osha.promise);
     mocks.getCidByName.mockResolvedValue(180);
     mocks.getCompoundProperties.mockResolvedValue({ title: 'Acetone' });
@@ -245,7 +238,7 @@ describe('useChemicalInfo', () => {
   });
 
   it('reports each PubChem detail as it arrives', async () => {
-    const ghs = deferred<unknown>();
+    const ghs = Promise.withResolvers<unknown>();
     mocks.getCidByName.mockResolvedValue(180);
     mocks.getGhsClassification.mockReturnValue(ghs.promise);
     mocks.getSolubility.mockResolvedValue(['miscible']);
@@ -286,7 +279,7 @@ describe('useChemicalInfo', () => {
     mocks.getCompoundProperties.mockResolvedValue({ title: 'Acetone' });
     const { result, rerender } = await loadInfo('acetone');
 
-    const properties = deferred<unknown>();
+    const properties = Promise.withResolvers<unknown>();
     mocks.getCompoundProperties.mockReturnValue(properties.promise);
     rerender({ value: undefined });
     rerender({ value: 'acetone' });
@@ -309,11 +302,9 @@ describe('useChemicalInfo', () => {
   });
 
   it('ignores a stale result when the term changes mid-lookup', async () => {
-    let releaseFirst: (value: unknown) => void = () => undefined;
+    const first = Promise.withResolvers<unknown>();
     mocks.lookupOshaChemical.mockImplementation((term: string) =>
-      term === 'first'
-        ? new Promise((resolve) => (releaseFirst = resolve))
-        : Promise.resolve(undefined),
+      term === 'first' ? first.promise : Promise.resolve(undefined),
     );
 
     const { result, rerender } = renderHook(({ value }) => useChemicalInfo(value), {
@@ -322,7 +313,7 @@ describe('useChemicalInfo', () => {
     rerender({ value: 'second' });
     await waitFor(() => expect(result.current.info?.term).toBe('second'));
 
-    await act(async () => releaseFirst(undefined));
+    await act(async () => first.resolve(undefined));
     expect(result.current.info?.term).toBe('second');
   });
 });

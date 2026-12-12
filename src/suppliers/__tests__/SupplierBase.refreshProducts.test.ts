@@ -256,11 +256,8 @@ describe('SupplierBase.refreshProducts', () => {
     try {
       const supplier = make();
       supplier.setSupplierSearchTimeBudgetSec(2);
-      let rejectHook: (error: Error) => void = () => undefined;
-      supplier.hook = () =>
-        new Promise((_, reject) => {
-          rejectHook = reject;
-        });
+      const abandoned = Promise.withResolvers<ProductLookup<Product>>();
+      supplier.hook = () => abandoned.promise;
 
       const pending = supplier.refreshProducts([makeRef('a'), makeRef('b')]);
       await vi.advanceTimersByTimeAsync(2_100);
@@ -273,7 +270,7 @@ describe('SupplierBase.refreshProducts', () => {
       expect(results[0]).toMatchObject({ reason: 'Timed out' });
 
       // The abandoned request failing later must not surface.
-      rejectHook(new Error('late'));
+      abandoned.reject(new Error('late'));
       await vi.advanceTimersByTimeAsync(10);
       vi.useRealTimers();
       await new Promise((resolve) => setTimeout(resolve, 5));
