@@ -41,6 +41,7 @@ export { SupplierChemicalShop } from './SupplierChemicalShop';
 export { SupplierChemMarkt } from './SupplierChemMarkt';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
+export { SupplierCqConcepts } from './SupplierCqConcepts';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
 export { SupplierDiyChemicals } from './SupplierDiyChemicals';
 export { SupplierFtfScientific } from './SupplierFtfScientific';

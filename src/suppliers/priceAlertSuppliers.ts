@@ -19,6 +19,7 @@ export { SupplierChemicalShop } from './SupplierChemicalShop';
 export { SupplierChemMarkt } from './SupplierChemMarkt';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
+export { SupplierCqConcepts } from './SupplierCqConcepts';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
 export { SupplierHyperFuels } from './SupplierHyperFuels';

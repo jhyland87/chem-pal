@@ -177,6 +177,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierCqConcepts: {
+    displayName: 'CQ Concepts',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierDailyBioUSA: {
     displayName: 'Daily Bio USA',
     country: 'US',
