@@ -13,6 +13,7 @@ import {
   getRankedNamesByName,
   getSynonymsByCid,
   isSimpleName,
+  pubchemCasCompoundUrl,
   pubchemCasSearchUrl,
   pubchemCompoundUrl,
   pubchemStructureImageUrl,
@@ -475,6 +476,12 @@ describe('PubChem Helpers', () => {
       it('builds a compound page URL', () => {
         expect(pubchemCompoundUrl(180 as PubChemCID)).toBe(
           'https://pubchem.ncbi.nlm.nih.gov/compound/180',
+        );
+      });
+
+      it('builds a compound page URL from a CAS number', () => {
+        expect(pubchemCasCompoundUrl('67-64-1')).toBe(
+          'https://pubchem.ncbi.nlm.nih.gov/compound/67-64-1',
         );
       });
 

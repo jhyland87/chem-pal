@@ -28,6 +28,7 @@ import { SupplierStoreNotice } from '@/components/SearchPanel/SupplierStoreNotic
 import { omit } from '@/helpers/collectionUtils';
 import { i18n } from '@/helpers/i18n';
 import { formatDisplayPrice } from '@/helpers/price';
+import { pubchemCasCompoundUrl, pubchemCompoundUrl } from '@/helpers/pubchem';
 import {
   describeTrend,
   getProductPriceHistory,
@@ -109,18 +110,27 @@ function buildDetailFields(product: Product): DetailField[] {
   pushText(i18n('product_detail_manufacturer'), product.manufacturer);
   // Description is rendered in its own full-width band, not as a compact row.
 
-  // PubChem link — truthy check narrows the optional id.
-  const { pubchemId } = product;
+  // PubChem link: by CID when known, otherwise by CAS number, which PubChem resolves itself.
+  const { pubchemId, cas } = product;
   if (pubchemId) {
     fields.push({
       label: i18n('product_detail_pubchem'),
       value: (
         <Link
-          href={`https://pubchem.ncbi.nlm.nih.gov/compound/${pubchemId}`}
+          href={pubchemCompoundUrl(pubchemId)}
           aria-label={i18n('product_detail_pubchem_cid', [String(pubchemId)])}
           title={i18n('product_detail_pubchem_view')}
         >
           {pubchemId}
+        </Link>
+      ),
+    });
+  } else if (cas) {
+    fields.push({
+      label: i18n('product_detail_pubchem'),
+      value: (
+        <Link href={pubchemCasCompoundUrl(cas)} title={i18n('product_detail_pubchem_view')}>
+          {i18n('product_detail_pubchem_view')}
         </Link>
       ),
     });

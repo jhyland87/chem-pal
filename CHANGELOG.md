@@ -27,6 +27,11 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: Stellar Chemical.
 - New supplier: United Nuclear (chemicals and metals only).
 
+### Changed
+
+- The PubChem column and product details now link to the PubChem page for any product with a CAS
+  number.
+
 ### Fixed
 
 - Product names from some suppliers showed codes such as `&#8211;` in place of dashes and other
