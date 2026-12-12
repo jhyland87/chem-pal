@@ -73,12 +73,12 @@ const KEY_ALIASES: Record<string, string> = {
 
 /** Display symbols for sequence keys that read better than the raw name. */
 const SEQUENCE_SYMBOLS: Record<string, string> = {
-  arrowup: '↑',
-  arrowdown: '↓',
-  arrowleft: '←',
-  arrowright: '→',
+  arrowup: '↑', // ⏶
+  arrowdown: '↓', // ⏷
+  arrowleft: '←', // ⏴
+  arrowright: '→', // ⏵
   escape: '␛',
-  enter: '⏎',
+  enter: '⮐',
   backspace: '⌫',
   delete: '␡',
   ' ': 'Space',

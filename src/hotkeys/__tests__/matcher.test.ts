@@ -335,7 +335,7 @@ describe('formatBindingTokens', () => {
 
   it('shows enter, escape and delete as symbols', () => {
     setPlatform('Win32');
-    expect(formatBindingTokens('enter')).toEqual(['⏎']);
+    expect(formatBindingTokens('enter')).toEqual(['⮐']);
     expect(formatBindingTokens('esc')).toEqual(['␛']);
     expect(formatBindingTokens('delete')).toEqual(['␡']);
   });
