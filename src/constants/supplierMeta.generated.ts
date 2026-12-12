@@ -330,6 +330,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierStellarChemical: {
+    displayName: 'Stellar Chemical',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierSynthetika: {
     displayName: 'Synthetika',
     country: 'PL',

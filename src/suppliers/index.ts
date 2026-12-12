@@ -68,6 +68,7 @@ export { SupplierS3Chemicals } from './SupplierS3Chemicals';
 export { SupplierScienceLab } from './SupplierScienceLab';
 export { SupplierSeattlePotterySupply } from './SupplierSeattlePotterySupply';
 export { SupplierSkylighter } from './SupplierSkylighter';
+export { SupplierStellarChemical } from './SupplierStellarChemical';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
 export { SupplierVWR } from './SupplierVWR';

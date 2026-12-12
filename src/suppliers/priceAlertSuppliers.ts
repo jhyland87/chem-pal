@@ -35,6 +35,7 @@ export { SupplierMistral } from './SupplierMistral';
 export { SupplierOrbitNaturalProductDerivatives } from './SupplierOrbitNaturalProductDerivatives';
 export { SupplierSeattlePotterySupply } from './SupplierSeattlePotterySupply';
 export { SupplierSkylighter } from './SupplierSkylighter';
+export { SupplierStellarChemical } from './SupplierStellarChemical';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
 export { SupplierVWR } from './SupplierVWR';
