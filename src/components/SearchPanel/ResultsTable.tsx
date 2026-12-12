@@ -542,7 +542,11 @@ export default function ResultsTable({
   // because MUI warns before effects run.
   const filteredRowCount = table.getRowModel().rows.filter((row) => row.depth === 0).length;
   const totalRowCount = table.getFilteredRowModel().rows.length;
-  const supplierResultsCount = table.getColumn('supplier')?.getFacetedUniqueValues().size ?? 0;
+  // The loading backdrop reports the whole search, so count before any table
+  // filter (left over from the previous search) is applied.
+  const unfilteredRows = table.getPreFilteredRowModel().rows;
+  const unfilteredRowCount = unfilteredRows.length;
+  const supplierResultsCount = new Set(unfilteredRows.map((row) => row.original.supplier)).size;
 
   // Emit the filtered row count; the badge controller owns the badge update.
   // Suppress leading zeros (the empty table before results populate on open)
@@ -742,9 +746,8 @@ export default function ResultsTable({
         open={isLoading}
         // Count top-level rows only — `searchResults.length` can double-count
         // when suppliers yield variants as flat products rather than nested.
-        // `getFilteredRowModel().rows.length` is the committed parent-row count
-        // (sub-rows live on each row's `.subRows`), which is what users see.
-        resultCount={totalRowCount}
+        // Unfiltered, so an active table filter doesn't shrink the search total.
+        resultCount={unfilteredRowCount}
         supplierResultsCount={supplierResultsCount}
         isAborting={isAborting}
         query={executedQuery}
