@@ -13,6 +13,8 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-12
+
 ### Added
 
 - A supplier that keeps failing is now switched off automatically after three failed searches in a
@@ -21,6 +23,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
   **Settings → Supplier Status**, which also shows why it was switched off.
 - Usage statistics now record when a supplier is switched off for failing and when it comes back,
   with the supplier name and the kind of failure. Turn them off with **Share usage data** in Settings.
+- **Reset to defaults** in the results table's column menu restores the default set of columns.
 - New supplier: ArtCraft Chemicals.
 - New supplier: ASIS Scientific.
 - New supplier: ChemMarkt.
@@ -37,11 +40,14 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 - The PubChem column and product details now link to the PubChem page for any product with a CAS
   number.
+- Clicking the empty space in a results row expands or collapses it.
+- The **Supplier Status** list in Settings now scrolls inside its own section.
 
 ### Fixed
 
 - Product names from some suppliers showed codes such as `&#8211;` in place of dashes and other
   symbols.
+- The "something went wrong" screen could itself fail and leave a blank page.
 
 ## [1.19.0] - 2026-12-06
 
