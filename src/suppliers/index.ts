@@ -32,6 +32,7 @@ export { SupplierAmarisChemicalSolutions } from './SupplierAmarisChemicalSolutio
 export { SupplierAmbeed } from './SupplierAmbeed';
 export { SupplierArtcraftChemicals } from './SupplierArtcraftChemicals';
 export { SupplierAsesChem } from './SupplierAsesChem';
+export { SupplierAsisScientific } from './SupplierAsisScientific';
 export { SupplierBioFuranChem } from './SupplierBioFuranChem';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolina } from './SupplierCarolina';

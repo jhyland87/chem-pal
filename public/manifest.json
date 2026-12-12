@@ -121,7 +121,8 @@
     "https://www.chemicalshop.com.au/*",
     "https://australianchemicalshop.myshopify.com/*",
     "https://artcraftchemicals.com/*",
-    "https://artcraftchemicals.myshopify.com/*"
+    "https://artcraftchemicals.myshopify.com/*",
+    "https://asisscientific.com.au/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
