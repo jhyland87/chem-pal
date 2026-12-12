@@ -201,6 +201,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipsTo: ['US', 'CA'],
     supportsPriceAlerts: true,
   },
+  SupplierDutchChems: {
+    displayName: 'DutchChems',
+    country: 'NL',
+    shipping: 'international',
+    supportsPriceAlerts: true,
+  },
   SupplierFtfScientific: {
     displayName: 'FTF Scientific',
     country: 'US',

@@ -20,6 +20,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: ChemMarkt.
 - New supplier: CQ Concepts.
 - New supplier: Duda Diesel (chemicals only).
+- New supplier: DutchChems.
 
 ### Fixed
 

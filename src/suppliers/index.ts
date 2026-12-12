@@ -45,6 +45,7 @@ export { SupplierCqConcepts } from './SupplierCqConcepts';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
 export { SupplierDiyChemicals } from './SupplierDiyChemicals';
 export { SupplierDudaDiesel } from './SupplierDudaDiesel';
+export { SupplierDutchChems } from './SupplierDutchChems';
 export { SupplierFtfScientific } from './SupplierFtfScientific';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
 export { SupplierHimedia } from './SupplierHimedia';

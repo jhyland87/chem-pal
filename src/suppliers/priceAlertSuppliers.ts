@@ -22,6 +22,7 @@ export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';
 export { SupplierCqConcepts } from './SupplierCqConcepts';
 export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
 export { SupplierDudaDiesel } from './SupplierDudaDiesel';
+export { SupplierDutchChems } from './SupplierDutchChems';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
 export { SupplierHyperFuels } from './SupplierHyperFuels';
 export { SupplierLaballey } from './SupplierLaballey';
