@@ -15,7 +15,7 @@ Around it you'll find:
 | Control | What it does |
 |---------|--------------|
 | **Magnifying glass** (in the bar) | Runs the search. It stays disabled until you've typed a valid query. |
-| **Flask / beaker** (in the bar) | Opens **advanced options** — the side panel where you can filter by supplier, country, shipping, price, and more. See [Search Filters](Search-Filters). |
+| **Flask / beaker** (in the bar) | Opens **advanced options** — the side panel where you can filter by supplier, country, shipping, price, and more. See [Search Filters](Search-Filters). <br>_**Note**: This icon is <font style="color: #4e73af; font-weight: bold;">blue</font> if there are filters active_ |
 | **Gear Icon** (top-right) | Opens [Settings](Settings). |
 | **➜ badge** (top-right) | Appears when you have results from a previous search — click it to jump back to them. The number is the result count. |
 | **Open-in-tab** (top-right) | Pops ChemPal out into a full browser tab (only visible in the popup). |

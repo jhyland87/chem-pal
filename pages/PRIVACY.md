@@ -99,7 +99,9 @@ sends an event to PostHog when you:
   went down, but never which product it was;
 - **encounter an error** — including the extension version, the error type, and a
   short, truncated error message and a technical stack trace (code locations inside
-  ChemPal itself, not personal data); and
+  ChemPal itself, not personal data);
+- **switch an optional mode on or off** — including which mode, whether it was
+  turned on or off, and which page you were on; and
 - **install or update the extension** — including the version installed, and the
   version you upgraded from when it is an update.
 
@@ -123,6 +125,14 @@ logs are sent; in the **Advanced** settings you can choose which levels are sent
 including the verbose debug and trace levels. Logs are sent only from ChemPal's own pages (the popup, the full‑tab
 view, and the options page), not from its background process. Both the events
 above and these logs stop when you turn off **Share usage data** in Settings.
+
+**Translation suggestions** are the one exception. If you use the optional tool for
+correcting the extension's wording in your language, its **Send** button sends your
+corrections to PostHog so the developer can apply them: the language, each changed
+text (its identifier, the original wording, and yours), and any note you choose to
+add. This happens only when you press **Send**, and because you asked for it, it is
+sent even when **Share usage data** is off. Until then your corrections stay on
+your device.
 
 These events and logs are associated with two identifiers, neither of which is your name,
 email, or account:
