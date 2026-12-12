@@ -1573,5 +1573,161 @@
   "settings_show_supplier_status_desc": {
     "message": "परिणाम शीर्षलेख में दिखाएँ कि प्रत्येक आपूर्तिकर्ता की खोज कैसे समाप्त हुई",
     "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "अनुवादक मोड",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "इंटरफ़ेस के पाठ को वहीं जाँचें और संपादित करें, फिर अपने सुधार भेजें",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "अनुवादक मोड चालू",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "अनुवादक मोड बंद",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "$key$ दबाए रखें और संपादित करने के लिए किसी भी पाठ पर क्लिक करें",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "समीक्षा ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "अनुवादक मोड से बाहर निकलें",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "अंग्रेज़ी",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "अनुवाद",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "इन प्लेसहोल्डर को जैसा है वैसा रखें: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "प्लेसहोल्डर नहीं है: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "इस पाठ के लिए कोई विवरण उपलब्ध नहीं है।",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "रीसेट करें",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "सहेजें",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "रद्द करें",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "आपके संपादन ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "सभी पाठ",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "अभी कोई संपादन नहीं है। $key$ दबाए रखें और किसी पाठ पर क्लिक करें, या «सभी पाठ» में से कोई चुनें।",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "पाठ या कुंजी खोजें",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "पहले $count$ परिणाम दिखाए जा रहे हैं। और देखने के लिए अपनी खोज को सटीक करें।",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "यह संपादन वापस लें",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "भेजा गया",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "टिप्पणी (वैकल्पिक)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "भेजने पर आपके $locale$ संपादन और यह टिप्पणी ChemPal के डेवलपर के साथ साझा की जाती है।",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "भेजें",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "भेज दिया गया, धन्यवाद!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "कॉपी करें",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "अनुवादक मोड चालू या बंद करें",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "अनुवाद संपादन साफ़ करें",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "अनुवाद संपादन साफ़ किए गए",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "अपने अनुवाद संपादन साफ़ करें",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "अनुवाद संपादन साफ़ किए गए",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "डिफ़ॉल्ट पर रीसेट करें",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
   }
 }

@@ -344,5 +344,13 @@ declare global {
      * @example true
      */
     showSupplierStatus?: boolean;
+
+    /**
+     * When true, translator mode is on: UI text can be inspected and edited in
+     * place, and the edits sent to the maintainer. Only takes effect while
+     * advanced mode is on, and is switched off when advanced mode is left.
+     * @example true
+     */
+    translatorMode?: boolean;
   }
 }

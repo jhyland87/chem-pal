@@ -1,12 +1,13 @@
 import { useAppContext } from '@/context';
 import { IS_DEV_BUILD } from '@/utils/isDevBuild';
 import { FC } from 'react';
-import { AdvancedModeBadge, BadgeTray, DevBadge } from './StyledComponents';
+import { AdvancedModeBadge, BadgeTray, DevBadge, TranslatorModeBadge } from './StyledComponents';
 
 /**
  * Corner status badges for the bottom-left of the app: "DEV BUILD" in
  * non-production builds, "ADVANCED MODE" while the Konami-unlocked advanced mode
- * is active. Both live in a single `BadgeTray`, so whichever combination
+ * is active, and "TRANSLATOR MODE" while translator mode is on. They live in a
+ * single `BadgeTray`, so whichever combination
  * applies lays out side by side rather than overlapping — and the row reflows on
  * its own when advanced mode is toggled.
  *
@@ -23,9 +24,10 @@ import { AdvancedModeBadge, BadgeTray, DevBadge } from './StyledComponents';
  * @source
  */
 export const StatusBadges: FC = () => {
-  const { advancedMode } = useAppContext();
+  const { advancedMode, userSettings } = useAppContext();
+  const translatorMode = advancedMode && (userSettings.translatorMode ?? false);
 
-  if (!IS_DEV_BUILD && !advancedMode) {
+  if (!IS_DEV_BUILD && !advancedMode && !translatorMode) {
     return null;
   }
 
@@ -33,6 +35,7 @@ export const StatusBadges: FC = () => {
     <BadgeTray>
       {IS_DEV_BUILD && <DevBadge>DEV BUILD</DevBadge>}
       {advancedMode && <AdvancedModeBadge>ADVANCED MODE</AdvancedModeBadge>}
+      {translatorMode && <TranslatorModeBadge>TRANSLATOR MODE</TranslatorModeBadge>}
     </BadgeTray>
   );
 };

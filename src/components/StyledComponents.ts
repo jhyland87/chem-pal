@@ -163,6 +163,14 @@ export const AdvancedModeBadge = styled(Box)(({ theme }) => ({
   border: `1px solid ${theme.palette.warning.main}99`,
 }));
 
+/** Blue "TRANSLATOR MODE" badge. Render inside a `BadgeTray`. */
+export const TranslatorModeBadge = styled(Box)(({ theme }) => ({
+  ...badgeBase,
+  backgroundColor: `${theme.palette.info.main}90`,
+  color: theme.palette.info.dark,
+  border: `1px solid ${theme.palette.info.main}99`,
+}));
+
 // Menu button with theme colors and positioning
 export const MenuButton = styled(IconButton)(({ theme }) => ({
   position: 'absolute',

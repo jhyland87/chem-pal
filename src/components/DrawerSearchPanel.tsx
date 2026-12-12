@@ -1,7 +1,7 @@
 import TableColumns from '@/components/SearchPanel/TableColumns';
 import { CACHE, DRAWER_INDEX, PANEL } from '@/constants/common';
 import { useAppContext } from '@/context';
-import { i18n, useLocale } from '@/helpers/i18n';
+import { i18n, useI18nRevision, useLocale } from '@/helpers/i18n';
 import { countActiveSearchFilters } from '@/helpers/searchFilters';
 import { cstorage } from '@/utils/storage';
 import ClearFiltersIcon from '@mui/icons-material/FilterAltOff';
@@ -78,6 +78,7 @@ const DrawerSearchPanel: FC<{
   // Re-render (and rebuild the memoized drawer configs below) when the UI
   // language changes, so the translated column/drawer labels update live.
   const locale = useLocale();
+  const i18nRevision = useI18nRevision();
 
   // Collect columns that declared a drawer section in their meta, preserving
   // the order they appear in TableColumns(). The drawer configs carry i18n'd
@@ -88,7 +89,7 @@ const DrawerSearchPanel: FC<{
         const drawer = column.meta?.drawer;
         return drawer && column.id ? [{ id: column.id, drawer }] : [];
       }),
-    [locale],
+    [locale, i18nRevision],
   );
 
   // Hydrate the title query field from the shared live search input value so

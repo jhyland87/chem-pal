@@ -45,3 +45,30 @@ export async function playAdvancedModeSound(enabled: boolean): Promise<void> {
     logger.warn(`Failed to play the advanced-mode sound: ${getErrorMessage(error)}`, { error });
   }
 }
+
+/**
+ * Clears every setting that is only reachable in advanced mode, so each falls
+ * back to its default. Called when advanced mode is left: with their controls
+ * hidden again, those settings could otherwise stay active with no way to change
+ * them. Add any new advanced-only setting here.
+ * @param settings - The current user settings.
+ * @returns A copy without the advanced-only settings.
+ * @example
+ * ```ts
+ * resetAdvancedSettings({ currency: 'USD', translatorMode: true, fuzzScorerOverride: 'ratio' });
+ * // => { currency: 'USD' }
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function resetAdvancedSettings(settings: UserSettings): UserSettings {
+  const {
+    fuzzScorerOverride: _fuzzScorerOverride,
+    fuzzyFilteringDisabled: _fuzzyFilteringDisabled,
+    remoteLogLevels: _remoteLogLevels,
+    showSupplierStatus: _showSupplierStatus,
+    translatorMode: _translatorMode,
+    ...rest
+  } = settings;
+  return rest;
+}
