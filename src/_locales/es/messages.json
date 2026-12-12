@@ -1591,5 +1591,213 @@
   "settings_show_supplier_status_desc": {
     "message": "Mostrar en el encabezado de resultados cómo terminó la búsqueda de cada proveedor",
     "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Modo traductor",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Inspecciona y edita los textos de la interfaz directamente y envía tus correcciones",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Modo traductor activado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Modo traductor desactivado",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Mantén pulsada $key$ y haz clic en un texto para editarlo",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Revisar ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Salir del modo traductor",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Inglés",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Traducción",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Conserva estos marcadores tal cual: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Falta el marcador: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "No hay descripción para este texto.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Restablecer",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Guardar",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Cancelar",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Tus cambios ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Todos los textos",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Aún no hay cambios. Mantén pulsada $key$ y haz clic en un texto, o elige uno en «Todos los textos».",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Buscar texto o clave",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Se muestran las primeras $count$ coincidencias. Afina la búsqueda para ver más.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Deshacer este cambio",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Enviado",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Nota (opcional)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "Al enviar, tus cambios de $locale$ y esta nota se comparten con el desarrollador de ChemPal.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Enviar",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Enviado, ¡gracias!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Copiar",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Activar o desactivar el modo traductor",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Borrar los cambios de traducción",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Cambios de traducción borrados",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Borrar tus cambios de traducción",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Cambios de traducción borrados",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Restablecer valores predeterminados",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Modo avanzado desbloqueado",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Esto es lo que añade. Introduce el código de nuevo para salir del modo avanzado.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Entendido",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Estadísticas de búsqueda",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Gráficos de tus búsquedas y del rendimiento de los proveedores, desde el menú de acciones",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Ajuste de coincidencias",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Elige cómo se comparan los títulos de producto con tu búsqueda o desactiva el filtrado aproximado",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Niveles de registro de diagnóstico",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Elige qué niveles de registro se envían, incluidos debug y trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Consola de depuración",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Comandos de ayuda en window.chempal en la consola del navegador",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Atajos adicionales",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Los atajos exclusivos del modo avanzado aparecen en la ayuda de atajos de teclado",
+    "description": "Advanced mode first-time intro dialog: feature description."
   }
 }

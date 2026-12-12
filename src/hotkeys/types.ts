@@ -52,6 +52,12 @@ export interface HotkeyConfig {
    * or power-user shortcuts. Defaults to `false`/absent (listed).
    */
   unlisted?: boolean;
+  /**
+   * When `true`, the hotkey is listed in the help modal only while advanced
+   * mode is on. The handler is expected to be registered only then too.
+   * Defaults to `false`/absent (always listed).
+   */
+  advancedOnly?: boolean;
 }
 
 /**

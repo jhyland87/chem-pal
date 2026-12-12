@@ -47,14 +47,17 @@ vi.mock('@/migrations/registry', () => ({
   resetToCurrentVersion: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('@/helpers/analytics', () => ({ trackRenderError: vi.fn() }));
+vi.mock('@/helpers/analytics', () => ({ trackRenderError: vi.fn(), trackEvent: vi.fn() }));
 
 // --- Side-effectful hooks: stub out network/badge/analytics behavior. ---
 
 vi.mock('@/utils/badgeController', () => ({ useBadgeController: () => {} }));
 vi.mock('@/hooks/useSearchAnalytics', () => ({ useSearchAnalytics: spies.useSearchAnalytics }));
 vi.mock('@/hooks/useDebugApi', () => ({ useDebugApi: spies.useDebugApi }));
-vi.mock('@/helpers/advancedMode', () => ({ playAdvancedModeSound: spies.playAdvancedModeSound }));
+vi.mock('@/helpers/advancedMode', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/helpers/advancedMode')>()),
+  playAdvancedModeSound: spies.playAdvancedModeSound,
+}));
 vi.mock('@/hooks/useUpdateAvailable', () => ({
   useUpdateAvailable: () => ({
     notice: undefined,

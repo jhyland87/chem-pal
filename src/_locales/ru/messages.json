@@ -1979,5 +1979,213 @@
   "settings_show_supplier_status_desc": {
     "message": "Показывать в заголовке результатов, чем закончился поиск у каждого поставщика",
     "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Режим переводчика",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Проверяйте и правьте тексты интерфейса прямо на месте, а затем отправляйте исправления",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Режим переводчика включён",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Режим переводчика выключен",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Удерживайте $key$ и щёлкните по любому тексту, чтобы изменить его",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Проверить ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Выйти из режима переводчика",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Английский",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Перевод",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Оставьте эти заполнители без изменений: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Отсутствует заполнитель: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "Для этого текста нет описания.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Сбросить",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Сохранить",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Отмена",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Ваши правки ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Все тексты",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Правок пока нет. Удерживайте $key$ и щёлкните по любому тексту или выберите его на вкладке «Все тексты».",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Поиск по тексту или ключу",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Показаны первые $count$ совпадений. Уточните запрос, чтобы увидеть больше.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Отменить эту правку",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Отправлено",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Примечание (необязательно)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "При отправке ваши правки ($locale$) и это примечание передаются разработчику ChemPal.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Отправить",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Отправлено, спасибо!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Копировать",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Включить или выключить режим переводчика",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Очистить правки перевода",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Правки перевода очищены",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Очистить ваши правки перевода",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Правки перевода очищены",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Сбросить по умолчанию",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Расширенный режим разблокирован",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Вот что он добавляет. Введите код ещё раз, чтобы выйти из расширенного режима.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Понятно",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Статистика поиска",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Графики ваших поисков и работы поставщиков, открываются из меню действий",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Настройка совпадений",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Выберите, как названия товаров сопоставляются с запросом, или отключите нечёткую фильтрацию",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Уровни диагностических журналов",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Выберите, какие уровни журналов отправлять, включая debug и trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Отладочная консоль",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Вспомогательные команды в window.chempal в консоли браузера",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Дополнительные сочетания клавиш",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Сочетания только для расширенного режима перечислены в справке по сочетаниям клавиш",
+    "description": "Advanced mode first-time intro dialog: feature description."
   }
 }

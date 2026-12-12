@@ -1,4 +1,9 @@
-import { defaultSettings, priceAlerts as priceAlertsConfig, search } from '@/../config.json';
+import {
+  defaultSettings,
+  display as displayConfig,
+  priceAlerts as priceAlertsConfig,
+  search,
+} from '@/../config.json';
 import { PriceAlertsPanel } from '@/components/PriceAlertsPanel';
 import { useAppContext } from '@/components/SearchPanel/hooks/useContext';
 import { ACTION_TYPE, IDB_STORE } from '@/constants/common';
@@ -12,7 +17,7 @@ import {
   removeExcludedProduct,
   type ExcludedProductsMap,
 } from '@/helpers/excludedProducts';
-import { getAvailableLocales, i18n } from '@/helpers/i18n';
+import { clearMessageOverrides, getAvailableLocales, i18n } from '@/helpers/i18n';
 import { formatBytes, formatTimestamp, getLanguageName, toFiniteNumber } from '@/helpers/utils';
 // Names only, from a dependency-free constant — importing SupplierFactory here
 // would pull every supplier implementation into the options-page bundle.
@@ -278,6 +283,7 @@ export default function SettingsPanel() {
   const [excludedProducts, setExcludedProducts] = useState<ExcludedProductsMap>({});
   const [priceHistoryCleared, setPriceHistoryCleared] = useState(false);
   const [cacheCleared, setCacheCleared] = useState(false);
+  const [translationsCleared, setTranslationsCleared] = useState(false);
   const [fullResetConfirmOpen, setFullResetConfirmOpen] = useState(false);
   const [cacheStats, setCacheStats] = useState<{ records: number; bytes: number }>();
   const [priceStats, setPriceStats] = useState<{
@@ -374,6 +380,12 @@ export default function SettingsPanel() {
     } catch (error) {
       logger.warn(`Failed to clear cache: ${getErrorMessage(error)}`, { error });
     }
+  };
+
+  // Discards every translator-mode edit, in every language.
+  const handleClearTranslations = async () => {
+    await clearMessageOverrides();
+    setTranslationsCleared(true);
   };
 
   // Full reset: wipe every persisted store — all IndexedDB stores except `app_meta`
@@ -1140,7 +1152,15 @@ export default function SettingsPanel() {
           >
             {i18n('settings_supplier_status_desc')}
           </Typography>
-          <List dense sx={{ width: '100%' }}>
+          {/* The supplier list is long, so it scrolls inside the section. */}
+          <List
+            dense
+            sx={{
+              width: '100%',
+              maxHeight: displayConfig.supplierStatusListMaxHeightPx,
+              overflowY: 'auto',
+            }}
+          >
             {SUPPLIER_CLASS_NAMES.map((supplierClassName) => (
               <ListItem
                 key={supplierClassName}
@@ -1358,6 +1378,43 @@ export default function SettingsPanel() {
                 labelPlacement="start"
                 label=""
               />
+            </ListItem>
+          )}
+          {advancedMode && (
+            <ListItem className={styles['settings-panel__helper-on-hover']}>
+              <ListItemText
+                primary={i18n('settings_translator_mode')}
+                secondary={i18n('settings_translator_mode_desc')}
+                slotProps={{ secondary: { sx: { fontStyle: 'italic' } } }}
+              />
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={currentSettings.translatorMode ?? false}
+                    onChange={handleSwitchChange}
+                    name="translatorMode"
+                    disabled={isPending}
+                  />
+                }
+                labelPlacement="start"
+                label=""
+              />
+            </ListItem>
+          )}
+          {advancedMode && (
+            <ListItem sx={{ flexDirection: 'column', alignItems: 'flex-start', rowGap: 0.5 }}>
+              <Button
+                fullWidth
+                variant="outlined"
+                color="warning"
+                size="small"
+                onClick={handleClearTranslations}
+              >
+                {i18n('settings_clear_translations')}
+              </Button>
+              {translationsCleared && (
+                <Typography variant="caption">{i18n('settings_translations_cleared')}</Typography>
+              )}
             </ListItem>
           )}
         </AccordionDetails>

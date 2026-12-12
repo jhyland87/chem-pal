@@ -31,6 +31,7 @@ import ArrowDropUpIcon from '@/icons/ArrowDropUpIcon';
 import {
   Box,
   Checkbox,
+  Divider,
   FormControl,
   FormControlLabel,
   IconButton,
@@ -102,6 +103,7 @@ import { ProductDetailPanel } from './ProductDetailPanel';
 import { SupplierStatusChip } from './SupplierStatusChip';
 import styles from './ResultsTable.module.scss';
 import { useAutoColumnSizing } from './useAutoColumnSizing.hook';
+import { isEmptyRowSpaceClick } from './rowClick';
 import { useContextMenu } from './useContextMenu.hook';
 import { useResultsTable } from './useResultsTable.hook';
 import { Logger } from '@/utils/Logger';
@@ -427,6 +429,26 @@ export default function ResultsTable({
       return { ...prev, columnVisibility };
     });
   }, [isLoading, searchResults, priceHistory, table]);
+
+  // Puts column visibility back to its defaults: the table's built-in starting
+  // visibility plus the columns hidden in settings. Columns auto-hidden for being
+  // empty stay hidden, now remembering the default as what to restore to.
+  const handleResetColumnVisibility = () => {
+    const columnVisibility: Record<string, boolean> = {
+      ...table.initialState.columnVisibility,
+    };
+    for (const id of appContext?.userSettings?.results?.hidden ?? []) {
+      columnVisibility[id] = false;
+    }
+    const stillHidden = new Map<string, boolean | undefined>();
+    for (const id of autoHiddenColumnsRef.current.keys()) {
+      stillHidden.set(id, columnVisibility[id]);
+      columnVisibility[id] = false;
+    }
+    autoHiddenColumnsRef.current = stillHidden;
+    autoShownTrendPriorRef.current = undefined;
+    setTableState((prev) => ({ ...prev, columnVisibility }));
+  };
 
   // Load persisted state once on mount
   useEffect(() => {
@@ -1010,6 +1032,15 @@ export default function ResultsTable({
                       <SubRowTableRow
                         isSubRow={false}
                         onContextMenu={(e) => handleContextMenu(e, row.original)}
+                        // A click on empty row space (not on a value) toggles the
+                        // detail panel, like the chevron in the first column.
+                        onClick={(event) => {
+                          if (!row.getCanExpand()) return;
+                          if (!isEmptyRowSpaceClick(event.target, event.clientX, event.clientY)) {
+                            return;
+                          }
+                          row.toggleExpanded();
+                        }}
                       >
                         {row.getVisibleCells().map((cell) => (
                           <StyledTableCell
@@ -1175,6 +1206,10 @@ export default function ResultsTable({
                 </ColumnMenuItemContainer>
               );
             })}
+          <Divider />
+          <MenuItem dense onClick={handleResetColumnVisibility}>
+            <ListItemText primary={i18n('results_columns_reset')} />
+          </MenuItem>
         </Menu>
 
         {/* Context Menu */}

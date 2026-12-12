@@ -54,7 +54,7 @@ change it at **`chrome://extensions/shortcuts`** in Chrome (or your browser's
 | `mod`+`Shift`+`C` | Collapse all rows in the results table |
 | `mod`+`Shift`+`↑` | Scroll the results table to the top |
 | `mod`+`Shift`+`A` | Show all rows on one page (no pagination) |
-| `mod`+`Shift`+`Backspace` | Clear all column filters |
+| `mod`+`Shift`+`Bksp` | Clear all column filters |
 | `mod`+`Shift`+`G` | Toggle grouping of product variants |
 
 ## Sequential shortcuts

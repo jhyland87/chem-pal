@@ -13,7 +13,7 @@ searches suppliers that **sell to individuals and ship to residences**.
 
 ## What it does
 
-- 🔎 **One search, every supplier** — query 27 vendors at once; results stream in
+- 🔎 **One search, every supplier** — query 50 vendors at once; results stream in
   live as each supplier responds.
 - 🧪 **Search however you think** — by chemical name, CAS number, chemical formula,
   or SMILES string.

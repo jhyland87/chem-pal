@@ -63,8 +63,14 @@ Object.assign(globalThis, {
   },
 });
 
-const { CAPTURE_PATH, PARAM_VALUE_LIMIT, trackEvent, trackInstallOrUpgrade, trackRenderError } =
-  await import('@/helpers/analytics');
+const {
+  CAPTURE_PATH,
+  PARAM_VALUE_LIMIT,
+  trackEvent,
+  trackInstallOrUpgrade,
+  trackRenderError,
+  trackTranslationSuggestions,
+} = await import('@/helpers/analytics');
 
 /** The endpoint the sender is expected to POST to, built from the mocked host. */
 const EXPECTED_ENDPOINT = `https://us.i.posthog.com${CAPTURE_PATH}`;
@@ -95,6 +101,44 @@ describe('analytics (PostHog capture)', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+  });
+
+  describe('trackTranslationSuggestions', () => {
+    const bundle = {
+      locale: 'pl',
+      note: 'Anna, native speaker',
+      changes: [{ key: 'results_retry', from: 'Ponów', to: `Spróbuj ${'x'.repeat(300)}` }],
+    };
+
+    it('sends the whole bundle as one structured event, unclamped and without keepalive', async () => {
+      await expect(trackTranslationSuggestions(bundle)).resolves.toBe(true);
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock.mock.calls[0][1].keepalive).toBe(false);
+      const payload = payloadFromCall();
+      expect(payload.event).toBe('translation_suggestion');
+      expect(payload.properties).toMatchObject({
+        locale: 'pl',
+        note: 'Anna, native speaker',
+        change_count: 1,
+        changes: bundle.changes,
+      });
+    });
+
+    it('still sends when the user has opted out of usage sharing', async () => {
+      localStore[CACHE.USER_SETTINGS] = { shareUsageData: false };
+      await trackEvent('search_query', { search_term: 'acetone' });
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      await expect(trackTranslationSuggestions(bundle)).resolves.toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('does nothing in a test run', async () => {
+      vi.stubEnv('MODE', 'test');
+      await expect(trackTranslationSuggestions(bundle)).resolves.toBe(false);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
   });
 
   it('posts a $exception event to the capture endpoint with the api key in the body', async () => {

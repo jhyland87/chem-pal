@@ -1,5 +1,5 @@
 import { display } from '@/../config.json';
-import { useLocale } from '@/helpers/i18n';
+import { useI18nRevision, useLocale } from '@/helpers/i18n';
 import { describeTrend, resolveRowTrendPoints } from '@/helpers/priceHistory';
 import { flattenProductVariants, resolveDisplayedVariants } from '@/helpers/product';
 import {
@@ -340,7 +340,8 @@ export function useResultsTable({
 
   // Column definitions read i18n when built, so rebuild only on a locale change.
   const locale = useLocale();
-  const columns = useMemo(() => TableColumns(), [locale]);
+  const i18nRevision = useI18nRevision();
+  const columns = useMemo(() => TableColumns(), [locale, i18nRevision]);
   const tableMeta = useMemo(() => ({ userSettings, priceHistory }), [userSettings, priceHistory]);
 
   const resultsTable = useReactTable({

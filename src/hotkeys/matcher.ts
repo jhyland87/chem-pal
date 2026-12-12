@@ -131,7 +131,8 @@ export function parseBinding(binding: string): ParsedBinding {
  * Checks whether a `KeyboardEvent` matches a `ParsedBinding`. Matching is
  * strict on modifiers — any modifier that is not required in the binding
  * must not be held down, so `ctrl+s` will not also fire for `ctrl+shift+s`.
- * Key comparison is case-insensitive via `event.key`.
+ * Key comparison is case-insensitive via `event.key`, falling back to the
+ * physical key (`event.code`) for Alt combos.
  * @param event - The incoming keyboard event.
  * @param binding - Parsed binding returned from {@link parseBinding}.
  * @returns `true` if the event matches the binding.
@@ -149,7 +150,26 @@ export function matches(event: KeyboardEvent, binding: ParsedBinding): boolean {
   // `?` is produced by Shift+/ — event.key is already "?", so don't require shift
   // separately. For other keys, enforce the shift flag strictly.
   if (binding.key !== '?' && event.shiftKey !== binding.shift) return false;
-  return normalizeKey(event.key) === binding.key;
+  if (normalizeKey(event.key) === binding.key) return true;
+  // Alt/Option rewrites `event.key` on macOS (Option+T is "†"), so an Alt combo
+  // also matches on the physical key.
+  return event.altKey && keyFromCode(event.code) === binding.key;
+}
+
+/**
+ * The unmodified character of a physical letter or digit key.
+ * @param code - A `KeyboardEvent.code`, e.g. `"KeyT"` or `"Digit4"`.
+ * @returns The lowercased letter or digit, or `undefined` for any other key.
+ * @example
+ * ```ts
+ * keyFromCode("KeyT");   // "t"
+ * keyFromCode("Digit4"); // "4"
+ * keyFromCode("Comma");  // undefined
+ * ```
+ * @source
+ */
+function keyFromCode(code: string): string | undefined {
+  return /^(?:Key|Digit)([A-Z0-9])$/.exec(code)?.[1].toLowerCase();
 }
 
 /**

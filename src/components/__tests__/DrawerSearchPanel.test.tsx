@@ -9,6 +9,7 @@ vi.mock('@mui/icons-material/Search', () => ({ default: () => <span /> }));
 vi.mock('@/helpers/i18n', () => ({
   i18n: (key: string, subs?: string[]) => (subs?.length ? `${key}:${subs.join(',')}` : key),
   useLocale: () => 'en',
+  useI18nRevision: () => 0,
 }));
 
 const mocks = vi.hoisted(() => ({

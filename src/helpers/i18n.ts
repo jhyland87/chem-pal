@@ -1,8 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
 import { i18n as i18nConfig } from '@/../config.json';
-import { Logger } from '@/utils/Logger';
+import { CACHE } from '@/constants/common';
 import { getErrorMessage } from '@/helpers/exceptions';
+import { encodeKeyMarker } from '@/helpers/i18nMarkers';
+import { Logger } from '@/utils/Logger';
+import { cstorage } from '@/utils/storage';
 
 /** A single translated message plus its optional positional placeholders. */
 interface MessageEntry {
@@ -12,6 +15,41 @@ interface MessageEntry {
 
 /** A locale's full key → entry table (the shape of a `messages.json`). */
 type MessageTable = Record<string, MessageEntry>;
+
+/**
+ * A translator's replacement for one shipped message.
+ * @category Helpers
+ * @source
+ */
+export interface MessageOverride {
+  /** The translator's text. */
+  readonly message: string;
+  /** The shipped text it replaced; a mismatch later means the override is stale. */
+  readonly from: string;
+  /** Whether this edit has already been sent to the maintainer. */
+  readonly sent?: boolean;
+}
+
+/** Overrides keyed by locale code, then by message key. */
+type OverrideTable = Record<string, Record<string, MessageOverride>>;
+
+/**
+ * Everything the translator UI shows about one message key.
+ * @category Helpers
+ * @source
+ */
+export interface MessageInfo {
+  /** The message key. */
+  readonly key: string;
+  /** The English text, unsubstituted. */
+  readonly source: string;
+  /** The active locale's shipped text, unsubstituted. */
+  readonly shipped: string;
+  /** What currently renders: the override if there is one, else the shipped text. */
+  readonly current: string;
+  /** The `$name$` placeholder names the message may use. */
+  readonly placeholders: readonly string[];
+}
 
 const logger = new Logger('i18n');
 
@@ -79,6 +117,34 @@ let requestedLocale = DEFAULT_LOCALE;
 
 const listeners = new Set<() => void>();
 
+// Every message key, sorted; a key's position here is the index its marker encodes.
+const messageKeys = Object.keys(messageTables[DEFAULT_LOCALE] ?? {}).sort();
+const messageKeyIndexes = new Map(messageKeys.map((key, index) => [key, index]));
+
+// Translator mode state: whether `i18n()` tags its results, and the live edits.
+let markersEnabled = false;
+let overrides: OverrideTable = {};
+
+// Bumped whenever translator state changes what `i18n()` returns.
+let revision = 0;
+
+/**
+ * Notifies every subscriber that translated output may have changed.
+ * @source
+ */
+function notifyListeners(): void {
+  for (const listener of listeners) listener();
+}
+
+/**
+ * Bumps the revision and re-renders subscribers after a translator-mode change.
+ * @source
+ */
+function bumpRevision(): void {
+  revision += 1;
+  notifyListeners();
+}
+
 /**
  * Substitutes `$name$` placeholders in a message using the entry's `placeholders`
  * map, whose `content` is a `$1`-style index into the substitutions array —
@@ -120,6 +186,10 @@ function applySubstitutions(entry: MessageEntry, substitutions?: string | string
  */
 function resolveMessage(locale: string, key: string, substitutions?: string | string[]): string {
   const entry = messageTables[locale]?.[key] ?? messageTables[DEFAULT_LOCALE]?.[key];
+  const override = overrides[locale]?.[key];
+  if (entry && override) {
+    return applySubstitutions({ ...entry, message: override.message }, substitutions);
+  }
   if (entry) return applySubstitutions(entry, substitutions);
   if (typeof chrome !== 'undefined' && chrome.i18n?.getMessage) {
     return chrome.i18n.getMessage(key, substitutions);
@@ -142,7 +212,10 @@ function resolveMessage(locale: string, key: string, substitutions?: string | st
  * @source
  */
 export function i18n(key: string, substitutions?: string | string[]): string {
-  return resolveMessage(currentLocale, key, substitutions);
+  const message = resolveMessage(currentLocale, key, substitutions);
+  if (!markersEnabled) return message;
+  const index = messageKeyIndexes.get(key);
+  return index === undefined ? message : message + encodeKeyMarker(index);
 }
 
 /**
@@ -204,7 +277,7 @@ export async function setLocale(locale: string): Promise<void> {
   if (requestedLocale !== next) return;
   if (next === currentLocale) return;
   currentLocale = next;
-  for (const listener of listeners) listener();
+  notifyListeners();
 }
 
 /**
@@ -233,5 +306,246 @@ function subscribeLocale(listener: () => void): () => void {
  * @source
  */
 export function useLocale(): string {
+  useSyncExternalStore(subscribeLocale, getI18nRevision, getI18nRevision);
   return useSyncExternalStore(subscribeLocale, getLocale, getLocale);
+}
+
+/**
+ * The current translator-mode revision; changes whenever an edit or the mode
+ * itself changes what {@link i18n} returns.
+ * @returns The revision counter.
+ * @source
+ */
+function getI18nRevision(): number {
+  return revision;
+}
+
+/**
+ * React hook returning a counter that changes whenever translator mode alters
+ * what {@link i18n} returns. Add it beside the locale in the dependency list of
+ * any memo that captures translated text.
+ * @category Helpers
+ * @returns The revision counter.
+ * @example
+ * ```tsx
+ * const locale = useLocale();
+ * const revision = useI18nRevision();
+ * const columns = useMemo(() => TableColumns(), [locale, revision]);
+ * ```
+ * @source
+ */
+export function useI18nRevision(): number {
+  return useSyncExternalStore(subscribeLocale, getI18nRevision, getI18nRevision);
+}
+
+/**
+ * Every message key, sorted. A key's position is the index its marker encodes.
+ * @category Helpers
+ * @returns The message keys.
+ * @example
+ * ```typescript
+ * getMessageKeys()[0]; // 'about_description'
+ * ```
+ * @source
+ */
+export function getMessageKeys(): readonly string[] {
+  return messageKeys;
+}
+
+/**
+ * Describes one message key for the translator UI.
+ * @category Helpers
+ * @param key - The message key.
+ * @returns The key's English source, shipped and current text, and placeholders;
+ * `undefined` for an unknown key.
+ * @example
+ * ```typescript
+ * getMessageInfo('results_error');
+ * // { key: 'results_error', source: 'Error: $error$', shipped: 'Błąd: $error$',
+ * //   current: 'Błąd: $error$', placeholders: ['error'] }
+ * ```
+ * @source
+ */
+export function getMessageInfo(key: string): MessageInfo | undefined {
+  const sourceEntry = messageTables[DEFAULT_LOCALE]?.[key];
+  if (!sourceEntry) return undefined;
+  const shipped = (messageTables[currentLocale]?.[key] ?? sourceEntry).message;
+  return {
+    key,
+    source: sourceEntry.message,
+    shipped,
+    current: overrides[currentLocale]?.[key]?.message ?? shipped,
+    placeholders: Object.keys(sourceEntry.placeholders ?? {}),
+  };
+}
+
+/**
+ * The translator's live edits for one locale.
+ * @category Helpers
+ * @param locale - The locale code; defaults to the active locale.
+ * @returns The overrides keyed by message key.
+ * @example
+ * ```typescript
+ * getMessageOverrides('pl'); // { results_retry: { message: 'Spróbuj ponownie', from: 'Ponów' } }
+ * ```
+ * @source
+ */
+export function getMessageOverrides(
+  locale: string = currentLocale,
+): Readonly<Record<string, MessageOverride>> {
+  return overrides[locale] ?? {};
+}
+
+/**
+ * Writes the overrides to extension storage so they outlive the page.
+ * @returns A promise that resolves once the write settles.
+ * @source
+ */
+async function persistOverrides(): Promise<void> {
+  try {
+    await cstorage.local.set({ [CACHE.TRANSLATION_OVERRIDES]: overrides });
+  } catch (error) {
+    logger.warn(`Failed to save translation edits: ${getErrorMessage(error)}`, { error });
+  }
+}
+
+/**
+ * Sets, or with no message clears, the active locale's override for one key and
+ * re-renders the UI. Text equal to the shipped message clears the override too.
+ * @category Helpers
+ * @param key - The message key.
+ * @param message - The translator's text, or `undefined` to revert.
+ * @returns Nothing.
+ * @example
+ * ```typescript
+ * setMessageOverride('results_retry', 'Spróbuj ponownie');
+ * setMessageOverride('results_retry', undefined); // revert
+ * ```
+ * @source
+ */
+export function setMessageOverride(key: string, message: string | undefined): void {
+  const info = getMessageInfo(key);
+  if (!info) return;
+  const { [key]: _removed, ...rest } = overrides[currentLocale] ?? {};
+  const next = message === undefined || message === info.shipped ? undefined : message;
+  overrides = {
+    ...overrides,
+    [currentLocale]:
+      next === undefined ? rest : { ...rest, [key]: { message: next, from: info.shipped } },
+  };
+  bumpRevision();
+  void persistOverrides();
+}
+
+/**
+ * Flags every override of the active locale as sent to the maintainer.
+ * @category Helpers
+ * @returns Nothing.
+ * @example
+ * ```typescript
+ * markMessageOverridesSent();
+ * ```
+ * @source
+ */
+export function markMessageOverridesSent(): void {
+  const sent: Record<string, MessageOverride> = {};
+  for (const [key, override] of Object.entries(overrides[currentLocale] ?? {})) {
+    sent[key] = { ...override, sent: true };
+  }
+  overrides = { ...overrides, [currentLocale]: sent };
+  bumpRevision();
+  void persistOverrides();
+}
+
+/**
+ * Discards every translation edit, in every locale, from the page and from
+ * storage, and re-renders the UI with the shipped text.
+ * @category Helpers
+ * @returns A promise that resolves once storage has been cleared.
+ * @example
+ * ```typescript
+ * await clearMessageOverrides(); // UI shows the shipped translations again
+ * ```
+ * @source
+ */
+export async function clearMessageOverrides(): Promise<void> {
+  overrides = {};
+  bumpRevision();
+  try {
+    await cstorage.local.remove(CACHE.TRANSLATION_OVERRIDES);
+  } catch (error) {
+    logger.warn(`Failed to clear translation edits: ${getErrorMessage(error)}`, { error });
+  }
+}
+
+/**
+ * Narrows a stored value to a {@link MessageOverride}.
+ * @param value - The value read from storage.
+ * @returns `true` if it has the override shape.
+ * @source
+ */
+function isMessageOverride(value: unknown): value is MessageOverride {
+  if (typeof value !== 'object' || value === null) return false;
+  return (
+    typeof Reflect.get(value, 'message') === 'string' &&
+    typeof Reflect.get(value, 'from') === 'string'
+  );
+}
+
+/**
+ * Reads the saved overrides, keeping only those whose recorded shipped text
+ * still matches, so an edit that a later release adopted stops shadowing it.
+ * @returns The still-valid overrides by locale.
+ * @source
+ */
+async function readStoredOverrides(): Promise<OverrideTable> {
+  const stored = (await cstorage.local.get([CACHE.TRANSLATION_OVERRIDES]))[
+    CACHE.TRANSLATION_OVERRIDES
+  ];
+  if (typeof stored !== 'object' || stored === null) return {};
+
+  const valid: OverrideTable = {};
+  for (const [locale, entries] of Object.entries(stored)) {
+    if (!availableLocales.includes(locale) || typeof entries !== 'object' || entries === null) {
+      continue;
+    }
+    messageTables[locale] ??= await localeLoaders[locale]();
+    const kept: Record<string, MessageOverride> = {};
+    for (const [key, override] of Object.entries(entries)) {
+      const shipped = (messageTables[locale][key] ?? messageTables[DEFAULT_LOCALE]?.[key])?.message;
+      if (isMessageOverride(override) && override.from === shipped) kept[key] = override;
+    }
+    valid[locale] = kept;
+  }
+  return valid;
+}
+
+/**
+ * Turns translator mode on or off. On: `i18n()` results carry an invisible key
+ * marker and the saved edits are applied. Off: both are dropped from the running
+ * page (the edits stay in storage for next time).
+ * @category Helpers
+ * @param enabled - Whether translator mode should be active.
+ * @returns A promise that resolves once the mode has been applied.
+ * @example
+ * ```typescript
+ * await setTranslatorMode(true); // UI re-renders with markers and saved edits
+ * ```
+ * @source
+ */
+export async function setTranslatorMode(enabled: boolean): Promise<void> {
+  if (enabled === markersEnabled) return;
+  markersEnabled = enabled;
+  overrides = {};
+  bumpRevision();
+  if (!enabled) return;
+  try {
+    const stored = await readStoredOverrides();
+    // The mode was switched off again while storage was being read.
+    if (!markersEnabled) return;
+    overrides = stored;
+    bumpRevision();
+  } catch (error) {
+    logger.warn(`Failed to load translation edits: ${getErrorMessage(error)}`, { error });
+  }
 }

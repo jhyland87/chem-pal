@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/342676d9-cb91-4c7f-9ef0-cd1e7673db84
 ----
 
 ## Features
-- Search up to 26 different suppliers from a single interface
+- Search up to 50 different suppliers from a single interface
 - Search using the reagent names, chemical formulas, CAS numbers or SMILES.
 - Search using AST (Abstract Syntax Tree). Examples:
   ```

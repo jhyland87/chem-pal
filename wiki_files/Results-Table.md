@@ -15,7 +15,7 @@ The full set is:
 
 | Column | What it shows |
 |--------|---------------|
-| **▸** (first column) | An expander arrow — click it to open the [product details](#product-details) for that row. |
+| **▸** (first column) | An expander arrow — click it (or any empty space in the row) to open the [product details](#product-details) for that row. |
 | **Title** | The product name, linking to the supplier's listing. |
 | **Supplier** | Which supplier the result came from. |
 | **Country** | The supplier's country (shown as a flag; hover for the name). |
@@ -24,12 +24,15 @@ The full set is:
 | **Description** | A short product description, when available. |
 | **Price (USD)** | The price, converted to your currency. The header shows your chosen currency code. See [Prices & Currency](Prices-and-Currency). |
 | **Qty** | The amount, e.g. "500 g". |
-| **Unit** | The unit price where available. |
+| **Unit** | The unit of measure for the quantity (g, mL, …). |
+| **Unit Price** | The price per base unit, so different pack sizes compare fairly. |
+| **Trend** | A sparkline of the product's recent price history (hidden by default; shown automatically when a search finds a price change). See [Price Tracking](Price-Tracking). |
+| **Change** | How much the price has moved since it was last seen. |
 | **SDS** | Link to the Safety Data Sheet, when the supplier provides one. |
 | **Specs** | Link to the Technical Data Sheet (TDS). |
 | **COA** | Link to the Certificate of Analysis. |
 | **CAS** | The CAS number, linking to PubChem. |
-| **PubChem** | The PubChem Compound ID (CID), linking to its PubChem page. |
+| **PubChem** | The PubChem Compound ID (CID), linking to its PubChem page. When no CID is known, the link looks the compound up by its CAS number instead. |
 | **Formula** | The chemical formula. |
 | **M.W.** | Molecular weight. |
 | **Purity** | Purity percentage or grade (e.g. "ACS"). |
@@ -67,6 +70,9 @@ Click the **columns icon** in the toolbar to open a checklist of every column.
 Tick or untick a column to show or hide it. This is handy for focusing on just the
 fields you care about (say, Title, Supplier, Price, and Qty).
 
+**Reset to defaults** at the bottom of the checklist puts the columns back to their
+original set.
+
 By default, ChemPal also **auto-hides empty columns** so the table stays tidy. To
 always see every column, turn off **Settings → Display → "Auto hide empty
 columns"**.
@@ -94,7 +100,9 @@ When there are more than 10 results, controls appear at the bottom:
 
 ## Product details
 
-Click the **▸ arrow** at the start of a row to expand it. The detail panel shows
+Click the **▸ arrow** at the start of a row to expand it. Clicking any **empty
+space** in the row does the same; clicking a value (text, a link, an icon) does not,
+so you can still select and copy. The detail panel shows
 everything ChemPal gathered about that product:
 
 - A **product image** (or a carousel, if there are several) with the **SDS / TDS /

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { playAdvancedModeSound } from '@/helpers/advancedMode';
+import { playAdvancedModeSound, resetAdvancedSettings } from '@/helpers/advancedMode';
 
 const play = vi.fn();
 const instances: Array<{ src: string; volume: number }> = [];
@@ -42,5 +42,23 @@ describe('playAdvancedModeSound', () => {
 
     await expect(playAdvancedModeSound(true)).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalledOnce();
+  });
+});
+
+describe('resetAdvancedSettings', () => {
+  it('drops every advanced-only setting and keeps the rest', () => {
+    const settings = {
+      currency: 'EUR',
+      shareUsageData: true,
+      fuzzScorerOverride: 'ratio',
+      fuzzyFilteringDisabled: true,
+      remoteLogLevels: ['trace', 'debug'],
+      showSupplierStatus: true,
+      translatorMode: true,
+    } as unknown as UserSettings;
+
+    expect(resetAdvancedSettings(settings)).toEqual({ currency: 'EUR', shareUsageData: true });
+    // The input is left untouched.
+    expect(settings.translatorMode).toBe(true);
   });
 });

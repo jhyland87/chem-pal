@@ -150,6 +150,20 @@ describe('parseBinding', () => {
 });
 
 describe('matches', () => {
+  it('matches an Alt combo by physical key when Option rewrites event.key (macOS)', () => {
+    const b = parseBinding('alt+shift+t');
+    const event = makeEvent({ key: 'ˇ', code: 'KeyT', altKey: true, shiftKey: true });
+    expect(matches(event, b)).toBe(true);
+    expect(matches(makeEvent({ key: 'ˇ', code: 'KeyY', altKey: true, shiftKey: true }), b)).toBe(
+      false,
+    );
+  });
+
+  it('does not fall back to the physical key without Alt', () => {
+    const b = parseBinding('shift+t');
+    expect(matches(makeEvent({ key: 'x', code: 'KeyT', shiftKey: true }), b)).toBe(false);
+  });
+
   it('matches a bare key with no modifiers held', () => {
     const b = parseBinding('r');
     expect(matches(makeEvent({ key: 'r' }), b)).toBe(true);
