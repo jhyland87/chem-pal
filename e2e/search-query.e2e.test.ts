@@ -147,7 +147,8 @@ describe('Chem-Pal search query', () => {
       return new Promise<void>((resolve, reject) => {
         chrome.storage.local.get(['user_settings'], (existing) => {
           const merged = { ...(existing.user_settings ?? {}), showSupplierStatus: true };
-          chrome.storage.local.set({ user_settings: merged }, () => {
+          // Mark the first-unlock intro as seen, or its dialog covers the page.
+          chrome.storage.local.set({ user_settings: merged, advanced_intro_seen: true }, () => {
             const err = chrome.runtime.lastError;
             if (err) reject(new Error(err.message));
             else resolve();
