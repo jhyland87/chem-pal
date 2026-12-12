@@ -594,6 +594,32 @@
     "placeholders": { "count": { "content": "$1" } },
     "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
   },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Poistettu käytöstä automaattisesti: pyynnöt epäonnistuvat toistuvasti.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Poistettu käytöstä automaattisesti: toimittaja rajoittaa tai estää pyyntöjä.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Poistettu käytöstä automaattisesti: vastauksia ei voitu lukea.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Seuraava automaattinen yritys: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Yritetään uudelleen seuraavalla haulla.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Poistettu käytöstä toistuvien virheiden vuoksi: $suppliers$. Ota uudelleen käyttöön asetuksissa.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
   "settings_supplier_disabled_count": {
     "message": "$count$ poistettu käytöstä",
     "placeholders": { "count": { "content": "$1" } },

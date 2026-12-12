@@ -1,5 +1,10 @@
 import { search } from '@/../config.json';
-import { PRODUCT_REFRESH_STATUS, SEARCH_ABORT_REASON, UOM } from '@/constants/common';
+import {
+  PRODUCT_REFRESH_STATUS,
+  SEARCH_ABORT_REASON,
+  UOM,
+  type SupplierSearchTally,
+} from '@/constants/common';
 import { FUZZ_SCORERS, isFuzzScorerName, type FuzzScorerFn } from '@/constants/fuzzScorers';
 import { HttpStatus } from '@/constants/httpStatus';
 import { supplierClassNameFor } from '@/constants/supplierMeta';
@@ -695,6 +700,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   private rateLimitedRequests = 0;
 
   /**
+   * What this supplier's requests and parsing did during this search, read by the factory
+   * through {@link searchTally} to tell a broken supplier from one with no matches.
+   */
+  private readonly tally = { requestsSucceeded: 0, requestsFailed: 0, parseErrors: 0 };
+
+  /**
    * Maps a product's fetch key (permalink, falling back to its processing URL) to the HTTP
    * status of its last failed detail fetch. Populated by subclasses via {@link recordFetchFailure}
    * and consulted by {@link shouldCacheProductData}. Per-search, since the factory builds a fresh
@@ -812,6 +823,22 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    */
   public get stoppedEarly(): boolean {
     return this.controller.signal.aborted;
+  }
+
+  /**
+   * How this supplier's requests and parsing went during this search: requests that
+   * succeeded, failed or were answered `429`, and parse errors. A search served from the
+   * cache makes no requests, so every count is zero.
+   * @returns A snapshot of the counts so far.
+   * @example
+   * ```typescript
+   * supplier.searchTally;
+   * // => { requestsSucceeded: 0, requestsFailed: 4, parseErrors: 0, rateLimitedRequests: 0 }
+   * ```
+   * @source
+   */
+  public get searchTally(): SupplierSearchTally {
+    return { ...this.tally, rateLimitedRequests: this.rateLimitedRequests };
   }
 
   /**
@@ -2486,6 +2513,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
                 });
               }
               incrementParseError(this.supplierName);
+              this.tally.parseErrors++;
               return { index, finished: undefined };
             }
           }),
@@ -3208,6 +3236,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
             { error },
           );
           incrementParseError(this.supplierName);
+          this.tally.parseErrors++;
         }
         return undefined;
       }
@@ -3229,6 +3258,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         { error },
       );
       incrementParseError(this.supplierName);
+      this.tally.parseErrors++;
       return undefined;
     }
   }
@@ -3310,6 +3340,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
             { error },
           );
           incrementParseError(this.supplierName);
+          this.tally.parseErrors++;
         }
         return undefined;
       }
@@ -3333,6 +3364,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         { error },
       );
       incrementParseError(this.supplierName);
+      this.tally.parseErrors++;
       return undefined;
     }
   }
@@ -3521,6 +3553,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       if (this.requestCount > this.httpRequestHardLimit) {
         this.logger.warn('Request count exceeded hard limit', { requestCount: this.requestCount });
         incrementFailure(this.supplierName);
+        this.tally.requestsFailed++;
         throw new Error('Request count exceeded hard limit');
       }
 
@@ -3532,6 +3565,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           throw new EmptyResponseError(`Invalid response: ${response.data}`);
         }
         incrementSuccess(this.supplierName);
+        this.tally.requestsSucceeded++;
         return response;
       } catch (error: unknown) {
         if (this.shouldRetryChallenge(error) && attempt < maxAttempts) {
@@ -3544,6 +3578,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           continue;
         }
         incrementFailure(this.supplierName);
+        this.tally.requestsFailed++;
         throw error;
       }
     }

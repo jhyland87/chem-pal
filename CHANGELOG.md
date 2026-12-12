@@ -15,6 +15,12 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ### Added
 
+- A supplier that keeps failing is now switched off automatically after three failed searches in a
+  row, so it no longer slows down every search. A search that just finds no matches doesn't count.
+  ChemPal tries the supplier again later by itself, and you can switch it back on at any time in
+  **Settings → Supplier Status**, which also shows why it was switched off.
+- Usage statistics now record when a supplier is switched off for failing and when it comes back,
+  with the supplier name and the kind of failure. Turn them off with **Share usage data** in Settings.
 - New supplier: ArtCraft Chemicals.
 - New supplier: ASIS Scientific.
 - New supplier: ChemMarkt.

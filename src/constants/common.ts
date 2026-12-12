@@ -131,6 +131,8 @@ export const CACHE = {
   TABLE_STATE: 'table_state',
   /** Per-supplier outcomes of the most recent search, for the results header */
   SUPPLIER_OUTCOMES: 'supplier_outcomes',
+  /** Per-supplier failure records behind automatically switching a failing supplier off */
+  SUPPLIER_HEALTH: 'supplier_health',
   /** ID of the ChemPal Favorites bookmarks folder */
   BOOKMARKS_FOLDER_ID: 'bookmarks_folder_id',
   /** Rehydrated Chemsavers Typesense API key (overrides the hardcoded default when present) */
@@ -269,7 +271,42 @@ export interface SupplierOutcome {
   status: SupplierOutcomeStatus;
   /** Products the supplier returned before it ended. */
   resultCount: number;
+  /** How its requests and parsing went; absent on outcomes saved by older versions. */
+  tally?: SupplierSearchTally;
 }
+
+/**
+ * What one supplier's requests and parsing did during a search.
+ * @category Constants
+ * @source
+ */
+export interface SupplierSearchTally {
+  /** Requests that got a usable response. */
+  requestsSucceeded: number;
+  /** Requests that failed: network error, HTTP error, empty body. */
+  requestsFailed: number;
+  /** Responses or products that could not be parsed. */
+  parseErrors: number;
+  /** Requests answered `429 Too Many Requests`. */
+  rateLimitedRequests: number;
+}
+
+/**
+ * Why a supplier's search counts as a failure toward switching it off automatically.
+ * @category Constants
+ * @source
+ */
+export const SUPPLIER_FAILURE_REASON = {
+  /** Every request failed: network error, HTTP error, blocked. */
+  REQUESTS_FAILED: 'requests_failed',
+  /** The supplier is throttling requests (`429`). */
+  THROTTLED: 'throttled',
+  /** Requests succeeded, but the responses could not be parsed and nothing came back. */
+  PARSE_FAILED: 'parse_failed',
+} as const;
+
+export type SupplierFailureReason =
+  (typeof SUPPLIER_FAILURE_REASON)[keyof typeof SUPPLIER_FAILURE_REASON];
 
 /**
  * Represents the availability of a product

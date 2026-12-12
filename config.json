@@ -42,6 +42,14 @@
     "streamFlushIntervalMs": 100,
     "streamPersistIntervalMs": 1000
   },
+  "supplierHealth": {
+    "failureThreshold": 3,
+    "retryAfterMinutes": { "requests_failed": 360, "throttled": 30, "parse_failed": 1440 },
+    "maxRetryAfterMinutes": 10080,
+    "outageShare": 0.8,
+    "outageMinSuppliers": 3,
+    "noticeMs": 8000
+  },
   "wikidata": {
     "ttlDays": 30,
     "maxAliases": 2,

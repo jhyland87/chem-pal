@@ -19,6 +19,7 @@ vi.mock('@/suppliers/SupplierFactory', () => ({
 }));
 
 vi.mock('@/hooks/usePriceAlerts', () => ({ usePriceAlerts: () => [] }));
+vi.mock('@/hooks/useSupplierHealth', () => ({ useSupplierHealth: () => ({}) }));
 vi.mock('@/helpers/permissions', () => ({
   hasNotificationPermission: vi.fn().mockResolvedValue(true),
   requestNotificationPermission: vi.fn().mockResolvedValue(true),

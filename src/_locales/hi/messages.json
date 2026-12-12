@@ -579,6 +579,32 @@
     "placeholders": { "count": { "content": "$1" } },
     "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
   },
+  "settings_supplier_auto_requests_failed": {
+    "message": "अपने आप बंद किया गया: इसके अनुरोध लगातार विफल हो रहे हैं।",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "अपने आप बंद किया गया: आपूर्तिकर्ता अनुरोधों को सीमित या अवरुद्ध कर रहा है।",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "अपने आप बंद किया गया: इसके उत्तर पढ़े नहीं जा सके।",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "अगला स्वचालित प्रयास: $time$।",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "आपकी अगली खोज पर फिर से प्रयास किया जाएगा।",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "बार-बार त्रुटियों के बाद बंद किया गया: $suppliers$। सेटिंग्स में फिर से चालू करें।",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
   "settings_supplier_disabled_count": {
     "message": "$count$ अक्षम",
     "placeholders": { "count": { "content": "$1" } },

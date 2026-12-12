@@ -4,6 +4,7 @@ import { supplierShippingMeta, supplierShipsTo } from '@/constants/supplierMeta'
 import { SUPPLIER_CLASS_NAMES, isSupplierClassName } from '@/constants/suppliers';
 import { useAppContext } from '@/context';
 import { i18n } from '@/helpers/i18n';
+import { useSupplierHealth } from '@/hooks/useSupplierHealth';
 import {
   countriesForSuppliers,
   fulfillableShippingRanges,
@@ -132,6 +133,15 @@ export default function ColumnDrawerSection({
     return excluded;
   }, [isSupplierSelector, excludeSuppliers, location, shippingMeta, searchFilters]);
 
+  // Suppliers switched off in Settings, by the user or automatically, are never searched,
+  // so the supplier selector doesn't offer them.
+  const autoDisabled = useSupplierHealth();
+  const manuallyDisabled = userSettings.suppliers?.disabled;
+  const hiddenSuppliers = useMemo(
+    () => new Set<string>([...(manuallyDisabled ?? []), ...Object.keys(autoDisabled)]),
+    [manuallyDisabled, autoDisabled],
+  );
+
   // The supplier selection can act as an exclusion list ("search all but these"). It only
   // applies while something is selected, so the checkbox below is disabled when nothing is.
   const selectedCount = (selectedSuppliers ?? []).length;
@@ -222,6 +232,7 @@ export default function ColumnDrawerSection({
               return opts.filter(
                 (opt) =>
                   !currentValue.includes(opt) &&
+                  !(isSupplierSelector && hiddenSuppliers.has(opt)) &&
                   (optionLabels?.[opt] ?? opt).toLowerCase().includes(term),
               );
             }}
