@@ -13,7 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import Link from '@mui/material/Link';
-import { lighten, styled } from '@mui/material/styles';
+import { alpha, lighten, styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -453,6 +453,16 @@ export const StyledTableRow = styled(TableRow)(() => ({
 export const SubRowTableRow = styled(StyledTableRow, {
   shouldForwardProp: (prop) => prop !== 'isSubRow',
 })<{ isSubRow: boolean }>(({ theme, isSubRow }) => ({
+  // Subtle primary-tinted hover with a quick fade both ways. `&&` outranks
+  // StyledTable's row background and the theme's slower hover transition.
+  transition: 'background-color 70ms ease-out',
+  '&&:hover': {
+    transition: 'background-color 70ms ease-out',
+    backgroundColor: alpha(
+      theme.palette.primary.main,
+      theme.palette.mode === 'light' ? 0.08 : 0.16,
+    ),
+  },
   ...(isSubRow && {
     '& > td, & > th': {
       backgroundColor: theme.palette.mode === 'light' ? '#f3f3f3' : '#252525',

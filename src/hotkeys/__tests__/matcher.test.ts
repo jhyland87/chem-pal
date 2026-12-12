@@ -273,7 +273,7 @@ describe('formatSequenceTokens', () => {
   });
 
   it('title-cases named keys and uppercases single characters', () => {
-    expect(formatSequenceTokens('a+enter')).toEqual(['A', 'Enter']);
+    expect(formatSequenceTokens('a+tab')).toEqual(['A', 'Tab']);
   });
 });
 
@@ -325,7 +325,19 @@ describe('formatBindingTokens', () => {
 
   it('capitalizes a multi-character key', () => {
     setPlatform('Win32');
-    expect(formatBindingTokens('enter')).toEqual(['Enter']);
+    expect(formatBindingTokens('tab')).toEqual(['Tab']);
+  });
+
+  it('shows backspace as the erase symbol', () => {
+    setPlatform('Win32');
+    expect(formatBindingTokens('mod+shift+backspace')).toEqual(['Ctrl', 'Shift', '⌫']);
+  });
+
+  it('shows enter, escape and delete as symbols', () => {
+    setPlatform('Win32');
+    expect(formatBindingTokens('enter')).toEqual(['⮐']);
+    expect(formatBindingTokens('esc')).toEqual(['␛']);
+    expect(formatBindingTokens('delete')).toEqual(['␡']);
   });
 
   it('passes unknown modifier tokens through unchanged', () => {
