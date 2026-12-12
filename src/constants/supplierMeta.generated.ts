@@ -112,6 +112,13 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     ],
     supportsPriceAlerts: true,
   },
+  SupplierArtcraftChemicals: {
+    displayName: 'ArtCraft Chemicals',
+    country: 'US',
+    shipping: 'international',
+    shipsTo: ['US', 'CA'],
+    supportsPriceAlerts: true,
+  },
   SupplierAsesChem: {
     displayName: 'AsesChem',
     country: 'IN',

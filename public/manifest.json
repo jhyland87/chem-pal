@@ -119,7 +119,9 @@
     "https://alliancechemical.com/*",
     "https://alliance-chemical-store.myshopify.com/*",
     "https://www.chemicalshop.com.au/*",
-    "https://australianchemicalshop.myshopify.com/*"
+    "https://australianchemicalshop.myshopify.com/*",
+    "https://artcraftchemicals.com/*",
+    "https://artcraftchemicals.myshopify.com/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

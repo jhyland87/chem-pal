@@ -13,6 +13,10 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Added
+
+- New supplier: ArtCraft Chemicals.
+
 ### Fixed
 
 - Product names from some suppliers showed codes such as `&#8211;` in place of dashes and other
