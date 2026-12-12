@@ -96,17 +96,17 @@ describe('formatUnitPrice', () => {
     ).toBe('$0.08/g');
   });
 
-  it('collapses a sub-cent unit price to "<$0.01"', () => {
+  it('collapses a sub-cent unit price to "﹤$0.01"', () => {
     // 5 USD / 1000 g = $0.005/g, below one cent
     expect(
       formatUnitPrice(
         { price: 5, usdPrice: 5, currencyCode: 'USD', quantity: 1, uom: 'kg' },
         undefined,
       ),
-    ).toBe('<$0.01/g');
+    ).toBe('﹤$0.01/g');
   });
 
-  it('renders an exactly-one-cent unit price normally, not as "<$0.01"', () => {
+  it('renders an exactly-one-cent unit price normally, not as "﹤$0.01"', () => {
     // 10 USD / 1000 g = $0.01/g, at the threshold
     expect(
       formatUnitPrice(
@@ -122,7 +122,7 @@ describe('formatUnitPrice', () => {
         { price: 10, usdPrice: 10, currencyCode: 'USD', quantity: 2, uom: 'l' },
         { currency: 'USD', currencyRate: 1 },
       ),
-    ).toBe('<$0.01/mL');
+    ).toBe('﹤$0.01/mL');
   });
 
   it('converts into the user currency at the given rate, capped at two decimals', () => {
@@ -141,7 +141,7 @@ describe('formatUnitPrice', () => {
         { price: 5, usdPrice: 5, currencyCode: 'USD', quantity: 1, uom: 'kg' },
         { currency: 'EUR', currencyRate: 0.9 },
       ),
-    ).toBe('<€0.01/g');
+    ).toBe('﹤€0.01/g');
   });
 
   it('returns an empty string when there is no unit price to show', () => {
@@ -156,8 +156,8 @@ describe('formatUnitPrice', () => {
 });
 
 describe('formatUnitPriceExact', () => {
-  it('reveals the full-precision value that the display collapses to "<$0.01"', () => {
-    // 5 USD / 1000 g = $0.005/g — shown as "<$0.01/g", exact is "$0.005/g"
+  it('reveals the full-precision value that the display collapses to "﹤$0.01"', () => {
+    // 5 USD / 1000 g = $0.005/g — shown as "﹤$0.01/g", exact is "$0.005/g"
     expect(
       formatUnitPriceExact(
         { price: 5, usdPrice: 5, currencyCode: 'USD', quantity: 1, uom: 'kg' },

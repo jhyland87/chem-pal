@@ -317,7 +317,7 @@ export default function TableColumns(): ColumnDef<Product, unknown>[] {
         const settings = table.options.meta?.userSettings;
         const display = formatUnitPrice(row.original, settings);
         if (!display) return '';
-        // When the display was rounded or collapsed to "<$0.01", reveal the
+        // When the display was rounded or collapsed to "﹤$0.01", reveal the
         // full-precision value on hover via a native title tooltip.
         const exact = formatUnitPriceExact(row.original, settings);
         return exact && exact !== display ? <span title={exact}>{display}</span> : display;

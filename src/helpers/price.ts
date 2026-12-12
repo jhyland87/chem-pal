@@ -12,6 +12,9 @@ import { Logger } from '@/utils/Logger';
 
 const logger = new Logger('price');
 
+/** Small-form less-than sign (U+FE64); the ASCII `<` crowds the currency symbol. */
+const LESS_THAN = '﹤';
+
 /** The product/variant price fields {@link formatDisplayPrice} needs to format a value. */
 type PriceFields = Pick<Variant, 'price' | 'usdPrice' | 'currencyCode'>;
 
@@ -109,7 +112,7 @@ export function formatDisplayPrice(
 
 /**
  * Formats a single per-base-unit price with its `/{unit}` suffix, keeping the
- * column narrow: a positive value below one cent collapses to `"<$0.01/{unit}"`
+ * column narrow: a positive value below one cent collapses to `"﹤$0.01/{unit}"`
  * (the threshold is run through {@link formatWithSymbol} so the currency symbol
  * and locale decimal separator match), and everything else is rendered at the
  * default two decimal places.
@@ -118,18 +121,18 @@ export function formatDisplayPrice(
  * @param currency - The display currency code, used to pick the symbol.
  * @param perUnit - The price per base unit, already converted into `currency`.
  * @param unitLabel - The base-unit label to append, e.g. `"g"`, `"mL"`, `"pcs"`.
- * @returns A `"{price}/{unit}"` string, using `"<$0.01"` for sub-cent values.
+ * @returns A `"{price}/{unit}"` string, using `"﹤$0.01"` for sub-cent values.
  * @example
  * ```ts
  * formatPerUnitPrice("USD", 0.08, "g");   // => "$0.08/g"
- * formatPerUnitPrice("USD", 0.0035, "g"); // => "<$0.01/g"
- * formatPerUnitPrice("EUR", 0.004, "g");  // => "<€0.01/g"
+ * formatPerUnitPrice("USD", 0.0035, "g"); // => "﹤$0.01/g"
+ * formatPerUnitPrice("EUR", 0.004, "g");  // => "﹤€0.01/g"
  * ```
  * @source
  */
 function formatPerUnitPrice(currency: string, perUnit: number, unitLabel: string): string {
   if (perUnit > 0 && perUnit < display.unitPriceMinDisplay) {
-    return `<${formatWithSymbol(currency, display.unitPriceMinDisplay)}/${unitLabel}`;
+    return `${LESS_THAN}${formatWithSymbol(currency, display.unitPriceMinDisplay)}/${unitLabel}`;
   }
   return `${formatWithSymbol(currency, perUnit)}/${unitLabel}`;
 }
@@ -231,7 +234,7 @@ function resolveUnitPrice(
  * Formats a product's price per base unit for display, e.g. `"$0.08/g"` or
  * `"$19.99/pcs"`. Resolves the per-unit amount via `resolveUnitPrice`, then
  * renders it at two decimal places, collapsing any positive unit price below one
- * cent to `"<$0.01/{unit}"` (see `formatPerUnitPrice`) to keep the column
+ * cent to `"﹤$0.01/{unit}"` (see `formatPerUnitPrice`) to keep the column
  * narrow. The unrounded value is available via {@link formatUnitPriceExact} for a
  * hover tooltip. Returns `""` when there's no price or the quantity/unit can't be
  * converted.
@@ -245,7 +248,7 @@ function resolveUnitPrice(
  * formatUnitPrice({ price: 40, usdPrice: 40, currencyCode: "USD", quantity: 500, uom: "g" }, undefined);
  * // => "$0.08/g"
  * formatUnitPrice({ price: 5, usdPrice: 5, currencyCode: "USD", quantity: 1, uom: "kg" }, { currency: "EUR", currencyRate: 0.9 });
- * // => "<€0.01/g"
+ * // => "﹤€0.01/g"
  * ```
  * @source
  */
@@ -262,7 +265,7 @@ export function formatUnitPrice(
 /**
  * Formats a product's price per base unit at full precision — up to four decimal
  * places, with no sub-cent collapse — for use as the hover tooltip behind the
- * rounded {@link formatUnitPrice} display, so a value shown as `"<$0.01/g"` or
+ * rounded {@link formatUnitPrice} display, so a value shown as `"﹤$0.01/g"` or
  * `"$0.07/g"` reveals its actual `"$0.0035/g"` / `"$0.072/g"` on hover. Uses the
  * same resolved amount as the display formatter (see `resolveUnitPrice`).
  * Returns `""` when there's no price or the quantity/unit can't be converted.
