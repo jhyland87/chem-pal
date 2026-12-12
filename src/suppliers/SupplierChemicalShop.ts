@@ -1,4 +1,3 @@
-import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
 import { SupplierBaseShopify } from './SupplierBaseShopify';
 
@@ -69,10 +68,6 @@ export class SupplierChemicalShop extends SupplierBaseShopify implements ISuppli
     product: ShopifyProductNode,
   ): void {
     builder.setGrade(PURITY_GRADE_PATTERN.exec(product.descriptionHtml)?.[1]?.trim());
-
-    const packSize = parseQuantity(product.variants.edges[0]?.node.title ?? '');
-    if (!packSize) return;
-    const metric = toMetricQuantity(packSize);
-    builder.setQuantity(metric.quantity, metric.uom);
+    this.setQuantityFromFirstVariant(builder, product);
   }
 }

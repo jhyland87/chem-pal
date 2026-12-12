@@ -387,7 +387,7 @@ export abstract class SupplierBaseShopify
         const variantPrice = parsePrice(`$${variant.price.amount}`);
 
         const parsedQuantity =
-          firstMap(parseQuantity, [variant.title, variant.sku ?? '']) ??
+          firstMap(parseQuantity, [this.variantSizeText(variant), variant.sku ?? '']) ??
           this.weightQuantity(variant.weight, variant.weightUnit);
         const quantity = isQuantityObject(parsedQuantity)
           ? toMetricQuantity(parsedQuantity)
@@ -430,6 +430,49 @@ export abstract class SupplierBaseShopify
     product: ShopifyProductNode,
   ): void {
     // No-op by default; suppliers override to attach fields derived from the node.
+  }
+
+  /**
+   * Hook for the text a variant's pack size is parsed from. The base returns the variant title;
+   * subclasses override it when the store writes sizes in a form the quantity parser can't read
+   * (e.g. `5# Bag` for five pounds).
+   * @param variant - The raw Shopify variant node
+   * @returns The text to parse for the variant's pack size
+   * @example
+   * ```typescript
+   * this.variantSizeText(variant); // Base: "500 g"
+   * ```
+   * @source
+   */
+  protected variantSizeText(variant: ShopifyVariantNode): string {
+    return variant.title;
+  }
+
+  /**
+   * Sets the product's quantity from its first variant's pack size, converted to metric. For
+   * stores whose titles carry no size and whose variant weight is a shipping weight, the variant
+   * title is the only reliable source. Call it from {@link enrichBuilder}.
+   * @param builder - The product builder to update
+   * @param product - The raw Shopify product node
+   * @returns True when a pack size was read and set
+   * @example
+   * ```typescript
+   * this.setQuantityFromFirstVariant(builder, product); // first variant "5 lbs"
+   * // builder.get("quantity") === 2.27, builder.get("uom") === "kg"
+   * ```
+   * @source
+   */
+  protected setQuantityFromFirstVariant(
+    builder: ProductBuilder<Product>,
+    product: ShopifyProductNode,
+  ): boolean {
+    const firstVariant = product.variants.edges[0]?.node;
+    if (!firstVariant) return false;
+    const packSize = parseQuantity(this.variantSizeText(firstVariant));
+    if (!packSize) return false;
+    const metric = toMetricQuantity(packSize);
+    builder.setQuantity(metric.quantity, metric.uom);
+    return true;
   }
 
   /**
