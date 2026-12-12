@@ -1,0 +1,485 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo1MDY0NTc0NzYzMTQ3LCJsYXN0X3ZhbHVlIjoxLjE1MjQxOTcsIm9mZnNldCI6NH0="
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/4978430247051",
+            "handle": "sodium-bicarbonate",
+            "title": "Sodium Bicarbonate",
+            "vendor": "Seattle Pottery Supply",
+            "productType": "Carbonates",
+            "tags": [
+              "50#",
+              "Active"
+            ],
+            "descriptionHtml": "<p>Sodium Bicarbonate (NaHCO₃) is a white powder used in ceramics primarily as a surface modifier during firing. When applied to hot clay or glazes, it decomposes to release carbon dioxide, creating textured effects such as blistering, bubbling, or subtle surface variations, especially in soda, salt, or pit firings.</p>\n<p>Sodium Bicarbonate can be irritating if inhaled or ingested. Always wear gloves, a dust mask or respirator, and work in a well-ventilated area.</p>\n<p>Learn more about <a href=\"https://digitalfire.com/material/search/Sodium%20Bicarbonate\">Sodium Bicarbonate</a> on DigitalFire.com.</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://seattlepotterysupply.com/products/sodium-bicarbonate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/72353-sodium_bicarbonate_150x150_crop_center.jpg?v=1597952110",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "5.2",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "80.3",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/8381090824331",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/72353-sodium_bicarbonate.jpg?v=1597952110",
+                      "width": 1700,
+                      "height": 1700
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/8377055936651",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/72353-sodium_bicarbonate_-_5-2.jpg?v=1597952110",
+                      "width": 1700,
+                      "height": 1700
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/20545786216587",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/72353-sodium_bicarbonate_-_5-2_d40eb2c8-33b4-4897-8a18-005b3ba0b412.jpg?v=1625544554",
+                      "width": 1700,
+                      "height": 1700
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/20545786249355",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/72353-sodium_bicarbonate_8b45b5a0-8d20-4120-ab04-a1b39e8544e6.jpg?v=1625544556",
+                      "width": 1700,
+                      "height": 1700
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064637264011",
+                    "title": "1# Bag",
+                    "sku": "72353-1LB",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "5.2",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064637591691",
+                    "title": "5# Bag",
+                    "sku": "72353-5LB",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "15.32",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064637460619",
+                    "title": "10# Bag",
+                    "sku": "72353-10LB",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 10.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "24.96",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064637493387",
+                    "title": "25# Bag",
+                    "sku": "72353-25LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 25.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "50.61",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "25# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064637624459",
+                    "title": "50# Bag",
+                    "sku": "72353-50LB",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 50.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "80.3",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "50# Bag"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/4978430541963",
+            "handle": "sodium-nitrate",
+            "title": "Sodium Nitrate",
+            "vendor": "Seattle Pottery Supply",
+            "productType": "Other Materials",
+            "tags": [
+              "50#",
+              "Active"
+            ],
+            "descriptionHtml": "<p>Sodium Nitrate (NaNO₃) is a soluble flux used in ceramics and glaze formulation to promote melting and enhance gloss at lower firing temperatures. It decomposes during firing, releasing oxygen and sodium oxide, which help smooth glaze surfaces and improve color response, particularly in low- and mid-fire glazes. It can also be used as a deflocculant in small quantities for slip preparation.</p>\n<p>Sodium Nitrate is an oxidizing compound and should be handled carefully. Dust or contact may irritate skin, eyes, and respiratory passages. Avoid contact with combustible materials and store in a dry, cool area away from organics. Always wear gloves, a dust mask or respirator, and work in a well-ventilated area. Do not ingest. Wash hands thoroughly after handling.</p>\n<p>Learn more about <a href=\"https://digitalfire.com/material/sodium+nitrate\">Sodium Nitrate</a> on DigitalFire.com.</p>",
+            "availableForSale": false,
+            "onlineStoreUrl": "https://seattlepotterysupply.com/products/sodium-nitrate",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "5.68",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "101.51",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064638312587",
+                    "title": "1# Bag",
+                    "sku": "72354-1LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "5.68",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064638378123",
+                    "title": "10# Bag",
+                    "sku": "72354-10LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 10.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "29.44",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "10# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064638410891",
+                    "title": "25# Bag",
+                    "sku": "72354-25LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 25.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "61.32",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "25# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064638509195",
+                    "title": "5# Bag",
+                    "sku": "72354-5LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "16.98",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5# Bag"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34064638607499",
+                    "title": "50# Bag",
+                    "sku": "72354-50LB",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 52.24,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "101.51",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "50# Bag"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/5064574763147",
+            "handle": "sodium-silicate",
+            "title": "Sodium Silicate",
+            "vendor": "Seattle Pottery Supply",
+            "productType": "Wet Materials",
+            "tags": [
+              "bulk"
+            ],
+            "descriptionHtml": "Sodium Silicate Na2SiO2\r\nThe primary deflocculant for casting slips. Diluted for normal use.",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://seattlepotterysupply.com/products/sodium-silicate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/sodium_silicate_72386-1_150x150_crop_center.jpg?v=1606766255",
+              "altText": "1 quart jar of sodium silicate deflocculant, pale yellow liquid with Seattle Pottery Supply label"
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "8.0",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "33.5",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/8883120832651",
+                    "mediaContentType": "IMAGE",
+                    "alt": "1 quart jar of sodium silicate deflocculant, pale yellow liquid with Seattle Pottery Supply label",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/products/sodium_silicate_72386-1.jpg?v=1606766255",
+                      "width": 1200,
+                      "height": 1200
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/28746580263051",
+                    "mediaContentType": "IMAGE",
+                    "alt": "1 quart jar of sodium silicate deflocculant, pale yellow liquid with Seattle Pottery Supply label",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0389/2727/0027/files/f3b76a74-d1fd-4062-aeae-66ef153a42dc.jpg?v=1744238569",
+                      "width": 1200,
+                      "height": 1200
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/43226899120267",
+                    "title": "1 Pint",
+                    "sku": "72386-PT",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.5,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "8.0",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 Pint"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/34391518544011",
+                    "title": "1 Quart",
+                    "sku": "72386-QT",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 3.14,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "14.0",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 Quart"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/43226899218571",
+                    "title": "1 Gallon",
+                    "sku": "72386-GAL",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 12.34,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "33.5",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 Gallon"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

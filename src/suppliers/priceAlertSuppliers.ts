@@ -33,6 +33,7 @@ export { SupplierLibertySci } from './SupplierLibertySci';
 export { SupplierMacklin } from './SupplierMacklin';
 export { SupplierMistral } from './SupplierMistral';
 export { SupplierOrbitNaturalProductDerivatives } from './SupplierOrbitNaturalProductDerivatives';
+export { SupplierSeattlePotterySupply } from './SupplierSeattlePotterySupply';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
 export { SupplierVWR } from './SupplierVWR';

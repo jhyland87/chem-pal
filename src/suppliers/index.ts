@@ -66,6 +66,7 @@ export { SupplierOnyxmet } from './SupplierOnyxmet';
 export { SupplierOrbitNaturalProductDerivatives } from './SupplierOrbitNaturalProductDerivatives';
 export { SupplierS3Chemicals } from './SupplierS3Chemicals';
 export { SupplierScienceLab } from './SupplierScienceLab';
+export { SupplierSeattlePotterySupply } from './SupplierSeattlePotterySupply';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
 export { SupplierVWR } from './SupplierVWR';

@@ -318,6 +318,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'US',
     shipping: 'domestic',
   },
+  SupplierSeattlePotterySupply: {
+    displayName: 'Seattle Pottery Supply',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierSynthetika: {
     displayName: 'Synthetika',
     country: 'PL',

@@ -22,6 +22,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: Duda Diesel (chemicals only).
 - New supplier: DutchChems.
 - New supplier: Mistral.
+- New supplier: Seattle Pottery Supply.
 
 ### Fixed
 
