@@ -61,6 +61,7 @@ export { SupplierLibertySci } from './SupplierLibertySci';
 export { SupplierLiMac } from './SupplierLiMac';
 export { SupplierLoudwolf } from './SupplierLoudwolf';
 export { SupplierMacklin } from './SupplierMacklin';
+export { SupplierMistral } from './SupplierMistral';
 export { SupplierOnyxmet } from './SupplierOnyxmet';
 export { SupplierOrbitNaturalProductDerivatives } from './SupplierOrbitNaturalProductDerivatives';
 export { SupplierS3Chemicals } from './SupplierS3Chemicals';

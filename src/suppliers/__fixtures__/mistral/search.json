@@ -1,0 +1,379 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo5MTE0MDg1NywibGFzdF92YWx1ZSI6MS4xNDc2MTM1LCJvZmZzZXQiOjMwfQ=="
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/456815312927",
+            "handle": "sodium-benzoate",
+            "title": "Sodium Benzoate",
+            "vendor": "Mistral Industrial Chemicals",
+            "productType": "Chemical",
+            "tags": [],
+            "descriptionHtml": "<h2><span style=\"color: rgb(43, 0, 255);\"><strong>Sodium Benzoate</strong></span></h2>\n<h3><span style=\"color: rgb(43, 0, 255);\"><strong>Granular</strong></span></h3>\n<h3><span style=\"color: rgb(43, 0, 255);\"><strong>Technical / Cosmetic Grade</strong></span></h3>\n<p>Sodium benzoate is the sodium salt of benzoic acid. It is a white granular powder that is soluble in water. It is bacteriostatic and fungicidal under acidic conditions. Sodium benzoate is used as a preservative in soaps, pharmaceuticals and cosmetics. It inhibits the growth of bacteria, yeast, and fungi.</p>\n<h3 data-end=\"238\" data-start=\"207\"><strong data-end=\"238\" data-start=\"214\">Chemical Information</strong></h3>\n<ul data-end=\"503\" data-start=\"239\">\n<li data-end=\"274\" data-start=\"239\">\n<p data-end=\"274\" data-start=\"241\"><strong data-end=\"261\" data-start=\"241\">Chemical formula</strong>: C₆H₅COONa</p>\n</li>\n<li data-end=\"307\" data-start=\"275\">\n<p data-end=\"307\" data-start=\"277\"><strong data-end=\"291\" data-start=\"277\">Molar mass</strong>: 144.11 g/mol</p>\n</li>\n<li data-end=\"336\" data-start=\"308\">\n<p data-end=\"336\" data-start=\"310\"><strong data-end=\"324\" data-start=\"310\">CAS number</strong>: 532-32-1</p>\n</li>\n<li data-end=\"394\" data-start=\"337\">\n<p data-end=\"394\" data-start=\"339\"><strong data-end=\"353\" data-start=\"339\">Appearance</strong>: White, granules</p>\n</li>\n<li data-end=\"438\" data-start=\"395\">\n<p data-end=\"438\" data-start=\"397\"><strong data-end=\"411\" data-start=\"397\">Solubility</strong>: Highly soluble in water 62.78 g/100 mL (15 °C)</p>\n</li>\n<li data-end=\"503\" data-start=\"439\">\n<p data-end=\"503\" data-start=\"441\"><strong data-end=\"457\" data-start=\"441\">pH stability</strong>: Most effective in acidic conditions (pH &lt; 6)</p>\n</li>\n<li data-end=\"503\" data-start=\"439\">\n<strong>Melting Point</strong>: 410 °C<strong data-end=\"548\" data-start=\"516\"></strong>\n</li>\n</ul>\n<h3 data-end=\"844\" data-start=\"804\">\n<strong data-end=\"844\" data-start=\"812\"></strong><br>\n</h3>\n<h3 data-end=\"844\" data-start=\"804\"><strong data-end=\"844\" data-start=\"812\">Main Uses Of Sodium Benzoate</strong></h3>\n<h4 data-end=\"844\" data-start=\"804\"><strong data-end=\"844\" data-start=\"812\">Cosmetics &amp; Personal Care</strong></h4>\n<ul data-end=\"1053\" data-start=\"845\">\n<li data-end=\"974\" data-start=\"845\">\n<p data-end=\"887\" data-start=\"847\">Preserves water-based formulations like:</p>\n<ul data-end=\"974\" data-start=\"890\">\n<li data-end=\"914\" data-start=\"890\">\n<p data-end=\"914\" data-start=\"892\">Shampoos, conditioners</p>\n</li>\n<li data-end=\"942\" data-start=\"917\">\n<p data-end=\"942\" data-start=\"919\">Body washes and lotions</p>\n</li>\n<li data-end=\"974\" data-start=\"945\">\n<p data-end=\"974\" data-start=\"947\">Facial cleansers and toners</p>\n</li>\n</ul>\n</li>\n<li data-end=\"1053\" data-start=\"975\">\n<p data-end=\"1053\" data-start=\"977\">Often used in combination with potassium sorbate or other mild preservatives</p>\n</li>\n</ul>\n<h4 data-end=\"1085\" data-start=\"1055\"><strong data-end=\"1085\" data-start=\"1063\">Pharmaceuticals</strong></h4>\n<ul data-end=\"1236\" data-start=\"1086\">\n<li data-end=\"1178\" data-start=\"1086\">\n<p data-end=\"1096\" data-start=\"1088\">Used in<span style=\"font-size: 0.875rem;\">Topical creams</span></p>\n</li>\n<li data-end=\"1236\" data-start=\"1179\">\n<p data-end=\"1236\" data-start=\"1181\">Functions both as a preservative and stabilizer</p>\n</li>\n</ul>\n<h4 data-end=\"1276\" data-start=\"1238\"><strong data-end=\"1276\" data-start=\"1246\">Industrial Applications</strong></h4>\n<ul data-end=\"1384\" data-start=\"1277\">\n<li data-end=\"1321\" data-start=\"1277\">\n<p data-end=\"1321\" data-start=\"1279\">Corrosion inhibitor in automotive coolants</p>\n</li>\n<li data-end=\"1384\" data-start=\"1322\">\n<p data-end=\"1384\" data-start=\"1324\">Used in some adhesives and lubricants to preserve shelf life</p>\n</li>\n</ul>\n<p data-end=\"1947\" data-start=\"1788\"> </p>\n<h3 data-end=\"1965\" data-start=\"1954\">Summary</h3>\n<div class=\"_tableContainer_16hzy_1\">\n<div class=\"_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse\" tabindex=\"-1\">\n<table class=\"w-fit min-w-(--thread-content-width)\" data-end=\"2393\" data-start=\"1967\">\n<thead data-end=\"2026\" data-start=\"1967\">\n<tr data-end=\"2026\" data-start=\"1967\">\n<th data-col-size=\"sm\" data-end=\"1989\" data-start=\"1967\">Property</th>\n<th data-col-size=\"sm\" data-end=\"2026\" data-start=\"1989\">Detail</th>\n</tr>\n</thead>\n<tbody data-end=\"2393\" data-start=\"2088\">\n<tr data-end=\"2148\" data-start=\"2088\">\n<td data-col-size=\"sm\" data-end=\"2110\" data-start=\"2088\">Function</td>\n<td data-end=\"2148\" data-start=\"2110\" data-col-size=\"sm\">Antimicrobial preservative</td>\n</tr>\n<tr data-end=\"2209\" data-start=\"2149\">\n<td data-col-size=\"sm\" data-end=\"2171\" data-start=\"2149\">Effective pH range</td>\n<td data-end=\"2209\" data-start=\"2171\" data-col-size=\"sm\">Best below pH 6</td>\n</tr>\n<tr data-end=\"2270\" data-start=\"2210\">\n<td data-col-size=\"sm\" data-end=\"2232\" data-start=\"2210\">Applications</td>\n<td data-end=\"2270\" data-start=\"2232\" data-col-size=\"sm\">cosmetics, pharma, industry</td>\n</tr>\n<tr data-end=\"2331\" data-start=\"2271\">\n<td data-col-size=\"sm\" data-end=\"2293\" data-start=\"2271\">Solubility</td>\n<td data-end=\"2331\" data-start=\"2293\" data-col-size=\"sm\">Water-soluble</td>\n</tr>\n<tr data-end=\"2393\" data-start=\"2332\">\n<td data-col-size=\"sm\" data-end=\"2354\" data-start=\"2332\">Safety</td>\n<td data-end=\"2393\" data-start=\"2354\" data-col-size=\"sm\">Widely accepted in regulated limits</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n<p> </p>\n<p><b><span>PLEASE NOTE:</span> This product is not for human or animal consumption.</b> </p>\n<p> </p>\n<p><a rel=\"noopener\" title=\"safety data sheet msds for sodium benzoate\" href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/SODIUM_BENZOATE_PRILLS_MSDS.pdf?v=1760437257\" target=\"_blank\">Click here for MSDS</a><a href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/SODIUM_BENZOATE_PRILLS_EP_BP_USP_FCC_E211_MSDS_-_SODBENZPRILLSFG022.pdf?v=1751662920\" title=\"safety data sheet msds for sodium benzoate\" rel=\"noopener\" target=\"_blank\"></a></p>\n<p><a href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/Abbey_Chemicals_-_25KG_Sodium_Benzoate_Prills_EP_BP_USP_FCC_E211_-_Spec.pdf?v=1751662920\" title=\"specification technical data sheet tds for sodium benzoate\" rel=\"noopener\" target=\"_blank\">Click here for Specification sheet</a></p>\n<p> </p>\n<h2 data-start=\"211\" data-end=\"258\"><strong data-start=\"216\" data-end=\"258\">Formulation Tip: Using Sodium Benzoate</strong></h2>\n<p data-start=\"260\" data-end=\"322\">Example: Aqueous-Based Cosmetic (e.g., Facial Toner)</p>\n<p data-start=\"324\" data-end=\"378\"><strong data-start=\"324\" data-end=\"332\">Goal</strong>: Preserve a water-based cosmetic with pH ~5.0</p>\n<h3 data-start=\"380\" data-end=\"406\">Preservative System</h3>\n<p data-start=\"380\" data-end=\"406\"><code class=\"whitespace-pre! language-plaintext\"><span>Sodium benzoate – 0.2%\n</span></code></p>\n<p data-start=\"380\" data-end=\"406\"><code class=\"whitespace-pre! language-plaintext\"><span>Potassium sorbate – 0.2%\n</span></code></p>\n<p data-start=\"380\" data-end=\"406\"><code class=\"whitespace-pre! language-plaintext\"><span>Citric acid – adjust pH to 4.5–5.2\n</span></code></p>\n<h3 data-start=\"508\" data-end=\"524\">Procedure</h3>\n<ol data-start=\"525\" data-end=\"858\">\n<li data-start=\"525\" data-end=\"604\">\n<p data-start=\"528\" data-end=\"604\">Dissolve sodium benzoate and potassium sorbate into the water phase.</p>\n</li>\n<li data-start=\"605\" data-end=\"733\">\n<p data-start=\"608\" data-end=\"733\">Adjust pH using citric acid to ensure both preservatives are active (benzoate needs pH &lt; 6.5, sorbate best below pH 5.5).</p>\n</li>\n<li data-start=\"734\" data-end=\"798\">\n<p data-start=\"737\" data-end=\"798\">Add other ingredients as needed (humectants, extracts, etc.).</p>\n</li>\n<li data-start=\"799\" data-end=\"858\">\n<p data-start=\"802\" data-end=\"858\">Perform microbial challenge testing for shelf stability.</p>\n</li>\n</ol>\n<p data-start=\"860\" data-end=\"945\">This system is mild, paraben-free, and ideal for sensitive-skin formulations.</p>\n<p> </p>\n<h2 data-start=\"1992\" data-end=\"2006\">Use Tips</h2>\n<ul data-start=\"2007\" data-end=\"2333\">\n<li data-start=\"2007\" data-end=\"2143\">\n<p data-start=\"2009\" data-end=\"2143\">Sodium benzoate works best in acidic formulations, making it ideal for facial mists, toners, micellar waters, and acidic gels.</p>\n</li>\n<li data-start=\"2144\" data-end=\"2248\">\n<p data-start=\"2146\" data-end=\"2248\">For more neutral pH or emulsions, pair with phenoxyethanol + ethylhexylglycerin or similar blends.</p>\n</li>\n<li data-start=\"2249\" data-end=\"2333\">\n<p data-start=\"2251\" data-end=\"2333\">Always test for microbial preservation effectiveness (challenge test or PET test).</p>\n</li>\n</ul>\n<h2 data-end=\"1000\" data-start=\"952\"><strong data-end=\"1000\" data-start=\"958\">Comparison Table: Common Preservatives</strong></h2>\n<div class=\"_tableContainer_16hzy_1\">\n<div class=\"_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse\" tabindex=\"-1\">\n<table class=\"w-fit min-w-(--thread-content-width)\" data-end=\"1985\" data-start=\"1002\">\n<thead data-end=\"1109\" data-start=\"1002\">\n<tr data-end=\"1109\" data-start=\"1002\">\n<th data-col-size=\"sm\" data-end=\"1027\" data-start=\"1002\">Property</th>\n<th data-col-size=\"sm\" data-end=\"1053\" data-start=\"1027\">Sodium Benzoate</th>\n<th data-col-size=\"sm\" data-end=\"1080\" data-start=\"1053\">Potassium Sorbate</th>\n<th data-col-size=\"sm\" data-end=\"1109\" data-start=\"1080\">Phenoxyethanol</th>\n</tr>\n</thead>\n<tbody data-end=\"1985\" data-start=\"1220\">\n<tr data-end=\"1328\" data-start=\"1220\">\n<td data-col-size=\"sm\" data-end=\"1245\" data-start=\"1220\"><strong data-end=\"1238\" data-start=\"1222\">Effective pH</strong></td>\n<td data-end=\"1271\" data-start=\"1245\" data-col-size=\"sm\">≤ 6.5 (best at ≤ 5.5)</td>\n<td data-end=\"1299\" data-start=\"1271\" data-col-size=\"sm\">≤ 5.5</td>\n<td data-end=\"1328\" data-start=\"1299\" data-col-size=\"sm\">3–10</td>\n</tr>\n<tr data-end=\"1440\" data-start=\"1329\">\n<td data-col-size=\"sm\" data-end=\"1354\" data-start=\"1329\"><strong data-end=\"1343\" data-start=\"1331\">Spectrum</strong></td>\n<td data-end=\"1384\" data-start=\"1354\" data-col-size=\"sm\">Yeast, fungi, some bacteria</td>\n<td data-end=\"1411\" data-start=\"1384\" data-col-size=\"sm\">Yeast, molds</td>\n<td data-end=\"1440\" data-start=\"1411\" data-col-size=\"sm\">Broad-spectrum (bacteria)</td>\n</tr>\n<tr data-end=\"1549\" data-start=\"1441\">\n<td data-col-size=\"sm\" data-end=\"1466\" data-start=\"1441\"><strong data-end=\"1463\" data-start=\"1443\">Typical use rate</strong></td>\n<td data-end=\"1492\" data-start=\"1466\" data-col-size=\"sm\">0.1–0.5%</td>\n<td data-end=\"1520\" data-start=\"1492\" data-col-size=\"sm\">0.1–0.3%</td>\n<td data-end=\"1549\" data-start=\"1520\" data-col-size=\"sm\">0.5–1.0%</td>\n</tr>\n<tr data-end=\"1658\" data-start=\"1550\">\n<td data-col-size=\"sm\" data-end=\"1575\" data-start=\"1550\"><strong data-end=\"1572\" data-start=\"1552\">Water solubility</strong></td>\n<td data-end=\"1601\" data-start=\"1575\" data-col-size=\"sm\">High</td>\n<td data-end=\"1629\" data-start=\"1601\" data-col-size=\"sm\">Moderate</td>\n<td data-end=\"1658\" data-start=\"1629\" data-col-size=\"sm\">Low</td>\n</tr>\n<tr data-end=\"1767\" data-start=\"1659\">\n<td data-col-size=\"sm\" data-end=\"1684\" data-start=\"1659\"><strong data-end=\"1675\" data-start=\"1661\">Regulatory</strong></td>\n<td data-end=\"1710\" data-start=\"1684\" data-col-size=\"sm\">cosmetic safe</td>\n<td data-end=\"1738\" data-start=\"1710\" data-col-size=\"sm\">cosmetic safe</td>\n<td data-end=\"1767\" data-start=\"1738\" data-col-size=\"sm\">EU/US approved, max 1%</td>\n</tr>\n<tr data-end=\"1876\" data-start=\"1768\">\n<td data-col-size=\"sm\" data-end=\"1793\" data-start=\"1768\"><strong data-end=\"1788\" data-start=\"1770\">Sensory impact</strong></td>\n<td data-end=\"1819\" data-start=\"1793\" data-col-size=\"sm\">Neutral at low dose</td>\n<td data-end=\"1847\" data-start=\"1819\" data-col-size=\"sm\">Slight tang if overused</td>\n<td data-end=\"1876\" data-start=\"1847\" data-col-size=\"sm\">Slight rose/ether scent</td>\n</tr>\n<tr data-end=\"1985\" data-start=\"1877\">\n<td data-col-size=\"sm\" data-end=\"1902\" data-start=\"1877\"><strong data-end=\"1896\" data-start=\"1879\">Compatibility</strong></td>\n<td data-end=\"1928\" data-start=\"1902\" data-col-size=\"sm\">Good with acids</td>\n<td data-end=\"1956\" data-start=\"1928\" data-col-size=\"sm\">Good with acids</td>\n<td data-end=\"1985\" data-start=\"1956\" data-col-size=\"sm\">\n<p>Soluble in glycols</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://mistralni.co.uk/products/sodium-benzoate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0153/9461/files/sodium_benzoate_granular_150x150_crop_center.png?v=1753168644",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "9.99",
+                "currencyCode": "GBP"
+              },
+              "maxVariantPrice": {
+                "amount": "599.0",
+                "currencyCode": "GBP"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/40879968452848",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0153/9461/files/sodium_benzoate_granular.png?v=1753168644",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/5620218036255",
+                    "title": "500g",
+                    "sku": "RD11884",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "9.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "500g"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/5619871219743",
+                    "title": "1kg",
+                    "sku": "RD11881",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "14.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/5619871252511",
+                    "title": "5kg",
+                    "sku": "RD11882",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "34.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/5620213874719",
+                    "title": "25Kg",
+                    "sku": "RD11883",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 25.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "125.0",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "25Kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/49867671568624",
+                    "title": "5 x 25Kg",
+                    "sku": "RD118845",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "599.0",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5 x 25Kg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/5772574661",
+            "handle": "sodium-acetate-trihydrate",
+            "title": "Sodium Acetate Trihydrate - Sodium Ethanoate (Hot Ice)",
+            "vendor": "Mistral",
+            "productType": "Chemical",
+            "tags": [],
+            "descriptionHtml": "<div id=\"product-description-preview\">\n<h3>Sodium Acetate Trihydrate</h3>\n<p>Sodium acetate trihydrate, also known as sodium ethanoate is an odourless, white crystalline salt which is easily soluble in water. It is made from ethanoic acid and sodium carbonate or sodium hydroxide. It has many applications and is commonly used in the textile industries.</p>\n<p><strong><em>Properties &amp; Specification</em></strong></p>\n<ul>\n<li>\n<strong>Synonyms.:</strong> Acetic acid sodium salt; sodium ethanoate;</li>\n<li>\n<strong>CAS No.:</strong> 6131–90–4</li>\n<li>\n<strong>EINECS:</strong> 204–823–8</li>\n<li>\n<strong>Formula:</strong>CH3COONa 3H2O</li>\n<li>\n<strong>Purity:</strong> 98% min</li>\n<li>\n<strong>Mol weight:</strong> 136.8</li>\n<li>\n<strong>Density:</strong> 1.45</li>\n<li>\n<strong>Melting point:</strong> 58C</li>\n<li>\n<strong>Boiling point:</strong> &gt;200C</li>\n<li>\n<strong>Autoignition temperature:</strong> 607C</li>\n<li>\n<strong>Water solubility:</strong> 762 g/L (20 C)</li>\n<li>\n<strong>Appearance::</strong> White crystalline solid</li>\n<li>\n<strong>pH:</strong> 8.9 (0.1M at 25C)</li>\n</ul>\n<p>Easily soluble in cold water, hot water. Soluble in diethyl ether. Solubility in water: 1 g dissolves in 0.8 ml water 0.6 boiling. Solubility in water: 76.2 g/100 ml @ 0 deg. C; 138.8 g/ 100 ml @ 50 deg. C Solubililty in alcohol: 1 g dissolves in 19 ml alcohol. Solubility in alcohol: 2.1 g/100 ml alcohol @ 18 deg. C</p>\n<p><strong><em>Uses of sodium acetate trihydrate</em></strong></p>\n<ul>\n<li>Used in hand warmers and heating pads</li>\n<li>Used for making Hot Ice in Heating Pads (Details below for making and link to Video.)</li>\n<li>Used as a Buffer to maintain constant pH in solutions</li>\n<li>Used in Textile industry to neutralise acid wastestreams</li>\n<li>Used in optical lithography and photoengraving</li>\n<li>In the production of synthetic rubber. It helps to retard vulcanization of chloroprene.</li>\n<li>As a pickling agent in Chrome tanning of animal skins in conjunction with chromium sulphate.</li>\n<li>As a concrete sealant</li>\n</ul>\n<p><strong><em>Sodium acetate in the laboratory</em></strong></p>\n<p>In the lab, as the conjugate base of a weak acid, a solution of sodium acetate and acetic acid can act as a buffer to keep a relatively constant pH. This is useful especially in biochemical applications where reactions are pH dependent. A formulation with ethanol may be used for precipitation of nucleic acids. It is often used in the preparation of gel stains for protein gel electrophoresis.</p>\n<p><strong><em>Details on Making Hot Ice:</em></strong></p>\n<p>Sodium acetate is also used in consumer heating pads or hand warmers and is also used in “hot ice”. When sodium acetate trihydrate crystals (melting point 58 <sup>o</sup>C) are heated to around 100 <sup>o</sup>C, they melt. When this melt cools, it gives a supersaturated solution of sodium acetate in water. This solution is capable of supercooling to room temperature, well below its melting point, without forming crystals. By clicking on a metal disc in the heating pad, a nucleation center is formed which causes the solution to crystallize into solid sodium acetate trihydrate again. The bond-forming process of crystallization is exothermic, hence heat is emitted.</p>\n<p> </p>\n<p><strong><em>Health &amp; safety</em></strong></p>\n<p>Not a hazardous substance or mixture according to Regulation (EC) No 1272/2008 This substance is not classified as dangerous according to Directive 67/548/EEC.</p>\n</div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://mistralni.co.uk/products/sodium-acetate-trihydrate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0153/9461/products/sodium_acetate_trihydrate_150x150_crop_center.jpg?v=1465774218",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "9.99",
+                "currencyCode": "GBP"
+              },
+              "maxVariantPrice": {
+                "amount": "12.99",
+                "currencyCode": "GBP"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/96982040672",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0153/9461/products/sodium_acetate_trihydrate.jpg?v=1465774218",
+                      "width": 200,
+                      "height": 161
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46907145552112",
+                    "title": "100g",
+                    "sku": "RD11277",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "9.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "100g"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/18288683909",
+                    "title": "500g",
+                    "sku": "RD11276",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "12.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "500g"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/9073539875056",
+            "handle": "40-edta-na4-liquor-ethylene-diamine-tetraacetic-acid-tetra-sodium-salt-solution",
+            "title": "40% EDTA Na4 Liquor - Ethylene diamine tetraacetic acid Tetra Sodium Salt Solution",
+            "vendor": "Mistral",
+            "productType": "Chemical",
+            "tags": [],
+            "descriptionHtml": "<div>\n<h2>\n<span style=\"color: rgb(43, 0, 255);\">EDTA Tetrasodium salt 40% Liquor</span><br>\n</h2>\n<h3>Technical grade</h3>\n<p>EDTA Tetrasodium 40% liquor is a liquid form of tetrasodium ethylenediaminetetraacetic acid (EDTA) at a 40% concentration. EDTA is a chelating agent, meaning it binds to metal ions, preventing them from interfering with chemical processes. It is widely used in personal care products, industrial formulations, and water treatment due to its ability to sequester (bind) metal ions like calcium, magnesium, and iron, which can destabilize or reduce the effectiveness of formulations.</p>\n<h3><span style=\"color: rgb(43, 0, 255);\">Key Properties:</span></h3>\n<ul>\n<li>\n<strong>Chemical Formula:</strong> C₁₀H₁₂N₂Na₄O₈</li>\n<li>\n<strong>Physical Form:</strong> Clear, colourless to pale yellow liquid (40% concentration in water).</li>\n<li>\n<strong>Chelating Agent:</strong> EDTA tetrasodium binds with metal ions, forming stable complexes that prevent the metal ions from participating in undesirable reactions.</li>\n</ul>\n<h3><span style=\"color: rgb(43, 0, 255);\">Common Uses of EDTA Tetrasodium 40% Liquor:</span></h3>\n<h4>1. <strong>Personal Care and Cosmetics:</strong>\n</h4>\n<ul>\n<li>\n<strong>Stabilizer:</strong> EDTA tetrasodium is used in shampoos, conditioners, body washes, lotions, and creams to improve the stability of the formulation. It prevents metal ions from reacting with other ingredients, which can cause product degradation or discoloration.</li>\n<li>\n<strong>Enhances Preservatives:</strong> By chelating metal ions, EDTA improves the efficacy of preservatives, helping to extend the shelf life of products by reducing the potential for microbial growth.</li>\n<li>\n<strong>Water Softening:</strong> EDTA sequesters calcium and magnesium ions in hard water, improving the performance of surfactants and foaming agents in personal care products. This leads to better cleansing and lather formation.</li>\n</ul>\n<h4>2. <strong>Industrial Cleaning Products:</strong>\n</h4>\n<ul>\n<li>\n<strong>Detergents and Cleaners:</strong> EDTA tetrasodium is used in industrial and household cleaning products, such as surface cleaners, dishwashing liquids, and laundry detergents, to soften water and improve the effectiveness of cleaning agents. It prevents hard water ions from interfering with cleaning efficiency.</li>\n<li>\n<strong>Scale and Lime Deposit Removal:</strong> In industrial cleaning, EDTA helps prevent and remove scale and lime deposits that can form due to hard water in pipes, boilers, and heat exchangers.</li>\n</ul>\n<h4>3. <strong>Water Treatment:</strong>\n</h4>\n<ul>\n<li>\n<strong>Chelating Agent in Water Treatment:</strong> EDTA tetrasodium is used in water treatment processes to sequester heavy metals like iron, lead, and copper. This helps to purify water and prevent the accumulation of these metal ions in water systems, which can cause corrosion, scaling, and fouling.</li>\n<li>\n<strong>Boiler and Cooling Systems:</strong> In boilers and cooling systems, EDTA is added to control metal ion levels, preventing scaling and maintaining system efficiency</li>\n</ul>\n<h4>4. <strong>Textile and Paper Industry:</strong>\n</h4>\n<ul>\n<li>\n<strong>Bleaching Agent Stabilizer:</strong> In the textile and paper industries, EDTA tetrasodium is used to stabilize bleaching agents like hydrogen peroxide by chelating metal ions that would otherwise cause decomposition of the bleaching agents. This helps maintain consistent quality in paper and fabric processing.</li>\n</ul>\n<ul></ul>\n<p> </p>\n<h3><span style=\"color: rgb(43, 0, 255);\">Benefits of EDTA Tetrasodium 40% Liquor:</span></h3>\n<ul>\n<li>\n<strong>Improves Product Stability:</strong> By chelating metal ions, EDTA prevents unwanted chemical reactions in formulations, improving the stability, effectiveness, and shelf life of products.</li>\n<li>\n<strong>Enhances Performance in Hard Water:</strong> It enhances the performance of surfactants and cleaning agents by softening hard water, improving cleaning, foaming, and rinsing properties.</li>\n<li>\n<strong>Prevents Metal-Catalyzed Reactions:</strong> EDTA prevents oxidation, discolouration, and degradation in formulations where metal ions could act as catalysts for undesirable reactions.</li>\n</ul>\n<p> </p>\n<p><strong><em>Health &amp; Safety</em></strong></p>\n<p>H318 Causes serious eye damage.<br>H332 Harmful if inhaled.<br>H302 Harmful if swallowed.<br>H373 May cause damage to organs (Respiratory system) through prolonged<br>or repeated exposure (inhalation).</p>\n<p>P271 Use only outdoors or in a well-ventilated area.<br>P280 Wear eye/face protection.<br>P270 Do not eat, drink or smoke when using this product.<br>P264 Wash with plenty of water and soap thoroughly after handling.</p>\n<p> </p>\n<p><b><strong><b><strong><b><span>PLEASE NOTE:</span> </b></strong></b></strong><strong><strong></strong></strong>This product is not for human or animal consumption.</b> </p>\n</div>\n<div><br></div>\n<div><a href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/EDTA_40__SDS_0926.pdf?v=1790319917\" target=\"_blank\" title=\"safety data sheet msds 40% edta na4 tetrasodium ethylene diamine tetraacetic acid\" rel=\"noopener\">Click here for MSDS</a></div>\n<div> </div>\n<div>\n<a href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/EDTA_40__v7_SPEC_0926.pdf?v=1790319917\" target=\"_blank\" title=\"specification sheet for 40% edta na4 tetrasodium ethylene diamine tetraacetic acid\" rel=\"noopener\">Click here to view sales specification sheet</a><a href=\"https://cdn.shopify.com/s/files/1/0153/9461/files/EDTA_tetrasodium_Trilon_B_Spec_CCS_210617.docx?1268822594237223454\" title=\"specification sheet for edta na4 tetrasodium ethylene diamine tetraacetic acid\" target=\"_blank\"> </a>\n</div>\n<div><br></div>\n<div><br></div>\n<div><br></div>\n<div><br></div>\n<h4><br></h4>\n<h4>Chemistry of EDTA Na4</h4>\n<div>In aqueous solutions, EDTA competes for metal ions with other anions such as hydroxide, sulphate, sulphide, carbonate and oxalate that form sparingly soluble metal salts. The formation of chelates reduces the concentration of free metal ions to such an extent that the solubility products of many sparingly soluble metal salts are no longer exceeded. The result is that the salts no longer precipitate or may even re-dissolve.</div>\n<div><br></div>\n<div>\n<p> </p>\n<p><b>Properties of EDTA Tetrasodium solid</b>:</p>\n<ul>\n<li>\n<strong>Synonyms:</strong> (ethylenedini­trilo)tetraace­tic acid tetrasodium salt dihydrate; tetrasodium ethylene diamine tetraacetate; tetrasodium 2,2',2'',2'''-(ethane-1,2-diyldinitrilo)te­traacetate; ethylenediami­netetraacetate de tetrasodium</li>\n<li>\n<strong>CAS No.</strong> 64-02-8</li>\n<li>\n<strong>EINECS No:</strong> 200-573-9</li>\n<li>\n<strong>Appearance:</strong> white crystalline solid</li>\n<li>\n<strong>Formula:</strong> C10H16N2O8.4Na</li>\n<li>\n<strong>Relative Density:</strong> 0.7 g/cm<sup>3</sup>\n</li>\n<li>\n<strong>Molar Mass:</strong> 380.170 g mol/1</li>\n<li>\n<strong>Melting point:</strong> 240 <sup>o</sup>C</li>\n<li>\n<strong>Solubility:</strong> soluble in water 100-110g/100ml @20C</li>\n<li>\n<strong>pH:</strong> 11 - 12 (10% solution)</li>\n</ul>\n<p>EDTA Na4 melts at 240°C and above this it starts to lose water of crystallisation and at 300°C it decomposes. It is stable in both strong acids and bases. It is broken down by strong oxidising agents like chromic acid and potassium permanganate.</p>\n<p>Tetrasodium EDTA stabilises polyvalent metal ions allowing an increase in the rate at which metals dissolve. When used in mildly alkaline cleaning solutions, metals are less likely to suffer from corrosion as compared to cleaning the metals with acids (with exception to aluminium).</p>\n<p>It can be used to stabilise phosphonates in alkaline and neutral de-rusting and descaling baths. It also prevents lime soaps from precipitating which prolongs the working life of baths.</p>\n</div>\n<div><br></div>\n<div><br></div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://mistralni.co.uk/products/40-edta-na4-liquor-ethylene-diamine-tetraacetic-acid-tetra-sodium-salt-solution",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "13.99",
+                "currencyCode": "GBP"
+              },
+              "maxVariantPrice": {
+                "amount": "82.99",
+                "currencyCode": "GBP"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46711792238832",
+                    "title": "1L",
+                    "sku": "RD21244",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "13.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "1L"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46711792271600",
+                    "title": "5L",
+                    "sku": "RD21245",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "31.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "5L"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46711792304368",
+                    "title": "2x5L",
+                    "sku": "RD212452",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "46.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "2x5L"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46711792337136",
+                    "title": "4x5L",
+                    "sku": "RD21246",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 25.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "82.99",
+                      "currencyCode": "GBP"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "4x5L"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

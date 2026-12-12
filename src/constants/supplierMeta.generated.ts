@@ -290,6 +290,13 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'worldwide',
     supportsPriceAlerts: true,
   },
+  SupplierMistral: {
+    displayName: 'Mistral',
+    country: 'GB',
+    shipping: 'international',
+    shipsTo: ['GB', 'IE', 'IM'],
+    supportsPriceAlerts: true,
+  },
   SupplierOnyxmet: {
     displayName: 'Onyxmet',
     country: 'CA',

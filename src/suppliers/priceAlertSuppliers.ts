@@ -31,6 +31,7 @@ export { SupplierLaboratoriumDiscounter } from './SupplierLaboratoriumDiscounter
 export { SupplierLabProServices } from './SupplierLabProServices';
 export { SupplierLibertySci } from './SupplierLibertySci';
 export { SupplierMacklin } from './SupplierMacklin';
+export { SupplierMistral } from './SupplierMistral';
 export { SupplierOrbitNaturalProductDerivatives } from './SupplierOrbitNaturalProductDerivatives';
 export { SupplierSynthetika } from './SupplierSynthetika';
 export { SupplierTheLabStockroom } from './SupplierTheLabStockroom';
