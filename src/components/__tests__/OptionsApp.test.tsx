@@ -39,7 +39,10 @@ vi.mock('@/hooks/useUserSettings', () => ({
 vi.mock('@/hooks/useDebugApi', () => ({ useDebugApi: spies.useDebugApi }));
 
 // playAdvancedModeSound → spy (jsdom has no HTMLMediaElement.play).
-vi.mock('@/helpers/advancedMode', () => ({ playAdvancedModeSound: spies.playAdvancedModeSound }));
+vi.mock('@/helpers/advancedMode', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/helpers/advancedMode')>()),
+  playAdvancedModeSound: spies.playAdvancedModeSound,
+}));
 
 // Stub SettingsPanel with a marker that reads the REAL AppContext (we do not mock
 // @/context), so tests can assert what OptionsApp put into the provider.

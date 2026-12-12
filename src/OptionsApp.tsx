@@ -1,8 +1,13 @@
 import { AppContext } from '@/context';
-import { i18n, useLocale } from '@/helpers/i18n';
-import { playAdvancedModeSound } from '@/helpers/advancedMode';
+import { clearMessageOverrides, i18n, useLocale } from '@/helpers/i18n';
+import {
+  activeAdvancedSettings,
+  playAdvancedModeSound,
+  resetAdvancedSettings,
+} from '@/helpers/advancedMode';
 import { useHotkeys } from '@/hotkeys';
 import { useDebugApi } from '@/hooks/useDebugApi';
+import { useModeAnalytics } from '@/hooks/useModeAnalytics';
 import { useUserSettings } from '@/hooks/useUserSettings';
 import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -10,6 +15,9 @@ import { useMemo, useState } from 'react';
 import ErrorBoundary from './components/ErrorBoundary';
 import OfflineOverlay from './components/OfflineOverlay';
 import SettingsPanel from './components/SettingsPanel';
+import { AdvancedModeIntro } from './components/AdvancedModeIntro';
+import { StatusBadges } from './components/StatusBadges';
+import { TranslatorMount } from './components/Translator/TranslatorMount';
 import { ThemeProvider } from './components/ThemeProvider';
 
 // SettingsPanel and ThemeProvider are the only consumers on this page; both read
@@ -50,14 +58,38 @@ export function OptionsApp() {
       konami: () => {
         const next = !advancedMode;
         setAdvancedMode(next);
+        // Leaving advanced mode resets the settings that are only reachable in it.
+        if (!next) setUserSettings(resetAdvancedSettings(userSettings));
         void playAdvancedModeSound(next);
       },
+      // Only reachable from advanced mode, as in the popup.
+      ...(advancedMode && {
+        toggleTranslatorMode: () => {
+          setUserSettings({
+            ...userSettings,
+            translatorMode: !(userSettings.translatorMode ?? false),
+          });
+        },
+      }),
+      ...(advancedMode &&
+        userSettings.translatorMode && {
+          clearTranslationEdits: () => clearMessageOverrides(),
+        }),
     }),
-    [advancedMode],
+    [advancedMode, userSettings, setUserSettings],
   );
   useHotkeys(hotkeyHandlers);
   // Same unlock as the popup, so the console helpers work on this page too.
   useDebugApi(advancedMode);
+  // Report entering and leaving advanced / translator mode.
+  useModeAnalytics(
+    {
+      advanced: advancedMode,
+      translator: advancedMode && (userSettings.translatorMode ?? false),
+      advancedSettings: activeAdvancedSettings(userSettings),
+    },
+    'options',
+  );
 
   const contextValue: AppContextProps = {
     userSettings,
@@ -82,6 +114,9 @@ export function OptionsApp() {
         <ThemeProvider>
           <CssBaseline />
           <OfflineOverlay />
+          <StatusBadges />
+          <TranslatorMount />
+          <AdvancedModeIntro />
           <Box sx={{ width: '100%', maxWidth: 720, mx: 'auto', p: 2, boxSizing: 'border-box' }}>
             <SettingsPanel />
           </Box>

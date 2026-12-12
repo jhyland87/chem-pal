@@ -60,7 +60,8 @@
     "descriptionPreviewLength": 300,
     "unitPriceMinDisplay": 0.01,
     "unitPriceExactFractionDigits": 4,
-    "priceHistoryReloadDelayMs": 300
+    "priceHistoryReloadDelayMs": 300,
+    "supplierStatusListMaxHeightPx": 320
   },
   "priceAlerts": {
     "checkIntervalHours": { "min": 1, "max": 168 },
@@ -105,6 +106,12 @@
   },
   "i18n": {
     "defaultLocale": "en"
+  },
+  "translator": {
+    "maxNoteChars": 500,
+    "maxMessageChars": 2000,
+    "maxListedMessages": 40,
+    "inspectAncestorDepth": 4
   },
   "extension": {
     "chromeWebstoreId": "facakdliomkjhegdhjimfjlcggfnpfnd",
@@ -252,6 +259,21 @@
         "keys": "mod+shift+g",
         "description": "Toggle grouping of product variants",
         "group": "Results"
+      },
+      {
+        "id": "toggleTranslatorMode",
+        "keys": "alt+shift+t",
+        "description": "Toggle translator mode",
+        "group": "General",
+        "advancedOnly": true
+      },
+      {
+        "id": "clearTranslationEdits",
+        "keys": "alt+shift+x",
+        "description": "Clear your translation edits",
+        "group": "General",
+        "flash": "Translation edits cleared",
+        "advancedOnly": true
       },
       {
         "id": "konami",

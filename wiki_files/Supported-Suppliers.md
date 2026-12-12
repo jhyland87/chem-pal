@@ -1,4 +1,4 @@
-ChemPal searches **27 chemical suppliers**, all chosen because they **sell to
+ChemPal searches **50 chemical suppliers**, all chosen because they **sell to
 individuals and ship to residences**. A single search queries every enabled
 supplier at once.
 
@@ -7,30 +7,53 @@ supplier at once.
 | Supplier | Country | Ships |
 |----------|---------|-------|
 | AladdinSci | 🇺🇸 US | Worldwide |
+| Albo Chemicals | 🇺🇸 US | Domestic |
 | Alchemie Labs | 🇺🇸 US | Domestic |
 | Alliance Chemical | 🇺🇸 US | Domestic |
 | Amaris Chemical Solutions | 🇺🇸 US | International |
 | Ambeed | 🇨🇳 CN | International |
+| ArtCraft Chemicals | 🇺🇸 US | International |
 | AsesChem | 🇮🇳 IN | Domestic |
+| ASIS Scientific | 🇦🇺 AU | Domestic |
 | BioFuran Chem | 🇺🇸 US | International |
 | BVV | 🇺🇸 US | Domestic |
 | Carolina | 🇺🇸 US | Domestic |
 | Carolina Chemical | 🇺🇸 US | Domestic |
+| ChemicalShop | 🇦🇺 AU | Domestic |
+| ChemMarkt | 🇵🇱 PL | International |
+| Chemsavers | 🇺🇸 US | International |
+| Consolidated Chemical & Solvents | 🇺🇸 US | Domestic |
+| CQ Concepts | 🇺🇸 US | Domestic |
+| Daily Bio USA | 🇺🇸 US | Domestic |
+| DIY Chemicals | 🇺🇸 US | Domestic |
+| Duda Diesel | 🇺🇸 US | International |
+| DutchChems | 🇳🇱 NL | International |
 | FTF Scientific | 🇺🇸 US | Worldwide |
 | Gold and Silver Testing | 🇺🇸 US | Domestic |
 | Himedia | 🇮🇳 IN | International |
+| HyperFuels | 🇺🇸 US | Domestic |
 | Innovating Science | 🇺🇸 US | International |
 | Laballey | 🇺🇸 US | International |
 | LabChem | 🇩🇪 DE | International |
 | Laboratorium Discounter | 🇳🇱 NL | Domestic |
+| LabPro Services | 🇺🇸 US | Domestic |
+| LabStuff | 🇳🇱 NL | International |
+| LeroChem | 🇱🇹 LT | International |
 | LibertySci | 🇺🇸 US | Worldwide |
 | LiMac | 🇱🇻 LV | Worldwide |
 | Loudwolf | 🇺🇸 US | Worldwide |
 | Macklin | 🇨🇳 CN | Worldwide |
+| Mistral | 🇬🇧 GB | International |
 | Onyxmet | 🇨🇦 CA | International |
+| Orbit Natural Product Derivatives | 🇺🇸 US | Domestic |
 | S3 Chemicals | 🇩🇪 DE | International |
+| ScienceLab | 🇺🇸 US | Domestic |
+| Seattle Pottery Supply | 🇺🇸 US | Domestic |
+| Skylighter | 🇺🇸 US | Domestic |
+| Stellar Chemical | 🇺🇸 US | Domestic |
 | Synthetika | 🇵🇱 PL | International |
 | The Lab Stockroom | 🇺🇸 US | International |
+| United Nuclear | 🇺🇸 US | Domestic |
 | VWR | 🇺🇸 US | Worldwide |
 | Warchem | 🇵🇱 PL | Domestic |
 
@@ -72,7 +95,7 @@ and you can switch it back on at any time in
 ## Price alerts
 
 [Price reduction alerts](Price-Tracking#price-alerts) work for these suppliers:
-Albo Chemicals, Alliance Chemical, Amaris Chemical Solutions, Ambeed, AsesChem, BVV, Carolina Chemical, Chemsavers, Consolidated Chemical & Solvents, Daily Bio USA, Gold and Silver Testing, HyperFuels, Laballey, LabChem, Laboratorium Discounter, LabPro Services, LibertySci, Macklin, Orbit Natural Product Derivatives, Synthetika, VWR, and The Lab Stockroom.
+Albo Chemicals, Alliance Chemical, Amaris Chemical Solutions, Ambeed, ArtCraft Chemicals, AsesChem, ASIS Scientific, BVV, Carolina Chemical, ChemicalShop, ChemMarkt, Chemsavers, Consolidated Chemical & Solvents, CQ Concepts, Daily Bio USA, Duda Diesel, DutchChems, Gold and Silver Testing, HyperFuels, Laballey, LabChem, Laboratorium Discounter, LabPro Services, LibertySci, Macklin, Mistral, Orbit Natural Product Derivatives, Seattle Pottery Supply, Skylighter, Stellar Chemical, Synthetika, The Lab Stockroom, United Nuclear, and VWR.
 
 ## Suppliers that aren't currently searchable
 

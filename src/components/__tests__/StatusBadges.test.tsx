@@ -9,8 +9,9 @@ vi.mock('@/utils/isDevBuild', () => ({
 }));
 
 let advancedMode = false;
+let translatorMode = false;
 vi.mock('@/context', () => ({
-  useAppContext: () => ({ advancedMode }),
+  useAppContext: () => ({ advancedMode, userSettings: { translatorMode } }),
 }));
 
 import { StatusBadges } from '../StatusBadges';
@@ -19,6 +20,7 @@ describe('StatusBadges', () => {
   beforeEach(() => {
     isDevBuild = false;
     advancedMode = false;
+    translatorMode = false;
   });
 
   it('renders nothing when neither applies', () => {
@@ -38,6 +40,18 @@ describe('StatusBadges', () => {
     render(<StatusBadges />);
     expect(screen.getByText('ADVANCED MODE')).toBeTruthy();
     expect(screen.queryByText('DEV BUILD')).toBeNull();
+  });
+
+  it('shows the translator badge only while advanced mode is on too', () => {
+    translatorMode = true;
+    const { container, unmount } = render(<StatusBadges />);
+    expect(container.firstChild).toBeNull();
+    unmount();
+
+    advancedMode = true;
+    render(<StatusBadges />);
+    expect(screen.getByText('TRANSLATOR MODE')).toBeTruthy();
+    expect(screen.getByText('ADVANCED MODE')).toBeTruthy();
   });
 
   // The bug this component exists to fix: the two badges were separately

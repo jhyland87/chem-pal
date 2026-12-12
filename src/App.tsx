@@ -2,7 +2,12 @@ import { defaultSettings } from '@/../config.json';
 import { APP_ACTION, CACHE, DRAWER_INDEX, PANEL } from '@/constants/common';
 import { AppContext, useAppContext } from '@/context';
 import { emitSearchEvent, SearchEvent } from '@/events/searchEvents';
-import { playAdvancedModeSound } from '@/helpers/advancedMode';
+import {
+  activeAdvancedSettings,
+  playAdvancedModeSound,
+  resetAdvancedSettings,
+} from '@/helpers/advancedMode';
+import { useModeAnalytics } from '@/hooks/useModeAnalytics';
 import { useDebugApi } from '@/hooks/useDebugApi';
 import { useJustUpdated } from '@/hooks/useJustUpdated';
 import { useReviewPrompt } from '@/hooks/useReviewPrompt';
@@ -33,14 +38,16 @@ import { ReviewPrompt } from './components/ReviewPrompt';
 import SearchPanel from './components/SearchPanel/SearchPanel';
 import SearchPanelHome from './components/SearchPanelHome';
 import SpeedDialMenu from './components/SpeedDialMenu';
+import { AdvancedModeIntro } from './components/AdvancedModeIntro';
 import { StatusBadges } from './components/StatusBadges';
+import { TranslatorMount } from './components/Translator/TranslatorMount';
 import StatusBar, { StatusBarProvider, useStatusBar } from './components/StatusBar';
 import { ThemeProvider } from './components/ThemeProvider';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { WhatsNewPrompt } from './components/WhatsNewPrompt';
 import { diff } from './helpers/collectionUtils';
 import { getCurrencyRate } from './helpers/currency';
-import { i18n, setLocale, useLocale } from './helpers/i18n';
+import { clearMessageOverrides, i18n, setLocale, useLocale } from './helpers/i18n';
 import { appReducer, initialAppState, type AppState } from './state/appReducer';
 import { resolveInitialPanel } from './state/resolveInitialPanel';
 import { Logger } from '@/utils/Logger';
@@ -119,9 +126,27 @@ function HotkeyLayer({ handlers }: { handlers: HotkeyHandlers }) {
       konami: () => {
         const next = !advancedMode;
         setAdvancedMode(next);
+        // Leaving advanced mode resets the settings that are only reachable in it.
+        if (!next) setUserSettings(resetAdvancedSettings(userSettings));
         flashStatusText(i18n(next ? 'hotkeys_flash_advanced_on' : 'hotkeys_flash_advanced_off'));
         void playAdvancedModeSound(next);
       },
+      // Translator mode can only be toggled from advanced mode; with no handler
+      // registered the key combo is left alone.
+      ...(advancedMode && {
+        toggleTranslatorMode: () => {
+          const next = !(userSettings.translatorMode ?? false);
+          setUserSettings({ ...userSettings, translatorMode: next });
+          flashStatusText(
+            i18n(next ? 'hotkeys_flash_translator_on' : 'hotkeys_flash_translator_off'),
+          );
+        },
+      }),
+      // Clearing edits is only offered while translator mode is active.
+      ...(advancedMode &&
+        userSettings.translatorMode && {
+          clearTranslationEdits: () => clearMessageOverrides(),
+        }),
       // Toggles the persisted `groupProductVariants` setting through the same
       // reducer the Settings switch uses; flash text depends on the new state,
       // so it lives here rather than in the plain handler map.
@@ -215,6 +240,16 @@ function App() {
   // React v19's useActionState consolidates app state management. The reducer
   // and initial state live in ./state/appReducer (unit-tested there).
   const [appState, dispatch, isPending] = useActionState(appReducer, initialAppState);
+
+  // Report entering and leaving advanced / translator mode.
+  useModeAnalytics(
+    {
+      advanced: advancedMode,
+      translator: advancedMode && (appState.userSettings?.translatorMode ?? false),
+      advancedSettings: activeAdvancedSettings(appState.userSettings ?? {}),
+    },
+    'popup',
+  );
 
   // Drive the active UI locale from the user's language setting. The stored
   // value may be a full locale ("en-US"); the message tables are keyed by base
@@ -644,6 +679,8 @@ function App() {
                 </Suspense>
               )}
               <StatusBadges />
+              <TranslatorMount />
+              <AdvancedModeIntro />
               <div className="main-content">
                 <DrawerSystem />
                 <SpeedDialMenu speedDialVisibility={appState.speedDialVisibility ?? false} />

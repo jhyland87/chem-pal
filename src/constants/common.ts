@@ -153,6 +153,10 @@ export const CACHE = {
   REVIEW_PROMPT: 'review_prompt',
   /** Bounded ring buffer of recent exceptions, attached to bug reports */
   ERROR_RING_BUFFER: 'error_ring_buffer',
+  /** Set once the first-time advanced mode intro has been closed */
+  ADVANCED_INTRO_SEEN: 'advanced_intro_seen',
+  /** Translator-mode edits to UI messages, by locale then message key */
+  TRANSLATION_OVERRIDES: 'translation_overrides',
   /** Retired GA4 client id — kept only so the PostHog sender can delete it on upgrade */
   ANALYTICS_CLIENT_ID: 'analytics_client_id',
   /**

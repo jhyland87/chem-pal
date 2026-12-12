@@ -4,9 +4,17 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { AppContext } from '@/context';
 import { i18n } from '@/helpers/i18n';
 import { useDebouncedCallback } from '@/shared/hooks';
-import { useEffect, useMemo, useState, type ChangeEvent, type SyntheticEvent } from 'react';
+import {
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type SyntheticEvent,
+} from 'react';
 import { formatBindingTokens, formatSequenceTokens, resolveBinding } from './matcher';
 import styles from './HotkeyHelpModal.module.scss';
 import { HotkeyCombo, HotkeyComboGroup, HotkeyHelpBox, HotkeyRow } from './HotkeyHelpModal.styled';
@@ -136,10 +144,19 @@ function renderRow(entry: HotkeyConfig) {
 }
 
 export default function HotkeyHelpModal({ open, onClose }: HotkeyHelpModalProps) {
-  // Exclude `unlisted` hotkeys — they stay functional but never appear here.
+  // Read the context directly (not `useAppContext`) so the modal still renders
+  // on a page without the provider, where advanced mode is simply off.
+  const advancedMode = useContext(AppContext)?.advancedMode ?? false;
+  // Exclude `unlisted` hotkeys — they stay functional but never appear here —
+  // and `advancedOnly` ones unless advanced mode is on.
   const grouped = useMemo(
-    () => groupByGroup(getHotkeyConfigs().filter((config) => !config.unlisted)),
-    [],
+    () =>
+      groupByGroup(
+        getHotkeyConfigs().filter(
+          (config) => !config.unlisted && (!config.advancedOnly || advancedMode),
+        ),
+      ),
+    [advancedMode],
   );
   const groupNames = useMemo(() => Array.from(grouped.keys()), [grouped]);
   const [activeGroup, setActiveGroup] = useState<string>(groupNames[0] ?? '');

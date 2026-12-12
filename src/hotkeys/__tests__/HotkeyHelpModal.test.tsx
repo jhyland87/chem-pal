@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AppContext } from '@/context';
 import HotkeyHelpModal from '../HotkeyHelpModal';
 import { getHotkeyConfigs } from '../useHotkeys';
 
@@ -13,6 +14,19 @@ describe('HotkeyHelpModal', () => {
   it('does not render content when closed', () => {
     render(<HotkeyHelpModal open={false} onClose={onClose} />);
     expect(screen.queryByText('Keyboard Shortcuts')).not.toBeInTheDocument();
+  });
+
+  it('lists an advancedOnly hotkey only while advanced mode is on', () => {
+    const { unmount } = render(<HotkeyHelpModal open={true} onClose={onClose} />);
+    expect(screen.queryByText('Toggle translator mode')).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <AppContext.Provider value={{ advancedMode: true } as AppContextProps}>
+        <HotkeyHelpModal open={true} onClose={onClose} />
+      </AppContext.Provider>,
+    );
+    expect(screen.getByText('Toggle translator mode')).toBeInTheDocument();
   });
 
   it('renders the title when open', () => {
@@ -35,7 +49,7 @@ describe('HotkeyHelpModal', () => {
   const firstGroupConfigs = getHotkeyConfigs();
   const firstGroupName = firstGroupConfigs[0]?.group || 'General';
   const firstGroupEntries = firstGroupConfigs.filter(
-    (c) => (c.group || 'General') === firstGroupName && !c.unlisted,
+    (c) => (c.group || 'General') === firstGroupName && !c.unlisted && !c.advancedOnly,
   );
   it.runIf(firstGroupEntries.length > 0).for(firstGroupEntries)(
     "shows the '$description' entry for the first group",

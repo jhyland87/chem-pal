@@ -139,7 +139,8 @@ describe('Chem-Pal search query', () => {
       return new Promise<void>((resolve, reject) => {
         chrome.storage.local.get(['user_settings'], (existing) => {
           const merged = { ...(existing.user_settings ?? {}), showSupplierStatus: true };
-          chrome.storage.local.set({ user_settings: merged }, () => {
+          // Mark the first-unlock intro as seen, or its dialog covers the page.
+          chrome.storage.local.set({ user_settings: merged, advanced_intro_seen: true }, () => {
             const err = chrome.runtime.lastError;
             if (err) reject(new Error(err.message));
             else resolve();
@@ -438,6 +439,25 @@ describe('Chem-Pal search query', () => {
 
       // Check for duplicates
       vitestExpect(new Set(storedProductKeys).size).toBe(storedProductKeys.length);
+
+      // Leaving advanced mode switches its settings off; the event says which.
+      await page.locator('body').click();
+      for (const key of [
+        'ArrowUp',
+        'ArrowUp',
+        'ArrowDown',
+        'ArrowDown',
+        'ArrowLeft',
+        'ArrowRight',
+      ]) {
+        await page.keyboard.press(key);
+        await page.waitForTimeout(60);
+      }
+      await playwrightExpect
+        .poll(() => analyticsPayloads.mode_changed?.enabled, { timeout: 10_000 })
+        .toBe(false);
+      vitestExpect(analyticsPayloads.mode_changed.mode).toBe('advanced');
+      vitestExpect(analyticsPayloads.mode_changed.reset_settings).toEqual(['showSupplierStatus']);
 
       // To inspect DevTools after the run, uncomment the line below — it blocks until you
       // manually close the browser window (timeout: 0 waits indefinitely; the it() timeout is 0).

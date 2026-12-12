@@ -628,6 +628,17 @@ export async function canSendAnalytics(): Promise<boolean> {
 }
 
 /**
+ * Whether a send the user explicitly asked for (pressing Send on their
+ * translation edits) may leave the device. Unlike {@link canSendAnalytics} this
+ * ignores the usage-sharing opt-out, because the user chose to send this.
+ * @returns `true` if an API key is configured and this isn't a test run.
+ * @source
+ */
+function canSendExplicitly(): boolean {
+  return import.meta.env.MODE !== 'test' && Boolean(analyticsConfig.apiKey);
+}
+
+/**
  * Fetch behind every PostHog capture send (`trackEvent` and the one-time
  * `$create_alias` migration) — re-checks `canSendAnalytics` as a final
  * gate, then posts. Never throws.
@@ -641,18 +652,24 @@ export async function canSendAnalytics(): Promise<boolean> {
  * @param body - The capture-endpoint fields specific to this event
  * (`event`/`distinct_id`/`properties`, or `$create_alias`'s shape) — `api_key`
  * and `timestamp` are added here for every call.
+ * @param explicit - `true` for a send the user asked for by pressing a button:
+ * it goes out even when usage sharing is off, and without `keepalive`.
  * @returns A promise that resolves once the send settles.
  * @source
  */
-async function postCaptureEvent(body: Record<string, AnalyticsValue>): Promise<void> {
-  if (!(await canSendAnalytics())) return;
+async function postCaptureEvent(
+  body: Record<string, AnalyticsValue>,
+  explicit = false,
+): Promise<void> {
+  if (!(explicit ? canSendExplicitly() : await canSendAnalytics())) return;
   const { apiKey, host } = analyticsConfig;
 
   try {
     await fetch(`${host}${CAPTURE_PATH}`, {
       method: 'POST',
       mode: 'no-cors',
-      keepalive: true,
+      // keepalive caps the body at 64 KiB, which an explicit submission can exceed.
+      keepalive: !explicit,
       body: JSON.stringify({
         api_key: apiKey,
         timestamp: new Date().toISOString(),
@@ -701,6 +718,53 @@ export async function trackEvent(
     distinct_id: getFingerprintDistinctId(),
     properties,
   });
+}
+
+/**
+ * Sends a translator's edits to PostHog as one `translation_suggestion` event.
+ * This is an explicit, user-initiated submission, so it is sent even when usage
+ * sharing is switched off. The response is opaque, so delivery can't be
+ * confirmed. Never throws.
+ * @category Helpers
+ * @param bundle - The locale, note, and `{ key, from, to }` changes to send.
+ * @returns `true` if a send was attempted, `false` if sending is unavailable.
+ * @example
+ * ```ts
+ * await trackTranslationSuggestions({
+ *   locale: 'pl',
+ *   note: 'Anna',
+ *   changes: [{ key: 'results_retry', from: 'Ponów', to: 'Spróbuj ponownie' }],
+ * }); // => true
+ * ```
+ * @source
+ */
+export async function trackTranslationSuggestions(bundle: {
+  readonly locale: string;
+  readonly note: string;
+  readonly changes: ReadonlyArray<{
+    readonly key: string;
+    readonly from: string;
+    readonly to: string;
+  }>;
+}): Promise<boolean> {
+  if (!canSendExplicitly()) return false;
+  await postCaptureEvent(
+    {
+      event: 'translation_suggestion',
+      distinct_id: getFingerprintDistinctId(),
+      properties: {
+        $lib: 'chempal-extension',
+        $lib_version: __APP_VERSION__,
+        app_version: __APP_VERSION__,
+        locale: bundle.locale,
+        note: bundle.note,
+        change_count: bundle.changes.length,
+        changes: bundle.changes.map(({ key, from, to }) => ({ key, from, to })),
+      },
+    },
+    true,
+  );
+  return true;
 }
 
 /**
