@@ -13,6 +13,11 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Fixed
+
+- Product names from some suppliers showed codes such as `&#8211;` in place of dashes and other
+  symbols.
+
 ## [1.19.0] - 2026-12-06
 
 ### Added
