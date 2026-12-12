@@ -1761,5 +1761,57 @@
   "results_columns_reset": {
     "message": "Standaard herstellen",
     "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Geavanceerde modus ontgrendeld",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Dit komt erbij. Voer de code opnieuw in om de geavanceerde modus te verlaten.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Begrepen",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Zoekstatistieken",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Grafieken van je zoekopdrachten en de prestaties van leveranciers, te openen via het actiemenu",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Matchafstelling",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Kies hoe producttitels met je zoekopdracht worden vergeleken, of zet fuzzy filteren uit",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Diagnostische logniveaus",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Kies welke logniveaus worden verzonden, inclusief debug en trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Debugconsole",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Hulpcommando's onder window.chempal in de browserconsole",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Extra sneltoetsen",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Sneltoetsen voor de geavanceerde modus staan in de sneltoetsenhulp",
+    "description": "Advanced mode first-time intro dialog: feature description."
   }
 }

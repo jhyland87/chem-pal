@@ -34,6 +34,7 @@ import { ReviewPrompt } from './components/ReviewPrompt';
 import SearchPanel from './components/SearchPanel/SearchPanel';
 import SearchPanelHome from './components/SearchPanelHome';
 import SpeedDialMenu from './components/SpeedDialMenu';
+import { AdvancedModeIntro } from './components/AdvancedModeIntro';
 import { StatusBadges } from './components/StatusBadges';
 import { TranslatorMount } from './components/Translator/TranslatorMount';
 import StatusBar, { StatusBarProvider, useStatusBar } from './components/StatusBar';
@@ -674,6 +675,7 @@ function App() {
               )}
               <StatusBadges />
               <TranslatorMount />
+              <AdvancedModeIntro />
               <div className="main-content">
                 <DrawerSystem />
                 <SpeedDialMenu speedDialVisibility={appState.speedDialVisibility ?? false} />

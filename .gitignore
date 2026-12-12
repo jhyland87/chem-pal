@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 build
 build-firefox
+build-e2e-migration
 dist
 dist-ssr
 dev
@@ -53,3 +54,4 @@ chem-pal-firefox.zip
 chem-pal-*-unpacked.zip
 
 public/mockServiceWorker.js
+build-e2e-migration

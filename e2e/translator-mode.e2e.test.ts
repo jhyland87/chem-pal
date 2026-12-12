@@ -17,6 +17,8 @@ const buildDir = path.resolve(repoRoot, 'build');
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
 const SHIPPED = 'Szukaj produktów...';
+/** Polish label of the button that closes the first-time advanced mode intro. */
+const INTRO_DISMISS = 'Rozumiem';
 const EDITED = 'Wyszukaj odczynniki...';
 
 describe('Chem-Pal translator mode', () => {
@@ -92,6 +94,9 @@ describe('Chem-Pal translator mode', () => {
     await playwrightExpect(page.getByText('TRANSLATOR MODE')).toHaveCount(0);
 
     await unlockAdvancedMode(page);
+    // The first unlock ever shows the advanced mode intro; dismiss it for good.
+    await page.getByRole('button', { name: INTRO_DISMISS }).click();
+    await playwrightExpect(page.getByRole('button', { name: INTRO_DISMISS })).toHaveCount(0);
     await page.keyboard.press('Alt+Shift+T');
     await playwrightExpect(page.getByText('TRANSLATOR MODE')).toBeVisible();
 
@@ -116,6 +121,8 @@ describe('Chem-Pal translator mode', () => {
     await playwrightExpect(page.getByPlaceholder(SHIPPED)).toBeVisible({ timeout: 10_000 });
     await playwrightExpect(page.getByText('TRANSLATOR MODE')).toHaveCount(0);
     await unlockAdvancedMode(page);
+    // Already dismissed once, so the intro stays away after a reload.
+    await playwrightExpect(page.getByRole('button', { name: INTRO_DISMISS })).toHaveCount(0);
     await playwrightExpect(page.getByPlaceholder(EDITED)).toBeVisible();
     await playwrightExpect(page.getByText('TRANSLATOR MODE')).toBeVisible();
 

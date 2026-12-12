@@ -11,6 +11,7 @@ import { useMemo, useState } from 'react';
 import ErrorBoundary from './components/ErrorBoundary';
 import OfflineOverlay from './components/OfflineOverlay';
 import SettingsPanel from './components/SettingsPanel';
+import { AdvancedModeIntro } from './components/AdvancedModeIntro';
 import { StatusBadges } from './components/StatusBadges';
 import { TranslatorMount } from './components/Translator/TranslatorMount';
 import { ThemeProvider } from './components/ThemeProvider';
@@ -107,6 +108,7 @@ export function OptionsApp() {
           <OfflineOverlay />
           <StatusBadges />
           <TranslatorMount />
+          <AdvancedModeIntro />
           <Box sx={{ width: '100%', maxWidth: 720, mx: 'auto', p: 2, boxSizing: 'border-box' }}>
             <SettingsPanel />
           </Box>

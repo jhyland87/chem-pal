@@ -1729,5 +1729,57 @@
   "results_columns_reset": {
     "message": "डिफ़ॉल्ट पर रीसेट करें",
     "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "उन्नत मोड अनलॉक हुआ",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "यह ये सुविधाएँ जोड़ता है। उन्नत मोड से बाहर निकलने के लिए कोड दोबारा दर्ज करें।",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "समझ गया",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "खोज आँकड़े",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "आपकी खोजों और आपूर्तिकर्ताओं के प्रदर्शन के ग्राफ़, एक्शन मेनू से खुलते हैं",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "मिलान समायोजन",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "चुनें कि उत्पाद शीर्षक आपकी खोज से कैसे मिलाए जाएँ, या फ़ज़ी फ़िल्टरिंग बंद करें",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "डायग्नोस्टिक लॉग स्तर",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "चुनें कि कौन से लॉग स्तर भेजे जाएँ, debug और trace सहित",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "डीबग कंसोल",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "ब्राउज़र कंसोल में window.chempal के अंतर्गत सहायक कमांड",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "अतिरिक्त शॉर्टकट",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "केवल उन्नत मोड के शॉर्टकट कीबोर्ड शॉर्टकट सहायता में सूचीबद्ध हैं",
+    "description": "Advanced mode first-time intro dialog: feature description."
   }
 }

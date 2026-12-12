@@ -1759,5 +1759,57 @@
   "results_columns_reset": {
     "message": "Auf Standard zurücksetzen",
     "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Erweiterter Modus freigeschaltet",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Das kommt hinzu. Gib den Code erneut ein, um den erweiterten Modus zu verlassen.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Verstanden",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Suchstatistiken",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Diagramme zu deinen Suchen und zur Leistung der Anbieter, erreichbar über das Aktionsmenü",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Trefferabstimmung",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Lege fest, wie Produkttitel mit deiner Suche abgeglichen werden, oder schalte die unscharfe Filterung aus",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Diagnoseprotokollstufen",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Wähle, welche Protokollstufen gesendet werden, auch Debug und Trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Debug-Konsole",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Hilfsbefehle unter window.chempal in der Browserkonsole",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Zusätzliche Tastenkürzel",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Tastenkürzel nur für den erweiterten Modus stehen in der Tastenkürzel-Hilfe",
+    "description": "Advanced mode first-time intro dialog: feature description."
   }
 }

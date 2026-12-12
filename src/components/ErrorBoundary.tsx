@@ -75,8 +75,9 @@ class ErrorBoundary extends Component<
       //   in div (created by App)
       //   in App
       componentStack: info.componentStack,
-      // Warning: `captureOwnerStack` is not available in production.
-      ownerStack: captureOwnerStack(),
+      // React only exports `captureOwnerStack` in development builds; in
+      // production it is undefined, and calling it would crash the boundary.
+      ownerStack: typeof captureOwnerStack === 'function' ? captureOwnerStack() : undefined,
     });
     this.setState({ componentStack: info.componentStack });
     // Report the crash to PostHog, component stack included (non-PII, best-effort).
