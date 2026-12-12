@@ -328,6 +328,11 @@ describe('formatBindingTokens', () => {
     expect(formatBindingTokens('enter')).toEqual(['Enter']);
   });
 
+  it('shows backspace as the erase symbol', () => {
+    setPlatform('Win32');
+    expect(formatBindingTokens('mod+shift+backspace')).toEqual(['Ctrl', 'Shift', '⌫']);
+  });
+
   it('passes unknown modifier tokens through unchanged', () => {
     setPlatform('Win32');
     expect(formatBindingTokens('bogus+r')).toEqual(['bogus', 'R']);
