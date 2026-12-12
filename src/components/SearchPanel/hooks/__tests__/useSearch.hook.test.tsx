@@ -337,8 +337,7 @@ describe('useSearch hook', () => {
     });
 
     it('drops a duplicate trigger for the query already in flight', async () => {
-      let release: () => void = () => {};
-      const gate = new Promise<void>((resolve) => (release = resolve));
+      const { promise: gate, resolve: release } = Promise.withResolvers<void>();
       factory.stream = () =>
         (async function* () {
           await gate;
@@ -544,8 +543,7 @@ describe('useSearch hook', () => {
   describe('stopping a search', () => {
     /** Starts a search that blocks until released, so it can be aborted mid-stream. */
     async function startBlocked() {
-      let release: () => void = () => {};
-      const gate = new Promise<void>((resolve) => (release = resolve));
+      const { promise: gate, resolve: release } = Promise.withResolvers<void>();
       factory.stream = () =>
         (async function* () {
           await gate;

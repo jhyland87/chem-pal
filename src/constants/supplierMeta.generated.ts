@@ -112,9 +112,22 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     ],
     supportsPriceAlerts: true,
   },
+  SupplierArtcraftChemicals: {
+    displayName: 'ArtCraft Chemicals',
+    country: 'US',
+    shipping: 'international',
+    shipsTo: ['US', 'CA'],
+    supportsPriceAlerts: true,
+  },
   SupplierAsesChem: {
     displayName: 'AsesChem',
     country: 'IN',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierAsisScientific: {
+    displayName: 'ASIS Scientific',
+    country: 'AU',
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
@@ -146,6 +159,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierChemMarkt: {
+    displayName: 'ChemMarkt',
+    country: 'PL',
+    shipping: 'international',
+    supportsPriceAlerts: true,
+  },
   SupplierChemsavers: {
     displayName: 'Chemsavers',
     country: 'US',
@@ -154,6 +173,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
   },
   SupplierConsolidatedChemical: {
     displayName: 'Consolidated Chemical & Solvents',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierCqConcepts: {
+    displayName: 'CQ Concepts',
     country: 'US',
     shipping: 'domestic',
     supportsPriceAlerts: true,
@@ -168,6 +193,19 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     displayName: 'DIY Chemicals',
     country: 'US',
     shipping: 'domestic',
+  },
+  SupplierDudaDiesel: {
+    displayName: 'Duda Diesel',
+    country: 'US',
+    shipping: 'international',
+    shipsTo: ['US', 'CA'],
+    supportsPriceAlerts: true,
+  },
+  SupplierDutchChems: {
+    displayName: 'DutchChems',
+    country: 'NL',
+    shipping: 'international',
+    supportsPriceAlerts: true,
   },
   SupplierFtfScientific: {
     displayName: 'FTF Scientific',
@@ -252,6 +290,13 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'worldwide',
     supportsPriceAlerts: true,
   },
+  SupplierMistral: {
+    displayName: 'Mistral',
+    country: 'GB',
+    shipping: 'international',
+    shipsTo: ['GB', 'IE', 'IM'],
+    supportsPriceAlerts: true,
+  },
   SupplierOnyxmet: {
     displayName: 'Onyxmet',
     country: 'CA',
@@ -273,6 +318,24 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'US',
     shipping: 'domestic',
   },
+  SupplierSeattlePotterySupply: {
+    displayName: 'Seattle Pottery Supply',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierSkylighter: {
+    displayName: 'Skylighter',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierStellarChemical: {
+    displayName: 'Stellar Chemical',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierSynthetika: {
     displayName: 'Synthetika',
     country: 'PL',
@@ -283,6 +346,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     displayName: 'The Lab Stockroom',
     country: 'US',
     shipping: 'international',
+    supportsPriceAlerts: true,
+  },
+  SupplierUnitedNuclear: {
+    displayName: 'United Nuclear',
+    country: 'US',
+    shipping: 'domestic',
     supportsPriceAlerts: true,
   },
   SupplierVWR: {

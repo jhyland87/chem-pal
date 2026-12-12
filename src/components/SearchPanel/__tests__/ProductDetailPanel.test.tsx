@@ -106,6 +106,14 @@ describe('ProductDetailPanel detail fields', () => {
     );
   });
 
+  it('links PubChem by CAS number when no CID is known', () => {
+    renderPanel(makeProduct({ cas: '67-64-1' }));
+    expect(screen.getByRole('link', { name: i18n('product_detail_pubchem_view') })).toHaveAttribute(
+      'href',
+      'https://pubchem.ncbi.nlm.nih.gov/compound/67-64-1',
+    );
+  });
+
   it('omits fields that are absent', () => {
     renderPanel(makeProduct({ cas: '67-64-1' }));
     expect(screen.getByText('67-64-1')).toBeInTheDocument();

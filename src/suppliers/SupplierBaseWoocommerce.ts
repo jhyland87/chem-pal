@@ -2,7 +2,7 @@ import { findCAS } from '@/helpers/cas';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { findPurity, parseChemicalSpecs } from '@/helpers/science';
-import { firstMap, mapDefined } from '@/helpers/utils';
+import { decodeHTMLEntities, firstMap, mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isSearchResponse } from '@/utils/typeGuards/woocommerce';
 import { SupplierBase } from './SupplierBase';
@@ -491,7 +491,12 @@ export abstract class SupplierBaseWoocommerce
       builder
         // `url` is the Store API endpoint ChemPal fetches; `permalink` is the
         // human-facing product page the user opens in the browser.
-        .setBasicInfo(item.name, `/wp-json/wc/store/v1/products/${item.id}`, this.supplierName)
+        .setBasicInfo(
+          // The Store API entity-encodes names ("Acetone 99% &#8211; 55 Gallons").
+          decodeHTMLEntities(item.name),
+          `/wp-json/wc/store/v1/products/${item.id}`,
+          this.supplierName,
+        )
         .setPermalink(item.permalink)
         .setMatchPercentage(item.matchPercentage)
         .setDescription(item.description)

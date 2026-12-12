@@ -37,6 +37,9 @@ const REQUIRED_FIELDS = ["supplierName", "country", "shipping"];
 /** Static fields extracted into the registry; the rest of a class is ignored. */
 const EXTRACTED_FIELDS = [...REQUIRED_FIELDS, "shipsTo", "supportsPriceAlerts"];
 
+/** Prettier's `printWidth` from `.prettierrc`, which the generated file must satisfy. */
+const PRINT_WIDTH = 100;
+
 /**
  * Reads a property initializer as a plain JS value, unwrapping `as const` /
  * parenthesized expressions first. Only strings, booleans and arrays of
@@ -127,10 +130,10 @@ function renderModule(entries) {
         `    shipping: '${meta.shipping}',`,
       ];
       if (meta.shipsTo) {
-        // One entry per line: matches how the classes declare it, and matches what
-        // prettier would reformat this to anyway.
+        // Laid out as prettier would: on one line when it fits, else one entry per line.
+        const inline = `    shipsTo: [${meta.shipsTo.map((code) => `'${code}'`).join(", ")}],`;
         const codes = meta.shipsTo.map((code) => `      '${code}',`).join("\n");
-        lines.push(`    shipsTo: [\n${codes}\n    ],`);
+        lines.push(inline.length <= PRINT_WIDTH ? inline : `    shipsTo: [\n${codes}\n    ],`);
       }
       if (meta.supportsPriceAlerts) {
         lines.push("    supportsPriceAlerts: true,");

@@ -1,0 +1,385 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo3NTY1MDg5OTk3MDQ3LCJsYXN0X3ZhbHVlIjoxLjEwNjE3OTIsIm9mZnNldCI6MTB9"
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/7565090193655",
+            "handle": "sodium-hydroxide-part-1759",
+            "title": "Sodium Hydroxide (Part#: 1759)",
+            "vendor": "Artcraftchemicals",
+            "productType": "",
+            "tags": [
+              "General Chemistry",
+              "import_2022_03_21_232844",
+              "joined-description-fields",
+              "N-Z"
+            ],
+            "descriptionHtml": "<p>USA ground ship only. ORM-D</p><br>--<br><p>1 pound</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://artcraftchemicals.com/products/sodium-hydroxide-part-1759",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "9.95",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "9.95",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42536289763575",
+                    "title": "Default Title",
+                    "sku": "1759",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.35,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "9.95",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7565090029815",
+            "handle": "sodium-bromide-part-1360",
+            "title": "Sodium Bromide (Part#: 1360)",
+            "vendor": "Artcraftchemicals",
+            "productType": "",
+            "tags": [
+              "General Chemistry",
+              "import_2022_03_21_232844",
+              "N-Z"
+            ],
+            "descriptionHtml": "<p>250 grams</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://artcraftchemicals.com/products/sodium-bromide-part-1360",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "22.95",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "22.95",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42536289534199",
+                    "title": "Default Title",
+                    "sku": "1360",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.8,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "22.95",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7565091635447",
+            "handle": "na2-sodium-platinum-pt320",
+            "title": "Na2 Sodium Platinum (#PT320)",
+            "vendor": "Artcraftchemicals",
+            "productType": "",
+            "tags": [
+              "import_2022_03_21_232844",
+              "Metals Salts"
+            ],
+            "descriptionHtml": "<p>Make your own solution and save money.</p>\n\n<p>priced per gram</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://artcraftchemicals.com/products/na2-sodium-platinum-pt320",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "41.74",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "41.74",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42536291893495",
+                    "title": "Default Title",
+                    "sku": "PT320",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.05,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "41.74",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7565090488567",
+            "handle": "sodium-thiosulfate-penta-part-1435",
+            "title": "Sodium Thiosulfate penta",
+            "vendor": "Artcraftchemicals",
+            "productType": "",
+            "tags": [
+              "General Chemistry",
+              "import_2022_03_21_232844",
+              "N-Z"
+            ],
+            "descriptionHtml": "",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://artcraftchemicals.com/products/sodium-thiosulfate-penta-part-1435",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "7.64",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "62.65",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892693602551",
+                    "title": "1 pound",
+                    "sku": "1435",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.35,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "7.64",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 pound"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892693635319",
+                    "title": "5 pounds",
+                    "sku": "1440",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 6.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "21.95",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5 pounds"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892693668087",
+                    "title": "19 pounds",
+                    "sku": "1441",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 21.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "62.65",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "19 pounds"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/7565090390263",
+            "handle": "sodium-sulfite-anhy-part-1416",
+            "title": "Sodium Sulfite, anhy",
+            "vendor": "Artcraftchemicals",
+            "productType": "",
+            "tags": [
+              "General Chemistry",
+              "import_2022_03_21_232844",
+              "N-Z"
+            ],
+            "descriptionHtml": "",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://artcraftchemicals.com/products/sodium-sulfite-anhy-part-1416",
+            "featuredImage": null,
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "7.32",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "66.41",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": []
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892710904055",
+                    "title": "5 pounds",
+                    "sku": "1416",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 6.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "21.92",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "5 pounds"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892710969591",
+                    "title": "20 pounds",
+                    "sku": "1417",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 22.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "66.41",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "20 pounds"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/42892711035127",
+                    "title": "1 pound",
+                    "sku": "1415",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.35,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "7.32",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Size",
+                        "value": "1 pound"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

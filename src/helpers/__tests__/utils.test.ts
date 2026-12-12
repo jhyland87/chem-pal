@@ -25,6 +25,7 @@ import {
   stripHTML,
   stripPdfLink,
   toFiniteNumber,
+  toVulgarFraction,
   tryParseJson,
 } from '@/helpers/utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -598,6 +599,62 @@ describe('addActualValueToIssues', () => {
     expect(() => addActualValueToIssues([frozen], { a: 1 })).not.toThrow();
     expect(frozen).toEqual(original);
     expect('actual' in frozen).toBe(false);
+  });
+});
+
+describe('toVulgarFraction', () => {
+  it.each([
+    ['1/2', '½'],
+    ['1/3', '⅓'],
+    ['2/3', '⅔'],
+    ['1/4', '¼'],
+    ['3/4', '¾'],
+    ['1/5', '⅕'],
+    ['2/5', '⅖'],
+    ['3/5', '⅗'],
+    ['4/5', '⅘'],
+    ['1/6', '⅙'],
+    ['5/6', '⅚'],
+    ['1/7', '⅐'],
+    ['1/8', '⅛'],
+    ['3/8', '⅜'],
+    ['5/8', '⅝'],
+    ['7/8', '⅞'],
+    ['1/9', '⅑'],
+    ['1/10', '⅒'],
+    ['0/3', '↉'],
+  ])('converts %s to %s', (input, glyph) => {
+    expect(toVulgarFraction(input)).toBe(glyph);
+  });
+
+  it.each([
+    ['2/4', '½'],
+    ['6/8', '¾'],
+    ['50/100', '½'],
+    ['10/100', '⅒'],
+    ['4/6', '⅔'],
+  ])('reduces %s to lowest terms, giving %s', (input, glyph) => {
+    expect(toVulgarFraction(input)).toBe(glyph);
+  });
+
+  it.each([' 1/2 ', '1 / 2', '1 /2', '1/ 2'])('allows spaces in %j', (input) => {
+    expect(toVulgarFraction(input)).toBe('½');
+  });
+
+  it.each([
+    ['a fraction Unicode has no glyph for', '5/7'],
+    ['an improper fraction', '3/2'],
+    ['a whole number written as a fraction', '4/4'],
+    ['a zero numerator other than 0/3', '0/5'],
+    ['a zero denominator', '1/0'],
+    ['a mixed number', '1 1/2'],
+    ['a decimal numerator', '1.5/2'],
+    ['a negative fraction', '-1/2'],
+    ['three parts', '1/2/3'],
+    ['text', 'half'],
+    ['an empty string', ''],
+  ])('returns undefined for %s', (_case, input) => {
+    expect(toVulgarFraction(input)).toBeUndefined();
   });
 });
 

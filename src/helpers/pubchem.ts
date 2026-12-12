@@ -856,6 +856,23 @@ export function pubchemCompoundUrl(cid: PubChemCID): string {
 }
 
 /**
+ * Builds the PubChem compound page URL for a CAS number. PubChem resolves the number itself, so
+ * no CID lookup is needed; a number PubChem doesn't know gets its "not found" page.
+ * @category Science Helpers
+ * @param cas - The CAS registry number
+ * @returns The PubChem compound page URL addressed by CAS number
+ * @example
+ * ```typescript
+ * pubchemCasCompoundUrl("67-64-1");
+ * // Returns: "https://pubchem.ncbi.nlm.nih.gov/compound/67-64-1"
+ * ```
+ * @source
+ */
+export function pubchemCasCompoundUrl(cas: string): string {
+  return `https://pubchem.ncbi.nlm.nih.gov/compound/${encodeURIComponent(cas)}`;
+}
+
+/**
  * Builds a PubChem search URL for a CAS number. Use this when the exact CID is unknown — PubChem's
  * search lands the user on the matching compound (or a short result list) for the CAS number.
  * @category Science Helpers

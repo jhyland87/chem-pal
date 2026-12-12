@@ -18,13 +18,14 @@ import {
 import { resolveRowTrendPoints } from '@/helpers/priceHistory';
 import { resolveDisplayedVariants } from '@/helpers/product';
 import { availabilityLabel, shippingLabel } from '@/helpers/productLabels';
-import { pubchemCasSearchUrl, pubchemCompoundUrl } from '@/helpers/pubchem';
+import { pubchemCasCompoundUrl, pubchemCasSearchUrl, pubchemCompoundUrl } from '@/helpers/pubchem';
 import { formatUomForDisplay } from '@/helpers/quantity';
 import ArrowDropDownIcon from '@/icons/ArrowDropDownIcon';
 import ArrowRightIcon from '@/icons/ArrowRightIcon';
 import COAIcon from '@/icons/COAIcon';
 import SDSIcon from '@/icons/SDSIcon';
 import TDSIcon from '@/icons/TDSIcon';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { ColumnDef, type CellContext, type HeaderContext } from '@tanstack/react-table';
 import { hasFlag } from 'country-flag-icons';
 import getUnicodeFlagIcon from 'country-flag-icons/unicode';
@@ -317,7 +318,7 @@ export default function TableColumns(): ColumnDef<Product, unknown>[] {
         const settings = table.options.meta?.userSettings;
         const display = formatUnitPrice(row.original, settings);
         if (!display) return '';
-        // When the display was rounded or collapsed to "<$0.01", reveal the
+        // When the display was rounded or collapsed to "﹤$0.01", reveal the
         // full-precision value on hover via a native title tooltip.
         const exact = formatUnitPriceExact(row.original, settings);
         return exact && exact !== display ? <span title={exact}>{display}</span> : display;
@@ -538,21 +539,36 @@ export default function TableColumns(): ColumnDef<Product, unknown>[] {
       id: 'pubchem',
       header: i18n('column_pubchem'),
       accessorKey: 'pubchemId',
+      // Shows the CID when it is known. Without one, a CAS number is enough for PubChem to
+      // open the compound page.
       cell: ({ row }: ProductRow) => {
-        const cid = row.original.pubchemId;
-        if (!cid) return null;
+        const { pubchemId: cid, cas } = row.original;
+        if (cid) {
+          return (
+            <Link
+              href={pubchemCompoundUrl(cid)}
+              aria-label={i18n('product_detail_pubchem_cid', [String(cid)])}
+              title={i18n('product_detail_pubchem_view')}
+            >
+              {cid}
+            </Link>
+          );
+        }
+        if (!cas) return null;
         return (
           <Link
-            href={pubchemCompoundUrl(cid)}
-            aria-label={i18n('product_detail_pubchem_cid', [String(cid)])}
+            href={pubchemCasCompoundUrl(cas)}
+            aria-label={i18n('product_detail_pubchem_view')}
             title={i18n('product_detail_pubchem_view')}
           >
-            {cid}
+            <OpenInNewIcon fontSize="small" />
           </Link>
         );
       },
       enableColumnFilter: true,
       meta: {
+        // A CAS-only row still shows a link, so it keeps the column from being hidden as empty.
+        dataKeys: ['pubchemId', 'cas'],
         style: {
           textAlign: 'left',
         },

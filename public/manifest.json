@@ -119,7 +119,24 @@
     "https://alliancechemical.com/*",
     "https://alliance-chemical-store.myshopify.com/*",
     "https://www.chemicalshop.com.au/*",
-    "https://australianchemicalshop.myshopify.com/*"
+    "https://australianchemicalshop.myshopify.com/*",
+    "https://shop.stellarchemicalcorp.com/*",
+    "https://jwf1kp-cy.myshopify.com/*",
+    "https://artcraftchemicals.com/*",
+    "https://artcraftchemicals.myshopify.com/*",
+    "https://www.skylighter.com/*",
+    "https://sky-lighter.myshopify.com/*",
+    "https://seattlepotterysupply.com/*",
+    "https://seattle-pottery-supply.myshopify.com/*",
+    "https://mistralni.co.uk/*",
+    "https://mistral-2.myshopify.com/*",
+    "https://chemmarkt.de/*",
+    "https://bumbum-io.myshopify.com/*",
+    "https://cqconcepts.com/*",
+    "https://www.dutchchems.com/*",
+    "https://asisscientific.com.au/*",
+    "https://www.dudadiesel.com/*",
+    "https://unitednuclear.com/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

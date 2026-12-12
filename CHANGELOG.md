@@ -13,6 +13,30 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Added
+
+- New supplier: ArtCraft Chemicals.
+- New supplier: ASIS Scientific.
+- New supplier: ChemMarkt.
+- New supplier: CQ Concepts.
+- New supplier: Duda Diesel (chemicals only).
+- New supplier: DutchChems.
+- New supplier: Mistral.
+- New supplier: Seattle Pottery Supply.
+- New supplier: Skylighter.
+- New supplier: Stellar Chemical.
+- New supplier: United Nuclear (chemicals and metals only).
+
+### Changed
+
+- The PubChem column and product details now link to the PubChem page for any product with a CAS
+  number.
+
+### Fixed
+
+- Product names from some suppliers showed codes such as `&#8211;` in place of dashes and other
+  symbols.
+
 ## [1.19.0] - 2026-12-06
 
 ### Added

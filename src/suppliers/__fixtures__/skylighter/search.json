@@ -1,0 +1,315 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjoyOTU0MzAzOTAyMCwibGFzdF92YWx1ZSI6MS4xNzMyNTE2LCJvZmZzZXQiOjh9"
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/1174045556780",
+            "handle": "sodium-oxalate",
+            "title": "Sodium Oxalate",
+            "vendor": "Skylighter, Inc.",
+            "productType": "Chemicals",
+            "tags": [
+              ".unit-lb",
+              "Color"
+            ],
+            "descriptionHtml": "<p>ethandioic acid disodium salt; disodium salt oxalic acid) [Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>] White powder.<br><br> 325 mesh, used as a yellow color agent and as a glitter effect enhancer (delay agent).<br><br> Formulas using Sodium Oxalate:</p>\n<ul>\n<li><a href=\"/blogs/how-to-make-fireworks/advanced-saxons#glitter\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Gold Glitter Saxons</a></li>\n<li><a href=\"/blogs/how-to-make-fireworks/gerbs-fountains#standard-fuel\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Gold Glitter Fountain</a></li>\n<li><a href=\"/blogs/how-to-make-fireworks/gold-glitter-comets#twinkler\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Gold Twinkler Stars/Comets</a></li>\n<li><a href=\"/blogs/how-to-make-fireworks/pillbox-fireworks-stars#yellow\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Yellow Pillbox stars</a></li>\n<li><a href=\"/blogs/how-to-make-fireworks/gold-glitter-firework-stars\" rel=\"nofollow\">Yellow Glitter</a></li>\n</ul>\n<p>Part #CH8280</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.skylighter.com/products/sodium-oxalate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/Sodium-Oxalate_150x150_crop_center.jpg?v=1734137721",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "17.04",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "17.04",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/2074188316716",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/Sodium-Oxalate.jpg?v=1734137721",
+                      "width": 1000,
+                      "height": 775
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/11490498412588",
+                    "title": "Default Title",
+                    "sku": "CH8280",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "17.04",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/911481471020",
+            "handle": "sodium-silicate-1-quart",
+            "title": "Sodium Silicate, 1 quart",
+            "vendor": "Skylighter, Inc.",
+            "productType": "Chemicals",
+            "tags": [
+              ".unit-32 oz",
+              ".unit-qt."
+            ],
+            "descriptionHtml": "<p>40% concentration, +3.0 weight ratio. Used in pyro adhesives, particularly in rolling cup sets in sawdust and for making paper tubes fire resistant. Thin with water. Weight ratio is 3.22. Comes in 1 quart, screw-top containers.</p>\n<p>Part # CH8287</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.skylighter.com/products/sodium-silicate-1-quart",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/CH8287_150x150_crop_center.JPG?v=1734137836",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "30.87",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "30.87",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/1759144640556",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/CH8287.JPG?v=1734137836",
+                      "width": 4320,
+                      "height": 3240
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/1759146246188",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/CH8287_4f0b6569-1900-4599-8af2-4ca083135377.JPG?v=1734137853",
+                      "width": 4320,
+                      "height": 3240
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/9244672917548",
+                    "title": "Default Title",
+                    "sku": "CH8287",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 3.75,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "30.87",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/9057780138215",
+            "handle": "sodium-borate-borax",
+            "title": "Sodium Borate (Borax)",
+            "vendor": "Skylighter, Inc.",
+            "productType": "",
+            "tags": [
+              "Color"
+            ],
+            "descriptionHtml": "<p>Sodium Borate produces a yellow color in pyrotechnics.</p>\n<p> </p>\n<p>-CH1336</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.skylighter.com/products/sodium-borate-borax",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/2637/4194/files/Ammonium_Perchlorate_150x150_crop_center.jpg?v=1734137610",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "5.5",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "5.5",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/35932755165415",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/2637/4194/files/Ammonium_Perchlorate.jpg?v=1734137610",
+                      "width": 599,
+                      "height": 461
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/50523424784615",
+                    "title": "Default Title",
+                    "sku": "CH1336",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "5.5",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/3821298581548",
+            "handle": "sodium-nitrate-prilled",
+            "title": "Sodium Nitrate, Prill Form,  1 lb.",
+            "vendor": "Skylighter, Inc.",
+            "productType": "Chemicals",
+            "tags": [
+              ".unit-lb",
+              "Chemicals",
+              "Color",
+              "Oxidizers",
+              "SodiumNitrate",
+              "Yellow"
+            ],
+            "descriptionHtml": "<p>Used as a yellow color agent and as an oxidizer. Sodium Nitrate in prill form needs to be milled before use.</p>\n<p>Sold by the pound.<br><br>Although they are NOT interchangeable with Sodium Nitrate, other yellow coloring agents are cryolite, sodium oxalate, sodium bicarbonate and sodium benzoate.</p>\n<p>(Nitratine; nitric acid, sodium salt; sodium saltpeter) [NaNO<sub>3</sub>] White beads, granules, or flakes.</p>\n<p>Prilled nitrate is sometimes preferred by fireworks makers because it remains free flowing in storage, and is priced far less then it's air-milled counterpart. It's the most economical option for pyros who don't mind a quick, easy pre-processing step before use.<br></p>\n<p><br><b>Shimizu Yellow Star</b>:</p>\n<table width=\"225\">\n<tbody>\n<tr>\n<td>Potassium Perchlorate</td>\n<td>68%</td>\n</tr>\n<tr>\n<td>Red Gum</td>\n<td>18%</td>\n</tr>\n<tr>\n<td>Sodium Nitrate</td>\n<td>7%</td>\n</tr>\n<tr>\n<td>Lampblack</td>\n<td>2%</td>\n</tr>\n<tr>\n<td>SGRS</td>\n<td>5%</td>\n</tr>\n</tbody>\n</table>\n<p> </p>\n<p>Part # CH5531</p>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://www.skylighter.com/products/sodium-nitrate-prilled",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/prilledsodiumnitrate_150x150_crop_center.jpg?v=1734137679",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "8.49",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "8.49",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/10854604439711",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/2637/4194/products/prilledsodiumnitrate.jpg?v=1734137679",
+                      "width": 512,
+                      "height": 512
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/29032948957228",
+                    "title": "Default Title",
+                    "sku": "CH5531",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.5,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "8.49",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Title",
+                        "value": "Default Title"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

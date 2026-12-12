@@ -323,6 +323,22 @@ describe('TableColumns cell — present branches', () => {
     expect(screen.getByRole('link')).toHaveTextContent('180');
   });
 
+  it('pubchem cell links to the compound page by CAS number when no CID is known', () => {
+    renderCell('pubchem', cellContext(makeProduct({ cas: '67-64-1' })));
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pubchem.ncbi.nlm.nih.gov/compound/67-64-1',
+    );
+  });
+
+  it('pubchem cell prefers the CID over the CAS number', () => {
+    renderCell('pubchem', cellContext(makeProduct({ cas: '67-64-1', pubchemId: 180 })));
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pubchem.ncbi.nlm.nih.gov/compound/180',
+    );
+  });
+
   it.each(['formula', 'moleweight', 'concentration'])('%s cell renders its raw value', (id) => {
     const { container } = renderCell(id, cellContext(makeProduct({}), { value: 'X-123' }));
     expect(container).toHaveTextContent('X-123');

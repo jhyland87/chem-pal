@@ -1,0 +1,692 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo4ODYwNDQxODM3NzA0LCJsYXN0X3ZhbHVlIjoxLjE1Njc4MSwib2Zmc2V0Ijo0fQ=="
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/8860441837704",
+            "handle": "sodium-benzoate-powder-nf-grade",
+            "title": "Sodium Benzoate Powder | USP Grade",
+            "vendor": "Stellar Chemical Corp.",
+            "productType": "Preservative",
+            "tags": [
+              "Food Grade",
+              "food-&-beverage-ingredients-preservatives",
+              "industrial-laboratory-chemicals-bases",
+              "pharma-cosmetic-&-personal-care-excipients",
+              "USP Grade"
+            ],
+            "descriptionHtml": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Stellar Chemical's Sodium Benzoate is a fine white powder meeting USP Grade standards, widely used as a preservative and antimicrobial agent across pharmaceutical, food and personal care applications. One of the most commonly used and well studied preservatives in professional formulation.</p>\n<p><strong>USP Grade</strong> — meets USP standards</p>\n<p><strong>Preservative</strong> — inhibits growth of mold, yeast and bacteria extending product shelf life</p>\n<p><strong>Antimicrobial</strong> — effective against a broad range of microorganisms in acidic formulations</p>\n<p><strong>Highly Water Soluble</strong> — easily incorporated into liquid and semi-liquid formulations</p>\n<p><strong>Fine Powder Form</strong> — consistent particle size for reliable and uniform incorporation</p>\n<p><strong>Stellar Chemical Quality</strong> — consistent batch to batch purity you can count on</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Common Applications:</strong> Pharmaceutical formulations · Oral medications &amp; syrups · Topical preparations · Food &amp; beverage preservation · Carbonated drinks · Fruit juices &amp; condiments · Personal care &amp; cosmetic products · Mouthwash &amp; oral care · Shampoos &amp; lotions</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Product Details:</strong></p>\n<ul class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"whitespace-normal break-words pl-2\">Chemical Name: Sodium Benzoate</li>\n<li class=\"whitespace-normal break-words pl-2\">Grade: USP</li>\n<li class=\"whitespace-normal break-words pl-2\">Form: Fine White Powder</li>\n<li class=\"whitespace-normal break-words pl-2\">Function: Preservative &amp; Antimicrobial</li>\n<li class=\"whitespace-normal break-words pl-2\">Solubility: Water Soluble</li>\n<li class=\"whitespace-normal break-words pl-2\">CAS Number: <meta charset=\"utf-8\">\n<span>14-55-8</span>\n</li>\n</ul>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://shop.stellarchemicalcorp.com/products/sodium-benzoate-powder-nf-grade",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumbenzoate-bagl_150x150_crop_center.jpg?v=1773684900",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "39.99",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "1999.99",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36312268898440",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumbenzoate-bagl.jpg?v=1773684900",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36312272109704",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumbenzoate-box.jpg?v=1773685019",
+                      "width": 2000,
+                      "height": 2000
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36312273256584",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-label.jpg?v=1773685077",
+                      "width": 2000,
+                      "height": 1540
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44892557901960",
+                    "title": "5 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "5 lbs."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44892557934728",
+                    "title": "25 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "119.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "25 lbs."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44892557967496",
+                    "title": "55 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "249.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "55 lbs."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44892558000264",
+                    "title": "550 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "1999.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "550 lbs."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8845188792456",
+            "handle": "sodium-chlorite-80-flakes-tech-grade",
+            "title": "Sodium Chlorite 80% Flakes | Technical Grade",
+            "vendor": "Stellar Chemical Corp.",
+            "productType": "Oxidizers & Specialty Chemicals",
+            "tags": [
+              "industrial-laboratory-chemicals-oxidizers",
+              "Technical Grade"
+            ],
+            "descriptionHtml": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Stellar Chemical Corp's Sodium Chlorite 80% Flakes delivers consistent, reliable performance across a wide range of industrial and commercial applications. <meta charset=\"utf-8\">A clean, stabilized oxidizing agent with verified high-purity. Manufactured to consistent technical standards and third-party tested for reliable, professional-grade performance.</p>\n<p><strong>80% Pure Flakes</strong> — consistent concentration for reliable results</p>\n<p><strong>Technical Grade Quality</strong> — meets professional and industrial standards</p>\n<p><strong>3rd Party Lab Tested</strong> — verified purity you can count on</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Common Applications:</strong> Water purification · Textile processing · Disinfection &amp; sanitation · Industrial oxidizing</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Product Details</strong></p>\n<table style=\"width: 100%; height: 97.969px;\" width=\"100%\">\n<tbody>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\"> CAS Number</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">\n<meta charset=\"utf-8\">7758-19-2</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">\n<meta charset=\"utf-8\">Molecular Formula</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">\n<meta charset=\"utf-8\"> <meta charset=\"utf-8\">NaClO₂<br>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Grade</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\"><span>Technical</span></td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Assay</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\"><span>80%</span></td>\n</tr>\n</tbody>\n</table>\n<p> </p>\n<p><meta charset=\"utf-8\"><strong>Physical Properties</strong></p>\n<table style=\"width: 100%; height: 75.9688px;\" width=\"100%\">\n<tbody>\n<tr style=\"height: 25.3125px;\">\n<td style=\"width: 47.8339%; height: 25.3125px;\"> Color</td>\n<td style=\"width: 51.8051%; height: 25.3125px;\">\n<meta charset=\"utf-8\">White</td>\n</tr>\n<tr style=\"height: 25.3125px;\">\n<td style=\"width: 47.8339%; height: 25.3125px;\">\n<meta charset=\"utf-8\">Form</td>\n<td style=\"width: 51.8051%; height: 25.3125px;\">\n<meta charset=\"utf-8\">\n<meta charset=\"utf-8\">Powder/ Flakes<br>\n</td>\n</tr>\n<tr>\n<td style=\"width: 47.8339%;\">Odor</td>\n<td style=\"width: 51.8051%;\">Salty</td>\n</tr>\n<tr style=\"height: 25.3438px;\">\n<td style=\"width: 47.8339%; height: 25.3438px;\">\n<meta charset=\"utf-8\"> <meta charset=\"utf-8\">Solubility<br>\n</td>\n<td style=\"width: 51.8051%; height: 25.3438px;\">\n<meta charset=\"utf-8\"> <meta charset=\"utf-8\">Highly Soluble in Water<br>\n</td>\n</tr>\n</tbody>\n</table>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://shop.stellarchemicalcorp.com/products/sodium-chlorite-80-flakes-tech-grade",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumchlorite.jpg-1kg_150x150_crop_center.jpg?v=1773380345",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "34.99",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "4299.99",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36176938958984",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumchlorite.jpg-1kg.jpg?v=1773380345",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36177005084808",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumchlorite-small.jpg-1kg.jpg?v=1773380345",
+                      "width": 2000,
+                      "height": 2000
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36177008754824",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumchlorite.jpg?v=1772167115",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36177009279112",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodiumchlorite-box.jpg-1kg.jpg?v=1772167142",
+                      "width": 2000,
+                      "height": 1333
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226107528",
+                    "title": "500 g",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 500.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "34.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "500 g"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226140296",
+                    "title": "1 kg",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "44.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "1 kg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226205832",
+                    "title": "5 kgs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "129.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "5 kgs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226238600",
+                    "title": "10 lbs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "119.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "10 lbs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226271368",
+                    "title": "45 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "399.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "45 lbs."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226304136",
+                    "title": "100 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "899.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "100 lbs."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/44848226336904",
+                    "title": "500 lbs.",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "4299.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "500 lbs."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8916054900872",
+            "handle": "sodium-hypochlorite-12-5-commercial-strength-bleach",
+            "title": "Sodium Hypochlorite 12.5% | Commercial Strength Bleach",
+            "vendor": "Stellar Chemical Corp.",
+            "productType": "Cleaning Product",
+            "tags": [],
+            "descriptionHtml": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Stellar Chemical's Sodium Hypochlorite 12.5% is a commercial strength liquid bleach delivering powerful disinfection, sanitization and whitening performance. At 12.5% concentration it is significantly stronger than standard household bleach making it the preferred choice for industrial cleaning, water treatment and commercial sanitation applications, or it can be diluted for various applications.</p>\n<p><strong>12.5% Concentration</strong> — up to 4x stronger than standard household bleach</p>\n<p><strong>Broad Spectrum Disinfectant</strong> — kills bacteria, viruses, mold and mildew on contact</p>\n<p><strong>Water Treatment</strong> — widely used for municipal and commercial water purification</p>\n<p><strong>Commercial Cleaning</strong> — trusted by janitorial and commercial cleaning professionals</p>\n<p><strong>Odor Elimination</strong> — neutralizes tough odors on contact</p>\n<p><strong>Stellar Chemical Quality</strong> — consistent batch to batch performance you can count on</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Common Applications:</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>Cleaning &amp; Sanitation:</em> Commercial and janitorial cleaning · Mold and mildew remediation · Food service surface sanitization · Hospital and healthcare disinfection · School and institutional cleaning · Laundry whitening and stain removal</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>Water Treatment:</em> Pool and spa shocking · Municipal water treatment · Well water disinfection · Wastewater treatment · Cooling tower treatment</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>Industrial:</em> Food processing plant sanitation · Brewery and winery sanitation · Industrial equipment disinfection · Disinfectant product manufacturing</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Product Details:</strong></p>\n<ul class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Chemical Name: Sodium Hypochlorite</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Also Known As: Bleach · Liquid Bleach · Commercial Bleach</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">CAS #: 7681-52-9</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Concentration: 12.5%</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Grade: Commercial</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Form: Liquid</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Appearance: Pale Yellow</li>\n</ul>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://shop.stellarchemicalcorp.com/products/sodium-hypochlorite-12-5-commercial-strength-bleach",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-hypochlorite-gallon_150x150_crop_center.jpg?v=1778687166",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "44.99",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "399.99",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/36692027867272",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-hypochlorite-gallon.jpg?v=1778687166",
+                      "width": 2500,
+                      "height": 2500
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/45820591374472",
+                    "title": "1 gallon",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "44.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "1 gallon"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/45820591407240",
+                    "title": "4 gallon",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "159.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "4 gallon"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/45820591440008",
+                    "title": "12 gallon",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "399.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Volume",
+                        "value": "12 gallon"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8997598593160",
+            "handle": "sodium-bicarbonate-usp-baking-soda-food-pharmaceutical-grade",
+            "title": "Sodium Bicarbonate USP | Baking Soda | Food & Pharmaceutical Grade",
+            "vendor": "Stellar Chemical Corp.",
+            "productType": "Excipients & Bases",
+            "tags": [
+              "pharma-cosmetic-&-personal-care-excipients",
+              "USP Grade"
+            ],
+            "descriptionHtml": "<p class=\"font-claude-response-body break-words whitespace-normal\" dir=\"ltr\">Stellar Chemical's Sodium Bicarbonate is USP grade. It is 100% pure with no fillers or additives. More known as baking soda, it is used across food production, pharmaceutical formulations, personal care products and household cleaning.</p>\n<p><strong>USP Grade</strong> — meets pharmaceutical and food safe standards</p>\n<p><strong>100% Pure</strong> — no fillers, no additives, single ingredient</p>\n<p><strong>Leavening Agent</strong> — produces rise in baked goods when combined with acidic ingredients</p>\n<p><strong>pH Buffer</strong> — raises and stabilizes pH in food, pharma and industrial applications</p>\n<p><strong>Natural Cleaner</strong> — effective deodorizer and mild abrasive for household cleaning</p>\n<p><strong>Pharmaceutical Excipient</strong> — used in antacid and oral care formulations</p>\n<p><strong>Water Soluble</strong> — dissolves readily in water</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Product Details</strong></p>\n<table style=\"width: 100%; height: 97.969px;\" width=\"100%\">\n<tbody>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\"> CAS Number</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">\n<meta charset=\"utf-8\">144-55-88</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">\n<meta charset=\"utf-8\">Molecular Formula</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">\n<meta charset=\"utf-8\">\n<meta charset=\"utf-8\">NaHCO₃<br>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Grade</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\"><span>USP</span></td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Purity</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\"><span>100%</span></td>\n</tr>\n</tbody>\n</table>\n<p> </p>\n<p><strong>Physical Properties</strong></p>\n<table style=\"width: 100%; height: 115.156px;\" width=\"100%\">\n<tbody>\n<tr style=\"height: 25.3125px;\">\n<td style=\"width: 47.8339%; height: 25.3125px;\"> Color</td>\n<td style=\"width: 51.8051%; height: 25.3125px;\">\n<meta charset=\"utf-8\">White</td>\n</tr>\n<tr style=\"height: 25.3125px;\">\n<td style=\"width: 47.8339%; height: 25.3125px;\">\n<meta charset=\"utf-8\">Form</td>\n<td style=\"width: 51.8051%; height: 25.3125px;\">\n<meta charset=\"utf-8\"> <meta charset=\"utf-8\">Fine White Powder<br>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Odor</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">Odorless</td>\n</tr>\n<tr style=\"height: 25.3438px;\">\n<td style=\"width: 47.8339%; height: 25.3438px;\">\n<meta charset=\"utf-8\">pH<br>\n</td>\n<td style=\"width: 51.8051%; height: 25.3438px;\">\n<meta charset=\"utf-8\">8.3 (1% solution) @ 25°C<br>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 47.8339%; height: 19.5938px;\">Specific gravity</td>\n<td style=\"width: 51.8051%; height: 19.5938px;\">2.22</td>\n</tr>\n<tr>\n<td style=\"width: 47.8339%;\">Water solubility</td>\n<td style=\"width: 51.8051%;\">96 g/L @ 20 °C</td>\n</tr>\n<tr>\n<td style=\"width: 47.8339%;\">Molecular weight</td>\n<td style=\"width: 51.8051%;\">84.01</td>\n</tr>\n<tr>\n<td style=\"width: 47.8339%;\">Bulk density</td>\n<td style=\"width: 51.8051%;\">66 lb/cu ft</td>\n</tr>\n</tbody>\n</table>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://shop.stellarchemicalcorp.com/products/sodium-bicarbonate-usp-baking-soda-food-pharmaceutical-grade",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-bicarbonate-5lb_150x150_crop_center.jpg?v=1785521902",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "29.99",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "124.99",
+                "currencyCode": "USD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/37263904833672",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-bicarbonate-5lb.jpg?v=1785521902",
+                      "width": 2000,
+                      "height": 2000
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/37263932326024",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-bicarbonate-10lb.jpg?v=1785522044",
+                      "width": 1024,
+                      "height": 1024
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/37263945007240",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0721/1778/0616/files/stellarchemical-sodium-bicarbonate-box.jpg?v=1785522058",
+                      "width": 2000,
+                      "height": 2000
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46259823575176",
+                    "title": "5 lbs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "29.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "5 lbs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46259823607944",
+                    "title": "10 lbs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "49.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "10 lbs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46259823640712",
+                    "title": "25 lbs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "89.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "25 lbs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46261606678664",
+                    "title": "45 lbs",
+                    "sku": null,
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 5.0,
+                    "weightUnit": "POUNDS",
+                    "price": {
+                      "amount": "124.99",
+                      "currencyCode": "USD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Weight",
+                        "value": "45 lbs"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

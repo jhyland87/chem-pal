@@ -85,19 +85,14 @@ describe('useUpdateAvailable', () => {
     });
 
     it('stamps lastCheckedAt before the request resolves', async () => {
-      let resolveFetch: (value: unknown) => void = () => {};
-      fetchMock.mockImplementation(
-        () =>
-          new Promise((resolve) => {
-            resolveFetch = resolve;
-          }),
-      );
+      const response = Promise.withResolvers<unknown>();
+      fetchMock.mockImplementation(() => response.promise);
       renderHook(() => useUpdateAvailable());
 
       // The throttle stamp must land even if the popup closes mid-flight.
       await waitFor(() => expect(store[CACHE.UPDATE_CHECK]).toBeDefined());
       expect(store[CACHE.UPDATE_CHECK]).toMatchObject({ lastCheckedAt: expect.any(Number) });
-      act(() => resolveFetch({ ok: false, status: 403, json: () => Promise.resolve({}) }));
+      act(() => response.resolve({ ok: false, status: 403, json: () => Promise.resolve({}) }));
     });
 
     it('reuses the cached result inside the throttle window', async () => {

@@ -746,6 +746,82 @@ export function formatBytes(bytes: number): string {
 }
 
 /**
+ * The Unicode vulgar-fraction glyphs, keyed by the fraction they show. Every key is in lowest
+ * terms except `0/3`, which has a glyph of its own.
+ */
+const VULGAR_FRACTIONS: Readonly<Record<string, string>> = {
+  '0/3': '↉',
+  '1/10': '⅒',
+  '1/9': '⅑',
+  '1/8': '⅛',
+  '1/7': '⅐',
+  '1/6': '⅙',
+  '1/5': '⅕',
+  '1/4': '¼',
+  '1/3': '⅓',
+  '3/8': '⅜',
+  '2/5': '⅖',
+  '1/2': '½',
+  '3/5': '⅗',
+  '5/8': '⅝',
+  '2/3': '⅔',
+  '3/4': '¾',
+  '4/5': '⅘',
+  '5/6': '⅚',
+  '7/8': '⅞',
+};
+
+/**
+ * Finds the greatest common divisor of two non-negative integers.
+ * @param a - The first integer
+ * @param b - The second integer
+ * @returns The largest integer dividing both; `a` when `b` is 0
+ * @example
+ * ```ts
+ * greatestCommonDivisor(6, 8); // => 2
+ * greatestCommonDivisor(0, 5); // => 5
+ * ```
+ * @source
+ */
+function greatestCommonDivisor(a: number, b: number): number {
+  return b === 0 ? a : greatestCommonDivisor(b, a % b);
+}
+
+/**
+ * Converts a fraction written as `"numerator/denominator"` into its single Unicode
+ * vulgar-fraction glyph. A fraction not in lowest terms is reduced first, so `"2/4"` gives the
+ * same glyph as `"1/2"`. Unicode only has glyphs for a handful of fractions; anything else
+ * (including improper fractions and mixed numbers) returns `undefined`.
+ * @category Helpers
+ * @group Formatters
+ * @param input - The fraction, such as `"1/2"`; spaces around the slash are allowed.
+ * @returns The glyph, or `undefined` when the input isn't a fraction or has no glyph.
+ * @example
+ * ```ts
+ * toVulgarFraction("1/2");   // => "½"
+ * toVulgarFraction("6/8");   // => "¾"
+ * toVulgarFraction(" 1 / 4"); // => "¼"
+ * toVulgarFraction("5/7");   // => undefined
+ * toVulgarFraction("1/0");   // => undefined
+ * ```
+ * @source
+ */
+export function toVulgarFraction(input: string): string | undefined {
+  const match = input.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (!match) return undefined;
+
+  const numerator = Number(match[1]);
+  const denominator = Number(match[2]);
+  if (denominator === 0) return undefined;
+
+  const exact = VULGAR_FRACTIONS[`${numerator}/${denominator}`];
+  if (exact) return exact;
+
+  const divisor = greatestCommonDivisor(numerator, denominator);
+  return VULGAR_FRACTIONS[`${numerator / divisor}/${denominator / divisor}`];
+}
+
+/**
  * Parse a raw string (typically an input's `value`) into a finite number,
  * returning `undefined` for empty or malformed input. Uses `Number()` rather
  * than `parseFloat`, which would silently accept trailing garbage and turn
