@@ -13,6 +13,16 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Changed
+
+- Result rows now get a light highlight when you hover over them, in both light and dark mode.
+- The keyboard shortcut help shows Backspace as ⌫.
+
+### Fixed
+
+- While a search is running, the "Found n results from s suppliers" message now counts every
+  result, even when a table filter from the previous search is still on.
+
 ## [1.20.0] - 2026-12-12
 
 ### Added

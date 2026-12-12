@@ -165,6 +165,22 @@ describe('ResultsTable', () => {
   });
 });
 
+describe('ResultsTable loading overlay totals', () => {
+  it('counts every result and supplier while a table filter hides some', () => {
+    const rows = ['Ambeed', 'Ambeed', 'Carolina'].map((supplier) => ({ original: { supplier } }));
+    const table = makeTable();
+    table.getPreFilteredRowModel = () => ({ rows });
+    // A leftover filter leaves only the Carolina row.
+    table.getFilteredRowModel = () => ({ rows: rows.slice(2) });
+    h.holder.table = table;
+    h.search.isLoading = true;
+
+    renderTable([{ id: 'supplier', value: ['Carolina'] }]);
+
+    expect(screen.getByText(i18n('loading_found_many_suppliers', ['3', '2']))).toBeTruthy();
+  });
+});
+
 describe('ResultsTable auto-showing the Trend column', () => {
   /** The current visibility of the price-trend column in the controlled table state. */
   const trendVisibility = () => h.holder.table?.getState().columnVisibility.priceTrend;
