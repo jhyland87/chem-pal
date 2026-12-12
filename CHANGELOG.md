@@ -23,6 +23,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: DutchChems.
 - New supplier: Mistral.
 - New supplier: Seattle Pottery Supply.
+- New supplier: Skylighter.
 
 ### Fixed
 

@@ -324,6 +324,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierSkylighter: {
+    displayName: 'Skylighter',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierSynthetika: {
     displayName: 'Synthetika',
     country: 'PL',
