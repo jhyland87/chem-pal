@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { playAdvancedModeSound, resetAdvancedSettings } from '@/helpers/advancedMode';
+import {
+  activeAdvancedSettings,
+  playAdvancedModeSound,
+  resetAdvancedSettings,
+} from '@/helpers/advancedMode';
 
 const play = vi.fn();
 const instances: Array<{ src: string; volume: number }> = [];
@@ -60,5 +64,17 @@ describe('resetAdvancedSettings', () => {
     expect(resetAdvancedSettings(settings)).toEqual({ currency: 'EUR', shareUsageData: true });
     // The input is left untouched.
     expect(settings.translatorMode).toBe(true);
+  });
+});
+
+describe('activeAdvancedSettings', () => {
+  it('lists only the advanced-only settings that are set', () => {
+    expect(
+      activeAdvancedSettings({ currency: 'EUR', translatorMode: true, showSupplierStatus: false }),
+    ).toEqual(['showSupplierStatus', 'translatorMode']);
+  });
+
+  it('is empty when none are set', () => {
+    expect(activeAdvancedSettings({ currency: 'EUR' })).toEqual([]);
   });
 });

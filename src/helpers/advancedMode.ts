@@ -47,10 +47,39 @@ export async function playAdvancedModeSound(enabled: boolean): Promise<void> {
 }
 
 /**
+ * Every setting that is only reachable in advanced mode. Add any new
+ * advanced-only setting here.
+ */
+const ADVANCED_SETTING_KEYS = [
+  'fuzzScorerOverride',
+  'fuzzyFilteringDisabled',
+  'remoteLogLevels',
+  'showSupplierStatus',
+  'translatorMode',
+] as const satisfies ReadonlyArray<keyof UserSettings>;
+
+/**
+ * Lists the advanced-only settings that currently hold a value, i.e. the ones
+ * leaving advanced mode would reset.
+ * @param settings - The current user settings.
+ * @returns The names of the advanced-only settings that are set.
+ * @example
+ * ```ts
+ * activeAdvancedSettings({ currency: 'USD', translatorMode: true });
+ * // => ['translatorMode']
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function activeAdvancedSettings(settings: UserSettings): string[] {
+  return ADVANCED_SETTING_KEYS.filter((key) => settings[key] !== undefined);
+}
+
+/**
  * Clears every setting that is only reachable in advanced mode, so each falls
  * back to its default. Called when advanced mode is left: with their controls
  * hidden again, those settings could otherwise stay active with no way to change
- * them. Add any new advanced-only setting here.
+ * them.
  * @param settings - The current user settings.
  * @returns A copy without the advanced-only settings.
  * @example
@@ -62,13 +91,9 @@ export async function playAdvancedModeSound(enabled: boolean): Promise<void> {
  * @source
  */
 export function resetAdvancedSettings(settings: UserSettings): UserSettings {
-  const {
-    fuzzScorerOverride: _fuzzScorerOverride,
-    fuzzyFilteringDisabled: _fuzzyFilteringDisabled,
-    remoteLogLevels: _remoteLogLevels,
-    showSupplierStatus: _showSupplierStatus,
-    translatorMode: _translatorMode,
-    ...rest
-  } = settings;
+  const rest = { ...settings };
+  for (const key of ADVANCED_SETTING_KEYS) {
+    delete rest[key];
+  }
   return rest;
 }

@@ -6,7 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const track = vi.mocked(trackEvent);
 
 /** Renders the hook with the given mode states, on the popup. */
-function renderModes(initial: { advanced: boolean; translator: boolean }) {
+function renderModes(initial: {
+  advanced: boolean;
+  translator: boolean;
+  advancedSettings?: string[];
+}) {
   return renderHook((modes) => useModeAnalytics(modes, 'popup'), { initialProps: initial });
 }
 
@@ -44,6 +48,31 @@ describe('useModeAnalytics', () => {
       ['advanced', false],
       ['translator', false],
     ]);
+  });
+
+  it('logs the automatic switch-off when advanced mode is left', () => {
+    const advancedSettings = ['showSupplierStatus', 'translatorMode'];
+    const { rerender } = renderModes({ advanced: true, translator: true, advancedSettings });
+    // The settings are reset in the same update that leaves advanced mode.
+    rerender({ advanced: false, translator: false, advancedSettings: [] });
+
+    expect(track.mock.calls.map(([, params]) => params)).toEqual([
+      expect.objectContaining({
+        mode: 'advanced',
+        automatic: false,
+        reset_settings: advancedSettings,
+      }),
+      expect.objectContaining({ mode: 'translator', enabled: false, automatic: true }),
+    ]);
+  });
+
+  it('marks a translator switch-off by the user as not automatic', () => {
+    const { rerender } = renderModes({ advanced: true, translator: true });
+    rerender({ advanced: true, translator: false });
+    expect(track).toHaveBeenCalledWith(
+      'mode_changed',
+      expect.objectContaining({ mode: 'translator', automatic: false }),
+    );
   });
 
   it('stays quiet on a re-render with nothing changed', () => {

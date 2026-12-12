@@ -1,6 +1,10 @@
 import { AppContext } from '@/context';
 import { clearMessageOverrides, i18n, useLocale } from '@/helpers/i18n';
-import { playAdvancedModeSound, resetAdvancedSettings } from '@/helpers/advancedMode';
+import {
+  activeAdvancedSettings,
+  playAdvancedModeSound,
+  resetAdvancedSettings,
+} from '@/helpers/advancedMode';
 import { useHotkeys } from '@/hotkeys';
 import { useDebugApi } from '@/hooks/useDebugApi';
 import { useModeAnalytics } from '@/hooks/useModeAnalytics';
@@ -79,7 +83,11 @@ export function OptionsApp() {
   useDebugApi(advancedMode);
   // Report entering and leaving advanced / translator mode.
   useModeAnalytics(
-    { advanced: advancedMode, translator: advancedMode && (userSettings.translatorMode ?? false) },
+    {
+      advanced: advancedMode,
+      translator: advancedMode && (userSettings.translatorMode ?? false),
+      advancedSettings: activeAdvancedSettings(userSettings),
+    },
     'options',
   );
 
