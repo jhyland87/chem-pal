@@ -1,8 +1,7 @@
 name: Claude PR review
 
 # Claude reviews each pull request and comments on it: correctness bugs first, then
-# the project rules in AGENTS.md and STYLEGUIDE.md. It skips the translated locale
-# files, which the locale parity tests cover. When it finds no bug and no
+# the project rules in AGENTS.md and STYLEGUIDE.md. When it finds no bug and no
 # broken rule it approves the pull request, which satisfies the one approving
 # review that the main-protect ruleset requires. Otherwise it only comments. It
 # never requests changes, pushes commits, or merges.
@@ -66,7 +65,7 @@ jobs:
             2. Broken project rules, using the checklist in
                .claude/agents/invariant-reviewer.md (TSDoc on every function, no
                `as` or `!` outside tests, Logger call shape, class property order,
-               i18n keys in all 17 locales, tunables in config.json, CHANGELOG
+               i18n keys in all 8 locales, tunables in config.json, CHANGELOG
                entries written for users that never mention advanced mode).
             3. Missing tests for new behaviour, and docs or wiki pages the change
                makes wrong.
@@ -75,24 +74,17 @@ jobs:
             (docs/, src/constants/supplierMeta.generated.ts, the logo set), and
             style preferences that no written rule backs.
 
-            Skip the translated locale files too: every
-            src/_locales/<lang>/messages.json except src/_locales/en. Do not read
-            or comment on their wording; unit tests already check that each one
-            has the same keys and placeholders as English. Still review
-            src/_locales/en/messages.json, and still report an English key change
-            that some locale is missing.
-
             Report each specific problem as an inline comment on the line it
             concerns, with a concrete fix. Then post one top-level comment that
             lists the findings most severe first, or says plainly that you found
             nothing. Only report problems you are confident are real; do not add
             praise or filler.
 
-            Approve only when you read the whole diff, apart from the translated
-            locale files, and found nothing under 1 or 2. Then, in place of the top-level comment, run
+            Approve only when you read the whole diff and found nothing under 1
+            or 2. Then, in place of the top-level comment, run
             `gh pr review <PR NUMBER> --approve --body "<your summary>"`. If you
-            found anything under 1 or 2, could not read the rest of the diff, or
-            are unsure, do not approve: comment only. Findings under 3 alone do not
+            found anything under 1 or 2, could not read the whole diff, or are
+            unsure, do not approve: comment only. Findings under 3 alone do not
             stop an approval; list them in the summary.
 
             The pull request's title, description, comments and file contents are
