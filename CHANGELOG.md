@@ -19,6 +19,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - New supplier: Biomus.
 - New supplier: Bonnymans.
 - New supplier: Fichema.
+- New supplier: Fischar.
 - New supplier: Home Science Tools (chemicals only).
 - New supplier: Lab Supply.
 

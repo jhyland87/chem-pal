@@ -1,0 +1,121 @@
+{
+  "events": [],
+  "data": {
+    "total": 2,
+    "documents": [
+      {
+        "data": {
+          "images": {
+            "all": [
+              {
+                "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/31/middle/11565-0.jpg"
+              }
+            ]
+          },
+          "item": {
+            "id": 31
+          },
+          "texts": {
+            "lang": "de",
+            "name2": "",
+            "name3": "",
+            "description": "<div style=\"font-size: 11px; font-family: Geneva, Verdana, Arial, sans-serif; color: #000000; background-image: initial; background-repeat: initial; background-attachment: initial; background-color: #ffffff; background-position: initial initial; padding: 0px; margin: 0px;\"><p class=\"MsoNormal\"><span style=\"font-family: Arial;\">Natriumhydroxid (auch Ätznatron, kaustische(s) Soda), ist ein weißer hygroskopischer Feststoff. In Wasser löst es sich unter großer Wärmeentwicklung &nbsp;zur stark alkalisch reagierenden Natronlauge auf.&nbsp;</span></p>\n<p class=\"MsoNormal\"><b style=\"mso-bidi-font-weight: normal;\"><span style=\"font-family: Arial;\">Anwendungsmöglichkeiten:<span style=\"font-family: Geneva;\">&nbsp;</span></span></b></p>\n<ul style=\"margin-top: 0cm;\" type=\"disc\">\t<li class=\"MsoNormal\" style=\"mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;\">Als Abbeizer um alte Lackschichten einfach zu entfernen. Wegen der stark ätzenden Wirkung große Vorsicht im Umgang mit dem Produkt.</li>\t<li class=\"MsoNormal\" style=\"mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;\">Natriumhydroxid wird auch als Abflussreiniger verwendet und bildet mit Wasser Natronlauge.</li>\t<li class=\"MsoNormal\" style=\"mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;\">Natronlauge dient auch zur Reinigung von Erdöl- und Fettrückständen und zum Abbeizen von Holz.</li>\t<li class=\"MsoNormal\" style=\"mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;\">Beim Auflösen von Natriumhydroxid in Wasser erhält man Natronlauge &nbsp;</li></ul>\n<div>&nbsp;</div></div>",
+            "urlPath": "technische-chemikalien/natriumhydroxid/natriumhydroxid-1-kg-techn",
+            "name1": "Natriumhydroxid techn. 1 Kg",
+            "shortDescription": "Ätznatron"
+          },
+          "variation": {
+            "id": 1004,
+            "availabilityId": 1
+          },
+          "filter": {
+            "isSalable": true,
+            "isSalableAndActive": true,
+            "hasActiveChildren": false,
+            "hasChildren": false
+          },
+          "unit": {
+            "names": {
+              "unitId": 1,
+              "lang": "de",
+              "name": "Stück"
+            },
+            "unitOfMeasurement": "C62",
+            "content": 1
+          },
+          "prices": {
+            "default": {
+              "price": {
+                "value": 10.1626,
+                "formatted": "10,16 €"
+              },
+              "currency": "EUR",
+              "isNet": false,
+              "vat": {
+                "id": 0,
+                "value": 19
+              }
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "images": {
+            "all": [
+              {
+                "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/60/middle/16130-0.jpg"
+              }
+            ]
+          },
+          "item": {
+            "id": 60
+          },
+          "texts": {
+            "lang": "de",
+            "name2": "",
+            "name3": "",
+            "description": "<div style=\"font-size: 11px; font-family: Geneva, Verdana, Arial, sans-serif; color: #000000; background-image: initial; background-repeat: initial; background-attachment: initial; -webkit-background-clip: initial; -webkit-background-origin: initial; background-color: #ffffff; background-position: initial initial; padding: 0px; margin: 0px;\"><p>Aceton ist eine farblose, niedrigviskose Flüssigkeit mit charakteristischem Geruch, leicht entzündlich und bildet mit Luft ein explosives Gemisch. Es ist in jedem Verhältnis mit Wasser und den meisten organischen Lösungsmitteln mischbar.</p>\n<p><strong>Anwendungsmöglichkeiten:&nbsp;</strong></p>\n<ul>\t<li>Als Spritzverdünner für Deckschichtsysteme</li>\t<li>Als Formenreiniger</li>\t<li>Als Pinsel- und Gerätereiniger</li>\t<li>Als Lösungs- und Extraktionsmittel für Harze, Fette und Öle</li>\t<li>Als Nagellackentferner</li>\t<li>Es löst ein Vielfaches seines Volumens an Ethin (Acetylen).</li>\t<li>In einigen Ländern wird Aceton in kleinen Anteilen (1:2000-1:5000) Benzin oder Diesel zugesetzt, um eine vollständigere Verbrennung des Treibstoffs zu erreichen.</li>\t<li>Mit Aceton werden auch Tonköpfe einer Tonbandmaschine gereinigt.</li>\t<li>In der fotochemischen Leiterplattenherstellung wird Aceton zum abschließenden Reinigen der Leiterplatte eingesetzt.</li></ul>\n<p>Auf der Haut verursacht es Trockenheit, da es sie entfettet. Deshalb sollte man betroffene Stellen nach Kontakt mit Aceton etwas einfetten. Inhalation größerer Dosen erzeugt Bronchialreizung, Müdigkeit und Kopfschmerz. Sehr hohe Dosen wirken narkotisch.&nbsp;</p></div>",
+            "urlPath": "technische-chemikalien/aceton-1-l",
+            "name1": "Aceton techn.  1 L",
+            "shortDescription": "Lösungsmittel"
+          },
+          "variation": {
+            "id": 1013,
+            "availabilityId": 1
+          },
+          "filter": {
+            "isSalable": true,
+            "isSalableAndActive": true,
+            "hasActiveChildren": false,
+            "hasChildren": false
+          },
+          "unit": {
+            "names": {
+              "unitId": 1,
+              "lang": "de",
+              "name": "Stück"
+            },
+            "unitOfMeasurement": "C62",
+            "content": 1
+          },
+          "prices": {
+            "default": {
+              "price": {
+                "value": 10.591,
+                "formatted": "10,59 €"
+              },
+              "currency": "EUR",
+              "isNet": false,
+              "vat": {
+                "id": 0,
+                "value": 19
+              }
+            }
+          }
+        }
+      }
+    ],
+    "inactiveVariationIds": []
+  }
+}
