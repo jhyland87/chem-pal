@@ -19,6 +19,7 @@ export { SupplierBonnymans } from './SupplierBonnymans';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
 export { SupplierChemicalShop } from './SupplierChemicalShop';
+export { SupplierChemiekontor } from './SupplierChemiekontor';
 export { SupplierChemMarkt } from './SupplierChemMarkt';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';

@@ -41,6 +41,7 @@ export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolina } from './SupplierCarolina';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
 export { SupplierChemicalShop } from './SupplierChemicalShop';
+export { SupplierChemiekontor } from './SupplierChemiekontor';
 export { SupplierChemMarkt } from './SupplierChemMarkt';
 export { SupplierChemsavers } from './SupplierChemsavers';
 export { SupplierConsolidatedChemical } from './SupplierConsolidatedChemical';

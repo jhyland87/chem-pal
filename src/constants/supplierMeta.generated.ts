@@ -177,6 +177,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierChemiekontor: {
+    displayName: 'Chemiekontor',
+    country: 'DE',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierChemMarkt: {
     displayName: 'ChemMarkt',
     country: 'PL',
