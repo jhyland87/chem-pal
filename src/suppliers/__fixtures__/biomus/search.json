@@ -1,0 +1,206 @@
+[
+  {
+    "id": 13672,
+    "name": "Sodium hydroxide. Wodorotlenek sodu 5kg",
+    "slug": "wodorotlenek-sodu-5kg-2",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://sklep.biomus.eu/en/surowce-i-odczynniki-chemiczne/wodorotlenek-sodu-5kg-2/",
+    "sku": "",
+    "short_description": "",
+    "description": "",
+    "on_sale": false,
+    "prices": {
+      "price": "11900",
+      "regular_price": "11900",
+      "sale_price": "11900",
+      "price_range": null,
+      "currency_code": "PLN",
+      "currency_symbol": "zł",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": " ",
+      "currency_prefix": "",
+      "currency_suffix": " zł"
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 17266,
+        "src": "https://sklep.biomus.eu/wp-content/uploads/2025/12/491-scaled.jpg",
+        "thumbnail": "https://sklep.biomus.eu/wp-content/uploads/2025/12/491-300x300.jpg",
+        "srcset": "https://sklep.biomus.eu/wp-content/uploads/2025/12/491-scaled.jpg 2560w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-300x225.jpg 300w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-1024x768.jpg 1024w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-768x576.jpg 768w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-1536x1152.jpg 1536w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-2048x1536.jpg 2048w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-1320x990.jpg 1320w, https://sklep.biomus.eu/wp-content/uploads/2025/12/491-600x450.jpg 600w",
+        "sizes": "(max-width: 2560px) 100vw, 2560px",
+        "name": "491.jpg",
+        "alt": ""
+      }
+    ],
+    "attributes": [],
+    "variations": [],
+    "has_options": false,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "In stock",
+      "class": "in-stock"
+    },
+    "sold_individually": false
+  },
+  {
+    "id": 13677,
+    "name": "Sodium hydroxide. Wodorotlenek sodu 500g",
+    "slug": "wodorotlenek-sodu-500g-2",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://sklep.biomus.eu/en/surowce-i-odczynniki-chemiczne/wodorotlenek-sodu-500g-2/",
+    "sku": "",
+    "short_description": "",
+    "description": "",
+    "on_sale": false,
+    "prices": {
+      "price": "1990",
+      "regular_price": "1990",
+      "sale_price": "1990",
+      "price_range": null,
+      "currency_code": "PLN",
+      "currency_symbol": "zł",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": " ",
+      "currency_prefix": "",
+      "currency_suffix": " zł"
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 17274,
+        "src": "https://sklep.biomus.eu/wp-content/uploads/2025/12/489-scaled.jpg",
+        "thumbnail": "https://sklep.biomus.eu/wp-content/uploads/2025/12/489-300x300.jpg",
+        "srcset": "https://sklep.biomus.eu/wp-content/uploads/2025/12/489-scaled.jpg 2560w, https://sklep.biomus.eu/wp-content/uploads/2025/12/489-300x225.jpg 300w",
+        "sizes": "(max-width: 2560px) 100vw, 2560px",
+        "name": "489.jpg",
+        "alt": ""
+      }
+    ],
+    "attributes": [],
+    "variations": [],
+    "has_options": false,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "In stock",
+      "class": "in-stock"
+    },
+    "sold_individually": false
+  },
+  {
+    "id": 13682,
+    "name": "Sodium hydroxide. Wodorotlenek sodu 25kg",
+    "slug": "wodorotlenek-sodu-25kg-2",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://sklep.biomus.eu/en/surowce-i-odczynniki-chemiczne/wodorotlenek-sodu-25kg-2/",
+    "sku": "",
+    "short_description": "",
+    "description": "",
+    "on_sale": false,
+    "prices": {
+      "price": "35000",
+      "regular_price": "35000",
+      "sale_price": "35000",
+      "price_range": null,
+      "currency_code": "PLN",
+      "currency_symbol": "zł",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": " ",
+      "currency_prefix": "",
+      "currency_suffix": " zł"
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 17272,
+        "src": "https://sklep.biomus.eu/wp-content/uploads/2025/12/1382.jpg",
+        "thumbnail": "https://sklep.biomus.eu/wp-content/uploads/2025/12/1382-300x300.jpg",
+        "srcset": "https://sklep.biomus.eu/wp-content/uploads/2025/12/1382.jpg 560w, https://sklep.biomus.eu/wp-content/uploads/2025/12/1382-300x300.jpg 300w",
+        "sizes": "(max-width: 560px) 100vw, 560px",
+        "name": "1382.jpg",
+        "alt": ""
+      }
+    ],
+    "attributes": [],
+    "variations": [],
+    "has_options": false,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": 2,
+    "stock_availability": {
+      "text": "Only 2 left in stock",
+      "class": "in-stock"
+    },
+    "sold_individually": false
+  },
+  {
+    "id": 13687,
+    "name": "Sodium hydroxide. Wodorotlenek sodu 250g",
+    "slug": "wodorotlenek-sodu-250g-2",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://sklep.biomus.eu/en/surowce-i-odczynniki-chemiczne/wodorotlenek-sodu-250g-2/",
+    "sku": "",
+    "short_description": "",
+    "description": "",
+    "on_sale": false,
+    "prices": {
+      "price": "1190",
+      "regular_price": "1190",
+      "sale_price": "1190",
+      "price_range": null,
+      "currency_code": "PLN",
+      "currency_symbol": "zł",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": " ",
+      "currency_prefix": "",
+      "currency_suffix": " zł"
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 17269,
+        "src": "https://sklep.biomus.eu/wp-content/uploads/2025/12/485-scaled.jpg",
+        "thumbnail": "https://sklep.biomus.eu/wp-content/uploads/2025/12/485-300x300.jpg",
+        "srcset": "https://sklep.biomus.eu/wp-content/uploads/2025/12/485-scaled.jpg 2560w, https://sklep.biomus.eu/wp-content/uploads/2025/12/485-300x225.jpg 300w",
+        "sizes": "(max-width: 2560px) 100vw, 2560px",
+        "name": "485.jpg",
+        "alt": ""
+      }
+    ],
+    "attributes": [],
+    "variations": [],
+    "has_options": false,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "In stock",
+      "class": "in-stock"
+    },
+    "sold_individually": false
+  }
+]

@@ -142,6 +142,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'US',
     shipping: 'international',
   },
+  SupplierBiomus: {
+    displayName: 'Biomus',
+    country: 'PL',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierBVV: {
     displayName: 'BVV',
     country: 'US',

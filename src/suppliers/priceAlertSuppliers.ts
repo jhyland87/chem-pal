@@ -14,6 +14,7 @@ export { SupplierArtcraftChemicals } from './SupplierArtcraftChemicals';
 export { SupplierAsesChem } from './SupplierAsesChem';
 export { SupplierAsisScientific } from './SupplierAsisScientific';
 export { SupplierAusChemSource } from './SupplierAusChemSource';
+export { SupplierBiomus } from './SupplierBiomus';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';
 export { SupplierChemicalShop } from './SupplierChemicalShop';
