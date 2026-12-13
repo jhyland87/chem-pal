@@ -120,3 +120,19 @@ test("search for acid returns mocked results", async ({ page }) => {
   ```bash
   cp -r e2e/mock-requests/responses/* src/__mocks__/responses/
   ```
+
+## PostHog in E2E tests
+
+The e2e build sends no analytics by default, so most tests make no PostHog requests at all.
+A test that asserts on capture requests opts in with the helpers in `e2e/helpers/posthog.ts`:
+
+```ts
+import { enablePosthog, isPosthogRequest, mockPosthog } from './helpers/posthog';
+
+await mockPosthog(context); // answer capture requests, the service worker's included
+await enablePosthog(page); // let this profile's build send events
+```
+
+`enablePosthog` stores a flag in `chrome.storage.local`, so call it again after a test clears
+storage. The recorded capture response lives in `responses/us.i.posthog.com/capture.json`;
+`setupMockRoutes()` serves it to page requests like any other mock.

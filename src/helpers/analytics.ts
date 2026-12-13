@@ -606,6 +606,24 @@ export async function getSessionId(): Promise<string> {
 }
 
 /**
+ * Whether this build may send analytics at all. Always `true` for a real build.
+ * The e2e suite's build (`__IS_E2E_BUILD__`) sends nothing unless a test opted in
+ * by storing `true` under `CACHE.E2E_ANALYTICS`, so only the tests that assert on
+ * capture requests produce any.
+ * @returns `false` only in an e2e build whose test hasn't opted in.
+ * @source
+ */
+async function buildAllowsAnalytics(): Promise<boolean> {
+  if (!__IS_E2E_BUILD__) return true;
+  try {
+    const stored = await cstorage.local.get(CACHE.E2E_ANALYTICS);
+    return stored[CACHE.E2E_ANALYTICS] === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Whether an event should actually leave the device right now: an API key is
  * configured in `config.json` (`analytics`), this isn't a Vitest run
  * (`MODE === "test"`, independent of whether the test mocked this module —
@@ -614,16 +632,15 @@ export async function getSessionId(): Promise<string> {
  * `trackEvent` can skip `getSessionId`'s storage write entirely when
  * the answer is no (an opted-out user shouldn't get session-id writes just
  * because something called `trackEvent`), and `postCaptureEvent`
- * re-checks it as the final gate right before the fetch. The e2e suite is
- * deliberately *not* covered here: it intercepts and aborts capture requests
- * at the page level (see `e2e/search-query.e2e.test.ts`) and asserts on them
- * actually firing.
+ * re-checks it as the final gate right before the fetch. The e2e suite's build
+ * also sends nothing unless a test opted in (see `buildAllowsAnalytics`).
  * @returns `true` if a capture request should be sent.
  * @source
  */
 export async function canSendAnalytics(): Promise<boolean> {
   if (import.meta.env.MODE === 'test') return false;
   if (!analyticsConfig.apiKey) return false;
+  if (!(await buildAllowsAnalytics())) return false;
   return analyticsEnabled();
 }
 
@@ -634,8 +651,9 @@ export async function canSendAnalytics(): Promise<boolean> {
  * @returns `true` if an API key is configured and this isn't a test run.
  * @source
  */
-function canSendExplicitly(): boolean {
-  return import.meta.env.MODE !== 'test' && Boolean(analyticsConfig.apiKey);
+async function canSendExplicitly(): Promise<boolean> {
+  if (import.meta.env.MODE === 'test' || !analyticsConfig.apiKey) return false;
+  return buildAllowsAnalytics();
 }
 
 /**
@@ -661,7 +679,7 @@ async function postCaptureEvent(
   body: Record<string, AnalyticsValue>,
   explicit = false,
 ): Promise<void> {
-  if (!(explicit ? canSendExplicitly() : await canSendAnalytics())) return;
+  if (!(await (explicit ? canSendExplicitly() : canSendAnalytics()))) return;
   const { apiKey, host } = analyticsConfig;
 
   try {
@@ -747,7 +765,7 @@ export async function trackTranslationSuggestions(bundle: {
     readonly to: string;
   }>;
 }): Promise<boolean> {
-  if (!canSendExplicitly()) return false;
+  if (!(await canSendExplicitly())) return false;
   await postCaptureEvent(
     {
       event: 'translation_suggestion',

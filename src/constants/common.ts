@@ -151,6 +151,8 @@ export const CACHE = {
   LAST_SEEN_VERSION: 'last_seen_version',
   /** Review-prompt bookkeeping: install date, lifetime search/result counts, dismissal state */
   REVIEW_PROMPT: 'review_prompt',
+  /** Set to `true` by an e2e test to let the e2e build send analytics; ignored by real builds */
+  E2E_ANALYTICS: 'e2e_analytics',
   /** Bounded ring buffer of recent exceptions, attached to bug reports */
   ERROR_RING_BUFFER: 'error_ring_buffer',
   /** Set once the first-time advanced mode intro has been closed */

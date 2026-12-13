@@ -2,10 +2,11 @@ import { expect as playwrightExpect } from '@playwright/test';
 import path from 'node:path';
 import type { BrowserContext, Page, Route } from 'playwright';
 import { afterAll, beforeAll, describe, it, expect as vitestExpect } from 'vitest';
-import { analytics, priceAlerts } from '../config.json';
+import { priceAlerts } from '../config.json';
 import productFixture from '../src/suppliers/__fixtures__/thelabstockroom/product-with-variants.json';
 import { launchExtensionContext } from './helpers/launchOptions';
 import { setupMockRoutes } from './helpers/mockRoutes';
+import { enablePosthog, isPosthogRequest, mockPosthog } from './helpers/posthog';
 
 /**
  * E2E coverage for price alerts: a product is watched from the results table, and the real service
@@ -15,7 +16,6 @@ import { setupMockRoutes } from './helpers/mockRoutes';
 const buildDir = path.resolve(__dirname, '..', 'build');
 const mockResponsesDir = path.resolve(__dirname, 'mock-requests/responses');
 const shopifyUrl = 'https://hbarsci.myshopify.com/**';
-const posthogUrl = `${analytics.host}/**`;
 const { badge } = priceAlerts;
 const [product] = productFixture.data.nodes;
 // Prices the live store doesn't have, so a request that escaped the mock would fail the test.
@@ -43,14 +43,20 @@ describe('Chem-Pal price alerts', () => {
     context = await launchExtensionContext(buildDir);
     await context.route(shopifyUrl, fulfillShopify);
     // The worker's events too, so a test run never reaches PostHog.
-    await context.route(posthogUrl, (route) => route.abort());
+    await mockPosthog(context);
     context.on('request', (request) => {
-      if (!request.url().startsWith(posthogUrl.slice(0, -2))) return;
+      if (!isPosthogRequest(request.url())) return;
       const { event, properties } = JSON.parse(request.postData() ?? '{}');
       if (String(event).startsWith('price_alert_')) events.push({ event, ...properties });
     });
     const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
     extensionId = worker.url().split('/')[2];
+
+    // This file asserts on the price alert events, so let the build send them.
+    const seed = await context.newPage();
+    await seed.goto(`chrome-extension://${extensionId}/index.html`);
+    await enablePosthog(seed);
+    await seed.close();
   }, 60_000);
 
   afterAll(async () => {
@@ -122,8 +128,13 @@ describe('Chem-Pal price alerts', () => {
       .nth(1)
       .locator('tbody tr', { hasText: product.title })
       .first();
-    await playwrightExpect(row).toBeVisible({ timeout: 120_000 });
-    await playwrightExpect(page.locator('#loading-backdrop')).toBeHidden({ timeout: 120_000 });
+    const backdrop = page.locator('#loading-backdrop');
+    await playwrightExpect(backdrop).toBeVisible({ timeout: 10_000 });
+    await playwrightExpect(backdrop).toBeHidden({ timeout: 120_000 });
+    // The other suppliers answer from recorded responses, so the product can be on a later page.
+    await page.locator('[aria-label="rows per page"]').click();
+    await page.getByRole('option', { name: 'All' }).click();
+    await playwrightExpect(row).toBeVisible({ timeout: 10_000 });
 
     await row.click({ button: 'right' });
     await page.getByRole('menuitem', { name: 'Enable price reduction alerts' }).click();
