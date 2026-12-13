@@ -7,8 +7,9 @@ const searchItemImagesSchema = v.array(
     thumbnail: v.string(),
     srcset: v.string(),
     sizes: v.string(),
-    thumbnail_srcset: v.string(),
-    thumbnail_sizes: v.string(),
+    // Older WooCommerce versions (Biomus) omit the thumbnail srcset fields.
+    thumbnail_srcset: v.optional(v.string()),
+    thumbnail_sizes: v.optional(v.string()),
     name: v.string(),
     alt: v.string(),
   }),

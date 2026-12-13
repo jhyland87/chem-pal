@@ -1,0 +1,228 @@
+{
+  "events": [],
+  "data": {
+    "itemList": {
+      "total": 4,
+      "documents": [
+        {
+          "data": {
+            "images": {
+              "all": [
+                {
+                  "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/31/middle/11565-0.jpg"
+                }
+              ]
+            },
+            "item": {
+              "id": 31
+            },
+            "texts": {
+              "lang": "de",
+              "name2": "",
+              "name3": "",
+              "urlPath": "technische-chemikalien/natriumhydroxid/natriumhydroxid-1-kg-techn",
+              "name1": "Natriumhydroxid techn. 1 Kg"
+            },
+            "variation": {
+              "id": 1004,
+              "availabilityId": 1
+            },
+            "filter": {
+              "isSalable": true,
+              "isSalableAndActive": true,
+              "hasActiveChildren": false,
+              "hasChildren": false
+            },
+            "unit": {
+              "names": {
+                "unitId": 1,
+                "lang": "de",
+                "name": "Stück"
+              },
+              "unitOfMeasurement": "C62",
+              "content": 1
+            },
+            "prices": {
+              "default": {
+                "price": {
+                  "value": 10.1626,
+                  "formatted": "10,16 €"
+                },
+                "currency": "EUR",
+                "isNet": false,
+                "vat": {
+                  "id": 0,
+                  "value": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "images": {
+              "all": [
+                {
+                  "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/48/middle/13715-0.jpg"
+                }
+              ]
+            },
+            "item": {
+              "id": 48
+            },
+            "texts": {
+              "name2": "",
+              "lang": "de",
+              "name3": "",
+              "urlPath": "technische-chemikalien/natriumhydroxid/natriumhydroxid-5-kg-techn",
+              "name1": "Natriumhydroxid techn. 5 Kg"
+            },
+            "variation": {
+              "id": 1009,
+              "availabilityId": 1
+            },
+            "filter": {
+              "isSalable": true,
+              "isSalableAndActive": true,
+              "hasActiveChildren": false,
+              "hasChildren": false
+            },
+            "unit": {
+              "names": {
+                "unitId": 1,
+                "lang": "de",
+                "name": "Stück"
+              },
+              "unitOfMeasurement": "C62",
+              "content": 1
+            },
+            "prices": {
+              "default": {
+                "price": {
+                  "value": 42.8162,
+                  "formatted": "42,82 €"
+                },
+                "currency": "EUR",
+                "isNet": false,
+                "vat": {
+                  "id": 0,
+                  "value": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "images": {
+              "all": [
+                {
+                  "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/58/middle/16120-0.jpg"
+                }
+              ]
+            },
+            "item": {
+              "id": 58
+            },
+            "texts": {
+              "urlPath": "technische-chemikalien/aceton-250-ml",
+              "lang": "de",
+              "name2": "",
+              "name3": "",
+              "name1": "Aceton techn.   250 ml"
+            },
+            "variation": {
+              "id": 1011,
+              "availabilityId": 1
+            },
+            "filter": {
+              "isSalable": true,
+              "isSalableAndActive": true,
+              "hasActiveChildren": false,
+              "hasChildren": false
+            },
+            "unit": {
+              "names": {
+                "unitId": 1,
+                "lang": "de",
+                "name": "Stück"
+              },
+              "unitOfMeasurement": "C62",
+              "content": 1
+            },
+            "prices": {
+              "default": {
+                "price": {
+                  "value": 4.9623,
+                  "formatted": "4,96 €"
+                },
+                "currency": "EUR",
+                "isNet": false,
+                "vat": {
+                  "id": 0,
+                  "value": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "images": {
+              "all": [
+                {
+                  "urlMiddle": "https://cdn02.plentyone.com/2u9i8o23y17d/item/images/140/middle/27000-0.jpg"
+                }
+              ]
+            },
+            "item": {
+              "id": 140
+            },
+            "texts": {
+              "lang": "de",
+              "name2": "",
+              "name3": "",
+              "urlPath": "pharmazeutische-br-grundstoffe/aceton-ph-eur/aceton-ph-eur-250-ml",
+              "name1": "Aceton Ph. Eur.  250 ml"
+            },
+            "variation": {
+              "id": 1068,
+              "availabilityId": 5
+            },
+            "filter": {
+              "isSalable": false,
+              "isSalableAndActive": false,
+              "hasActiveChildren": false,
+              "hasChildren": false
+            },
+            "unit": {
+              "names": {
+                "unitId": 1,
+                "lang": "de",
+                "name": "Stück"
+              },
+              "unitOfMeasurement": "C62",
+              "content": 1
+            },
+            "prices": {
+              "default": {
+                "price": {
+                  "value": 6.6759,
+                  "formatted": "6,68 €"
+                },
+                "currency": "EUR",
+                "isNet": false,
+                "vat": {
+                  "id": 0,
+                  "value": 19
+                }
+              }
+            }
+          }
+        }
+      ],
+      "inactiveVariationIds": []
+    },
+    "facets": []
+  }
+}

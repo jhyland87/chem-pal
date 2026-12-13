@@ -1,4 +1,4 @@
-ChemPal searches **50 chemical suppliers**, all chosen because they **sell to
+ChemPal searches **58 chemical suppliers**, all chosen because they **sell to
 individuals and ship to residences**. A single search queries every enabled
 supplier at once.
 
@@ -15,11 +15,15 @@ supplier at once.
 | ArtCraft Chemicals | 🇺🇸 US | International |
 | AsesChem | 🇮🇳 IN | Domestic |
 | ASIS Scientific | 🇦🇺 AU | Domestic |
+| Aus Chem Source | 🇦🇺 AU | Domestic |
 | BioFuran Chem | 🇺🇸 US | International |
+| Biomus | 🇵🇱 PL | Domestic |
+| Bonnymans | 🇬🇧 GB | Domestic |
 | BVV | 🇺🇸 US | Domestic |
 | Carolina | 🇺🇸 US | Domestic |
 | Carolina Chemical | 🇺🇸 US | Domestic |
 | ChemicalShop | 🇦🇺 AU | Domestic |
+| Chemiekontor | 🇩🇪 DE | Domestic |
 | ChemMarkt | 🇵🇱 PL | International |
 | Chemsavers | 🇺🇸 US | International |
 | Consolidated Chemical & Solvents | 🇺🇸 US | Domestic |
@@ -28,9 +32,12 @@ supplier at once.
 | DIY Chemicals | 🇺🇸 US | Domestic |
 | Duda Diesel | 🇺🇸 US | International |
 | DutchChems | 🇳🇱 NL | International |
+| Fichema | 🇨🇿 CZ | Domestic |
+| Fischar | 🇩🇪 DE | Domestic |
 | FTF Scientific | 🇺🇸 US | Worldwide |
 | Gold and Silver Testing | 🇺🇸 US | Domestic |
 | Himedia | 🇮🇳 IN | International |
+| Home Science Tools | 🇺🇸 US | Domestic |
 | HyperFuels | 🇺🇸 US | Domestic |
 | Innovating Science | 🇺🇸 US | International |
 | Laballey | 🇺🇸 US | International |
@@ -38,6 +45,7 @@ supplier at once.
 | Laboratorium Discounter | 🇳🇱 NL | Domestic |
 | LabPro Services | 🇺🇸 US | Domestic |
 | LabStuff | 🇳🇱 NL | International |
+| Lab Supply | 🇦🇺 AU | Domestic |
 | LeroChem | 🇱🇹 LT | International |
 | LibertySci | 🇺🇸 US | Worldwide |
 | LiMac | 🇱🇻 LV | Worldwide |
@@ -95,7 +103,7 @@ and you can switch it back on at any time in
 ## Price alerts
 
 [Price reduction alerts](Price-Tracking#price-alerts) work for these suppliers:
-Albo Chemicals, Alliance Chemical, Amaris Chemical Solutions, Ambeed, ArtCraft Chemicals, AsesChem, ASIS Scientific, BVV, Carolina Chemical, ChemicalShop, ChemMarkt, Chemsavers, Consolidated Chemical & Solvents, CQ Concepts, Daily Bio USA, Duda Diesel, DutchChems, Gold and Silver Testing, HyperFuels, Laballey, LabChem, Laboratorium Discounter, LabPro Services, LibertySci, Macklin, Mistral, Orbit Natural Product Derivatives, Seattle Pottery Supply, Skylighter, Stellar Chemical, Synthetika, The Lab Stockroom, United Nuclear, and VWR.
+Albo Chemicals, Alliance Chemical, Amaris Chemical Solutions, Ambeed, ArtCraft Chemicals, AsesChem, ASIS Scientific, Aus Chem Source, Biomus, Bonnymans, BVV, Carolina Chemical, ChemicalShop, Chemiekontor, ChemMarkt, Chemsavers, Consolidated Chemical & Solvents, CQ Concepts, Daily Bio USA, Duda Diesel, DutchChems, Fichema, Fischar, Gold and Silver Testing, Home Science Tools, HyperFuels, Laballey, LabChem, Laboratorium Discounter, LabPro Services, Lab Supply, LibertySci, Macklin, Mistral, Orbit Natural Product Derivatives, Seattle Pottery Supply, Skylighter, Stellar Chemical, Synthetika, The Lab Stockroom, United Nuclear, and VWR.
 
 ## Suppliers that aren't currently searchable
 

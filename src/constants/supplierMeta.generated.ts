@@ -131,10 +131,28 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierAusChemSource: {
+    displayName: 'Aus Chem Source',
+    country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierBioFuranChem: {
     displayName: 'BioFuran Chem',
     country: 'US',
     shipping: 'international',
+  },
+  SupplierBiomus: {
+    displayName: 'Biomus',
+    country: 'PL',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierBonnymans: {
+    displayName: 'Bonnymans',
+    country: 'GB',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
   },
   SupplierBVV: {
     displayName: 'BVV',
@@ -156,6 +174,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
   SupplierChemicalShop: {
     displayName: 'ChemicalShop',
     country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierChemiekontor: {
+    displayName: 'Chemiekontor',
+    country: 'DE',
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
@@ -207,6 +231,18 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'international',
     supportsPriceAlerts: true,
   },
+  SupplierFichema: {
+    displayName: 'Fichema',
+    country: 'CZ',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
+  SupplierFischar: {
+    displayName: 'Fischar',
+    country: 'DE',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierFtfScientific: {
     displayName: 'FTF Scientific',
     country: 'US',
@@ -222,6 +258,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     displayName: 'Himedia',
     country: 'IN',
     shipping: 'international',
+  },
+  SupplierHomeScienceTools: {
+    displayName: 'Home Science Tools',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
   },
   SupplierHyperFuels: {
     displayName: 'HyperFuels',
@@ -262,6 +304,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     displayName: 'LabStuff',
     country: 'NL',
     shipping: 'international',
+  },
+  SupplierLabSupply: {
+    displayName: 'Lab Supply',
+    country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
   },
   SupplierLeroChem: {
     displayName: 'LeroChem',

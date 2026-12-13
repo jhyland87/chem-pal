@@ -1,0 +1,149 @@
+{
+  "products": [
+    {
+      "id_product": "721",
+      "price": "59,00 Kč",
+      "reference": "04156",
+      "active": "1",
+      "description_short": "<h2>Kyselina vinná</h2>",
+      "link_rewrite": "kyselina-vinna-01-kg-hroznova-e334",
+      "name": "Kyselina vinná 0,1 kg (hroznová, E334)",
+      "manufacturer_name": null,
+      "position": "31",
+      "link": "https://fichema.cz/kyselina-vinna/721-kyselina-vinna-01-kg-hroznova-e334-8592861156047.html",
+      "rate": 21,
+      "tax_name": "DPH CZ 20%",
+      "unit_price": "",
+      "cover": {
+        "bySize": {
+          "small_default": {
+            "url": "https://fichema.cz/645-small_default/kyselina-vinna-01-kg-hroznova-e334.jpg",
+            "width": 98,
+            "height": 98
+          }
+        }
+      },
+      "url": "https://fichema.cz/kyselina-vinna/721-kyselina-vinna-01-kg-hroznova-e334-8592861156047.html",
+      "canonical_url": "https://fichema.cz/kyselina-vinna/721-kyselina-vinna-01-kg-hroznova-e334-8592861156047.html",
+      "has_discount": false,
+      "discount_type": null,
+      "discount_percentage": null,
+      "discount_percentage_absolute": null,
+      "discount_amount": null,
+      "price_amount": 59,
+      "regular_price_amount": 59,
+      "regular_price": "59,00 Kč",
+      "discount_to_display": null
+    },
+    {
+      "id_product": "724",
+      "price": "1 050,00 Kč",
+      "reference": "04256",
+      "active": "1",
+      "description_short": "<h2>Kyselina L-vinná</h2>",
+      "link_rewrite": "kyselina-vinna-45-kg-hroznova-e334",
+      "name": "Kyselina vinná 4,5 kg (hroznová, E334)",
+      "manufacturer_name": null,
+      "position": "31",
+      "link": "https://fichema.cz/kyselina-vinna/724-kyselina-vinna-45-kg-hroznova-e334-8592861256044.html",
+      "rate": 21,
+      "tax_name": "DPH CZ 20%",
+      "unit_price": "",
+      "cover": {
+        "bySize": {
+          "small_default": {
+            "url": "https://fichema.cz/648-small_default/kyselina-vinna-45-kg-hroznova-e334.jpg",
+            "width": 98,
+            "height": 98
+          }
+        }
+      },
+      "url": "https://fichema.cz/kyselina-vinna/724-kyselina-vinna-45-kg-hroznova-e334-8592861256044.html",
+      "canonical_url": "https://fichema.cz/kyselina-vinna/724-kyselina-vinna-45-kg-hroznova-e334-8592861256044.html",
+      "has_discount": false,
+      "discount_type": null,
+      "discount_percentage": null,
+      "discount_percentage_absolute": null,
+      "discount_amount": null,
+      "price_amount": 1050,
+      "regular_price_amount": 1050,
+      "regular_price": "1 050,00 Kč",
+      "discount_to_display": null
+    },
+    {
+      "id_product": "1422",
+      "price": "40,00 Kč",
+      "reference": "03533",
+      "active": "1",
+      "description_short": "<p>Kyselina chlorovodíková, HCl</p>",
+      "link_rewrite": "kyselina-chlorovodikova-35-4-",
+      "name": "Kyselina chlorovodíková 3,5-4%, 500 ml",
+      "manufacturer_name": null,
+      "position": "31",
+      "link": "https://fichema.cz/kyselina-chlorovodikova-35-4-hcl/1422-kyselina-chlorovodikova-35-4--8592861533039.html",
+      "rate": 21,
+      "tax_name": "DPH CZ 20%",
+      "unit_price": "",
+      "cover": {
+        "bySize": {
+          "small_default": {
+            "url": "https://fichema.cz/2363-small_default/kyselina-chlorovodikova-35-4-.jpg",
+            "width": 98,
+            "height": 98
+          }
+        }
+      },
+      "url": "https://fichema.cz/kyselina-chlorovodikova-35-4-hcl/1422-kyselina-chlorovodikova-35-4--8592861533039.html",
+      "canonical_url": "https://fichema.cz/kyselina-chlorovodikova-35-4-hcl/1422-kyselina-chlorovodikova-35-4--8592861533039.html",
+      "has_discount": false,
+      "discount_type": null,
+      "discount_percentage": null,
+      "discount_percentage_absolute": null,
+      "discount_amount": null,
+      "price_amount": 40,
+      "regular_price_amount": 40,
+      "regular_price": "40,00 Kč",
+      "discount_to_display": null
+    },
+    {
+      "id_product": "2037",
+      "price": "400,00 Kč",
+      "reference": "04709",
+      "active": "1",
+      "description_short": "<h2><span style=\"color: #d0121a;\">Dodání - pouze osobní odběr na provozovně Úlehlova 8 v Brně Líšni nebo naší dopravou v rámci Brna. Zboží NEZASÍLÁME!</span></h2>",
+      "link_rewrite": "kyselina-chlorovodikova-33-10-l-nezasilame",
+      "name": "Kyselina chlorovodíková 33%, 10 l - nezasíláme",
+      "manufacturer_name": null,
+      "position": "26",
+      "link": "https://fichema.cz/kyseliny-chlorovodikova-sirova-aku/2037-kyselina-chlorovodikova-33-10-l-nezasilame-8592861709045.html",
+      "rate": 21,
+      "tax_name": "DPH CZ 20%",
+      "unit_price": "",
+      "cover": {
+        "bySize": {
+          "small_default": {
+            "url": "https://fichema.cz/4139-small_default/kyselina-chlorovodikova-33-10-l-nezasilame.jpg",
+            "width": 98,
+            "height": 98
+          }
+        }
+      },
+      "url": "https://fichema.cz/kyseliny-chlorovodikova-sirova-aku/2037-kyselina-chlorovodikova-33-10-l-nezasilame-8592861709045.html",
+      "canonical_url": "https://fichema.cz/kyseliny-chlorovodikova-sirova-aku/2037-kyselina-chlorovodikova-33-10-l-nezasilame-8592861709045.html",
+      "has_discount": false,
+      "discount_type": null,
+      "discount_percentage": null,
+      "discount_percentage_absolute": null,
+      "discount_amount": null,
+      "price_amount": 400,
+      "regular_price_amount": 400,
+      "regular_price": "400,00 Kč",
+      "discount_to_display": null
+    }
+  ],
+  "pagination": {
+    "total_items": "76",
+    "items_shown_from": 1,
+    "items_shown_to": 12
+  }
+}

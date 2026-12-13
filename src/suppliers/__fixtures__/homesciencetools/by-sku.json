@@ -1,0 +1,46 @@
+{
+  "pagination": {
+    "totalResults": 1,
+    "begin": 1,
+    "end": 1,
+    "currentPage": 1,
+    "totalPages": 1,
+    "previousPage": 0,
+    "nextPage": 0,
+    "perPage": 5,
+    "defaultPerPage": 40
+  },
+  "results": [
+    {
+      "availability": "available",
+      "available": "true",
+      "brand": "Home Science Tools",
+      "calculated_price": "4.5",
+      "category": "Chemistry",
+      "custom_age_appropriate_display": "Ages 12+",
+      "custom_short_description": "30 g bottle of sodium chloride, also known as salt. Sodium chloride is often used in experiments demonstrating ion properties; see a variety of project ideas below! This bottle is in crystalline form.",
+      "custom_stock_date_added": "1995-09-11 00:00:00.000",
+      "groupId": "14843",
+      "imageUrl": "https://cdn11.bigcommerce.com/s-ufhcuzfxw9/products/14843/images/18950/CH-NACL_1__89463.1647909368.190.285.jpg?c=2",
+      "is_preorder_only": "false",
+      "msrp": "4.5",
+      "name": "Sodium Chloride, 30 g",
+      "parentId": "14843",
+      "popularity": "15",
+      "price": "4.5",
+      "product_type_unigram": "chloride",
+      "rating": "5",
+      "ratingCount": "5",
+      "sku": "CH-NACL",
+      "sort_order": "-10",
+      "ss_in_stock": "1",
+      "ss_is_bundle": "0",
+      "ss_on_sale": "0",
+      "ss_pct_off": "0",
+      "thumbnailImageUrl": "https://cdn11.bigcommerce.com/s-ufhcuzfxw9/products/14843/images/18950/CH-NACL_1__89463.1647909368.190.285.jpg?c=2",
+      "type": "physical",
+      "uid": "14843",
+      "url": "/product/sodium-chloride/"
+    }
+  ]
+}

@@ -13,6 +13,17 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Added
+
+- New supplier: Aus Chem Source.
+- New supplier: Biomus.
+- New supplier: Bonnymans.
+- New supplier: Chemiekontor.
+- New supplier: Fichema.
+- New supplier: Fischar.
+- New supplier: Home Science Tools (chemicals only).
+- New supplier: Lab Supply.
+
 ### Changed
 
 - Result rows now get a light highlight when you hover over them, in both light and dark mode.
