@@ -241,6 +241,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'IN',
     shipping: 'international',
   },
+  SupplierHomeScienceTools: {
+    displayName: 'Home Science Tools',
+    country: 'US',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierHyperFuels: {
     displayName: 'HyperFuels',
     country: 'US',

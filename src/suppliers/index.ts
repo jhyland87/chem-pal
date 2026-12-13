@@ -52,6 +52,7 @@ export { SupplierDutchChems } from './SupplierDutchChems';
 export { SupplierFtfScientific } from './SupplierFtfScientific';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
 export { SupplierHimedia } from './SupplierHimedia';
+export { SupplierHomeScienceTools } from './SupplierHomeScienceTools';
 export { SupplierHyperFuels } from './SupplierHyperFuels';
 export { SupplierInnovatingScience } from './SupplierInnovatingScience';
 export { SupplierLaballey } from './SupplierLaballey';

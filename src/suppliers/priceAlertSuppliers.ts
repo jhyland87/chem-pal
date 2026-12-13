@@ -27,6 +27,7 @@ export { SupplierDailyBioUSA } from './SupplierDailyBioUSA';
 export { SupplierDudaDiesel } from './SupplierDudaDiesel';
 export { SupplierDutchChems } from './SupplierDutchChems';
 export { SupplierGoldAndSilverTesting } from './SupplierGoldAndSilverTesting';
+export { SupplierHomeScienceTools } from './SupplierHomeScienceTools';
 export { SupplierHyperFuels } from './SupplierHyperFuels';
 export { SupplierLaballey } from './SupplierLaballey';
 export { SupplierLabChem } from './SupplierLabChem';

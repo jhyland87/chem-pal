@@ -1,0 +1,263 @@
+import { AVAILABILITY, UOM } from '@/constants/common';
+import { HttpStatus } from '@/constants/httpStatus';
+import { HttpError } from '@/helpers/exceptions';
+import type { ProductLookup, ProductRef } from '@/helpers/productRef';
+import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
+import { decodeHTMLEntities, mapDefined } from '@/helpers/utils';
+import { ProductBuilder } from '@/utils/ProductBuilder';
+import { isHomeScienceToolsSearchResponse } from '@/utils/typeGuards/homesciencetools';
+import { SupplierBase } from './SupplierBase';
+
+/**
+ * Home Science Tools, a US seller of small-pack chemicals for home and school labs alongside
+ * kits, microscopes and other science supplies. Its storefront search is a hosted JSON service
+ * (Athos Commerce, formerly Searchspring), which is queried directly. Only products in the
+ * store's Chemistry category are kept.
+ *
+ * Each pack size is its own product with the size at the end of its name, and a search result
+ * already shows its price and stock state, so no product page is fetched.
+ *
+ * @category Suppliers
+ * @example
+ * ```typescript
+ * const supplier = new SupplierHomeScienceTools('sodium chloride', 5, new AbortController());
+ * for await (const product of supplier) {
+ *   console.log(product.title, product.price, product.quantity, product.uom);
+ *   // "Sodium Chloride, 30 g" 4.5 30 "g"
+ * }
+ * ```
+ * @source
+ */
+export class SupplierHomeScienceTools
+  extends SupplierBase<HomeScienceToolsItem, Product>
+  implements ISupplier
+{
+  // Display name of the supplier used for UI and logging
+  public static readonly supplierName: string = 'Home Science Tools';
+
+  // Base URL for product pages
+  public static readonly baseURL: string = 'https://www.homesciencetools.com';
+
+  // Chemicals ship within the United States only
+  public static readonly shipping: ShippingRange = 'domestic';
+
+  // The country code of the supplier.
+  public static readonly country: CountryCode = 'US';
+
+  // The payment methods accepted by the supplier.
+  public static readonly paymentMethods: PaymentMethod[] = ['mastercard', 'visa'];
+
+  // A product can be refetched by its SKU
+  public static readonly supportsPriceAlerts: boolean = true;
+
+  // Host of the store's search service
+  protected static readonly apiURL: string = 'atjhlx.a.athoscommerce.net';
+
+  // The store's id at the search service
+  private static readonly SITE_ID: string = 'atjhlx';
+
+  // Path of the search endpoint
+  private static readonly SEARCH_PATH: string = '/api/search/search.json';
+
+  // The category that holds the chemicals; kits, tools and gifts are in others
+  private static readonly CHEMISTRY_CATEGORY: string = 'Chemistry';
+
+  // The most results the search service returns in one page
+  private static readonly RESULTS_PER_PAGE: number = 100;
+
+  /**
+   * Reads the product name from a search result.
+   * @param data - A search result
+   * @returns The product name
+   * @example
+   * ```typescript
+   * this.titleSelector(item); // "Sodium Chloride, 30 g"
+   * ```
+   * @source
+   */
+  protected titleSelector(data: HomeScienceToolsItem): string {
+    return data.name;
+  }
+
+  /**
+   * Derives the product key: its SKU, which the search service can look a product up by.
+   * @param data - A search result
+   * @returns The SKU
+   * @example
+   * ```typescript
+   * this.getUniqueProductKey(item); // "CH-NACL"
+   * ```
+   * @source
+   */
+  protected getUniqueProductKey(data: HomeScienceToolsItem): string {
+    return data.sku;
+  }
+
+  /**
+   * Searches the store and keeps the chemicals. One page of the most relevant results is read.
+   * @param query - The search term
+   * @param limit - The maximum number of results to return
+   * @returns Builders for the chemicals in stock, or void when the request yields nothing
+   * @example
+   * ```typescript
+   * const builders = await this.queryProducts('sodium chloride', 5);
+   * builders?.[0].get('title'); // "Sodium Chloride, 30 g"
+   * ```
+   * @source
+   */
+  protected async queryProducts(
+    query: string,
+    limit: number = this.limit,
+  ): Promise<ProductBuilder<Product>[] | void> {
+    const response = await this.httpGetJson({
+      path: SupplierHomeScienceTools.SEARCH_PATH,
+      host: this.apiURL,
+      params: {
+        siteId: SupplierHomeScienceTools.SITE_ID,
+        q: this.effectiveQuery,
+        resultsPerPage: SupplierHomeScienceTools.RESULTS_PER_PAGE,
+      },
+    });
+    if (!isHomeScienceToolsSearchResponse(response)) {
+      this.logger.warn('Invalid search response', { query, limit, response });
+      return;
+    }
+
+    const chemicals = response.results.filter(
+      (item) => item.category === SupplierHomeScienceTools.CHEMISTRY_CATEGORY,
+    );
+    return this.initProductBuilders(this.fuzzyFilterAst(chemicals)).slice(0, limit);
+  }
+
+  /**
+   * Builds a product from each search result. Results that are out of stock or have no price
+   * are skipped.
+   * @param items - Search results
+   * @returns Builders with title, URL, price, pack size and stock state
+   * @example
+   * ```typescript
+   * const [builder] = this.initProductBuilders(items);
+   * builder.get('price'); // 4.5
+   * ```
+   * @source
+   */
+  protected initProductBuilders(items: HomeScienceToolsItem[]): ProductBuilder<Product>[] {
+    return mapDefined(items, (item) => {
+      const builder = new ProductBuilder<Product>(this.baseURL)
+        .setBasicInfo(item.name, this.href(item.url), this.supplierName)
+        .setMatchPercentage(this.matchScoreOf(item))
+        .setCacheKey(item.sku);
+      const applied = this.applyItem(builder, item);
+      return applied?.get('availability') === AVAILABILITY.IN_STOCK ? applied : undefined;
+    });
+  }
+
+  /**
+   * Returns the builder as is: a search result already carries everything the store shows.
+   * @param product - A builder from {@link initProductBuilders}
+   * @returns The same builder
+   * @example
+   * ```typescript
+   * const detailed = await this.getProductData(builder);
+   * ```
+   * @source
+   */
+  protected async getProductData(
+    product: ProductBuilder<Product>,
+  ): Promise<ProductBuilder<Product> | void> {
+    return this.getProductDataWithCache(product, async (builder) => builder);
+  }
+
+  /**
+   * Refetches specific products, one search-service request per SKU. Out-of-stock products are
+   * reported as unavailable.
+   * @param refs - The products to refetch
+   * @returns The builders found, and the refs whose request failed
+   * @example
+   * ```typescript
+   * const { builders } = await this.queryProductsById(refs);
+   * ```
+   * @source
+   */
+  protected override async queryProductsById(
+    refs: readonly ProductRef[],
+  ): Promise<ProductLookup<Product>> {
+    const lookup = await this.refreshViaDetail(refs, (builder, ref) =>
+      this.refetchItem(builder, ref),
+    );
+    const inStock = lookup.builders.filter(
+      (builder) => builder.get('availability') === AVAILABILITY.IN_STOCK,
+    );
+    return { ...lookup, builders: inStock };
+  }
+
+  /**
+   * Fills a seeded builder from the search service's record for its SKU.
+   * @param builder - A builder seeded from the ref
+   * @param ref - The product to refetch
+   * @returns The builder with current price and stock state, or undefined when it has no price
+   * @throws HttpError when the request fails, or with `NOT_FOUND` when the store no longer
+   * lists the SKU
+   * @throws Error when the response is not a search response
+   * @example
+   * ```typescript
+   * const refreshed = await this.refetchItem(builder, ref);
+   * ```
+   * @source
+   */
+  private async refetchItem(
+    builder: ProductBuilder<Product>,
+    ref: ProductRef,
+  ): Promise<ProductBuilder<Product> | undefined> {
+    const response = await this.httpGet({
+      path: SupplierHomeScienceTools.SEARCH_PATH,
+      host: this.apiURL,
+      params: { siteId: SupplierHomeScienceTools.SITE_ID, 'bgfilter.sku': ref.cacheKey },
+      rethrowErrors: true,
+    });
+    const body: unknown = await response?.json();
+    if (!isHomeScienceToolsSearchResponse(body)) {
+      throw new Error(`Home Science Tools returned no product list for ${ref.cacheKey}`);
+    }
+    const item = body.results.find((result) => result.sku === ref.cacheKey);
+    if (!item) {
+      throw new HttpError(HttpStatus.NOT_FOUND, 'Not Found');
+    }
+    return this.applyItem(builder, item);
+  }
+
+  /**
+   * Applies a search result to a builder: ids, price, stock state, pack size and summary.
+   * @param builder - The builder to fill
+   * @param item - A search result
+   * @returns The builder, or undefined when the product has no price
+   * @example
+   * ```typescript
+   * this.applyItem(builder, item)?.get('quantity'); // 30
+   * ```
+   * @source
+   */
+  protected applyItem(
+    builder: ProductBuilder<Product>,
+    item: HomeScienceToolsItem,
+  ): ProductBuilder<Product> | undefined {
+    const price = Number(item.price);
+    if (!(price > 0)) return undefined;
+
+    const parsed = parseQuantity(item.name);
+    const quantity = parsed ? toMetricQuantity(parsed) : { quantity: 1, uom: UOM.EA };
+
+    return builder
+      .setID(item.uid)
+      .setSku(item.sku)
+      .setPricing(price, 'USD', '$')
+      .setQuantity(quantity.quantity, quantity.uom)
+      .setDescription(decodeHTMLEntities(item.custom_short_description ?? ''))
+      .setThumbnail(item.thumbnailImageUrl)
+      .setRating(item.rating)
+      .setReviewCount(item.ratingCount)
+      .setAvailability(
+        item.ss_in_stock === '1' ? AVAILABILITY.IN_STOCK : AVAILABILITY.OUT_OF_STOCK,
+      );
+  }
+}
