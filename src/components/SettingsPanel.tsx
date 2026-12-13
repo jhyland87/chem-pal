@@ -17,7 +17,7 @@ import {
   removeExcludedProduct,
   type ExcludedProductsMap,
 } from '@/helpers/excludedProducts';
-import { clearMessageOverrides, getAvailableLocales, i18n } from '@/helpers/i18n';
+import { clearMessageOverrides, getAvailableLocales, i18n, resolveLocale } from '@/helpers/i18n';
 import { formatBytes, formatTimestamp, getLanguageName, toFiniteNumber } from '@/helpers/utils';
 // Names only, from a dependency-free constant — importing SupplierFactory here
 // would pull every supplier implementation into the options-page bundle.
@@ -470,13 +470,10 @@ export default function SettingsPanel() {
   };
 
   // The language setting may be stored as a full locale (e.g. "en-US") while the
-  // dropdown lists base locale codes ("en", "pl") that have a translation. Match
-  // on the base code, and fall back to empty when the stored language has no
-  // shipped translation so the Select doesn't render an out-of-range value.
-  const currentLanguageBase = (currentSettings.language ?? '').split('-')[0];
-  const selectedLanguage = AVAILABLE_LOCALES.includes(currentLanguageBase)
-    ? currentLanguageBase
-    : '';
+  // dropdown lists the shipped locale codes ("en", "pl", "zh_CN"). Match it to a
+  // shipped one, and fall back to empty when the stored language has no
+  // translation so the Select doesn't render an out-of-range value.
+  const selectedLanguage = resolveLocale(currentSettings.language ?? '') ?? '';
 
   // Cache TTL is entered in minutes; the hint below the input shows its day
   // equivalent, recomputed 0.5s after the user stops typing so it doesn't churn on

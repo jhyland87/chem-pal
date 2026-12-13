@@ -14,6 +14,7 @@ vi.mock('@mui/icons-material/TextIncrease', () => ({ default: () => <span /> }))
 vi.mock('@/helpers/i18n', () => ({
   i18n: (key: string, subs?: string[]) => (subs?.length ? `${key}:${subs.join(',')}` : key),
   getAvailableLocales: () => ['en', 'pl'],
+  resolveLocale: (tag: string) => ['en', 'pl'].find((code) => code === tag.split('-')[0]),
 }));
 
 const mocks = vi.hoisted(() => ({

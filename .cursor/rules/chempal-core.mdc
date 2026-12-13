@@ -29,7 +29,7 @@ gets missed most. Edit the source docs, not this file, when a convention changes
 - Named imports from `react` (`import { useState } from 'react'`), never the default import.
 - Logger calls are `(message, { details })`. Caught errors: name the variable `error`,
   `` logger.warn(`Failed to load: ${getErrorMessage(error)}`, { error }) ``. No trailing `:`.
-- i18n changes land in all 8 locales in the same change.
+- i18n changes land in all 17 locales in the same change.
 
 ## Off-limits
 

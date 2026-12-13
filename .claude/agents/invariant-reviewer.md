@@ -22,7 +22,8 @@ Checklist:
   in `:` and are not a lone word; per-step tracing is `debug`/`trace`, not `log`.
 - `ProductBuilder` optional-field setters accept `unknown`; no display-layer quantity formatter added.
 - `import { useState } from 'react'` style (no default `React` namespace import).
-- A change to `src/_locales/en/messages.json` has the matching edit in `de es nl fi hi pl ru`.
+- A change to `src/_locales/en/messages.json` has the matching edit in every other locale folder
+  (`cs de es fi fr hi it ja ko lt lv nl pl pt_BR ru zh_CN`).
 - A new supplier touches the barrel, `public/manifest.json` host permissions, a test, and
   `CHANGELOG.md`; user-facing changes have a CHANGELOG entry written for users.
 - Tests importing `SupplierBase` import `ProductBuilder` first.

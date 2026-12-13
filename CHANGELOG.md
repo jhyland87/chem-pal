@@ -13,6 +13,11 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+### Added
+
+- Nine new interface languages: Chinese (Simplified), Czech, French, Italian, Japanese,
+  Korean, Latvian, Lithuanian, and Portuguese (Brazil). Pick one under Settings → Language.
+
 ## [1.21.0] - 2026-12-12
 
 ### Added

@@ -308,6 +308,15 @@ describe('getLanguageName', () => {
     ['nl', 'Nederlands'],
     ['pl', 'Polski'],
     ['ru', 'Русский'],
+    ['cs', 'Čeština'],
+    ['fr', 'Français'],
+    ['it', 'Italiano'],
+    ['ja', '日本語'],
+    ['ko', '한국어'],
+    ['lt', 'Lietuvių'],
+    ['lv', 'Latviešu'],
+    ['pt_BR', 'Português (Brasil)'],
+    ['zh_CN', '中文（中国）'],
   ])('names %s in its own language as %s', (code, expected) => {
     expect(getLanguageName(code)).toBe(expected);
   });

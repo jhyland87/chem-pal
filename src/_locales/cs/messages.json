@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "Vyhledávejte a porovnávejte nabídky laboratorních chemikálií na podporovaných webech dodavatelů.",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal – vyhledávač chemických činidel",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "Něco se pokazilo",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "Otevřít na kartě",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "více",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "méně",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "Zpět na úvodní stránku vyhledávání",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "O aplikaci ChemPal",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "Open source projekt, který má amatérským chemikům pomáhat najít nejvýhodnější nabídky chemických činidel. Pro firmy, univerzity a výzkumné instituce existuje spousta podobných služeb, ale žádná není dostupná jednotlivcům a nadšencům. ChemPal prohledává pouze dodavatele, kteří prodávají soukromým osobám a doručují na soukromé adresy.",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "Přispěvatelé",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "Logo ChemPal",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "Repozitář kódu",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "Domovská stránka",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "Wiki",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "Zásady ochrany osobních údajů",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "Chyby",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "Zrušit vyhledávání",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "Ruší se...",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "Načítání výsledků... (nalezeno: $count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "Nalezen $count$ výsledek...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "Nalezeno $count$ výsledků...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "Vyhledávání zrušeno",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "Vyhledávání se nezdařilo",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "Žádný dodavatel nedoručuje do vaší lokality. Chcete-li je zahrnout, vypněte v panelu vyhledávání možnost „Pouze dodavatelé, kteří doručují do mé lokality“.",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "Pro dotaz „$query$“ nebyly nalezeny žádné výsledky",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "Zkuste v bočním panelu rozšířit filtry vyhledávání.",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "Zkuste třeba vyhledat: $name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "Zkuste místo toho hledat podle čísla CAS: $cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "Zkuste toto rozšířené vyhledávání: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "Zkuste jednodušší vyhledávání, například: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "Načítání...",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "načítání vyhledávání",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "Nalezen $count$ výsledek.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "Nalezeno $count$ výsledků od $suppliers$ dodavatele",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "Nalezeno $count$ výsledků od $suppliers$ dodavatelů",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "Otevřít nastavení",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "Přejít na výsledky",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "Logo vyhledávání dodavatelů",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "Hledat produkty...",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "hledat produkty",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "hledat",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "rozšířené možnosti",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "Aktivní filtry vyhledávání: $count$",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "Neplatný dotaz.",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "HLEDAT",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "HISTORIE",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "NASTAVENÍ",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "Název produktu nebo klíčové slovo",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "Hledat",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "Vymazat všechny filtry",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "Limit výsledků",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "($count$ na dodavatele)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "Limit výsledků (na dodavatele)",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "Min.",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "Max.",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "Pouze dodavatelé, kteří doručují do mé lokality",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "Skrýt produkty, které nemohu koupit",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "Prohledávat dodavatele",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "Vyloučit dodavatele",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "Vyloučeno: $count$",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "Prohledat všechny dodavatele kromě vybraných",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "Ve výchozím nastavení jsou zahrnuti všichni dodavatelé",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "Zadejte název dodavatele",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "Země",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "Ve výchozím nastavení jsou zahrnuty všechny země",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "Zadejte zemi nebo kód",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "Typ dopravy",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "Dostupnost",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "Cenové rozpětí",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "Celosvětově", "description": "Shipping range value." },
+  "shipping_international": { "message": "Mezinárodní", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "Vnitrostátní", "description": "Shipping range value." },
+  "shipping_local": { "message": "Místní", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "Skladem", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "Omezené zásoby",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "Není skladem", "description": "Availability value." },
+  "availability_preorder": { "message": "Předobjednávka", "description": "Availability value." },
+  "availability_backorder": { "message": "Na objednávku", "description": "Availability value." },
+  "availability_discontinued": { "message": "Prodej ukončen", "description": "Availability value." },
+  "availability_unavailable": { "message": "Nedostupné", "description": "Availability value." },
+  "availability_unknown": { "message": "Neznámo", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "Filtrovat podle: $label$",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "Rozsah: $header$",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "Název...",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV, HiMedia atd...",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "Doprava...",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "Dostupnost...",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "Popis...",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "Jednotka",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS...",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "Vzorec...",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "Čistota...",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "Koncentrace...",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "Název", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "Dodavatel",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "Země",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "Doprava",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "Dostupnost",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "Popis",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "Cena",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "Cena ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "Množ.", "description": "Table column header." },
+  "column_unit": { "message": "Jednotka", "description": "Table column header." },
+  "column_unit_price": { "message": "Jednotková cena", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "Trend", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "Změna", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "Spec.", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "Vzorec", "description": "Table column header." },
+  "column_moleweight": { "message": "Mol. hm.", "description": "Table column header." },
+  "column_purity": { "message": "Čistota", "description": "Table column header." },
+  "column_concentration": { "message": "Konc.", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "Hledáno: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "Dotaz: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "Výsledky: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "Výsledky: $filtered$ z $total$",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "Filtrovat výsledky...",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "Filtrovat výsledky",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "Vymazat všechny filtry",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "Přepnout filtry sloupců",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "Aktivní filtry sloupců: $count$",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "Zobrazit nebo skrýt sloupce",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "min. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "max. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "Otevřít možnosti",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "řádků na stránku",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "Vyhledávání...",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "Žádný vyhledávací dotaz",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "Pro váš dotaz a filtry nebyly nalezeny žádné výsledky.",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "Kliknutím sem zopakujete vyhledávání bez filtrů",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "Počet výsledků pro váš dotaz: $count$.",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "Chcete-li zobrazit všechny, vymažte filtry sloupců",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "Nebyly nalezeny žádné výsledky",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "Chyba: $error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "Zkusit znovu",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "Zobrazit",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "Vše",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "řádků",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "Strana $page$ z $total$",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "(celkem $total$ výsledků)",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "(Zobrazeno $filtered$ z $total$ výsledků)",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "$count$ vyhledávání",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "$count$ vyhledávání",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "Vymazat historii",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "Zatím žádná historie vyhledávání.",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "$count$ výsledek",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "$count$ výsledků",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "Dostupnost: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "Země: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "Doprava: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "Dodavatelé: vybráno $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "Dodavatelé: vyloučeno $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "Načítání nastavení...",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "Chování", "description": "Settings section header." },
+  "settings_section_cache": { "message": "Mezipaměť", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "Historie cen",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "Zobrazení", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "Vyloučené produkty",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "počet: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Automaticky vypnuto: požadavky opakovaně selhávají.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Automaticky vypnuto: dodavatel omezuje nebo blokuje požadavky.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Automaticky vypnuto: odpovědi se nepodařilo přečíst.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Další automatický pokus: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Při příštím vyhledávání se to zkusí znovu.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Vypnuto po opakovaných chybách: $suppliers$. Znovu je zapnete v Nastavení.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "Vypnuto: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "Cenová upozornění",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "Interval kontroly cenových upozornění (hodiny)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "Jak často se sledované produkty kontrolují, když je prohlížeč otevřený. Prázdné = výchozí ($hours$)",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "Minimální pokles ceny (%)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "Upozornit pouze tehdy, když cena klesne alespoň o tuto hodnotu. Prázdné = výchozí ($percent$)",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "Upozornění na snížení ceny zapnuta",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "Upozornění na snížení ceny vypnuta",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "U tohoto produktu nelze sledovat snížení ceny",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "Žádná cenová upozornění. Přidáte je kliknutím pravým tlačítkem na výsledek vyhledávání.",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "Vybrat vše",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "Vybrat: $item$",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "Smazat vybrané ($count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "Smazat vše",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "Smazat všechna cenová upozornění?",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "ChemPal přestane kontrolovat ceny všech sledovaných produktů ($count$).",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "Zatím nezkontrolováno",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "Naposledy zkontrolováno: $time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "Pokles z $from$ na $to$ ($time$)",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "Momentálně není k dispozici",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "Cenu se nepodařilo zkontrolovat (neúspěšné pokusy: $count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "Oznámení jsou vypnutá, takže se snížení cen zobrazí pouze zde.",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "Povolit oznámení",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "Snížení ceny u dodavatele $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "Stav dodavatelů",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "Vypnutím dodavatele ho odeberete ze všech vyhledávání i z filtrů pro výběr dodavatelů.",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "Rozšířené", "description": "Settings section header." },
+  "settings_section_actions": { "message": "Akce", "description": "Settings section header." },
+  "settings_cache_results": { "message": "Ukládat výsledky vyhledávání do mezipaměti", "description": "Setting label." },
+  "settings_currency": { "message": "Měna", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "Lokalita", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "Země nebo kód",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "Jazyk", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "Neukládat prázdné výsledky do mezipaměti",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "Platnost mezipaměti (minuty)", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$ den",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$ dní",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "Záznamy v mezipaměti: $count$ · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "Vymazat mezipaměť", "description": "Button label." },
+  "settings_cache_cleared": { "message": "Mezipaměť vymazána.", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "Sledovat historii cen",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "Zaznamenává vývoj ceny každého produktu v USD, abyste viděli, zda roste, nebo klesá.",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "Max. počet cenových bodů na produkt (0 = bez omezení)",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "Vymazat historii cen",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "Historie cen vymazána.",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "Produkty: $products$ · datové body: $points$ · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "Velikost písma", "description": "Setting label." },
+  "settings_font_small": { "message": "Malé", "description": "Font-size option." },
+  "settings_font_medium": { "message": "Střední", "description": "Font-size option." },
+  "settings_font_large": { "message": "Velké", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "Otevírat na kartě", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "Kliknutím na ikonu na panelu nástrojů se ChemPal otevře na celé kartě prohlížeče místo ve vyskakovacím okně.",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "Automaticky skrývat prázdné sloupce",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "Automaticky skrýt sloupce výsledků, které pro aktuální vyhledávání neobsahují žádná data.",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "Seskupovat varianty produktů",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "Je-li zapnuto, varianty produktu se seskupí pod jeho řádek. Po vypnutí dostane každá varianta vlastní řádek, takže se řazení a filtrování použije na všechny varianty.",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "Navrhovat rozšířené vyhledávání",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "Když základní vyhledávání nic nenajde, navrhnout rozšířené vyhledávání, které kombinuje nejběžnější názvy sloučeniny a její číslo CAS.",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "Žádné vyloučené produkty.",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "Odebrat", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "Odebrat: $item$",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "Vymazat vše", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "Metoda přibližné shody", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "Přepíše výchozí metodu hodnocení každého dodavatele",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "Úrovně diagnostických protokolů",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "Které úrovně protokolů se odesílají, když je zapnuté sdílení údajů o používání",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "Výchozí (podle dodavatele)",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "Max. doba vyhledávání (sekundy)",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "Přepíše časový limit vyhledávání každého dodavatele. Prázdné = výchozí ($seconds$ s); 0 = bez omezení",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "Vypnout přibližné filtrování",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "Zobrazit nezpracované výsledky (běžné vyhledávání) nebo pouze shody logických výrazů (rozšířené vyhledávání) bez hodnocení přibližné shody",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "Obnovit výchozí", "description": "Button label." },
+
+  "settings_full_reset": { "message": "Úplný reset", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "Provést úplný reset?", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "Tímto trvale vymažete všechna data ChemPal – nastavení, historii vyhledávání, mezipaměti, historii cen a uložené exporty – a rozšíření se znovu načte. Tuto akci nelze vrátit zpět.", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "Resetovat vše", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "Vymazat výsledky", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "Vymazat mezipaměť", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "Přepnout motiv", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "Statistiky", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "Historie cen",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "O aplikaci", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "Nahlásit chybu", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "Nahlásit chybu", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "Nahlásit chybu", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "Nahlásit tuto chybu", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "Podrobnosti níže předvyplníme. Před odesláním můžete cokoli upravit.", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "Nahlásit přes GitHub", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "Nahlásit přes Google", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "Kopírovat podrobnosti", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "Zkopírováno", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "Zavřít", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "Žádné připojení k internetu", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "Došlo k problému se síťovým připojením. Tato zpráva zmizí, jakmile se připojení obnoví.", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "Sdílet údaje o používání", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "Odesílat statistiky používání a chyb (vyhledávání, počty výsledků, počty cenových upozornění, instalace, aktualizace, pády) a diagnostické protokoly, které pomáhají ChemPal vylepšovat. Jsou spojené s identifikátorem zařízení, nikoli s vaším jménem nebo účtem.", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "Nabídka rychlých akcí",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "Nabídku otevřete přesunutím kurzoru do pravého dolního rohu obrazovky",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "Kopírovat název",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "Kopírovat URL",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "Kopírovat informace o produktu",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "Kopírovat informace o produktu jako JSON",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "Ignorovat produkt",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "Zapnout upozornění na snížení ceny",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "Vypnout upozornění na snížení ceny",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "Odebrat produkt z mezipaměti",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "Otevřít na nové kartě",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "Rozbalit všechny viditelné řádky",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "Sbalit všechny viditelné řádky",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "Vytvořit záložku",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "Hledat podobné",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "Sdílet",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "Zobrazit podrobnosti",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "Tento produkt nelze z mezipaměti odebrat",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "Produkt $product$ byl odebrán z mezipaměti",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "Vyhledat „%s“ v ChemPal",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "Prohledat dodavatele chemikálií pomocí ChemPal",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "Cena: $price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "Dodavatel: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL: $url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "Popis: $description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "Chemický produkt",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "Podívejte se na tento chemický produkt: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "Oblíbené ChemPal",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "Záložka již existuje ve složce $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "Záložka vytvořena ve složce $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "Vzorec", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "Molekulová hmotnost",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "Název IUPAC",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "Čistota", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "Jakost", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "Koncentrace",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "Výrobce",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "Zobrazit na PubChem",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "Bezpečnostní list (SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "Technický list (TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "Certifikát analýzy (COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "Otevřít obrázek v plné velikosti: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "Předchozí obrázek",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "Další obrázek",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "Zobrazit obrázky: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "Obrázky: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "Zobrazit obrázek $number$",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "Zavřít",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "Minigraf historie cen",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "Historie cen ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "$count$ bodů",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "Zatím žádná historie",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "Datum",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "Cena",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "Historie cen",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "Zatím nebyly zaznamenány žádné změny cen.",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "Datum",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "Původní cena",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "Nová cena",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "Varianty ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "Nadřazený produkt",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "Ze svého obchodu na eBay zasílá s menšími omezeními než z vlastního webu.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "Ze svého obchodu na Amazonu zasílá s menšími omezeními než z vlastního webu.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "Ze svých obchodů na eBay a Amazonu zasílá s menšími omezeními než z vlastního webu.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "V jeho obchodě na eBay je k dispozici více produktů než na jeho webu.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "V jeho obchodě na Amazonu je k dispozici více produktů než na jeho webu.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "V jeho obchodech na eBay a Amazonu je k dispozici více produktů než na jeho webu.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "Obchod na eBay",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Obchod na Amazonu",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "Statistiky dodavatelů", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "$count$ volání",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "$count$ volání",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "Vymazat statistiky", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "Zatím žádné statistiky. Sledování začne po spuštění vyhledávání.",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "Podle dodavatele", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "Denně", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "Celkem", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "Volání HTTP", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "Zpracovaná data", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "Zpracováno", "description": "Stats pie center label." },
+  "stats_successes": { "message": "Úspěšné", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "Neúspěšné", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$value$ z $total$ ($percent$ %)",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$ ($percent$ %)",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "Dodavatel", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "Dotazy", "description": "Stats table column header." },
+  "stats_col_success": { "message": "Úspěch", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "Selhání", "description": "Stats table column header." },
+  "stats_col_products": { "message": "Produkty", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "Chyby zpracování",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "Časové období",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "Celé období",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "Posledních 30 dní",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "Posledních 7 dní",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "Tento měsíc",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "Tento týden",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "Dnes",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "V tomto časovém období nebyla zaznamenána žádná aktivita.",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "Stav",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "OK",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "Vypnuto",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "Příliš mnoho chyb zpracování",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "Veškeré zpracování selhalo",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "Příliš mnoho chyb připojení",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "Žádná úspěšná volání",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "Klávesové zkratky",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "Obecné", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "Vyhledávání", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "Navigace", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "Výsledky", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "Zobrazit tento seznam klávesových zkratek",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "Vymazat mezipaměť, vymazat výsledky a znovu spustit aktuální vyhledávání",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "Přejít na panel vyhledávání",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "Otevřít historii vyhledávání v bočním panelu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "Otevřít boční panel s filtry vyhledávání",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "Přejít do globálního filtru na panelu výsledků",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "Přepnout filtry sloupců v tabulce výsledků",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "Zrušit právě probíhající vyhledávání",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "Rozbalit všechny řádky v tabulce výsledků",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "Sbalit všechny řádky v tabulce výsledků",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "Posunout tabulku výsledků na začátek",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "Zobrazit všechny řádky na jedné stránce",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "Vymazat všechny filtry sloupců",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "Přepnout seskupování variant produktů",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "Pozdravit", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "Mezipaměť vymazána, vyhledávání spuštěno znovu",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "Pokročilý režim zapnut",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "Pokročilý režim vypnut",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "Seskupování variant zapnuto",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "Seskupování variant vypnuto",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "Historie vyhledávání otevřena",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "Filtry vyhledávání otevřeny",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "Vyhledávání zrušeno",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "Všechny řádky rozbaleny",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "Všechny řádky sbaleny",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "Zobrazeny všechny řádky",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "Filtry sloupců vymazány",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "Hledat zkratky…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "Žádné odpovídající zkratky",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "Zjištěna aktualizace verze",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "K dispozici jsou nové funkce a změny, které je potřeba použít na vaši aktuální verzi. Stisknutím „Použít aktualizace“ je použijete hned, stisknutím „Zrušit“ vymažete data v mezipaměti a začnete od začátku.",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "Použít aktualizace",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "Zrušit",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$: $description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "Při použití aktualizací se něco pokazilo. Můžete to zkusit znovu, nebo stisknutím „Zrušit“ vymazat data v mezipaměti a začít od začátku.",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "Neurčená jakost",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "Co je nového",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "Co je nového ve verzi v$version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "Později",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "Poznámky k vydání se nepodařilo načíst.",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "ChemPal byl aktualizován na verzi v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "Rozumím",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "Je k dispozici ChemPal v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "Zobrazit vydání",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "Načíst znovu",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "Zavřít",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "ChemPal máte nainstalovaný $days$ dní a spustili jste $searches$ vyhledávání, která vrátila $products$ produktů. Líbí se vám? Napište recenzi.",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "Napsat recenzi",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "Exportovat všechny výsledky", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "Exportovat filtrované výsledky", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "Exportováno výsledků: $count$", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "Export se nezdařil", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "Souhrn", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "Výsledky", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "Verze ChemPal", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "Vyhledávací dotaz", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "Rozsah exportu", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "Všechny výsledky", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "Filtrované výsledky", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "Datum exportu", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "Počet výsledků", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "Aktivní filtry", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "Filtr vyhledávání", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "Žádné", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "Historie vyhledávání", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "Exportovaná data", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "$count$ export", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "$count$ exportů", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "$count$ výsledek", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "$count$ výsledků", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "Zatím žádné exporty.", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "Vymazat exporty", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "Stáhnout export", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "Smazat export", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "Hledáno:" },
+  "chem_info_chip_aria": { "message": "Zobrazit chemické údaje: $name$", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "Načítání chemických údajů…" },
+  "chem_info_not_found": { "message": "Pro tento výraz nebyly nalezeny žádné chemické údaje." },
+  "chem_info_source_loading": { "message": "Načítání: $source$…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "Zdroj $source$ je momentálně nedostupný", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "Název IUPAC" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "Vzorec" },
+  "chem_info_mass": { "message": "Molární hmotnost" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "Synonyma" },
+  "chem_info_properties": { "message": "Vlastnosti" },
+  "chem_info_appearance": { "message": "Vzhled" },
+  "chem_info_boiling": { "message": "Bod varu" },
+  "chem_info_melting": { "message": "Bod tání" },
+  "chem_info_flash": { "message": "Bod vzplanutí" },
+  "chem_info_vapor": { "message": "Tlak par" },
+  "chem_info_density": { "message": "Relativní hustota" },
+  "chem_info_solubility": { "message": "Rozpustnost" },
+  "chem_info_hazards": { "message": "Nebezpečnost" },
+  "chem_info_signal": { "message": "Signální slovo" },
+  "chem_info_exposure": { "message": "Expoziční limity" },
+  "chem_info_carcinogen": { "message": "Karcinogen" },
+  "chem_info_sources": { "message": "Zdroje: OSHA OBIS, PubChem, NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "Zobrazit na PubChem" },
+  "chem_info_close": { "message": "Zavřít" },
+  "chem_info_wikipedia_link": { "message": "Zobrazit na Wikipedii" },
+  "chem_info_nist_link": { "message": "Zobrazit v NIST WebBook" },
+  "chem_info_niosh_link": { "message": "Příručka NIOSH Pocket Guide" },
+  "chem_info_cameo_link": { "message": "Zobrazit na CAMEO Chemicals" },
+  "supplier_status_summary": {
+    "message": "Odpovědělo $responded$ z $total$ dodavatelů",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "Zobrazit stav dodavatelů",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "Selhalo",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "Omezen počet požadavků",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "Předčasně zastaveno",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "Žádné výsledky",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "Vrátili výsledky",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "Zobrazovat stav dodavatelů",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "Zobrazit v záhlaví výsledků, jak dopadlo vyhledávání u jednotlivých dodavatelů",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Režim překladatele",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Prohlížejte a upravujte texty rozhraní přímo na místě a poté odešlete své opravy",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Režim překladatele zapnut",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Režim překladatele vypnut",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Podržte $key$ a klikněte na libovolný text, který chcete upravit",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Zkontrolovat ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Ukončit režim překladatele",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Angličtina",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Překlad",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Tyto zástupné symboly ponechte beze změny: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Chybí zástupný symbol: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "K tomuto textu není k dispozici žádný popis.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Obnovit",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Uložit",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Zrušit",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Vaše úpravy ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Veškerý text",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Zatím žádné úpravy. Podržte $key$ a klikněte na libovolný text, nebo nějaký vyberte na kartě „Veškerý text“.",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Hledat text nebo klíč",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Zobrazeno prvních $count$ shod. Chcete-li zobrazit další, upřesněte hledání.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Vrátit tuto úpravu zpět",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Odesláno",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Poznámka (nepovinné)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "Tlačítkem Odeslat sdílíte své úpravy pro jazyk $locale$ a tuto poznámku s vývojářem ChemPal.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Odeslat",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Odesláno, děkujeme!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Kopírovat",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Přepnout režim překladatele",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Vymazat úpravy překladu",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Úpravy překladu vymazány",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Vymazat vaše úpravy překladu",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Úpravy překladu vymazány",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Obnovit výchozí",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Pokročilý režim odemčen",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Tady je přehled toho, co přidává. Pokročilý režim opustíte opětovným zadáním kódu.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Rozumím",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Statistiky vyhledávání",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Grafy vašich vyhledávání a výkonu dodavatelů, dostupné z nabídky akcí",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Ladění shody",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Zvolte, jak se názvy produktů porovnávají s vaším dotazem, nebo vypněte přibližné filtrování",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Úrovně diagnostických protokolů",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Vyberte, které úrovně protokolů se odesílají, včetně úrovní debug a trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Ladicí konzole",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Pomocné příkazy pod window.chempal v konzoli prohlížeče",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Další zkratky",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Zkratky dostupné jen v pokročilém režimu jsou uvedeny v nápovědě ke klávesovým zkratkám",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

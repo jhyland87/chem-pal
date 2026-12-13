@@ -51,14 +51,24 @@ a verified result. In practice that means focusing on:
 | Language | Code |
 | --- | --- |
 | English | `en` |
-| German (Deutsch) | `de` |
-| Spanish (Español) | `es` |
+| Chinese, Simplified (简体中文) | `zh_CN` |
+| Czech (Čeština) | `cs` |
+| Dutch (Nederlands) | `nl` |
 | Finnish (Suomi) | `fi` |
+| French (Français) | `fr` |
+| German (Deutsch) | `de` |
 | Hindi (हिन्दी) | `hi` |
+| Italian (Italiano) | `it` |
+| Japanese (日本語) | `ja` |
+| Korean (한국어) | `ko` |
+| Latvian (Latviešu) | `lv` |
+| Lithuanian (Lietuvių) | `lt` |
 | Polish (Polski) | `pl` |
+| Portuguese, Brazil (Português) | `pt_BR` |
 | Russian (Русский) | `ru` |
+| Spanish (Español) | `es` |
 
-All seven have the same complete set of strings; change the language under
+All seventeen have the same complete set of strings; change the language under
 **Settings → Language**. All are left-to-right. Supplier product names and descriptions
 come from the suppliers' sites and appear in the supplier's own language.
 

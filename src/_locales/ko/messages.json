@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "지원되는 공급업체 웹사이트에서 실험실용 화학 제품을 검색하고 비교합니다.",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal - 화학 시약 검색 엔진",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "문제가 발생했습니다",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "탭에서 열기",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "더 보기",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "접기",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "검색 홈으로 돌아가기",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "ChemPal 정보",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "아마추어 화학 애호가가 화학 시약을 가장 좋은 조건으로 구매할 수 있도록 돕는 오픈 소스 프로젝트입니다. 기업, 대학, 연구 기관을 위한 유사 서비스는 많지만 개인과 취미 사용자를 위한 서비스는 없습니다. ChemPal은 개인에게 판매하고 주거지로 배송하는 공급업체만 검색합니다.",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "기여자",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "ChemPal 로고",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "코드 저장소",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "홈페이지",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "위키",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "개인정보처리방침",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "버그",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "검색 취소",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "중단하는 중...",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "결과를 가져오는 중... ($count$개 찾음)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "결과 $count$개를 찾았습니다...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "결과 $count$개를 찾았습니다...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "검색이 중단됨",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "검색 실패",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "내 위치로 배송하는 공급업체가 없습니다. 검색 패널에서 “내 위치로 배송하는 공급업체만”을 꺼서 포함하세요.",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "“$query$”에 대한 결과가 없습니다",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "사이드 패널에서 검색 필터 범위를 넓혀 보세요.",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "다음으로 검색해 보세요: $name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "대신 CAS 번호로 검색해 보세요: $cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "다음 고급 검색을 사용해 보세요: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "더 간단한 검색어를 사용해 보세요. 예: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "로드 중...",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "검색 로드 중",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "결과 $count$개를 찾았습니다.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "공급업체 $suppliers$곳에서 결과 $count$개를 찾았습니다",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "공급업체 $suppliers$곳에서 결과 $count$개를 찾았습니다",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "설정 열기",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "결과로 이동",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "공급업체 검색 로고",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "제품 검색...",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "제품 검색",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "검색",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "고급 옵션",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "활성 검색 필터 $count$개",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "잘못된 검색어입니다.",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "검색",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "기록",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "설정",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "제품명 또는 키워드",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "검색",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "모든 필터 지우기",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "결과 수 제한",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "(공급업체당 $count$개)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "결과 수 제한(공급업체당)",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "최소",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "최대",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "내 위치로 배송하는 공급업체만",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "구매할 수 없는 제품 숨기기",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "검색할 공급업체",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "제외할 공급업체",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "$count$곳 제외됨",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "선택한 공급업체를 제외한 모든 공급업체 검색",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "기본적으로 모든 공급업체가 포함됩니다",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "공급업체 이름 입력",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "국가",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "기본적으로 모든 국가가 포함됩니다",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "국가 또는 코드 입력",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "배송 유형",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "재고 상태",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "가격 범위",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "전 세계", "description": "Shipping range value." },
+  "shipping_international": { "message": "해외", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "국내", "description": "Shipping range value." },
+  "shipping_local": { "message": "지역", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "재고 있음", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "재고 한정",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "품절", "description": "Availability value." },
+  "availability_preorder": { "message": "예약 주문", "description": "Availability value." },
+  "availability_backorder": { "message": "입고 후 배송", "description": "Availability value." },
+  "availability_discontinued": { "message": "단종", "description": "Availability value." },
+  "availability_unavailable": { "message": "구매 불가", "description": "Availability value." },
+  "availability_unknown": { "message": "알 수 없음", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "$label$ 기준으로 필터링",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "$header$ 범위",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "제목...",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV, HiMedia 등...",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "배송...",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "재고 상태...",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "설명...",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "단위",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS...",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "화학식...",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "순도...",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "농도...",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "제목", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "공급업체",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "국가",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "배송",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "재고 상태",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "설명",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "가격",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "가격 ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "수량", "description": "Table column header." },
+  "column_unit": { "message": "단위", "description": "Table column header." },
+  "column_unit_price": { "message": "단가", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "추세", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "변동", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "규격", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "화학식", "description": "Table column header." },
+  "column_moleweight": { "message": "분자량", "description": "Table column header." },
+  "column_purity": { "message": "순도", "description": "Table column header." },
+  "column_concentration": { "message": "농도", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "검색어: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "쿼리: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "결과: $count$개",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "결과: $total$개 중 $filtered$개",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "결과 필터링...",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "결과 필터링",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "모든 필터 지우기",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "열 필터 켜기/끄기",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "활성 열 필터 $count$개",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "열 표시 또는 숨기기",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "최소 $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "최대 $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "옵션 열기",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "페이지당 행 수",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "검색 중...",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "검색어 없음",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "검색어와 필터에 맞는 결과가 없습니다.",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "필터 없이 다시 검색하려면 여기를 클릭하세요",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "검색어에 대한 결과가 $count$개 있습니다.",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "모두 보려면 열 필터를 지우세요",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "결과 없음",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "오류: $error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "다시 시도",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "표시",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "전체",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "행",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "$total$페이지 중 $page$페이지",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "(총 결과 $total$개)",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "(결과 $total$개 중 $filtered$개 표시)",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "검색 $count$건",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "검색 $count$건",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "기록 지우기",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "아직 검색 기록이 없습니다.",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "결과 $count$개",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "결과 $count$개",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "재고 상태: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "국가: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "배송: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "공급업체: $count$곳 선택됨",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "공급업체: $count$곳 제외됨",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "설정 로드 중...",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "동작", "description": "Settings section header." },
+  "settings_section_cache": { "message": "캐시", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "가격 기록",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "표시", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "제외된 제품",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "개수: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "자동으로 꺼짐: 요청이 계속 실패합니다.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "자동으로 꺼짐: 공급업체가 요청을 제한하거나 차단하고 있습니다.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "자동으로 꺼짐: 응답을 읽을 수 없습니다.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "다음 자동 재시도: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "다음 검색 시 다시 시도합니다.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "반복된 오류로 꺼짐: $suppliers$. 설정에서 다시 사용 설정하세요.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "$count$곳 사용 중지됨",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "가격 알림",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "가격 알림 확인 간격(시간)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "브라우저가 열려 있는 동안 관심 제품을 확인하는 빈도입니다. 비워 두면 기본값($hours$) 사용",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "최소 가격 인하 폭(%)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "가격이 이 값 이상 내려갈 때만 알립니다. 비워 두면 기본값($percent$) 사용",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "가격 인하 알림이 켜졌습니다",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "가격 인하 알림이 꺼졌습니다",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "이 제품은 가격 인하 알림을 설정할 수 없습니다",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "가격 알림이 없습니다. 검색 결과를 마우스 오른쪽 버튼으로 클릭하여 추가하세요.",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "모두 선택",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "$item$ 선택",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "선택 항목 삭제 ($count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "모두 삭제",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "모든 가격 알림을 삭제할까요?",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "ChemPal이 모든 관심 제품($count$개)의 가격 확인을 중단합니다.",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "아직 확인되지 않음",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "마지막 확인: $time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "$from$에서 $to$(으)로 인하됨 ($time$)",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "현재 구매할 수 없음",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "가격을 확인할 수 없습니다 (실패한 시도: $count$회)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "알림이 꺼져 있어 가격 인하가 여기에만 표시됩니다.",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "알림 허용",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "$supplier$에서 가격 인하",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "공급업체 상태",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "여기에서 공급업체를 사용 중지하면 모든 검색과 공급업체 선택 필터에서 제외됩니다.",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "고급", "description": "Settings section header." },
+  "settings_section_actions": { "message": "작업", "description": "Settings section header." },
+  "settings_cache_results": { "message": "검색 결과 캐시", "description": "Setting label." },
+  "settings_currency": { "message": "통화", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "위치", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "국가 또는 코드",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "언어", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "빈 결과는 캐시하지 않음",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "캐시 TTL(분)", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$일",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$일",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "캐시된 레코드 $count$개 · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "캐시 지우기", "description": "Button label." },
+  "settings_cache_cleared": { "message": "캐시를 지웠습니다.", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "가격 기록 추적",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "각 제품의 USD 가격을 시간에 따라 기록하여 가격이 오르는지 내리는지 확인할 수 있습니다.",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "제품당 최대 가격 데이터 수(0 = 무제한)",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "가격 기록 지우기",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "가격 기록을 지웠습니다.",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "제품 $products$개 · 데이터 포인트 $points$개 · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "글꼴 크기", "description": "Setting label." },
+  "settings_font_small": { "message": "작게", "description": "Font-size option." },
+  "settings_font_medium": { "message": "보통", "description": "Font-size option." },
+  "settings_font_large": { "message": "크게", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "탭에서 열기", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "툴바 아이콘을 클릭하면 ChemPal이 팝업 대신 전체 브라우저 탭에서 열립니다.",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "빈 열 자동 숨기기",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "현재 검색에서 데이터가 없는 결과 열을 자동으로 숨깁니다.",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "제품 옵션 그룹화",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "켜면 제품의 옵션이 해당 제품 행 아래에 그룹으로 표시됩니다. 끄면 옵션마다 별도의 행으로 표시되어 정렬과 필터가 모든 옵션에 적용됩니다.",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "고급 검색 제안",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "기본 검색에서 결과가 없으면 화합물의 가장 흔한 이름과 CAS 번호를 조합한 고급 검색을 제안합니다.",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "제외된 제품이 없습니다.",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "삭제", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "$item$ 삭제",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "모두 지우기", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "퍼지 매칭 방식", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "각 공급업체의 기본 스코어러를 재정의합니다",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "진단 로그 수준",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "사용 데이터 공유가 켜져 있을 때 전송되는 로그 수준",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "기본값(공급업체별)",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "최대 검색 시간(초)",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "각 공급업체의 검색 시간 한도를 재정의합니다. 비워 두면 기본값($seconds$초) 사용, 0 = 제한 없음",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "퍼지 필터링 사용 안 함",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "퍼지 점수 계산 없이 원본 결과(일반 검색) 또는 불리언 일치 항목만(고급 검색) 표시합니다",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "기본값 복원", "description": "Button label." },
+
+  "settings_full_reset": { "message": "전체 초기화", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "전체 초기화할까요?", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "설정, 검색 기록, 캐시, 가격 기록, 저장된 내보내기 등 모든 ChemPal 데이터를 영구적으로 지운 다음 확장 프로그램을 새로고침합니다. 이 작업은 되돌릴 수 없습니다.", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "모두 초기화", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "결과 지우기", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "캐시 지우기", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "테마 전환", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "통계", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "가격 기록",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "정보", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "버그 신고", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "버그 신고", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "오류 신고", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "이 오류 신고", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "아래 세부정보는 미리 입력됩니다. 보내기 전에 무엇이든 수정할 수 있습니다.", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "GitHub로 신고", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "Google로 신고", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "세부정보 복사", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "복사됨", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "닫기", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "인터넷에 연결되어 있지 않음", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "네트워크 연결에 문제가 발생했습니다. 연결이 복구되면 이 메시지는 사라집니다.", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "사용 데이터 공유", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "ChemPal 개선을 위해 사용 및 오류 통계(검색, 결과 수, 가격 알림 수, 설치, 업데이트, 비정상 종료)와 진단 로그를 전송합니다. 이 데이터는 이름이나 계정이 아닌 기기 식별자에 연결됩니다.", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "SpeedDial 메뉴",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "커서를 화면 오른쪽 아래 모서리로 가져가면 메뉴가 열립니다",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "제목 복사",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "URL 복사",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "제품 정보 복사",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "제품 정보를 JSON으로 복사",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "제품 무시",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "가격 인하 알림 켜기",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "가격 인하 알림 끄기",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "캐시에서 제품 삭제",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "새 탭에서 열기",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "표시된 행 모두 펼치기",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "표시된 행 모두 접기",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "북마크 만들기",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "유사 제품 검색",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "공유",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "세부정보 보기",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "이 제품은 캐시에서 삭제할 수 없습니다",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "캐시에서 $product$ 삭제됨",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "ChemPal에서 “%s” 검색",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "ChemPal로 화학 약품 공급업체 검색",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "가격: $price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "공급업체: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL: $url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "설명: $description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "화학 제품",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "이 화학 제품을 확인해 보세요: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "ChemPal 즐겨찾기",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "북마크가 이미 $folder$에 있습니다",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "$folder$에 북마크를 만들었습니다",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "화학식", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "분자량",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "IUPAC 이름",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "순도", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "등급", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "농도",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "제조사",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "PubChem에서 보기",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "물질안전보건자료(SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "기술 자료(TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "시험성적서(COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "$title$의 전체 이미지 열기",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "이전 이미지",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "다음 이미지",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "$title$의 이미지 보기",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "$title$의 이미지",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "이미지 $number$ 표시",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "닫기",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "가격 기록 스파크라인",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "가격 기록 ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "데이터 $count$개",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "아직 기록 없음",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "날짜",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "가격",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "가격 기록",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "아직 기록된 가격 변동이 없습니다.",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "날짜",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "이전 가격",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "새 가격",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "옵션 ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "상위 제품",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "자체 웹사이트보다 eBay 스토어에서 배송 제한이 더 적습니다.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "자체 웹사이트보다 Amazon 스토어에서 배송 제한이 더 적습니다.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "자체 웹사이트보다 eBay 및 Amazon 스토어에서 배송 제한이 더 적습니다.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "자체 웹사이트보다 eBay 스토어에 더 많은 제품이 있습니다.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "자체 웹사이트보다 Amazon 스토어에 더 많은 제품이 있습니다.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "자체 웹사이트보다 eBay 및 Amazon 스토어에 더 많은 제품이 있습니다.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "eBay 스토어",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Amazon 스토어",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "공급업체 통계", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "호출 $count$회",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "호출 $count$회",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "통계 지우기", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "아직 통계가 없습니다. 검색을 실행하면 추적이 시작됩니다.",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "공급업체별", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "일별", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "합계", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "HTTP 호출", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "파싱된 데이터", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "파싱됨", "description": "Stats pie center label." },
+  "stats_successes": { "message": "성공", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "실패", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$total$ 중 $value$ ($percent$%)",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$ ($percent$%)",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "공급업체", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "쿼리", "description": "Stats table column header." },
+  "stats_col_success": { "message": "성공", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "실패", "description": "Stats table column header." },
+  "stats_col_products": { "message": "제품", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "파싱 오류",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "기간",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "전체 기간",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "최근 30일",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "최근 7일",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "이번 달",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "이번 주",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "오늘",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "이 기간에 기록된 활동이 없습니다.",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "상태",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "정상",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "사용 중지됨",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "파서 오류 과다",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "모든 파싱 실패",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "연결 오류 과다",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "성공한 호출 없음",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "키보드 단축키",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "일반", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "검색", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "탐색", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "결과", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "이 단축키 목록 표시",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "캐시와 결과를 지우고 현재 검색 다시 실행",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "검색 화면으로 이동",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "사이드 패널에서 검색 기록 열기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "검색 필터 패널 열기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "결과 화면의 전체 필터에 포커스",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "결과 표의 열 필터 켜기/끄기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "실행 중인 검색 중단",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "결과 표의 모든 행 펼치기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "결과 표의 모든 행 접기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "결과 표의 맨 위로 스크롤",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "모든 행을 한 페이지에 표시",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "모든 열 필터 지우기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "제품 옵션 그룹화 켜기/끄기",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "인사하기", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "캐시를 지우고 검색을 다시 실행함",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "고급 모드 켜짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "고급 모드 꺼짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "옵션 그룹화 켜짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "옵션 그룹화 꺼짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "검색 기록 열림",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "검색 필터 열림",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "검색이 중단됨",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "모든 행 펼침",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "모든 행 접음",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "모든 행 표시 중",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "열 필터 지움",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "단축키 검색…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "일치하는 단축키 없음",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "버전 업데이트 감지됨",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "현재 버전에 적용해야 하는 새로운 기능과 변경사항이 있습니다. 지금 적용하려면 “업데이트 적용”을, 캐시된 데이터를 지우고 새로 시작하려면 “취소”를 누르세요.",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "업데이트 적용",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "취소",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$: $description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "업데이트를 적용하는 중 문제가 발생했습니다. 다시 시도하거나 “취소”를 눌러 캐시된 데이터를 지우고 새로 시작할 수 있습니다.",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "등급 없음",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "새로운 기능",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "v$version$의 새로운 기능",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "나중에",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "릴리스 노트를 불러올 수 없습니다.",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "ChemPal이 v$version$(으)로 업데이트되었습니다.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "확인",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "ChemPal v$version$을(를) 사용할 수 있습니다.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "릴리스 보기",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "지금 새로고침",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "닫기",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "ChemPal을 설치한 지 $days$일이 지났고, $searches$회 검색하여 제품 $products$개를 찾았습니다. 마음에 드시나요? 리뷰를 남겨 주세요.",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "리뷰 남기기",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "모든 결과 내보내기", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "필터링된 결과 내보내기", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "결과 $count$개를 내보냈습니다", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "내보내기 실패", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "요약", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "결과", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "ChemPal 버전", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "검색어", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "내보내기 범위", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "모든 결과", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "필터링된 결과", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "내보낸 날짜", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "결과 수", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "활성 필터", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "검색 필터", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "없음", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "검색 기록", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "내보낸 데이터", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "내보내기 $count$건", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "내보내기 $count$건", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "결과 $count$개", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "결과 $count$개", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "아직 내보낸 항목이 없습니다.", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "내보내기 항목 지우기", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "내보내기 파일 다운로드", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "내보내기 항목 삭제", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "검색어:" },
+  "chem_info_chip_aria": { "message": "$name$의 화학 정보 표시", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "화학 정보 로드 중…" },
+  "chem_info_not_found": { "message": "이 검색어에 대한 화학 데이터가 없습니다." },
+  "chem_info_source_loading": { "message": "$source$ 로드 중…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "지금은 $source$을(를) 사용할 수 없습니다", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "IUPAC 이름" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "화학식" },
+  "chem_info_mass": { "message": "몰 질량" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "동의어" },
+  "chem_info_properties": { "message": "물성" },
+  "chem_info_appearance": { "message": "외관" },
+  "chem_info_boiling": { "message": "끓는점" },
+  "chem_info_melting": { "message": "녹는점" },
+  "chem_info_flash": { "message": "인화점" },
+  "chem_info_vapor": { "message": "증기압" },
+  "chem_info_density": { "message": "비중" },
+  "chem_info_solubility": { "message": "용해도" },
+  "chem_info_hazards": { "message": "유해성·위험성" },
+  "chem_info_signal": { "message": "신호어" },
+  "chem_info_exposure": { "message": "노출 기준" },
+  "chem_info_carcinogen": { "message": "발암성 물질" },
+  "chem_info_sources": { "message": "출처: OSHA OBIS, PubChem, NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "PubChem에서 보기" },
+  "chem_info_close": { "message": "닫기" },
+  "chem_info_wikipedia_link": { "message": "Wikipedia에서 보기" },
+  "chem_info_nist_link": { "message": "NIST WebBook에서 보기" },
+  "chem_info_niosh_link": { "message": "NIOSH 포켓 가이드" },
+  "chem_info_cameo_link": { "message": "CAMEO Chemicals에서 보기" },
+  "supplier_status_summary": {
+    "message": "공급업체 $total$곳 중 $responded$곳 응답",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "공급업체 상태 표시",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "실패",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "요청 제한됨",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "조기 중단됨",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "결과 없음",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "결과 반환됨",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "공급업체 상태 표시",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "각 공급업체의 검색이 어떻게 끝났는지 결과 헤더에 표시합니다",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "번역가 모드",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "인터페이스 텍스트를 화면에서 바로 확인하고 수정한 다음 수정 내용을 보냅니다",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "번역가 모드 켜짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "번역가 모드 꺼짐",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "$key$ 키를 누른 채 텍스트를 클릭하면 수정할 수 있습니다",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "검토 ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "번역가 모드 종료",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "영어",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "번역",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "다음 자리표시자는 그대로 두세요: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "누락된 자리표시자: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "이 텍스트에 대한 설명이 없습니다.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "초기화",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "저장",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "취소",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "내 수정 ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "모든 텍스트",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "아직 수정한 내용이 없습니다. $key$ 키를 누른 채 텍스트를 클릭하거나 “모든 텍스트”에서 선택하세요.",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "텍스트 또는 키 검색",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "처음 $count$개의 일치 항목을 표시 중입니다. 더 보려면 검색 범위를 좁히세요.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "이 수정 되돌리기",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "전송됨",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "메모(선택사항)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "보내기를 누르면 $locale$ 수정 내용과 이 메모가 ChemPal 개발자에게 공유됩니다.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "보내기",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "전송했습니다. 감사합니다!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "복사",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "번역가 모드 켜기/끄기",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "번역 수정 내용 지우기",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "번역 수정 내용을 지웠습니다",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "내 번역 수정 내용 지우기",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "번역 수정 내용 지움",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "기본값으로 재설정",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "고급 모드 잠금 해제됨",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "다음 기능이 추가됩니다. 고급 모드를 종료하려면 코드를 다시 입력하세요.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "확인",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "검색 통계",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "작업 메뉴에서 여는 검색 및 공급업체 성능 그래프",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "매칭 조정",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "제품 제목을 검색어와 매칭하는 방식을 선택하거나 퍼지 필터링을 끕니다",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "진단 로그 수준",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "debug와 trace를 포함해 전송할 로그 수준을 선택합니다",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "디버그 콘솔",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "브라우저 콘솔에서 window.chempal 아래의 도우미 명령어 사용",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "추가 단축키",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "고급 모드 전용 단축키는 키보드 단축키 도움말에 표시됩니다",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

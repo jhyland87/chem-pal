@@ -101,10 +101,10 @@ describe('useUserSettings', () => {
   });
 
   describe('language', () => {
-    it('sets the base locale from a full locale code', async () => {
+    it('passes the stored language to setLocale, which matches it to a shipped locale', async () => {
       renderHook(() => useUserSettings());
 
-      await waitFor(() => expect(setLocale).toHaveBeenCalledWith('en'));
+      await waitFor(() => expect(setLocale).toHaveBeenCalledWith('en-US'));
     });
 
     it('skips setLocale when language is unset', async () => {

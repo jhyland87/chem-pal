@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "Pesquise e compare ofertas de produtos químicos de laboratório nos sites de fornecedores compatíveis.",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal – Buscador de reagentes químicos",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "Algo deu errado",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "Abrir em uma aba",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "mais",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "menos",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "Voltar ao início da pesquisa",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "Sobre o ChemPal",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "Projeto de código aberto criado para ajudar entusiastas de química amadora a encontrar as melhores ofertas de reagentes químicos. Existem muitos serviços semelhantes para empresas, universidades e instituições de pesquisa, mas nenhum disponível para pessoas físicas e hobbistas. O ChemPal pesquisa apenas fornecedores que vendem para pessoas físicas e entregam em endereços residenciais.",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "Colaboradores",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "Logotipo do ChemPal",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "Repositório de código",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "Página inicial",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "Wiki",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "Política de Privacidade",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "Bugs",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "Cancelar pesquisa",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "Cancelando...",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "Buscando resultados... ($count$ encontrados)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "$count$ resultado encontrado...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "$count$ resultados encontrados...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "Pesquisa cancelada",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "Falha na pesquisa",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "Nenhum fornecedor entrega na sua localização. Desative “Somente fornecedores que entregam na minha localização” no painel de pesquisa para incluí-los.",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "Nenhum resultado encontrado para \"$query$\"",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "Tente ampliar os filtros de pesquisa no painel.",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "Que tal pesquisar por: $name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "Tente pesquisar pelo número CAS: $cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "Tente esta pesquisa avançada: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "Tente uma pesquisa mais simples, como: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "Carregando...",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "carregando pesquisa",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "$count$ resultado encontrado.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "$count$ resultados encontrados em $suppliers$ fornecedor",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "$count$ resultados encontrados em $suppliers$ fornecedores",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "Abrir configurações",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "Ir para os resultados",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "Logotipo da pesquisa de fornecedores",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "Pesquisar produtos...",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "pesquisar produtos",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "pesquisar",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "opções avançadas",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "$count$ filtros de pesquisa ativos",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "Consulta inválida.",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "PESQUISA",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "HISTÓRICO",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "CONFIGURAÇÕES",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "Nome do produto ou palavra-chave",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "Pesquisar",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "Limpar todos os filtros",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "Limite de resultados",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "($count$ por fornecedor)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "Limite de resultados (por fornecedor)",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "Mín.",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "Máx.",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "Somente fornecedores que entregam na minha localização",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "Ocultar produtos que não posso comprar",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "Pesquisar fornecedores",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "Excluir fornecedores",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "$count$ excluídos",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "Pesquisar em todos os fornecedores, exceto os selecionados",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "Todos os fornecedores são incluídos por padrão",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "Digite o nome do fornecedor",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "País",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "Todos os países são incluídos por padrão",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "Digite o país ou o código",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "Tipo de envio",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "Disponibilidade",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "Faixa de preço",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "Mundial", "description": "Shipping range value." },
+  "shipping_international": { "message": "Internacional", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "Nacional", "description": "Shipping range value." },
+  "shipping_local": { "message": "Local", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "Em estoque", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "Estoque limitado",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "Fora de estoque", "description": "Availability value." },
+  "availability_preorder": { "message": "Pré-venda", "description": "Availability value." },
+  "availability_backorder": { "message": "Sob encomenda", "description": "Availability value." },
+  "availability_discontinued": { "message": "Descontinuado", "description": "Availability value." },
+  "availability_unavailable": { "message": "Indisponível", "description": "Availability value." },
+  "availability_unknown": { "message": "Desconhecida", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "Filtrar por $label$",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "Intervalo de $header$",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "Título...",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV, HiMedia etc...",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "Envio...",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "Disponibilidade...",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "Descrição...",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "Unidade",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS...",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "Fórmula...",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "Pureza...",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "Concentração...",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "Título", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "Fornecedor",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "País",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "Envio",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "Disponibilidade",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "Descrição",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "Preço",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "Preço ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "Qtd.", "description": "Table column header." },
+  "column_unit": { "message": "Unidade", "description": "Table column header." },
+  "column_unit_price": { "message": "Preço unitário", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "Tendência", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "Variação", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "Espec.", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "Fórmula", "description": "Table column header." },
+  "column_moleweight": { "message": "P.M.", "description": "Table column header." },
+  "column_purity": { "message": "Pureza", "description": "Table column header." },
+  "column_concentration": { "message": "Conc.", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "Pesquisa por: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "Consulta: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "Resultados: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "Resultados: $filtered$ de $total$",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "Filtrar resultados...",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "Filtrar resultados",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "Limpar todos os filtros",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "Mostrar ou ocultar filtros de coluna",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "$count$ filtros de coluna ativos",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "Mostrar ou ocultar colunas",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "mín. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "máx. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "Abrir opções",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "linhas por página",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "Pesquisando...",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "Nenhuma consulta de pesquisa",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "Nenhum resultado encontrado para a sua pesquisa e os filtros aplicados.",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "Clique aqui para repetir a pesquisa sem filtros",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "Há $count$ resultados para a sua pesquisa.",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "Limpe os filtros de coluna para ver todos",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "Nenhum resultado encontrado",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "Erro: $error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "Tentar novamente",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "Mostrar",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "Todas",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "linhas",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "Página $page$ de $total$",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "($total$ resultados no total)",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "(Mostrando $filtered$ de $total$ resultados)",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "$count$ pesquisa",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "$count$ pesquisas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "Limpar histórico",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "Ainda não há histórico de pesquisas.",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "$count$ resultado",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "$count$ resultados",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "Disponibilidade: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "País: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "Envio: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "Fornecedores: $count$ selecionados",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "Fornecedores: $count$ excluídos",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "Carregando configurações...",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "Comportamento", "description": "Settings section header." },
+  "settings_section_cache": { "message": "Cache", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "Histórico de preços",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "Exibição", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "Produtos excluídos",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "total: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Desativado automaticamente: as solicitações continuam falhando.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Desativado automaticamente: o fornecedor está limitando ou bloqueando as solicitações.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Desativado automaticamente: não foi possível ler as respostas.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Próxima tentativa automática: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Uma nova tentativa será feita na sua próxima pesquisa.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Desativados após erros repetidos: $suppliers$. Reative nas Configurações.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "$count$ desativados",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "Alertas de preço",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "Intervalo de verificação dos alertas de preço (horas)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "Com que frequência os produtos monitorados são verificados enquanto o navegador está aberto. Vazio = padrão ($hours$)",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "Queda mínima de preço (%)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "Alertar somente quando o preço cair pelo menos este valor. Vazio = padrão ($percent$)",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "Alertas de redução de preço ativados",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "Alertas de redução de preço desativados",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "Não é possível monitorar reduções de preço para este produto",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "Nenhum alerta de preço. Clique com o botão direito em um resultado da pesquisa para adicionar um.",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "Selecionar tudo",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "Selecionar $item$",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "Excluir selecionados ($count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "Excluir todos",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "Excluir todos os alertas de preço?",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "O ChemPal deixará de verificar os preços de todos os produtos monitorados ($count$).",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "Ainda não verificado",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "Última verificação: $time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "Caiu de $from$ para $to$ ($time$)",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "Indisponível no momento",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "Não foi possível verificar o preço (tentativas com falha: $count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "As notificações estão desativadas, então as reduções de preço só aparecem aqui.",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "Permitir notificações",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "Preço reduzido em $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "Status dos fornecedores",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "Desativar um fornecedor aqui o remove de todas as pesquisas e dos filtros de seleção de fornecedores.",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "Avançado", "description": "Settings section header." },
+  "settings_section_actions": { "message": "Ações", "description": "Settings section header." },
+  "settings_cache_results": { "message": "Armazenar resultados da pesquisa em cache", "description": "Setting label." },
+  "settings_currency": { "message": "Moeda", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "Localização", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "País ou código",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "Idioma", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "Não armazenar resultados vazios em cache",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "Validade do cache (minutos)", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$ dia",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$ dias",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "$count$ registros em cache · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "Limpar cache", "description": "Button label." },
+  "settings_cache_cleared": { "message": "Cache limpo.", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "Acompanhar histórico de preços",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "Registra o preço em USD de cada produto ao longo do tempo para você ver se ele está subindo ou caindo.",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "Máx. de pontos de preço por produto (0 = ilimitado)",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "Limpar histórico de preços",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "Histórico de preços limpo.",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "$products$ produtos · $points$ pontos de dados · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "Tamanho da fonte", "description": "Setting label." },
+  "settings_font_small": { "message": "Pequeno", "description": "Font-size option." },
+  "settings_font_medium": { "message": "Médio", "description": "Font-size option." },
+  "settings_font_large": { "message": "Grande", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "Abrir em uma aba", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "Clicar no ícone da barra de ferramentas abre o ChemPal em uma aba inteira do navegador, em vez do pop-up.",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "Ocultar colunas vazias automaticamente",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "Oculta automaticamente as colunas de resultados sem dados na pesquisa atual.",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "Agrupar variantes do produto",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "Quando ativado, as variantes de um produto são agrupadas sob a linha dele. Desative para que cada variante tenha sua própria linha e a ordenação e os filtros se apliquem a todas as variantes.",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "Sugerir pesquisa avançada",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "Quando uma pesquisa simples não encontrar nada, sugere uma pesquisa avançada que combina os nomes mais comuns do composto e o número CAS.",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "Nenhum produto excluído.",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "Remover", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "Remover $item$",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "Limpar tudo", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "Método de correspondência aproximada", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "Substitui o método de pontuação padrão de cada fornecedor",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "Níveis de log de diagnóstico",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "Quais níveis de log são enviados quando o compartilhamento de dados de uso está ativado",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "Padrão (por fornecedor)",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "Tempo máx. de pesquisa (segundos)",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "Substitui o limite de tempo de pesquisa de cada fornecedor. Vazio = padrão ($seconds$ s); 0 = sem limite",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "Desativar filtragem aproximada",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "Mostra os resultados brutos (pesquisa simples) ou apenas as correspondências booleanas (pesquisa avançada), sem pontuação aproximada",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "Restaurar padrões", "description": "Button label." },
+
+  "settings_full_reset": { "message": "Redefinir tudo", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "Redefinir tudo?", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "Isso apaga permanentemente todos os dados do ChemPal — configurações, histórico de pesquisas, caches, histórico de preços e exportações salvas — e depois recarrega a extensão. Esta ação não pode ser desfeita.", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "Redefinir tudo", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "Limpar resultados", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "Limpar cache", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "Alternar tema", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "Estatísticas", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "Histórico de preços",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "Sobre", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "Relatar um bug", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "Relatar um bug", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "Relatar erro", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "Relatar este erro", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "Os detalhes abaixo serão preenchidos automaticamente. Você pode editar o que quiser antes de enviar.", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "Relatar pelo GitHub", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "Relatar pelo Google", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "Copiar detalhes", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "Copiado", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "Fechar", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "Sem conexão com a internet", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "Ocorreu um problema na conexão de rede. Esta mensagem desaparecerá assim que a conexão for restabelecida.", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "Compartilhar dados de uso", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "Envia estatísticas de uso e de erros (pesquisas, número de resultados, número de alertas de preço, instalações, atualizações, falhas) e logs de diagnóstico para ajudar a melhorar o ChemPal, vinculados a um identificador do dispositivo — não ao seu nome nem à sua conta.", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "Menu SpeedDial",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "Leve o cursor até o canto inferior direito da tela para abrir o menu",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "Copiar título",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "Copiar URL",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "Copiar informações do produto",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "Copiar informações do produto como JSON",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "Ignorar produto",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "Ativar alertas de redução de preço",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "Desativar alertas de redução de preço",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "Remover produto do cache",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "Abrir em nova aba",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "Expandir todas as linhas visíveis",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "Recolher todas as linhas visíveis",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "Adicionar aos favoritos",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "Pesquisar semelhantes",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "Compartilhar",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "Ver detalhes",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "Este produto não pode ser removido do cache",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "$product$ removido do cache",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "Pesquisar \"%s\" no ChemPal",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "Pesquisar fornecedores de produtos químicos com o ChemPal",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "Preço: $price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "Fornecedor: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL: $url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "Descrição: $description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "Produto químico",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "Confira este produto químico: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "Favoritos do ChemPal",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "O favorito já existe em $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "Favorito criado em $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "Fórmula", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "Peso molecular",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "Nome IUPAC",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "Pureza", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "Grau", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "Concentração",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "Fabricante",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "Ver no PubChem",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "Ficha de dados de segurança (SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "Ficha técnica (TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "Certificado de análise (COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "Abrir imagem completa de $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "Imagem anterior",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "Próxima imagem",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "Ver imagens de $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "Imagens de $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "Mostrar imagem $number$",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "Fechar",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "Minigráfico do histórico de preços",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "Histórico de preços ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "$count$ pontos",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "Ainda sem histórico",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "Data",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "Preço",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "Histórico de preços",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "Nenhuma alteração de preço registrada ainda.",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "Data",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "Preço anterior",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "Preço novo",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "Variantes ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "Produto principal",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "Envia com menos restrições pela loja no eBay do que pelo próprio site.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "Envia com menos restrições pela loja na Amazon do que pelo próprio site.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "Envia com menos restrições pelas lojas no eBay e na Amazon do que pelo próprio site.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "Há mais produtos disponíveis na loja do fornecedor no eBay do que no site dele.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "Há mais produtos disponíveis na loja do fornecedor na Amazon do que no site dele.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "Há mais produtos disponíveis nas lojas do fornecedor no eBay e na Amazon do que no site dele.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "Loja no eBay",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Loja na Amazon",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "Estatísticas dos fornecedores", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "$count$ chamadas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "$count$ chamada",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "Limpar estatísticas", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "Ainda não há estatísticas. Faça uma pesquisa para começar o registro.",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "Por fornecedor", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "Diário", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "Totais", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "Chamadas HTTP", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "Dados processados", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "Processados", "description": "Stats pie center label." },
+  "stats_successes": { "message": "Sucessos", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "Falhas", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$value$ de $total$ ($percent$%)",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$ ($percent$%)",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "Fornecedor", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "Consultas", "description": "Stats table column header." },
+  "stats_col_success": { "message": "Sucesso", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "Falha", "description": "Stats table column header." },
+  "stats_col_products": { "message": "Produtos", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "Erros de análise",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "Período",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "Todo o período",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "Últimos 30 dias",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "Últimos 7 dias",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "Este mês",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "Esta semana",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "Hoje",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "Nenhuma atividade registrada neste período.",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "Status",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "OK",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "Desativado",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "Erros de análise em excesso",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "Falha em toda a análise",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "Erros de conexão em excesso",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "Nenhuma chamada bem-sucedida",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "Atalhos de teclado",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "Geral", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "Pesquisa", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "Navegação", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "Resultados", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "Mostrar esta lista de atalhos",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "Limpar o cache e os resultados e refazer a pesquisa atual",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "Ir para o painel de pesquisa",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "Abrir o histórico de pesquisas no painel lateral",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "Abrir o painel de filtros de pesquisa",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "Focar o filtro global no painel de resultados",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "Mostrar ou ocultar os filtros de coluna na tabela de resultados",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "Cancelar a pesquisa em andamento",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "Expandir todas as linhas da tabela de resultados",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "Recolher todas as linhas da tabela de resultados",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "Rolar a tabela de resultados até o topo",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "Mostrar todas as linhas em uma página",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "Limpar todos os filtros de coluna",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "Ativar ou desativar o agrupamento de variantes do produto",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "Dizer olá", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "Cache limpo, pesquisa refeita",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "Modo avançado ativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "Modo avançado desativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "Agrupamento de variantes ativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "Agrupamento de variantes desativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "Histórico de pesquisas aberto",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "Filtros de pesquisa abertos",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "Pesquisa cancelada",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "Todas as linhas expandidas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "Todas as linhas recolhidas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "Mostrando todas as linhas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "Filtros de coluna limpos",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "Pesquisar atalhos…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "Nenhum atalho correspondente",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "Atualização de versão detectada",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "Há novos recursos e alterações que precisam ser aplicados à sua versão atual. Clique em “Aplicar atualizações” para aplicá-los agora ou em “Cancelar” para limpar os dados em cache e começar do zero.",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "Aplicar atualizações",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "Cancelar",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$: $description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "Algo deu errado ao aplicar as atualizações. Você pode tentar novamente ou clicar em “Cancelar” para limpar os dados em cache e começar do zero.",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "Sem classificação",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "Novidades",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "Novidades da v$version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "Depois",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "Não foi possível carregar as notas da versão.",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "O ChemPal foi atualizado para a v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "Entendi",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "O ChemPal v$version$ está disponível.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "Ver versão",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "Recarregar agora",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "Dispensar",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "Você tem o ChemPal instalado há $days$ dias e fez $searches$ pesquisas que retornaram $products$ produtos. Está gostando? Deixe uma avaliação.",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "Deixar uma avaliação",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "Exportar todos os resultados", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "Exportar resultados filtrados", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "$count$ resultados exportados", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "Falha na exportação", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "Resumo", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "Resultados", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "Versão do ChemPal", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "Consulta de pesquisa", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "Escopo da exportação", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "Todos os resultados", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "Resultados filtrados", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "Data da exportação", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "Número de resultados", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "Filtros ativos", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "Filtro de pesquisa", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "Nenhum", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "Histórico de pesquisas", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "Dados exportados", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "$count$ exportação", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "$count$ exportações", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "$count$ resultado", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "$count$ resultados", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "Ainda não há exportações.", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "Limpar exportações", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "Baixar exportação", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "Excluir exportação", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "Pesquisa por:" },
+  "chem_info_chip_aria": { "message": "Mostrar detalhes químicos de $name$", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "Carregando detalhes químicos…" },
+  "chem_info_not_found": { "message": "Nenhum dado químico encontrado para este termo." },
+  "chem_info_source_loading": { "message": "Carregando $source$…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "$source$ está indisponível no momento", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "Nome IUPAC" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "Fórmula" },
+  "chem_info_mass": { "message": "Massa molar" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "Sinônimos" },
+  "chem_info_properties": { "message": "Propriedades" },
+  "chem_info_appearance": { "message": "Aparência" },
+  "chem_info_boiling": { "message": "Ponto de ebulição" },
+  "chem_info_melting": { "message": "Ponto de fusão" },
+  "chem_info_flash": { "message": "Ponto de fulgor" },
+  "chem_info_vapor": { "message": "Pressão de vapor" },
+  "chem_info_density": { "message": "Densidade relativa" },
+  "chem_info_solubility": { "message": "Solubilidade" },
+  "chem_info_hazards": { "message": "Perigos" },
+  "chem_info_signal": { "message": "Palavra de advertência" },
+  "chem_info_exposure": { "message": "Limites de exposição" },
+  "chem_info_carcinogen": { "message": "Carcinogênico" },
+  "chem_info_sources": { "message": "Fontes: OSHA OBIS, PubChem, NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "Ver no PubChem" },
+  "chem_info_close": { "message": "Fechar" },
+  "chem_info_wikipedia_link": { "message": "Ver na Wikipédia" },
+  "chem_info_nist_link": { "message": "Ver no NIST WebBook" },
+  "chem_info_niosh_link": { "message": "Guia de bolso do NIOSH" },
+  "chem_info_cameo_link": { "message": "Ver no CAMEO Chemicals" },
+  "supplier_status_summary": {
+    "message": "$responded$ de $total$ fornecedores responderam",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "Mostrar status dos fornecedores",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "Com falha",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "Limite de requisições atingido",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "Interrompidos antes do fim",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "Sem resultados",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "Retornaram resultados",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "Mostrar status dos fornecedores",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "Mostra no cabeçalho dos resultados como terminou a pesquisa em cada fornecedor",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Modo tradutor",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Inspecione e edite o texto da interface diretamente na tela e depois envie suas correções",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Modo tradutor ativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Modo tradutor desativado",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Mantenha $key$ pressionada e clique em qualquer texto para editá-lo",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Revisar ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Sair do modo tradutor",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Inglês",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Tradução",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Mantenha estes marcadores como estão: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Marcador ausente: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "Não há descrição disponível para este texto.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Redefinir",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Salvar",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Cancelar",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Suas edições ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Todos os textos",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Ainda não há edições. Mantenha $key$ pressionada e clique em qualquer texto ou escolha um em “Todos os textos”.",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Pesquisar texto ou chave",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Mostrando as primeiras $count$ correspondências. Refine a pesquisa para ver mais.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Reverter esta edição",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Enviada",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Observação (opcional)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "Ao enviar, suas edições em $locale$ e esta observação são compartilhadas com o desenvolvedor do ChemPal.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Enviar",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Enviado, obrigado!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Copiar",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Ativar ou desativar o modo tradutor",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Limpar edições de tradução",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Edições de tradução limpas",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Limpar suas edições de tradução",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Edições de tradução limpas",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Restaurar padrões",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Modo avançado desbloqueado",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Veja o que ele adiciona. Digite o código novamente para sair do modo avançado.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Entendi",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Estatísticas de pesquisa",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Gráficos das suas pesquisas e do desempenho dos fornecedores, abertos pelo menu de ações",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Ajuste de correspondência",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Escolha como os títulos dos produtos são comparados à sua consulta ou desative a filtragem aproximada",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Níveis de log de diagnóstico",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Escolha quais níveis de log são enviados, incluindo debug e trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Console de depuração",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Comandos auxiliares em window.chempal no console do navegador",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Atalhos extras",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Os atalhos exclusivos do modo avançado estão listados na ajuda de atalhos de teclado",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

@@ -252,12 +252,12 @@ function App() {
   );
 
   // Drive the active UI locale from the user's language setting. The stored
-  // value may be a full locale ("en-US"); the message tables are keyed by base
-  // code ("en"), so switch on the base. Runs on hydration and on every change,
-  // so picking a language in Settings updates the whole UI immediately.
+  // value may be a full locale ("en-US"); setLocale matches it to a shipped one.
+  // Runs on hydration and on every change, so picking a language in Settings
+  // updates the whole UI immediately.
   const settingsLanguage = appState.userSettings?.language;
   useEffect(() => {
-    if (settingsLanguage) void setLocale(settingsLanguage.split('-')[0]);
+    if (settingsLanguage) void setLocale(settingsLanguage);
   }, [settingsLanguage]);
 
   // Fetch the USD→currency conversion rate whenever the selected currency changes
