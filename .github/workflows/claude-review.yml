@@ -6,6 +6,9 @@ name: Claude PR review
 # review that the main-protect ruleset requires. Otherwise it only comments. It
 # never requests changes, pushes commits, or merges.
 #
+# It always skips the recorded response fixtures (e2e/mock-requests/responses/
+# and src/__mocks__/responses/), which are captured from supplier sites.
+#
 # A pull request too large to read because of translations can be labelled
 # `skip-translation-review`: the review then skips the translated locale files,
 # which the locale parity tests cover, and can still approve. Only people with
@@ -82,6 +85,12 @@ jobs:
             Leave these alone: formatting (Prettier handles it), generated files
             (docs/, src/constants/supplierMeta.generated.ts, the logo set), and
             style preferences that no written rule backs.
+
+            Also skip the recorded response fixtures under
+            e2e/mock-requests/responses/ and src/__mocks__/responses/. They are
+            captured from supplier sites by the aggregate build, not written by
+            hand: do not read or comment on them, and they do not count toward
+            reading the whole diff.
 
             Translated locale files are every src/_locales/<lang>/messages.json
             except src/_locales/en. When SKIP TRANSLATION REVIEW above is true, a
