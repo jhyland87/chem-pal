@@ -29,6 +29,7 @@ export { SupplierLaballey } from './SupplierLaballey';
 export { SupplierLabChem } from './SupplierLabChem';
 export { SupplierLaboratoriumDiscounter } from './SupplierLaboratoriumDiscounter';
 export { SupplierLabProServices } from './SupplierLabProServices';
+export { SupplierLabSupply } from './SupplierLabSupply';
 export { SupplierLibertySci } from './SupplierLibertySci';
 export { SupplierMacklin } from './SupplierMacklin';
 export { SupplierMistral } from './SupplierMistral';

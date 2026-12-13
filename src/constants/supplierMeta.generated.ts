@@ -263,6 +263,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     country: 'NL',
     shipping: 'international',
   },
+  SupplierLabSupply: {
+    displayName: 'Lab Supply',
+    country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierLeroChem: {
     displayName: 'LeroChem',
     country: 'LT',

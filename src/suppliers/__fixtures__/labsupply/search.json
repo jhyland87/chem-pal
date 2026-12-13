@@ -1,0 +1,286 @@
+[
+  {
+    "id": 5837,
+    "name": "Acetone",
+    "slug": "acetone-ar",
+    "parent": 0,
+    "type": "variable",
+    "variation": "",
+    "permalink": "https://labsupply.com.au/shop/chemicals/dangerous-goods/acetone-ar/",
+    "sku": "ACETN-DG",
+    "short_description": "<p class=\"p1\"><span class=\"s1\" style=\"font-size: 75%;color: #993300\"><b>*** NOTE: Please request freight quote for dangerous goods.</b></span></p>\n<p class=\"p1\"><span class=\"s1\" style=\"font-size: 75%;color: #993300\"><b>To arrange shipment, please click “<span style=\"color: #003366\">GET A QUOTE</span>”, call us on </b><a style=\"color: #993300\" href=\"tel:%20+6102%209707%202222\"><span class=\"s2\"><b><span style=\"color: #003366\">02 9707 2222</span></b></span></a><b>, or email </b><span style=\"color: #003366\"><a style=\"color: #003366\" href=\"mailto:info@labsupply.com.au\"><span class=\"s2\"><b>info@labsupply.com.au</b></span></a></span><b>.***</b></span></p>\n<p class=\"p1\"><span class=\"s1\" style=\"font-size: 75%;color: #993300\"><b>Dangerous Goods</b></span></p>",
+    "description": "<h1 class=\"p4\" style=\"text-align: center\"><b>ACETONE</b></h1>\n<p style=\"text-align: center\"><span style=\"color: #d83131\"><strong>CAS No: 67-64-1</strong></span></p>\n<p>&nbsp;</p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Analytical Reagent</b></span></span></h3>\n<p><img class=\"alignnone wp-image-12811\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-AR-1-800x400.png\" alt=\"ACETN AR 1\" width=\"800\" height=\"400\" /><img class=\"alignnone size-medium wp-image-12812\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-AR-2-758x400.png\" alt=\"ACETN AR 2\" width=\"758\" height=\"400\" /></p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Laboratory Reagent</b></span></span></h3>\n<p><img class=\"alignnone size-medium wp-image-14342\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-LR-1-1-800x298.png\" alt=\"ACETN LR 1\" width=\"800\" height=\"298\" /></p>\n<h4 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Composition/information on ingredients</b></span></span></h4>\n<p><img class=\"alignnone size-medium wp-image-14341\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-LR-2-1-800x145.png\" alt=\"ACETN LR 2\" width=\"800\" height=\"145\" /></p>\n<h4 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Physical and Chemical Properties</b></span></span></h4>\n<p><img class=\"alignnone size-medium wp-image-14343\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-LR-3-1-800x392.png\" alt=\"ACETN LR 3\" width=\"800\" height=\"392\" /></p>\n<h4 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Transport Information</b></span></span></h4>\n<p><img class=\"alignnone size-medium wp-image-14344\" src=\"https://labsupply.com.au/wp-content/uploads/2023/06/ACETN-LR-4-665x400.png\" alt=\"ACETN LR 4\" width=\"665\" height=\"400\" /></p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Labsupply Australia</b></span></span></h3>",
+    "on_sale": false,
+    "prices": {
+      "price": "8700",
+      "regular_price": "8700",
+      "sale_price": "8700",
+      "price_range": {
+        "min_amount": "8700",
+        "max_amount": "17600"
+      },
+      "currency_code": "AUD",
+      "currency_symbol": "$",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ".",
+      "currency_thousand_separator": ",",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 18350,
+        "src": "https://labsupply.com.au/wp-content/uploads/2023/06/Acetone-1.webp",
+        "thumbnail": "https://labsupply.com.au/wp-content/uploads/2023/06/Acetone-1.webp",
+        "srcset": "",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "",
+        "thumbnail_sizes": "(max-width: 1200px) 100vw, 1200px",
+        "name": "Acetone",
+        "alt": ""
+      }
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Size &amp; grade",
+        "taxonomy": null,
+        "has_variations": true,
+        "terms": [
+          {
+            "id": 0,
+            "name": "ACETN 500ML EP",
+            "slug": "ACETN 500ML EP"
+          },
+          {
+            "id": 0,
+            "name": "ACETN 2.5L AR",
+            "slug": "ACETN 2.5L AR"
+          },
+          {
+            "id": 0,
+            "name": "ACETN 500ML LR",
+            "slug": "ACETN 500ML LR"
+          },
+          {
+            "id": 0,
+            "name": "ACETN 2.5L LR",
+            "slug": "ACETN 2.5L LR"
+          }
+        ]
+      }
+    ],
+    "variations": [
+      {
+        "id": 14539,
+        "attributes": [
+          {
+            "name": "Size &amp; grade",
+            "value": "ACETN 500ML EP"
+          }
+        ]
+      },
+      {
+        "id": 5842,
+        "attributes": [
+          {
+            "name": "Size &amp; grade",
+            "value": "ACETN 2.5L AR"
+          }
+        ]
+      }
+    ],
+    "has_options": true,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "formatted_weight": "N/A",
+    "is_password_protected": false
+  },
+  {
+    "id": 12440,
+    "name": "Sodium Sulfate Anhydrous Powder",
+    "slug": "sodium-sulfate-anhydrous-powder",
+    "parent": 0,
+    "type": "variable",
+    "variation": "",
+    "permalink": "https://labsupply.com.au/shop/chemicals/sodium-sulfate-anhydrous-powder/",
+    "sku": "SODSAT",
+    "short_description": "<p><span style=\"color: #d83131;font-size: 90%\"><strong>CAS NO. 7757-82-6</strong></span></p>",
+    "description": "<h1 style=\"text-align: center\"><strong>Sodium Sulfate Anhydrous Powder</strong></h1>\n<p style=\"text-align: center\"><span style=\"color: #d83131\"><strong>CAS NO. 7757-82-6</strong></span></p>\n<p>&nbsp;</p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Analytical Reagent</b></span></span></h3>\n<p><img class=\"alignnone wp-image-12443\" src=\"https://labsupply.com.au/wp-content/uploads/2024/04/SODSAT-AR-578x400.png\" alt=\"SODSAT AR\" width=\"811\" height=\"561\" /></p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Laboratory Reagent</b></span></span></h3>\n<p><img class=\"alignnone wp-image-12444\" src=\"https://labsupply.com.au/wp-content/uploads/2024/04/SODSAT-LR-785x400.png\" alt=\"SODSAT LR\" width=\"901\" height=\"459\" /></p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><span class=\"s1\"><b>Labsupply Australia</b></span></span></h3>\n<p>&nbsp;</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "8480",
+      "regular_price": "8480",
+      "sale_price": "8480",
+      "price_range": {
+        "min_amount": "8480",
+        "max_amount": "9400"
+      },
+      "currency_code": "AUD",
+      "currency_symbol": "$",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ".",
+      "currency_thousand_separator": ",",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 12376,
+        "src": "https://labsupply.com.au/wp-content/uploads/2024/04/CHEMICALS-G-8.png",
+        "thumbnail": "https://labsupply.com.au/wp-content/uploads/2024/04/CHEMICALS-G-8.png",
+        "srcset": "",
+        "sizes": "(max-width: 945px) 100vw, 945px",
+        "thumbnail_srcset": "",
+        "thumbnail_sizes": "(max-width: 945px) 100vw, 945px",
+        "name": "CHEMICALS G",
+        "alt": "CHEMICALS G"
+      }
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Size &amp; Grade",
+        "taxonomy": null,
+        "has_variations": true,
+        "terms": [
+          {
+            "id": 0,
+            "name": "SODSAT 500GM AR",
+            "slug": "SODSAT 500GM AR"
+          },
+          {
+            "id": 0,
+            "name": "SODSAT 500GM LR",
+            "slug": "SODSAT 500GM LR"
+          }
+        ]
+      }
+    ],
+    "variations": [
+      {
+        "id": 12441,
+        "attributes": [
+          {
+            "name": "Size &amp; Grade",
+            "value": "SODSAT 500GM AR"
+          }
+        ]
+      },
+      {
+        "id": 12442,
+        "attributes": [
+          {
+            "name": "Size &amp; Grade",
+            "value": "SODSAT 500GM LR"
+          }
+        ]
+      }
+    ],
+    "has_options": true,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "formatted_weight": "N/A",
+    "is_password_protected": false
+  },
+  {
+    "id": 12448,
+    "name": "Sodium Silicate Solution (water glass)",
+    "slug": "sodium-silicate-solution",
+    "parent": 0,
+    "type": "variable",
+    "variation": "",
+    "permalink": "https://labsupply.com.au/shop/chemicals/sodium-silicate-solution/",
+    "sku": "SODSIL",
+    "short_description": "<p><span style=\"color: #ff0000\"><strong>CAS NO. 1344-09-8</strong> </span></p>",
+    "description": "<h1 style=\"text-align: center\"><strong>Sodium Silicate Solution (water glass)</strong></h1>\n<p style=\"text-align: center\"><span style=\"color: #d83131\"><strong>CAS NO. 1344-09-8</strong></span></p>\n<p>&nbsp;</p>\n<h3 class=\"p1\"><span style=\"text-decoration: underline\"><strong><span class=\"s1\">Technical Grade</span></strong></span></h3>\n<p><img class=\"alignnone size-medium wp-image-12449\" src=\"https://labsupply.com.au/wp-content/uploads/2024/04/SODSIL-TG-746x400.png\" alt=\"SODSIL TG\" width=\"746\" height=\"400\" /></p>\n<h3 class=\"p2\"><span style=\"text-decoration: underline\"><strong><span class=\"s1\">Labsupply Australia</span></strong></span></h3>",
+    "on_sale": false,
+    "prices": {
+      "price": "11000",
+      "regular_price": "11000",
+      "sale_price": "11000",
+      "price_range": null,
+      "currency_code": "AUD",
+      "currency_symbol": "$",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ".",
+      "currency_thousand_separator": ",",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 12376,
+        "src": "https://labsupply.com.au/wp-content/uploads/2024/04/CHEMICALS-G-8.png",
+        "thumbnail": "https://labsupply.com.au/wp-content/uploads/2024/04/CHEMICALS-G-8.png",
+        "srcset": "",
+        "sizes": "(max-width: 945px) 100vw, 945px",
+        "thumbnail_srcset": "",
+        "thumbnail_sizes": "(max-width: 945px) 100vw, 945px",
+        "name": "CHEMICALS G",
+        "alt": "CHEMICALS G"
+      }
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Size &amp; Grade",
+        "taxonomy": null,
+        "has_variations": true,
+        "terms": [
+          {
+            "id": 0,
+            "name": "SODSIL 500ML TG",
+            "slug": "SODSIL 500ML TG"
+          }
+        ]
+      }
+    ],
+    "variations": [
+      {
+        "id": 12450,
+        "attributes": [
+          {
+            "name": "Size &amp; Grade",
+            "value": "SODSIL 500ML TG"
+          }
+        ]
+      }
+    ],
+    "has_options": true,
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "formatted_weight": "N/A",
+    "is_password_protected": false
+  }
+]
