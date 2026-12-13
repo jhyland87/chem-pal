@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "Meklējiet un salīdziniet laboratorijas ķimikāliju piedāvājumus atbalstīto piegādātāju vietnēs.",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal – ķīmisko reaģentu meklētājs",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "Radās kļūda",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "Atvērt cilnē",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "vairāk",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "mazāk",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "Atpakaļ uz meklēšanas sākumlapu",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "Par ChemPal",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "Atvērtā pirmkoda projekts, kura mērķis ir palīdzēt ķīmijas amatieriem un hobija entuziastiem atrast izdevīgākos ķīmisko reaģentu piedāvājumus. Uzņēmumiem, universitātēm un pētniecības iestādēm līdzīgu pakalpojumu ir daudz, taču privātpersonām un hobija ķīmiķiem tādu nav. ChemPal meklē tikai pie piegādātājiem, kuri pārdod privātpersonām un piegādā uz dzīvesvietas adresēm.",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "Līdzautori",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "ChemPal logotips",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "Koda repozitorijs",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "Mājaslapa",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "Wiki",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "Privātuma politika",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "Kļūdas",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "Atcelt meklēšanu",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "Pārtrauc...",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "Iegūst rezultātus... (atrasts: $count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "Atrasts $count$ rezultāts...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "Atrasti $count$ rezultāti...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "Meklēšana pārtraukta",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "Meklēšana neizdevās",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "Neviens piegādātājs nepiegādā uz jūsu atrašanās vietu. Lai tos iekļautu, meklēšanas panelī izslēdziet opciju „Tikai piegādātāji, kas piegādā uz manu atrašanās vietu”.",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "Vaicājumam „$query$” nekas nav atrasts",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "Mēģiniet paplašināt meklēšanas filtrus sānu panelī.",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "Varbūt mēģiniet meklēt: $name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "Mēģiniet meklēt pēc CAS numura: $cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "Izmēģiniet šo izvērsto meklēšanu: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "Izmēģiniet vienkāršāku meklēšanu, piemēram: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "Ielādē...",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "notiek meklēšana",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "Atrasts $count$ rezultāts.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "Atrasti $count$ rezultāti no $suppliers$ piegādātāja",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "Atrasti $count$ rezultāti no $suppliers$ piegādātājiem",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "Atvērt iestatījumus",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "Pāriet uz rezultātiem",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "Piegādātāju meklēšanas logotips",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "Meklēt produktus...",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "meklēt produktus",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "meklēt",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "papildu opcijas",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "Aktīvie meklēšanas filtri: $count$",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "Nederīgs vaicājums.",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "MEKLĒT",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "VĒSTURE",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "IESTATĪJUMI",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "Produkta nosaukums vai atslēgvārds",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "Meklēt",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "Notīrīt visus filtrus",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "Rezultātu limits",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "($count$ katram piegādātājam)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "Rezultātu limits (katram piegādātājam)",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "Min.",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "Maks.",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "Tikai piegādātāji, kas piegādā uz manu atrašanās vietu",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "Slēpt produktus, kurus nevaru iegādāties",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "Meklēt pie piegādātājiem",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "Izslēgt piegādātājus",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "izslēgti: $count$",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "Meklēt pie visiem piegādātājiem, izņemot atlasītos",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "Pēc noklusējuma iekļauti visi piegādātāji",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "Ievadiet piegādātāja nosaukumu",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "Valsts",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "Pēc noklusējuma iekļautas visas valstis",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "Ievadiet valsti vai kodu",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "Piegādes veids",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "Pieejamība",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "Cenu diapazons",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "Visā pasaulē", "description": "Shipping range value." },
+  "shipping_international": { "message": "Starptautiska", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "Iekšzemes", "description": "Shipping range value." },
+  "shipping_local": { "message": "Vietēja", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "Ir noliktavā", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "Ierobežots daudzums",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "Nav noliktavā", "description": "Availability value." },
+  "availability_preorder": { "message": "Priekšpasūtījums", "description": "Availability value." },
+  "availability_backorder": { "message": "Pēc pasūtījuma", "description": "Availability value." },
+  "availability_discontinued": { "message": "Izņemts no pārdošanas", "description": "Availability value." },
+  "availability_unavailable": { "message": "Nav pieejams", "description": "Availability value." },
+  "availability_unknown": { "message": "Nav zināms", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "Filtrēt pēc: $label$",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "Diapazons: $header$",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "Nosaukums...",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV, HiMedia utt...",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "Piegāde...",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "Pieejamība...",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "Apraksts...",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "Mērvienība",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS...",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "Formula...",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "Tīrība...",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "Koncentrācija...",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "Nosaukums", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "Piegādātājs",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "Valsts",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "Piegāde",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "Pieejamība",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "Apraksts",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "Cena",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "Cena ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "Daudz.", "description": "Table column header." },
+  "column_unit": { "message": "Mērv.", "description": "Table column header." },
+  "column_unit_price": { "message": "Vienības cena", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "Tendence", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "Izmaiņas", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "Specif.", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "Formula", "description": "Table column header." },
+  "column_moleweight": { "message": "Mol. masa", "description": "Table column header." },
+  "column_purity": { "message": "Tīrība", "description": "Table column header." },
+  "column_concentration": { "message": "Konc.", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "Meklēts: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "Vaicājums: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "Rezultāti: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "Rezultāti: $filtered$ no $total$",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "Filtrēt rezultātus...",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "Filtrēt rezultātus",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "Notīrīt visus filtrus",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "Rādīt vai slēpt kolonnu filtrus",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "Aktīvie kolonnu filtri: $count$",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "Rādīt vai slēpt kolonnas",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "min. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "maks. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "Atvērt opcijas",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "rindas lapā",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "Meklē...",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "Nav meklēšanas vaicājuma",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "Jūsu vaicājumam ar šiem filtriem nekas nav atrasts.",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "Noklikšķiniet šeit, lai atkārtotu meklēšanu bez filtriem",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "Jūsu vaicājumam atrasto rezultātu skaits: $count$.",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "Notīriet kolonnu filtrus, lai redzētu tos visus",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "Nekas nav atrasts",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "Kļūda: $error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "Mēģināt vēlreiz",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "Rādīt",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "Visas",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "rindas",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "Lapa $page$ no $total$",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "(kopā rezultātu: $total$)",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "(Rāda $filtered$ no $total$ rezultātiem)",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "$count$ meklējums",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "$count$ meklējumi",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "Notīrīt vēsturi",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "Meklēšanas vēsture vēl ir tukša.",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "$count$ rezultāts",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "$count$ rezultāti",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "Pieejamība: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "Valsts: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "Piegāde: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "Piegādātāji: atlasīti $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "Piegādātāji: izslēgti $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "Ielādē iestatījumus...",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "Darbība", "description": "Settings section header." },
+  "settings_section_cache": { "message": "Kešatmiņa", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "Cenu vēsture",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "Attēlojums", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "Izslēgtie produkti",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "skaits: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Automātiski atspējots: pieprasījumi atkārtoti neizdodas.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Automātiski atspējots: piegādātājs ierobežo vai bloķē pieprasījumus.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Automātiski atspējots: atbildes neizdevās nolasīt.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Nākamais automātiskais mēģinājums: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Tas tiks izmēģināts vēlreiz nākamajā meklēšanas reizē.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Atspējoti pēc atkārtotām kļūdām: $suppliers$. Tos var atkal iespējot iestatījumos.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "atspējoti: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "Cenu brīdinājumi",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "Cenu brīdinājumu pārbaudes intervāls (stundas)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "Cik bieži tiek pārbaudīti novērotie produkti, kamēr pārlūks ir atvērts. Tukšs = noklusējums ($hours$)",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "Minimālais cenas kritums (%)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "Brīdināt tikai tad, ja cena samazinās vismaz par šādu vērtību. Tukšs = noklusējums ($percent$)",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "Cenu samazinājuma brīdinājumi ieslēgti",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "Cenu samazinājuma brīdinājumi izslēgti",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "Šī produkta cenas samazinājumu nevar novērot",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "Nav cenu brīdinājumu. Lai pievienotu, ar peles labo pogu noklikšķiniet uz meklēšanas rezultāta.",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "Atlasīt visus",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "Atlasīt: $item$",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "Dzēst atlasītos ($count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "Dzēst visus",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "Vai dzēst visus cenu brīdinājumus?",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "ChemPal vairs nepārbaudīs visu novēroto produktu ($count$) cenas.",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "Vēl nav pārbaudīts",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "Pēdējoreiz pārbaudīts: $time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "Cena samazinājās no $from$ līdz $to$ ($time$)",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "Pašlaik nav pieejams",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "Neizdevās pārbaudīt cenu (neveiksmīgi mēģinājumi: $count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "Paziņojumi ir izslēgti, tāpēc cenu samazinājumi tiek rādīti tikai šeit.",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "Atļaut paziņojumus",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "Cena samazināta: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "Piegādātāju statuss",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "Šeit atspējots piegādātājs tiek noņemts no visām meklēšanām un piegādātāju atlases filtriem.",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "Papildu", "description": "Settings section header." },
+  "settings_section_actions": { "message": "Darbības", "description": "Settings section header." },
+  "settings_cache_results": { "message": "Saglabāt meklēšanas rezultātus kešatmiņā", "description": "Setting label." },
+  "settings_currency": { "message": "Valūta", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "Atrašanās vieta", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "Valsts vai kods",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "Valoda", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "Nesaglabāt kešatmiņā tukšus rezultātus",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "Kešatmiņas derīguma laiks (minūtes)", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$ diena",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$ dienas",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "Ieraksti kešatmiņā: $count$ · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "Notīrīt kešatmiņu", "description": "Button label." },
+  "settings_cache_cleared": { "message": "Kešatmiņa notīrīta.", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "Sekot cenu vēsturei",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "Reģistrēt katra produkta cenu USD laika gaitā, lai redzētu, vai tā pieaug vai krītas.",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "Maks. cenu punktu skaits vienam produktam (0 = bez ierobežojuma)",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "Notīrīt cenu vēsturi",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "Cenu vēsture notīrīta.",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "Produkti: $products$ · datu punkti: $points$ · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "Fonta lielums", "description": "Setting label." },
+  "settings_font_small": { "message": "Mazs", "description": "Font-size option." },
+  "settings_font_medium": { "message": "Vidējs", "description": "Font-size option." },
+  "settings_font_large": { "message": "Liels", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "Atvērt cilnē", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "Noklikšķinot uz rīkjoslas ikonas, ChemPal tiek atvērts pilnā pārlūka cilnē, nevis uznirstošajā logā.",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "Automātiski slēpt tukšās kolonnas",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "Automātiski slēpt rezultātu kolonnas, kurās pašreizējai meklēšanai nav datu.",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "Grupēt produkta variantus",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "Ja ieslēgts, produkta varianti tiek grupēti zem tā rindas. Izslēdziet, lai katram variantam būtu sava rinda un kārtošana un filtrēšana attiektos uz visiem variantiem.",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "Ieteikt izvērsto meklēšanu",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "Ja vienkāršā meklēšana neko neatrod, ieteikt izvērsto meklēšanu, kurā apvienoti savienojuma biežāk lietotie nosaukumi un CAS numurs.",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "Nav izslēgtu produktu.",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "Noņemt", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "Noņemt: $item$",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "Notīrīt visu", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "Aptuvenās atbilstības metode", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "Aizstāj katra piegādātāja noklusējuma vērtētāju",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "Diagnostikas žurnāla līmeņi",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "Kuri žurnāla līmeņi tiek sūtīti, kad ir ieslēgta lietošanas datu kopīgošana",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "Noklusējums (katram piegādātājam)",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "Maks. meklēšanas laiks (sekundes)",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "Aizstāj katra piegādātāja meklēšanas laika limitu. Tukšs = noklusējums ($seconds$ s); 0 = bez ierobežojuma",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "Atspējot aptuveno filtrēšanu",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "Rādīt neapstrādātus rezultātus (vienkāršā meklēšana) vai tikai Būla atbilstības (izvērstā meklēšana) bez aptuvenās vērtēšanas",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "Atjaunot noklusējumus", "description": "Button label." },
+
+  "settings_full_reset": { "message": "Pilnīga atiestatīšana", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "Vai veikt pilnīgu atiestatīšanu?", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "Tiks neatgriezeniski dzēsti visi ChemPal dati — iestatījumi, meklēšanas vēsture, kešatmiņas, cenu vēsture un saglabātie eksporti —, un pēc tam paplašinājums tiks ielādēts no jauna. Šo darbību nevar atsaukt.", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "Atiestatīt visu", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "Notīrīt rezultātus", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "Notīrīt kešatmiņu", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "Pārslēgt motīvu", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "Statistika", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "Cenu vēsture",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "Par", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "Ziņot par kļūdu", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "Ziņot par kļūdu", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "Ziņot par kļūdu", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "Ziņot par šo kļūdu", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "Tālāk redzamā informācija tiks aizpildīta automātiski. Pirms nosūtīšanas varat rediģēt jebko.", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "Ziņot, izmantojot GitHub", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "Ziņot, izmantojot Google", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "Kopēt informāciju", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "Nokopēts", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "Aizvērt", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "Nav interneta savienojuma", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "Radās tīkla savienojuma problēma. Šis ziņojums pazudīs, tiklīdz savienojums būs atjaunots.", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "Kopīgot lietošanas datus", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "Sūtīt lietošanas un kļūdu statistiku (meklējumi, rezultātu skaits, cenu brīdinājumu skaits, instalēšanas, atjauninājumi, avārijas) un diagnostikas žurnālus, lai palīdzētu uzlabot ChemPal; dati ir piesaistīti ierīces identifikatoram, nevis jūsu vārdam vai kontam.", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "SpeedDial izvēlne",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "Lai atvērtu izvēlni, pārvietojiet kursoru uz ekrāna apakšējo labo stūri",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "Kopēt nosaukumu",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "Kopēt URL",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "Kopēt produkta informāciju",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "Kopēt produkta informāciju kā JSON",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "Ignorēt produktu",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "Ieslēgt cenu samazinājuma brīdinājumus",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "Izslēgt cenu samazinājuma brīdinājumus",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "Noņemt produktu no kešatmiņas",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "Atvērt jaunā cilnē",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "Izvērst visas redzamās rindas",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "Sakļaut visas redzamās rindas",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "Izveidot grāmatzīmi",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "Meklēt līdzīgus",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "Kopīgot",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "Skatīt informāciju",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "Šo produktu nevar noņemt no kešatmiņas",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "No kešatmiņas noņemts: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "Meklēt „%s” lietotnē ChemPal",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "Meklēt pie ķimikāliju piegādātājiem ar ChemPal",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "Cena: $price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "Piegādātājs: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL: $url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "Apraksts: $description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "Ķīmiskais produkts",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "Apskatiet šo ķīmisko produktu: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "ChemPal izlase",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "Grāmatzīme jau pastāv mapē $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "Grāmatzīme izveidota mapē $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "Formula", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "Molekulmasa",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "IUPAC nosaukums",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "Tīrība", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "Kvalitātes klase", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "Koncentrācija",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "Ražotājs",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "Skatīt vietnē PubChem",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "Drošības datu lapa (SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "Tehnisko datu lapa (TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "Analīzes sertifikāts (COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "Atvērt pilna izmēra attēlu: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "Iepriekšējais attēls",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "Nākamais attēls",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "Skatīt attēlus: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "Attēli: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "Rādīt $number$. attēlu",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "Aizvērt",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "Cenu vēstures minidiagramma",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "Cenu vēsture ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "Punkti: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "Vēstures vēl nav",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "Datums",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "Cena",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "Cenu vēsture",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "Cenu izmaiņas vēl nav reģistrētas.",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "Datums",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "Vecā cena",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "Jaunā cena",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "Varianti ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "Pamatprodukts",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "No sava eBay veikala piegādā ar mazāk ierobežojumiem nekā no savas vietnes.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "No sava Amazon veikala piegādā ar mazāk ierobežojumiem nekā no savas vietnes.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "No saviem eBay un Amazon veikaliem piegādā ar mazāk ierobežojumiem nekā no savas vietnes.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "Piegādātāja eBay veikalā ir pieejams vairāk produktu nekā tā vietnē.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "Piegādātāja Amazon veikalā ir pieejams vairāk produktu nekā tā vietnē.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "Piegādātāja eBay un Amazon veikalos ir pieejams vairāk produktu nekā tā vietnē.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "eBay veikals",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Amazon veikals",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "Piegādātāju statistika", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "$count$ izsaukumi",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "$count$ izsaukums",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "Notīrīt statistiku", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "Statistikas vēl nav. Veiciet meklēšanu, lai sāktu uzskaiti.",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "Pēc piegādātāja", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "Pa dienām", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "Kopā", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "HTTP izsaukumi", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "Parsētie dati", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "Parsēts", "description": "Stats pie center label." },
+  "stats_successes": { "message": "Izdevušies", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "Neizdevušies", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$value$ no $total$ ($percent$ %)",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$ ($percent$ %)",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "Piegādātājs", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "Vaicājumi", "description": "Stats table column header." },
+  "stats_col_success": { "message": "Izdevās", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "Neizdevās", "description": "Stats table column header." },
+  "stats_col_products": { "message": "Produkti", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "Parsēšanas kļūdas",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "Laika periods",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "Viss laiks",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "Pēdējās 30 dienas",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "Pēdējās 7 dienas",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "Šis mēnesis",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "Šī nedēļa",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "Šodien",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "Šajā laika periodā nav reģistrēta neviena darbība.",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "Statuss",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "Labi",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "Atspējots",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "Pārāk daudz parsēšanas kļūdu",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "Parsēšana pilnībā neizdevās",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "Pārāk daudz savienojuma kļūdu",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "Nav veiksmīgu izsaukumu",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "Īsinājumtaustiņi",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "Vispārīgi", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "Meklēšana", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "Navigācija", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "Rezultāti", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "Rādīt šo īsinājumtaustiņu sarakstu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "Notīrīt kešatmiņu un rezultātus un atkārtot pašreizējo meklēšanu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "Pāriet uz meklēšanas paneli",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "Atvērt meklēšanas vēsturi sānu panelī",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "Atvērt meklēšanas filtru paneli",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "Fokusēt vispārējo filtru rezultātu panelī",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "Rādīt vai slēpt kolonnu filtrus rezultātu tabulā",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "Pārtraukt pašlaik notiekošo meklēšanu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "Izvērst visas rezultātu tabulas rindas",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "Sakļaut visas rezultātu tabulas rindas",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "Ritināt rezultātu tabulu uz augšu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "Rādīt visas rindas vienā lapā",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "Notīrīt visus kolonnu filtrus",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "Ieslēgt vai izslēgt produkta variantu grupēšanu",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "Pasveicināt", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "Kešatmiņa notīrīta, meklēšana palaista no jauna",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "Izvērstais režīms ieslēgts",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "Izvērstais režīms izslēgts",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "Variantu grupēšana ieslēgta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "Variantu grupēšana izslēgta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "Meklēšanas vēsture atvērta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "Meklēšanas filtri atvērti",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "Meklēšana pārtraukta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "Visas rindas izvērstas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "Visas rindas sakļautas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "Tiek rādītas visas rindas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "Kolonnu filtri notīrīti",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "Meklēt īsinājumtaustiņus…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "Nav atbilstošu īsinājumtaustiņu",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "Konstatēts versijas atjauninājums",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "Ir jaunas funkcijas un izmaiņas, kas jālieto jūsu pašreizējai versijai. Nospiediet „Lietot atjauninājumus”, lai tās lietotu tūlīt, vai „Atcelt”, lai notīrītu kešatmiņas datus un sāktu no jauna.",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "Lietot atjauninājumus",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "Atcelt",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$: $description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "Lietojot atjauninājumus, radās kļūda. Varat mēģināt vēlreiz vai nospiest „Atcelt”, lai notīrītu kešatmiņas datus un sāktu no jauna.",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "Bez klases",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "Jaunumi",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "Jaunumi versijā v$version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "Vēlāk",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "Neizdevās ielādēt laidiena piezīmes.",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "ChemPal ir atjaunināts uz versiju v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "Skaidrs",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "Ir pieejama ChemPal versija v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "Skatīt laidienu",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "Pārlādēt tūlīt",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "Nerādīt",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "ChemPal jums ir instalēts jau $days$ dienas, un esat veicis $searches$ meklējumus, kuros atrasti $products$ produkti. Vai jums patīk? Atstājiet atsauksmi.",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "Atstāt atsauksmi",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "Eksportēt visus rezultātus", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "Eksportēt filtrētos rezultātus", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "Eksportēto rezultātu skaits: $count$", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "Eksportēšana neizdevās", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "Kopsavilkums", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "Rezultāti", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "ChemPal versija", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "Meklēšanas vaicājums", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "Eksporta tvērums", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "Visi rezultāti", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "Filtrētie rezultāti", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "Eksporta datums", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "Rezultātu skaits", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "Aktīvie filtri", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "Meklēšanas filtrs", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "Nav", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "Meklēšanas vēsture", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "Eksportētie dati", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "$count$ eksports", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "$count$ eksporti", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "$count$ rezultāts", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "$count$ rezultāti", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "Eksportu vēl nav.", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "Notīrīt eksportus", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "Lejupielādēt eksportu", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "Dzēst eksportu", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "Meklēts:" },
+  "chem_info_chip_aria": { "message": "Rādīt ķīmisko informāciju: $name$", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "Ielādē ķīmisko informāciju…" },
+  "chem_info_not_found": { "message": "Šim vaicājumam nav atrasti ķīmiskie dati." },
+  "chem_info_source_loading": { "message": "Ielādē $source$…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "$source$ pašlaik nav pieejams", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "IUPAC nosaukums" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "Formula" },
+  "chem_info_mass": { "message": "Molmasa" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "Sinonīmi" },
+  "chem_info_properties": { "message": "Īpašības" },
+  "chem_info_appearance": { "message": "Izskats" },
+  "chem_info_boiling": { "message": "Viršanas temperatūra" },
+  "chem_info_melting": { "message": "Kušanas temperatūra" },
+  "chem_info_flash": { "message": "Uzliesmošanas temperatūra" },
+  "chem_info_vapor": { "message": "Tvaika spiediens" },
+  "chem_info_density": { "message": "Relatīvais blīvums" },
+  "chem_info_solubility": { "message": "Šķīdība" },
+  "chem_info_hazards": { "message": "Bīstamība" },
+  "chem_info_signal": { "message": "Signālvārds" },
+  "chem_info_exposure": { "message": "Ekspozīcijas robežvērtības" },
+  "chem_info_carcinogen": { "message": "Kancerogēns" },
+  "chem_info_sources": { "message": "Avoti: OSHA OBIS, PubChem, NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "Skatīt vietnē PubChem" },
+  "chem_info_close": { "message": "Aizvērt" },
+  "chem_info_wikipedia_link": { "message": "Skatīt Vikipēdijā" },
+  "chem_info_nist_link": { "message": "Skatīt vietnē NIST WebBook" },
+  "chem_info_niosh_link": { "message": "NIOSH kabatas rokasgrāmata" },
+  "chem_info_cameo_link": { "message": "Skatīt vietnē CAMEO Chemicals" },
+  "supplier_status_summary": {
+    "message": "Atbildēja $responded$ no $total$ piegādātājiem",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "Rādīt piegādātāju statusu",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "Neizdevās",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "Pieprasījumi ierobežoti",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "Apturēts priekšlaikus",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "Nav rezultātu",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "Atgriezti rezultāti",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "Rādīt piegādātāju statusu",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "Rezultātu galvenē rādīt, kā beidzās meklēšana pie katra piegādātāja",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Tulkotāja režīms",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Pārbaudiet un rediģējiet saskarnes tekstu uz vietas un pēc tam nosūtiet savus labojumus",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Tulkotāja režīms ieslēgts",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Tulkotāja režīms izslēgts",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Turiet nospiestu $key$ un noklikšķiniet uz jebkura teksta, lai to rediģētu",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Pārskatīt ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Iziet no tulkotāja režīma",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Angļu valodā",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Tulkojums",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Atstājiet šos vietturus nemainītus: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Trūkst viettura: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "Šim tekstam nav pieejams apraksts.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Atiestatīt",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Saglabāt",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Atcelt",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Jūsu labojumi ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Viss teksts",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Labojumu vēl nav. Turiet nospiestu $key$ un noklikšķiniet uz jebkura teksta vai izvēlieties kādu cilnē „Viss teksts”.",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Meklēt tekstu vai atslēgu",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Tiek rādītas pirmās $count$ atbilstības. Precizējiet meklēšanu, lai redzētu vairāk.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Atsaukt šo labojumu",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Nosūtīts",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Piezīme (neobligāti)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "Nospiežot „Sūtīt”, jūsu $locale$ labojumi un šī piezīme tiks nosūtīti ChemPal izstrādātājam.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Sūtīt",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Nosūtīts, paldies!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Kopēt",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Ieslēgt vai izslēgt tulkotāja režīmu",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Notīrīt tulkojuma labojumus",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Tulkojuma labojumi notīrīti",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Notīrīt savus tulkojuma labojumus",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Tulkojuma labojumi notīrīti",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Atiestatīt uz noklusējumu",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Izvērstais režīms atbloķēts",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Lūk, ko tas pievieno. Lai izietu no izvērstā režīma, ievadiet kodu vēlreiz.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Skaidrs",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Meklēšanas statistika",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Jūsu meklējumu un piegādātāju veiktspējas diagrammas, kas atveramas no darbību izvēlnes",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Atbilstības pielāgošana",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Izvēlieties, kā produktu nosaukumi tiek salīdzināti ar jūsu vaicājumu, vai izslēdziet aptuveno filtrēšanu",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Diagnostikas žurnāla līmeņi",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Izvēlieties, kuri žurnāla līmeņi tiek sūtīti, tostarp debug un trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Atkļūdošanas konsole",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Palīgkomandas zem window.chempal pārlūka konsolē",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Papildu īsinājumtaustiņi",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Tikai izvērstajam režīmam paredzētie īsinājumtaustiņi ir norādīti īsinājumtaustiņu palīdzībā",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

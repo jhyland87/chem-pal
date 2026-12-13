@@ -1,7 +1,14 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { i18n as i18nConfig } from '@/../config.json';
-import { getAvailableLocales, getLocale, i18n, setLocale, useLocale } from '@/helpers/i18n';
+import {
+  getAvailableLocales,
+  getLocale,
+  i18n,
+  resolveLocale,
+  setLocale,
+  useLocale,
+} from '@/helpers/i18n';
 
 /** The shape of a single entry in a `messages.json` table. */
 interface MessageEntry {
@@ -91,6 +98,27 @@ describe('reactive i18n', () => {
     await setLocale('pl');
     await setLocale('xx');
     expect(getLocale()).toBe('en');
+  });
+
+  it('switches on a full language tag', async () => {
+    await setLocale('zh-CN');
+    expect(getLocale()).toBe('zh_CN');
+  });
+
+  it.each([
+    ['a shipped code', 'pl', 'pl'],
+    ['a region the locale does not ship', 'de-AT', 'de'],
+    ['a BCP 47 tag for a regional locale', 'zh-CN', 'zh_CN'],
+    ['a regional locale code', 'pt_BR', 'pt_BR'],
+    ['a bare language that only ships regionally', 'pt', 'pt_BR'],
+    ['another region of a regional locale', 'pt-PT', 'pt_BR'],
+    ['upper-case input', 'FR-ca', 'fr'],
+  ])('resolves %s', (_label, tag, expected) => {
+    expect(resolveLocale(tag)).toBe(expected);
+  });
+
+  it.each([['xx'], ['']])('resolves no locale for "%s"', (tag) => {
+    expect(resolveLocale(tag)).toBeUndefined();
   });
 });
 

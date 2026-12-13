@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "在受支持的供应商网站上搜索并比较实验室化学品的商品信息。",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal - 化学试剂搜索引擎",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "出了点问题",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "在标签页中打开",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "展开",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "收起",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "返回搜索首页",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "关于 ChemPal",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "这是一个开源项目，旨在帮助业余化学爱好者以最优惠的价格买到化学试剂。面向企业、高校和科研机构的同类服务有很多，却没有一款是为个人和爱好者准备的。ChemPal 只搜索面向个人销售并可配送至住宅地址的供应商。",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "贡献者",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "ChemPal 徽标",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "代码仓库",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "主页",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "Wiki",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "隐私政策",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "问题反馈",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "取消搜索",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "正在中止…",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "正在获取结果…（已找到 $count$ 条）",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "已找到 $count$ 条结果…",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "已找到 $count$ 条结果…",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "搜索已中止",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "搜索失败",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "没有供应商可配送到您所在的地区。如需包含这些供应商，请在搜索抽屉中关闭“仅显示可配送到我所在地区的供应商”。",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "未找到与“$query$”相关的结果",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "请尝试在抽屉中放宽搜索筛选条件。",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "不妨试试搜索：$name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "请尝试改用 CAS 号搜索：$cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "请尝试此高级搜索：$query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "请尝试更简单的搜索，例如：$query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "正在加载…",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "正在加载搜索",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "已找到 $count$ 条结果。",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "已从 $suppliers$ 家供应商找到 $count$ 条结果",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "已从 $suppliers$ 家供应商找到 $count$ 条结果",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "打开设置",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "前往结果",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "供应商搜索徽标",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "搜索产品…",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "搜索产品",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "搜索",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "高级选项",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "$count$ 个搜索筛选条件已启用",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "查询无效。",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "搜索",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "历史记录",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "设置",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "产品名称或关键词",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "搜索",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "清除所有筛选条件",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "结果数量上限",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "（每家供应商 $count$ 条）",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "结果数量上限（每家供应商）",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "最小值",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "最大值",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "仅显示可配送到我所在地区的供应商",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "隐藏我无法购买的产品",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "搜索的供应商",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "排除的供应商",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "已排除 $count$ 家",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "搜索除所选供应商以外的所有供应商",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "默认包含所有供应商",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "输入供应商名称",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "国家/地区",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "默认包含所有国家/地区",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "输入国家/地区或代码",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "配送范围",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "库存状态",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "价格区间",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "全球", "description": "Shipping range value." },
+  "shipping_international": { "message": "国际", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "国内", "description": "Shipping range value." },
+  "shipping_local": { "message": "本地", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "有货", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "库存紧张",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "缺货", "description": "Availability value." },
+  "availability_preorder": { "message": "预购", "description": "Availability value." },
+  "availability_backorder": { "message": "缺货预订", "description": "Availability value." },
+  "availability_discontinued": { "message": "已停产", "description": "Availability value." },
+  "availability_unavailable": { "message": "无法购买", "description": "Availability value." },
+  "availability_unknown": { "message": "未知", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "按$label$筛选",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "$header$范围",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "标题…",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV、HiMedia 等…",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "配送…",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "库存状态…",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "描述…",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "单位",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS…",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "分子式…",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "纯度…",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "浓度…",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "标题", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "供应商",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "国家/地区",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "配送",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "库存状态",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "描述",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "价格",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "价格（$currency$）",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "数量", "description": "Table column header." },
+  "column_unit": { "message": "单位", "description": "Table column header." },
+  "column_unit_price": { "message": "单价", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "趋势", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "涨跌", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "规格", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "分子式", "description": "Table column header." },
+  "column_moleweight": { "message": "分子量", "description": "Table column header." },
+  "column_purity": { "message": "纯度", "description": "Table column header." },
+  "column_concentration": { "message": "浓度", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "搜索内容：$query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "查询：$query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "结果：$count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "结果：$filtered$ / $total$",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "筛选结果…",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "筛选结果",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "清除所有筛选条件",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "显示或隐藏列筛选器",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "$count$ 个列筛选条件已启用",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "显示或隐藏列",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "最小 $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "最大 $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "打开选项",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "每页行数",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "正在搜索…",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "无搜索查询",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "未找到符合您的搜索查询和筛选条件的结果。",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "点击此处，不使用筛选条件重新搜索",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "您的搜索查询共有 $count$ 条结果。",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "清除列筛选条件即可查看全部结果",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "未找到结果",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "错误：$error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "重试",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "显示",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "全部",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "行",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "第 $page$ 页，共 $total$ 页",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "（共 $total$ 条结果）",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "（显示 $total$ 条结果中的 $filtered$ 条）",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "$count$ 次搜索",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "$count$ 次搜索",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "清除历史记录",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "暂无搜索历史记录。",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "$count$ 条结果",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "$count$ 条结果",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "库存状态：$value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "国家/地区：$value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "配送：$value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "供应商：已选择 $count$ 家",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "供应商：已排除 $count$ 家",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "正在加载设置…",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "行为", "description": "Settings section header." },
+  "settings_section_cache": { "message": "缓存", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "价格历史",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "显示", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "已排除的产品",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "数量：$count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "已自动停用：对该供应商的请求持续失败。",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "已自动停用：该供应商正在限制或拦截请求。",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "已自动停用：无法读取该供应商的响应。",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "下次自动重试时间：$time$。",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "将在您下次搜索时重试。",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "因反复出错已停用：$suppliers$。可在“设置”中重新启用。",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "已停用 $count$ 家",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "降价提醒",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "降价提醒检查间隔（小时）",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "浏览器打开期间检查已关注产品的频率。留空 = 默认值（$hours$）",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "最小降价幅度（%）",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "仅当价格降幅不低于此值时才提醒。留空 = 默认值（$percent$）",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "已开启降价提醒",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "已关闭降价提醒",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "无法为此产品开启降价提醒",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "暂无降价提醒。右键点击搜索结果即可添加。",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "全选",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "选择 $item$",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "删除所选（$count$）",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "全部删除",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "要删除所有降价提醒吗？",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "ChemPal 将不再检查所有已关注产品（$count$）的价格。",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "尚未检查",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "上次检查时间：$time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "已从 $from$ 降至 $to$（$time$）",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "目前无法购买",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "无法检查价格（失败次数：$count$）",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "通知已关闭，因此降价信息只会显示在这里。",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "允许通知",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "$supplier$ 已降价",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "供应商状态",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "在此处停用某个供应商后，它将从所有搜索以及供应商选择筛选器中移除。",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "高级", "description": "Settings section header." },
+  "settings_section_actions": { "message": "操作", "description": "Settings section header." },
+  "settings_cache_results": { "message": "缓存搜索结果", "description": "Setting label." },
+  "settings_currency": { "message": "货币", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "所在地区", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "国家/地区或代码",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "语言", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "不缓存空结果",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "缓存有效期（分钟）", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$ 天",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$ 天",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "$count$ 条缓存记录 · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "清除缓存", "description": "Button label." },
+  "settings_cache_cleared": { "message": "缓存已清除。", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "记录价格历史",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "持续记录每个产品的美元价格，以便您了解价格是在上涨还是下跌。",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "每个产品的价格记录点上限（0 = 不限）",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "清除价格历史",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "价格历史已清除。",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "$products$ 个产品 · $points$ 个数据点 · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "字体大小", "description": "Setting label." },
+  "settings_font_small": { "message": "小", "description": "Font-size option." },
+  "settings_font_medium": { "message": "中", "description": "Font-size option." },
+  "settings_font_large": { "message": "大", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "在标签页中打开", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "点击工具栏图标时，在完整的浏览器标签页中打开 ChemPal，而不是弹出窗口。",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "自动隐藏空列",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "自动隐藏当前搜索中没有数据的结果列。",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "合并产品规格",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "开启后，产品的各个规格会归并到该产品所在的行下。关闭后，每个规格单独占一行，排序和筛选将作用于所有规格。",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "建议高级搜索",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "当基本搜索没有结果时，建议一个结合该化合物最常用名称和 CAS 号的高级搜索。",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "没有已排除的产品。",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "移除", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "移除 $item$",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "全部清除", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "模糊匹配方法", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "覆盖每个供应商的默认评分器",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "诊断日志级别",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "开启使用情况数据分享后要发送的日志级别",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "默认（按供应商）",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "最长搜索时间（秒）",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "覆盖每个供应商的搜索时间限额。留空 = 默认值（$seconds$ 秒）；0 = 不限",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "停用模糊筛选",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "不进行模糊评分，直接显示原始结果（普通搜索）或仅布尔匹配的结果（高级搜索）",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "恢复默认设置", "description": "Button label." },
+
+  "settings_full_reset": { "message": "完全重置", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "要完全重置吗？", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "此操作将永久清除 ChemPal 的所有数据（设置、搜索历史记录、缓存、价格历史和已保存的导出内容），然后重新加载扩展程序。此操作无法撤消。", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "全部重置", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "清除结果", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "清除缓存", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "切换主题", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "统计", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "价格历史",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "关于", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "报告问题", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "报告问题", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "报告错误", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "报告此错误", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "我们会预先填好以下详细信息。发送前您可以修改任何内容。", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "通过 GitHub 报告", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "通过 Google 报告", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "复制详细信息", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "已复制", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "关闭", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "无互联网连接", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "网络连接出现问题。连接恢复后，此消息将自动消失。", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "分享使用情况数据", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "发送使用情况和错误统计信息（搜索、结果数量、降价提醒数量、安装、更新、崩溃）以及诊断日志，帮助改进 ChemPal。这些数据仅与设备标识符关联，不会关联您的姓名或帐号。", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "快速拨号菜单",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "将光标移到屏幕右下角即可打开菜单",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "复制标题",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "复制 URL",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "复制产品信息",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "以 JSON 格式复制产品信息",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "忽略此产品",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "开启降价提醒",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "关闭降价提醒",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "从缓存中移除产品",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "在新标签页中打开",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "展开所有可见行",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "收起所有可见行",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "创建书签",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "搜索类似产品",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "分享",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "查看详情",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "无法从缓存中移除此产品",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "已从缓存中移除 $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "在 ChemPal 中搜索“%s”",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "使用 ChemPal 搜索化学品供应商",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "价格：$price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "供应商：$supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL：$url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "描述：$description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "化学品",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "看看这款化学品：$product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "ChemPal 收藏夹",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "$folder$ 中已存在该书签",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "已在 $folder$ 中创建书签",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "分子式", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "分子量",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "IUPAC 名称",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "纯度", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "级别", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "浓度",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "生产商",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "在 PubChem 上查看",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "安全数据表 (SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "技术数据表 (TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "分析证书 (COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "打开 $title$ 的完整图片",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "上一张图片",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "下一张图片",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "查看 $title$ 的图片",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "$title$ 的图片",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "显示第 $number$ 张图片",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "关闭",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "价格历史迷你走势图",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "价格历史（$currency$）",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "$count$ 个数据点",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "暂无历史记录",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "日期",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "价格",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "价格历史",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "尚未记录到价格变动。",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "日期",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "原价",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "现价",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "规格（$currency$）",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "所属产品",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "与其官网相比，该供应商的 eBay 店铺配送限制更少。",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "与其官网相比，该供应商的 Amazon 店铺配送限制更少。",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "与其官网相比，该供应商的 eBay 和 Amazon 店铺配送限制更少。",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "该供应商的 eBay 店铺提供的产品比其官网更多。",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "该供应商的 Amazon 店铺提供的产品比其官网更多。",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "该供应商的 eBay 和 Amazon 店铺提供的产品比其官网更多。",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "eBay 店铺",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Amazon 店铺",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "供应商统计", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "$count$ 次调用",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "$count$ 次调用",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "清除统计数据", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "暂无统计数据。执行一次搜索即可开始记录。",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "按供应商", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "每日", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "总计", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "HTTP 调用", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "已解析数据", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "已解析", "description": "Stats pie center label." },
+  "stats_successes": { "message": "成功", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "失败", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$value$ / $total$（$percent$%）",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$（$percent$%）",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "供应商", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "查询次数", "description": "Stats table column header." },
+  "stats_col_success": { "message": "成功", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "失败", "description": "Stats table column header." },
+  "stats_col_products": { "message": "产品数", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "解析错误",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "时间范围",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "全部时间",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "最近 30 天",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "最近 7 天",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "本月",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "本周",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "今天",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "此时间范围内没有活动记录。",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "状态",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "正常",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "已停用",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "解析错误过多",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "全部解析失败",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "连接错误过多",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "无成功调用",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "键盘快捷键",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "常规", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "搜索", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "导航", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "结果", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "显示此快捷键列表",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "清除缓存和结果，并重新执行当前搜索",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "前往搜索面板",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "在侧边抽屉中打开搜索历史记录",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "打开搜索筛选抽屉",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "聚焦到结果面板的全局筛选框",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "显示或隐藏结果表格中的列筛选器",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "中止正在进行的搜索",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "展开结果表格中的所有行",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "收起结果表格中的所有行",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "将结果表格滚动到顶部",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "在一页中显示所有行",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "清除所有列筛选条件",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "开启或关闭产品规格合并",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "打个招呼", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "缓存已清除，已重新开始搜索",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "高级模式已开启",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "高级模式已关闭",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "规格合并已开启",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "规格合并已关闭",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "已打开搜索历史记录",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "已打开搜索筛选器",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "搜索已中止",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "已展开所有行",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "已收起所有行",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "正在显示所有行",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "列筛选条件已清除",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "搜索快捷键…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "没有匹配的快捷键",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "检测到版本更新",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "有新功能和更改需要应用到您当前的版本。点击“应用更新”立即应用，或点击“取消”清除缓存数据并重新开始。",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "应用更新",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "取消",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$：$description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "应用更新时出了点问题。您可以重试，或点击“取消”清除缓存数据并重新开始。",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "未标明级别",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "新变化",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "v$version$ 的新变化",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "稍后",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "无法加载版本说明。",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "ChemPal 已更新至 v$version$。",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "知道了",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "ChemPal v$version$ 现已推出。",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "查看版本",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "立即重新加载",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "关闭",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "您已安装 ChemPal $days$ 天，进行了 $searches$ 次搜索，共找到 $products$ 个产品。用得还满意吗？欢迎留下评价。",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "留下评价",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "导出所有结果", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "导出筛选后的结果", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "已导出 $count$ 条结果", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "导出失败", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "摘要", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "结果", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "ChemPal 版本", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "搜索查询", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "导出范围", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "所有结果", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "筛选后的结果", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "导出日期", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "结果数量", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "已启用的筛选条件", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "搜索筛选条件", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "无", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "搜索历史记录", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "已导出的数据", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "$count$ 次导出", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "$count$ 次导出", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "$count$ 条结果", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "$count$ 条结果", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "暂无导出记录。", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "清除导出记录", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "下载导出文件", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "删除导出文件", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "搜索内容：" },
+  "chem_info_chip_aria": { "message": "显示 $name$ 的化学信息", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "正在加载化学信息…" },
+  "chem_info_not_found": { "message": "未找到该词条的化学数据。" },
+  "chem_info_source_loading": { "message": "正在加载 $source$…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "$source$ 目前无法访问", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "IUPAC 名称" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "分子式" },
+  "chem_info_mass": { "message": "摩尔质量" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "别名" },
+  "chem_info_properties": { "message": "性质" },
+  "chem_info_appearance": { "message": "外观" },
+  "chem_info_boiling": { "message": "沸点" },
+  "chem_info_melting": { "message": "熔点" },
+  "chem_info_flash": { "message": "闪点" },
+  "chem_info_vapor": { "message": "蒸气压" },
+  "chem_info_density": { "message": "相对密度" },
+  "chem_info_solubility": { "message": "溶解性" },
+  "chem_info_hazards": { "message": "危险性" },
+  "chem_info_signal": { "message": "信号词" },
+  "chem_info_exposure": { "message": "接触限值" },
+  "chem_info_carcinogen": { "message": "致癌物" },
+  "chem_info_sources": { "message": "来源：OSHA OBIS、PubChem、NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "在 PubChem 上查看" },
+  "chem_info_close": { "message": "关闭" },
+  "chem_info_wikipedia_link": { "message": "在维基百科上查看" },
+  "chem_info_nist_link": { "message": "在 NIST WebBook 上查看" },
+  "chem_info_niosh_link": { "message": "NIOSH 袖珍指南" },
+  "chem_info_cameo_link": { "message": "在 CAMEO Chemicals 上查看" },
+  "supplier_status_summary": {
+    "message": "$total$ 家供应商中有 $responded$ 家已响应",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "显示供应商状态",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "失败",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "请求受限",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "提前停止",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "无结果",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "已返回结果",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "显示供应商状态",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "在结果标题栏中显示每家供应商的搜索结束情况",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "翻译模式",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "直接在界面上查看并修改文字，然后提交您的更正",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "翻译模式已开启",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "翻译模式已关闭",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "按住 $key$ 并点击任意文字即可编辑",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "检查（$count$）",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "退出翻译模式",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "英语",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "译文",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "请保持以下占位符不变：$names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "缺少占位符：$names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "此文字没有说明。",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "重置",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "保存",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "取消",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "您的修改（$count$）",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "全部文字",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "暂无修改。按住 $key$ 并点击任意文字，或在“全部文字”中选择一条。",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "搜索文字或键名",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "正在显示前 $count$ 条匹配项。请细化搜索以查看更多。",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "还原此修改",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "已发送",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "备注（可选）",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "点击“发送”后，您的 $locale$ 修改和此备注将分享给 ChemPal 开发者。",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "发送",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "已发送，谢谢！",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "复制",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "开启或关闭翻译模式",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "清除翻译修改",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "翻译修改已清除",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "清除您的翻译修改",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "翻译修改已清除",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "恢复默认设置",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "高级模式已解锁",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "以下是它新增的功能。再次输入代码即可退出高级模式。",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "知道了",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "搜索统计",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "关于您的搜索和供应商表现的图表，可从操作菜单打开",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "匹配调整",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "选择产品标题与查询的匹配方式，或关闭模糊筛选",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "诊断日志级别",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "选择要发送的日志级别，包括 debug 和 trace",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "调试控制台",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "浏览器控制台中 window.chempal 下的辅助命令",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "额外快捷键",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "仅限高级模式的快捷键列在键盘快捷键帮助中",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

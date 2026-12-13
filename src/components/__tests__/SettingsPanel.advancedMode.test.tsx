@@ -12,6 +12,7 @@ vi.mock('@mui/icons-material/TextIncrease', () => ({ default: () => <span /> }))
 vi.mock('@/helpers/i18n', () => ({
   i18n: (key: string) => key,
   getAvailableLocales: () => ['en'],
+  resolveLocale: (tag: string) => (tag.split('-')[0] === 'en' ? 'en' : undefined),
 }));
 
 vi.mock('@/suppliers/SupplierFactory', () => ({

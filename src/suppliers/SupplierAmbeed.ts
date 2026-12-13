@@ -483,7 +483,7 @@ export class SupplierAmbeed
     const settings = (stored[CACHE.USER_SETTINGS] ?? {}) as Partial<UserSettings>;
 
     const country = (settings.location ?? '').toUpperCase();
-    const language = (settings.language ?? getUserLanguage()).split('-')[0].toLowerCase();
+    const language = (settings.language ?? getUserLanguage()).split(/[-_]/)[0].toLowerCase();
 
     if (EUROPEAN_COUNTRY_CODES.has(country)) {
       if (country === 'GB') {

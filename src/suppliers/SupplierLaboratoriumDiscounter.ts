@@ -724,7 +724,7 @@ export class SupplierLaboratoriumDiscounter
     } catch (error) {
       this.logger.debug('Failed to read user language setting, falling back', { error });
     }
-    this.userLanguageCode = language.split('-')[0].toLowerCase();
+    this.userLanguageCode = language.split(/[-_]/)[0].toLowerCase();
     return this.userLanguageCode;
   }
 

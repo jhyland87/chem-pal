@@ -82,8 +82,8 @@ export const migration: Migration = {
   into the translated `migration_step` template
   (`i18n('migration_step', [from, to, description])` in `MigrationPrompt.tsx`), so
   the wrapper text is localized but your description shows verbatim in every locale.
-  Keep it short and plain — but **do not** add it to the 7 `_locales/*/messages.json`
-  files. This is the opposite of the usual "i18n hits all 8 locales" rule.
+  Keep it short and plain — but **do not** add it to the `_locales/*/messages.json`
+  files. This is the opposite of the usual "i18n hits all 17 locales" rule.
 - **Forward-only.** Steps define `up` only; there is no `down`. The user's "Cancel"
   in the update prompt clears the cache and starts fresh instead.
 - **Tolerate re-running over your own partial writes.** The version marker advances

@@ -90,10 +90,10 @@ export function useUserSettings(): UseUserSettings {
   }, []);
 
   // Drive the active UI locale from the language setting. Stored values may be a
-  // full locale ("en-US"); the message tables are keyed by base code ("en").
+  // full locale ("en-US"); setLocale matches it to a shipped one.
   const language = userSettings.language;
   useEffect(() => {
-    if (language) void setLocale(language.split('-')[0]);
+    if (language) void setLocale(language);
   }, [language]);
 
   // Fetch the USD→currency rate whenever the currency changes and persist it, so

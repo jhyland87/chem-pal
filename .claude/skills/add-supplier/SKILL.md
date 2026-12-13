@@ -133,7 +133,7 @@ and the wrong order produces a confusing undefined-class error.
 
 Supplier names are not localized, so most suppliers need no locale work. A supplier that
 needs a notice (an eBay/Amazon storefront caveat, a shipping restriction) adds keys to all
-7 locales — hand off to the `add-i18n-key` skill. See
+17 locales — hand off to the `add-i18n-key` skill. See
 `src/components/SearchPanel/SupplierStoreNotice.tsx` for the pattern.
 
 ## 8. CHANGELOG

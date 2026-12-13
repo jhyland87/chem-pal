@@ -1,0 +1,1843 @@
+{
+  "app_name": {
+    "message": "ChemPal",
+    "description": "The extension name shown in the browser and web store."
+  },
+  "app_description": {
+    "message": "Ieškokite laboratorinių cheminių medžiagų pasiūlymų palaikomų tiekėjų svetainėse ir juos palyginkite.",
+    "description": "The extension description shown in the browser and web store."
+  },
+  "app_title": {
+    "message": "ChemPal – cheminių reagentų paieškos sistema",
+    "description": "The browser tab title."
+  },
+  "app_error_generic": {
+    "message": "Kažkas nepavyko",
+    "description": "Fallback message shown when the app crashes."
+  },
+
+  "common_open_in_tab": {
+    "message": "Atidaryti skirtuke",
+    "description": "Accessible label for the button that opens the extension in a full browser tab."
+  },
+  "common_show_more": {
+    "message": "daugiau",
+    "description": "Inline link label to expand a truncated product description."
+  },
+  "common_show_less": {
+    "message": "mažiau",
+    "description": "Inline link label to collapse an expanded product description."
+  },
+  "common_back_to_search": {
+    "message": "Grįžti į paieškos pradžią",
+    "description": "Accessible label for the back button that returns to the search home."
+  },
+
+  "about_title": {
+    "message": "Apie ChemPal",
+    "description": "The title of the About ChemPal section."
+  },
+  "about_description": {
+    "message": "Atvirojo kodo projektas, skirtas padėti chemijos mėgėjams rasti geriausius cheminių reagentų pasiūlymus. Panašių paslaugų įmonėms, universitetams ir mokslinių tyrimų įstaigoms yra daug, tačiau nė viena nėra skirta privatiems asmenims ir mėgėjams. ChemPal ieško tik pas tiekėjus, kurie parduoda privatiems asmenims ir pristato į namus.",
+    "description": "The description of the application."
+  },
+  "about_contributors": {
+    "message": "Bendraautoriai",
+    "description": "The title of the contributors section."
+  },
+  "about_logo_alt": {
+    "message": "ChemPal logotipas",
+    "description": "Alt text for the ChemPal logo in the About modal."
+  },
+  "about_repository_link_title": {
+    "message": "Kodo saugykla",
+    "description": "Alt text for the Code Repository link in the About modal."
+  },
+  "about_homepage_link_title": {
+    "message": "Pagrindinis puslapis",
+    "description": "Alt text for the Homepage link in the About modal."
+  },
+  "about_wiki_link_title": {
+    "message": "Wiki",
+    "description": "Alt text for the Wiki link in the About modal."
+  },
+  "about_privacy_link_title": {
+    "message": "Privatumo politika",
+    "description": "Alt text for the Privacy Policy link in the About modal."
+  },
+  "about_bugs_link_title": {
+    "message": "Klaidos",
+    "description": "Alt text for the Bugs link in the About modal."
+  },
+  "loading_cancel": {
+    "message": "Atšaukti paiešką",
+    "description": "The text of the button to cancel the search."
+  },
+  "loading_aborting": {
+    "message": "Nutraukiama...",
+    "description": "Status shown when aborting a search."
+  },
+  "search_status_fetching": {
+    "message": "Gaunami rezultatai... (rasta: $count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_one": {
+    "message": "Rastas $count$ rezultatas...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_found_other": {
+    "message": "Rasta rezultatų: $count$...",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_status_aborted": {
+    "message": "Paieška nutraukta",
+    "description": "Status/table text when the user aborts a search."
+  },
+  "search_error_failed": {
+    "message": "Paieška nepavyko",
+    "description": "Fallback error text when a search fails without a specific message."
+  },
+  "search_no_shipping_suppliers": {
+    "message": "Nė vienas tiekėjas nepristato į jūsų vietovę. Norėdami juos įtraukti, paieškos skydelyje išjunkite „Tik tiekėjai, pristatantys į mano vietovę“.",
+    "description": "Shown when the ship-to filter excludes every supplier."
+  },
+  "search_no_results_for": {
+    "message": "Pagal užklausą „$query$“ rezultatų nerasta",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_try_broaden": {
+    "message": "Pabandykite išplėsti paieškos filtrus skydelyje.",
+    "description": "No-results hint when filters are active."
+  },
+  "search_suggest_name": {
+    "message": "Galbūt pabandykite ieškoti: $name$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "search_suggest_cas": {
+    "message": "Pabandykite ieškoti pagal CAS numerį: $cas$",
+    "placeholders": { "cas": { "content": "$1" } }
+  },
+  "search_suggest_advanced": {
+    "message": "Išbandykite šią išplėstinę paiešką: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "search_suggest_simpler": {
+    "message": "Pabandykite paprastesnę paiešką, pvz.: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "loading_loading": {
+    "message": "Įkeliama...",
+    "description": "Status shown when loading a search."
+  },
+  "loading_aria": {
+    "message": "paieška įkeliama",
+    "description": "Accessible label for the loading backdrop."
+  },
+  "loading_found_single": {
+    "message": "Rastas $count$ rezultatas.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "loading_found_one_supplier": {
+    "message": "Rasta rezultatų: $count$ (tiekėjų: $suppliers$)",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+  "loading_found_many_suppliers": {
+    "message": "Rasta rezultatų: $count$ (tiekėjų: $suppliers$)",
+    "placeholders": { "count": { "content": "$1" }, "suppliers": { "content": "$2" } }
+  },
+
+  "search_open_settings": {
+    "message": "Atidaryti nustatymus",
+    "description": "Accessible label for the settings button on the search home."
+  },
+  "search_go_to_results": {
+    "message": "Eiti į rezultatus",
+    "description": "Accessible label for the button that jumps to cached search results."
+  },
+  "search_logo_alt": {
+    "message": "Tiekėjų paieškos logotipas",
+    "description": "Alt text for the search home logo."
+  },
+  "search_placeholder": {
+    "message": "Ieškoti produktų...",
+    "description": "Placeholder text for the main search input."
+  },
+  "search_form_aria": {
+    "message": "ieškoti produktų",
+    "description": "Accessible label for the main search input."
+  },
+  "search_submit": {
+    "message": "ieškoti",
+    "description": "Accessible label for the search submit button."
+  },
+  "search_advanced_options": {
+    "message": "išplėstinės parinktys",
+    "description": "Accessible label for the advanced-options (drawer) button."
+  },
+  "search_active_filters": {
+    "message": "Aktyvių paieškos filtrų: $count$",
+    "description": "Tooltip on the advanced-search button when filters are active.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "search_invalid_query": {
+    "message": "Netinkama užklausa.",
+    "description": "Fallback error hint shown when a search query is invalid."
+  },
+
+  "drawer_tab_search": {
+    "message": "PAIEŠKA",
+    "description": "Label for the Search tab in the side drawer."
+  },
+  "drawer_tab_history": {
+    "message": "ISTORIJA",
+    "description": "Label for the History tab in the side drawer."
+  },
+  "drawer_tab_settings": {
+    "message": "NUSTATYMAI",
+    "description": "Label for the Settings tab in the side drawer."
+  },
+  "drawer_product_name_label": {
+    "message": "Produkto pavadinimas arba raktažodis",
+    "description": "Label for the product-name field in the search drawer."
+  },
+  "drawer_search_button": {
+    "message": "Ieškoti",
+    "description": "Label for the search button in the search drawer."
+  },
+  "drawer_clear_filters": {
+    "message": "Išvalyti visus filtrus",
+    "description": "Label for the button that clears all advanced search filters in the drawer."
+  },
+  "drawer_results_limit": {
+    "message": "Rezultatų limitas",
+    "description": "Accordion title for the per-supplier results limit."
+  },
+  "drawer_results_limit_hint": {
+    "message": "($count$ vienam tiekėjui)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_results_limit_label": {
+    "message": "Rezultatų limitas (vienam tiekėjui)",
+    "description": "Field label for the per-supplier results limit."
+  },
+  "drawer_range_min": {
+    "message": "Min.",
+    "description": "Label for the minimum value of a numeric range input."
+  },
+  "drawer_range_max": {
+    "message": "Maks.",
+    "description": "Label for the maximum value of a numeric range input."
+  },
+  "drawer_only_shipping_suppliers": {
+    "message": "Tik tiekėjai, pristatantys į mano vietovę",
+    "description": "Checkbox label to hide suppliers that do not ship to the user's location."
+  },
+  "drawer_hide_restricted_products": {
+    "message": "Slėpti produktus, kurių negaliu įsigyti",
+    "description": "Checkbox label to hide products restricted by region or to business/government buyers."
+  },
+  "drawer_supplier_label": {
+    "message": "Ieškoti pas tiekėjus",
+    "description": "Drawer accordion label for the supplier selector."
+  },
+  "drawer_supplier_exclude_label": {
+    "message": "Neįtraukti tiekėjų",
+    "description": "Drawer accordion label for the supplier selector while it acts as an exclusion list."
+  },
+  "drawer_supplier_excluded_count": {
+    "message": "Neįtraukta: $count$",
+    "description": "Accordion hint: how many suppliers are excluded.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "drawer_supplier_invert": {
+    "message": "Ieškoti pas visus tiekėjus, išskyrus pasirinktus",
+    "description": "Checkbox label that turns the supplier selection into an exclusion list."
+  },
+  "drawer_supplier_empty_helper": {
+    "message": "Pagal numatymą įtraukti visi tiekėjai",
+    "description": "Helper text shown when no supplier is selected."
+  },
+  "drawer_supplier_placeholder": {
+    "message": "Įveskite tiekėjo pavadinimą",
+    "description": "Placeholder for the supplier selector input."
+  },
+  "drawer_country_label": {
+    "message": "Šalis",
+    "description": "Drawer accordion label for the country selector."
+  },
+  "drawer_country_empty_helper": {
+    "message": "Pagal numatymą įtrauktos visos šalys",
+    "description": "Helper text shown when no country is selected."
+  },
+  "drawer_country_placeholder": {
+    "message": "Įveskite šalį arba kodą",
+    "description": "Placeholder for the country selector input."
+  },
+  "drawer_shipping_label": {
+    "message": "Pristatymo tipas",
+    "description": "Drawer accordion label for the shipping-type filter."
+  },
+  "drawer_availability_label": {
+    "message": "Prieinamumas",
+    "description": "Drawer accordion label for the availability filter."
+  },
+  "drawer_price_label": {
+    "message": "Kainų intervalas",
+    "description": "Drawer accordion label for the price-range filter."
+  },
+
+  "shipping_worldwide": { "message": "Visame pasaulyje", "description": "Shipping range value." },
+  "shipping_international": { "message": "Tarptautinis", "description": "Shipping range value." },
+  "shipping_domestic": { "message": "Šalies viduje", "description": "Shipping range value." },
+  "shipping_local": { "message": "Vietinis", "description": "Shipping range value." },
+
+  "availability_in_stock": { "message": "Yra sandėlyje", "description": "Availability value." },
+  "availability_limited_stock": {
+    "message": "Ribotas kiekis",
+    "description": "Availability value."
+  },
+  "availability_out_of_stock": { "message": "Nėra sandėlyje", "description": "Availability value." },
+  "availability_preorder": { "message": "Išankstinis užsakymas", "description": "Availability value." },
+  "availability_backorder": { "message": "Užsakoma iš tiekėjo", "description": "Availability value." },
+  "availability_discontinued": { "message": "Nebetiekiama", "description": "Availability value." },
+  "availability_unavailable": { "message": "Neprieinama", "description": "Availability value." },
+  "availability_unknown": { "message": "Nežinoma", "description": "Availability value." },
+
+  "filter_by_label": {
+    "message": "Filtruoti pagal: $label$",
+    "placeholders": { "label": { "content": "$1" } }
+  },
+  "filter_range_aria": {
+    "message": "Intervalas: $header$",
+    "placeholders": { "header": { "content": "$1" } }
+  },
+  "filter_placeholder_title": {
+    "message": "Pavadinimas...",
+    "description": "Placeholder for the Title column filter."
+  },
+  "filter_placeholder_supplier": {
+    "message": "BVV, HiMedia ir kt...",
+    "description": "Placeholder for the Supplier column filter."
+  },
+  "filter_placeholder_country": {
+    "message": "🇺🇸 🇨🇳 …",
+    "description": "Placeholder for the Country column filter."
+  },
+  "filter_placeholder_shipping": {
+    "message": "Pristatymas...",
+    "description": "Placeholder for the Shipping column filter."
+  },
+  "filter_placeholder_availability": {
+    "message": "Prieinamumas...",
+    "description": "Placeholder for the Availability column filter."
+  },
+  "filter_placeholder_description": {
+    "message": "Aprašymas...",
+    "description": "Placeholder for the Description column filter."
+  },
+  "filter_placeholder_price": {
+    "message": "1.00 - 1000.00",
+    "description": "Placeholder for the Price column filter."
+  },
+  "filter_placeholder_quantity": {
+    "message": "1 - 100",
+    "description": "Placeholder for the Quantity column filter."
+  },
+  "filter_placeholder_unit": {
+    "message": "Vienetas",
+    "description": "Placeholder for the Unit column filter."
+  },
+  "filter_placeholder_unit_price": {
+    "message": "0.01 - 100.00",
+    "description": "Placeholder for the Unit Price column filter."
+  },
+  "filter_placeholder_cas": {
+    "message": "CAS...",
+    "description": "Placeholder for the CAS column filter."
+  },
+  "filter_placeholder_formula": {
+    "message": "Formulė...",
+    "description": "Placeholder for the Formula column filter."
+  },
+  "filter_placeholder_moleweight": {
+    "message": "0 - 1000",
+    "description": "Placeholder for the Molecular Weight column filter."
+  },
+  "filter_placeholder_purity": {
+    "message": "Grynumas...",
+    "description": "Placeholder for the Purity column filter."
+  },
+  "filter_placeholder_concentration": {
+    "message": "Koncentracija...",
+    "description": "Placeholder for the Concentration column filter."
+  },
+
+  "column_title": { "message": "Pavadinimas", "description": "Table column header for product title." },
+  "column_supplier": {
+    "message": "Tiekėjas",
+    "description": "Table column header for product supplier."
+  },
+  "column_url": { "message": "URL", "description": "Table column header for product URL." },
+  "column_country": {
+    "message": "Šalis",
+    "description": "Table column header for product country."
+  },
+  "column_shipping": {
+    "message": "Pristatymas",
+    "description": "Table column header for product shipping."
+  },
+  "column_availability": {
+    "message": "Prieinamumas",
+    "description": "Table column header for product availability."
+  },
+  "column_description": {
+    "message": "Aprašymas",
+    "description": "Table column header for product description."
+  },
+  "column_price": {
+    "message": "Kaina",
+    "description": "Table column header for product price."
+  },
+  "column_price_currency": {
+    "message": "Kaina ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "column_quantity": { "message": "Kiekis", "description": "Table column header." },
+  "column_unit": { "message": "Vienetas", "description": "Table column header." },
+  "column_unit_price": { "message": "Vieneto kaina", "description": "Table column header for price per base unit." },
+  "column_price_trend": { "message": "Tendencija", "description": "Table column header for the price-history trend sparkline." },
+  "column_price_change": { "message": "Pokytis", "description": "Table column header for the numeric price change (signed delta and percent)." },
+  "column_sds": { "message": "SDS", "description": "Table column header." },
+  "column_specs": { "message": "Spec.", "description": "Table column header." },
+  "column_coa": { "message": "COA", "description": "Table column header." },
+  "column_cas": { "message": "CAS", "description": "Table column header." },
+  "column_pubchem": { "message": "PubChem", "description": "Table column header." },
+  "column_formula": { "message": "Formulė", "description": "Table column header." },
+  "column_moleweight": { "message": "Mol. m.", "description": "Table column header." },
+  "column_purity": { "message": "Grynumas", "description": "Table column header." },
+  "column_concentration": { "message": "Konc.", "description": "Table column header." },
+
+  "results_searched_for": {
+    "message": "Ieškota: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_query": {
+    "message": "Užklausa: $query$",
+    "placeholders": { "query": { "content": "$1" } }
+  },
+  "results_count": {
+    "message": "Rezultatų: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_count_filtered": {
+    "message": "Rezultatų: $filtered$ iš $total$",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_filter_placeholder": {
+    "message": "Filtruoti rezultatus...",
+    "description": "Placeholder for the global results filter input."
+  },
+  "results_filter_aria": {
+    "message": "Filtruoti rezultatus",
+    "description": "Accessible label for the global results filter input."
+  },
+  "results_clear_filters": {
+    "message": "Išvalyti visus filtrus",
+    "description": "Tooltip/label for the button that clears all column filters."
+  },
+  "results_toggle_filters": {
+    "message": "Rodyti arba slėpti stulpelių filtrus",
+    "description": "Accessible label for the header button that shows/hides the per-column filter row."
+  },
+  "results_active_column_filters": {
+    "message": "Aktyvių stulpelių filtrų: $count$",
+    "description": "Tooltip on the column-filter toggle showing how many columns are filtered.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_column_visibility": {
+    "message": "Rodyti arba slėpti stulpelius",
+    "description": "Accessible label for the header button that opens the column-visibility menu."
+  },
+  "results_column_filter_number_min": {
+    "message": "min. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the minimum value of a numeric column filter."
+  },
+  "results_column_filter_number_max": {
+    "message": "maks. $value$",
+    "placeholders": { "value": { "content": "$1" } },
+    "description": "Label for the maximum value of a numeric column filter."
+  },
+  "results_open_options": {
+    "message": "Atidaryti parinktis",
+    "description": "Accessible label for the header button that opens the search/settings options drawer."
+  },
+  "results_rows_per_page_aria": {
+    "message": "eilučių puslapyje",
+    "description": "Accessible label for the page-size selector."
+  },
+  "results_status_searching": {
+    "message": "Ieškoma...",
+    "description": "Status shown while a search is running."
+  },
+  "results_status_no_search_query": {
+    "message": "Nėra paieškos užklausos",
+    "description": "Status shown when there is no search query."
+  },
+  "results_status_no_results_filtered": {
+    "message": "Pagal jūsų paieškos užklausą ir filtrus rezultatų nerasta.",
+    "description": "Status shown when a search with active drawer filters returns nothing."
+  },
+  "results_retry_without_filters": {
+    "message": "Spustelėkite čia, kad pakartotumėte paiešką be filtrų",
+    "description": "Link that clears the search filters and re-runs the search."
+  },
+  "results_status_hidden_by_column_filters": {
+    "message": "Rezultatų pagal jūsų paieškos užklausą: $count$.",
+    "description": "Status shown when column filters hide every result.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "results_clear_column_filters": {
+    "message": "Išvalykite stulpelių filtrus, kad matytumėte visus",
+    "description": "Link that clears the results table's column filters."
+  },
+  "results_status_no_results_found": {
+    "message": "Rezultatų nerasta",
+    "description": "Status shown when a search returns nothing."
+  },
+  "results_error": {
+    "message": "Klaida: $error$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "results_retry": {
+    "message": "Bandyti dar kartą",
+    "description": "Label for the retry button."
+  },
+  "results_show": {
+    "message": "Rodyti",
+    "description": "Label preceding the page-size selector."
+  },
+  "results_all": {
+    "message": "Visos",
+    "description": "Page-size option that shows all rows."
+  },
+  "results_rows": {
+    "message": "eilutės",
+    "description": "Label following the page-size selector."
+  },
+  "results_page_of_total": {
+    "message": "$page$ puslapis iš $total$",
+    "placeholders": { "page": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "results_total": {
+    "message": "(iš viso rezultatų: $total$)",
+    "placeholders": { "total": { "content": "$1" } }
+  },
+  "results_showing": {
+    "message": "(Rodoma rezultatų: $filtered$ iš $total$)",
+    "placeholders": { "filtered": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+
+  "history_count_single": {
+    "message": "$count$ paieška",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_count_plural": {
+    "message": "Paieškų: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_clear": {
+    "message": "Išvalyti istoriją",
+    "description": "Tooltip/label for the clear-history button."
+  },
+  "history_empty": {
+    "message": "Paieškos istorijos dar nėra.",
+    "description": "Empty-state text for the history panel."
+  },
+  "history_result_single": {
+    "message": "$count$ rezultatas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_result_plural": {
+    "message": "Rezultatų: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_availability": {
+    "message": "Prieinamumas: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_country": {
+    "message": "Šalis: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_shipping": {
+    "message": "Pristatymas: $value$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "history_filter_suppliers": {
+    "message": "Tiekėjai: pasirinkta $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "history_filter_suppliers_excluded": {
+    "message": "Tiekėjai: neįtraukta $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "settings_loading": {
+    "message": "Įkeliami nustatymai...",
+    "description": "Fallback shown while the settings panel loads."
+  },
+  "settings_section_behavior": { "message": "Elgsena", "description": "Settings section header." },
+  "settings_section_cache": { "message": "Talpykla", "description": "Settings section header." },
+  "settings_section_price_history": {
+    "message": "Kainų istorija",
+    "description": "Settings section header."
+  },
+  "settings_section_display": { "message": "Rodymas", "description": "Settings section header." },
+  "settings_section_excluded": {
+    "message": "Neįtraukti produktai",
+    "description": "Settings section header."
+  },
+  "settings_excluded_count": {
+    "message": "skaičius: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Excluded Products header; placeholder is the number of excluded products."
+  },
+  "settings_supplier_auto_requests_failed": {
+    "message": "Išjungta automatiškai: užklausos nuolat nepavyksta.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because every request to it failed."
+  },
+  "settings_supplier_auto_throttled": {
+    "message": "Išjungta automatiškai: tiekėjas riboja arba blokuoja užklausas.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because the supplier is rate limiting."
+  },
+  "settings_supplier_auto_parse_failed": {
+    "message": "Išjungta automatiškai: nepavyko perskaityti atsakymų.",
+    "description": "Shown under a supplier in the Supplier Status list when ChemPal switched it off because its responses could not be parsed."
+  },
+  "settings_supplier_auto_retry": {
+    "message": "Kitas automatinis bandymas: $time$.",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Follows the reason a supplier was switched off automatically; placeholder is a date and time."
+  },
+  "settings_supplier_auto_retry_due": {
+    "message": "Bus bandoma dar kartą per kitą paiešką.",
+    "description": "Follows the reason a supplier was switched off automatically, once its waiting period is over."
+  },
+  "search_supplier_auto_disabled": {
+    "message": "Išjungta po pasikartojančių klaidų: $suppliers$. Vėl įjunkite nustatymuose.",
+    "placeholders": { "suppliers": { "content": "$1" } },
+    "description": "Status bar message after a search switched one or more failing suppliers off; placeholder is a comma-separated list of supplier names."
+  },
+  "settings_supplier_disabled_count": {
+    "message": "Išjungta: $count$",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Italic badge by the Supplier Status header; placeholder is the number of disabled suppliers."
+  },
+  "settings_section_price_alerts": {
+    "message": "Kainų įspėjimai",
+    "description": "Settings section header."
+  },
+  "settings_price_alerts_interval": {
+    "message": "Kainų įspėjimų tikrinimo intervalas (valandomis)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_interval_helper": {
+    "message": "Kaip dažnai tikrinami stebimi produktai, kol naršyklė atidaryta. Tuščia = numatytoji reikšmė ($hours$)",
+    "placeholders": { "hours": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default interval in hours."
+  },
+  "settings_price_alerts_min_drop": {
+    "message": "Mažiausias kainos sumažėjimas (%)",
+    "description": "Setting label."
+  },
+  "settings_price_alerts_min_drop_helper": {
+    "message": "Įspėti tik tada, kai kaina sumažėja bent tiek. Tuščia = numatytoji reikšmė ($percent$)",
+    "placeholders": { "percent": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default percentage."
+  },
+  "price_alerts_enabled": {
+    "message": "Kainos sumažėjimo įspėjimai įjungti",
+    "description": "Status text after watching a product."
+  },
+  "price_alerts_disabled": {
+    "message": "Kainos sumažėjimo įspėjimai išjungti",
+    "description": "Status text after no longer watching a product."
+  },
+  "price_alerts_enable_failed": {
+    "message": "Šio produkto kainos sumažėjimo stebėti negalima",
+    "description": "Status text when a product can't be watched."
+  },
+  "price_alerts_empty": {
+    "message": "Kainų įspėjimų nėra. Norėdami pridėti, spustelėkite paieškos rezultatą dešiniuoju pelės mygtuku.",
+    "description": "Empty-state text."
+  },
+  "price_alerts_select_all": {
+    "message": "Pažymėti viską",
+    "description": "Checkbox label."
+  },
+  "price_alerts_select_item": {
+    "message": "Pažymėti: $item$",
+    "placeholders": { "item": { "content": "$1" } },
+    "description": "Accessible checkbox label; the placeholder is the product title."
+  },
+  "price_alerts_delete_selected": {
+    "message": "Ištrinti pažymėtus ($count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Button label; the placeholder is how many are selected."
+  },
+  "price_alerts_delete_all": {
+    "message": "Ištrinti visus",
+    "description": "Button label."
+  },
+  "price_alerts_delete_all_title": {
+    "message": "Ištrinti visus kainų įspėjimus?",
+    "description": "Confirmation dialog title."
+  },
+  "price_alerts_delete_all_body": {
+    "message": "ChemPal nebetikrins visų stebimų produktų ($count$) kainų.",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Confirmation dialog text; the placeholder is how many products are watched."
+  },
+  "price_alerts_not_checked": {
+    "message": "Dar netikrinta",
+    "description": "Shown for a watched product that has not been checked."
+  },
+  "price_alerts_last_checked": {
+    "message": "Paskutinį kartą tikrinta: $time$",
+    "placeholders": { "time": { "content": "$1" } },
+    "description": "Shown for a watched product; the placeholder is a date and time."
+  },
+  "price_alerts_last_drop": {
+    "message": "Sumažėjo nuo $from$ iki $to$ ($time$)",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" }, "time": { "content": "$3" } },
+    "description": "Latest price drop of a watched product; placeholders are both prices and a date and time."
+  },
+  "price_alerts_unavailable": {
+    "message": "Šiuo metu neprieinama",
+    "description": "Shown when a watched product is out of stock or no longer listed."
+  },
+  "price_alerts_check_failed": {
+    "message": "Nepavyko patikrinti kainos (nepavykusių bandymų: $count$)",
+    "placeholders": { "count": { "content": "$1" } },
+    "description": "Shown when checking a watched product failed; the placeholder is how many times in a row."
+  },
+  "price_alerts_notifications_off": {
+    "message": "Pranešimai išjungti, todėl kainų sumažėjimai rodomi tik čia.",
+    "description": "Shown when the notification permission is missing."
+  },
+  "price_alerts_allow_notifications": {
+    "message": "Leisti pranešimus",
+    "description": "Button that asks for the notification permission."
+  },
+  "price_alert_notification_title": {
+    "message": "Sumažėjo kaina: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } },
+    "description": "Notification title; the placeholder is the supplier's name."
+  },
+  "settings_section_supplier_status": {
+    "message": "Tiekėjų būsena",
+    "description": "Settings section header."
+  },
+  "settings_supplier_status_desc": {
+    "message": "Čia išjungtas tiekėjas pašalinamas iš visų paieškų ir iš tiekėjų pasirinkimo filtrų.",
+    "description": "Description at the top of the Supplier Status settings list."
+  },
+  "settings_section_advanced": { "message": "Išplėstiniai", "description": "Settings section header." },
+  "settings_section_actions": { "message": "Veiksmai", "description": "Settings section header." },
+  "settings_cache_results": { "message": "Saugoti paieškos rezultatus talpykloje", "description": "Setting label." },
+  "settings_currency": { "message": "Valiuta", "description": "Setting label / placeholder." },
+  "settings_location": { "message": "Vietovė", "description": "Setting label." },
+  "settings_location_placeholder": {
+    "message": "Šalis arba kodas",
+    "description": "Placeholder for the location input."
+  },
+  "settings_language": { "message": "Kalba", "description": "Setting label." },
+  "settings_currency_rate_hint": {
+    "message": "1 USD = $rate$ $currency$",
+    "placeholders": { "rate": { "content": "$1" }, "currency": { "content": "$2" } }
+  },
+  "settings_do_not_cache_empty": {
+    "message": "Nesaugoti tuščių rezultatų talpykloje",
+    "description": "Setting label."
+  },
+  "settings_cache_ttl": { "message": "Talpyklos galiojimo laikas (minutėmis)", "description": "Setting label." },
+  "settings_cache_ttl_days_one": {
+    "message": "≈ $days$ diena",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_ttl_days_other": {
+    "message": "≈ $days$ d.",
+    "placeholders": { "days": { "content": "$1" } },
+    "description": "Day-equivalent hint under the cache TTL input; placeholder is the number of days."
+  },
+  "settings_cache_stats": {
+    "message": "Įrašų talpykloje: $count$ · $size$",
+    "placeholders": { "count": { "content": "$1" }, "size": { "content": "$2" } },
+    "description": "Small stats line under the cache section showing record count and storage size."
+  },
+  "settings_clear_cache": { "message": "Išvalyti talpyklą", "description": "Button label." },
+  "settings_cache_cleared": { "message": "Talpykla išvalyta.", "description": "Confirmation text." },
+  "settings_track_price_history": {
+    "message": "Sekti kainų istoriją",
+    "description": "Setting label."
+  },
+  "settings_track_price_history_desc": {
+    "message": "Įrašinėkite kiekvieno produkto kainą USD laikui bėgant, kad matytumėte, ar ji kyla, ar krenta.",
+    "description": "Description for the track-price-history setting."
+  },
+  "settings_max_price_points": {
+    "message": "Maks. kainos taškų vienam produktui (0 = neribota)",
+    "description": "Setting label."
+  },
+  "settings_clear_price_history": {
+    "message": "Išvalyti kainų istoriją",
+    "description": "Button label."
+  },
+  "settings_price_history_cleared": {
+    "message": "Kainų istorija išvalyta.",
+    "description": "Confirmation text."
+  },
+  "settings_price_history_stats": {
+    "message": "Produktų: $products$ · duomenų taškų: $points$ · $size$",
+    "placeholders": {
+      "products": { "content": "$1" },
+      "points": { "content": "$2" },
+      "size": { "content": "$3" }
+    },
+    "description": "Small stats line under the price history section showing tracked products, total data points, and storage size."
+  },
+  "settings_font_size": { "message": "Šrifto dydis", "description": "Setting label." },
+  "settings_font_small": { "message": "Mažas", "description": "Font-size option." },
+  "settings_font_medium": { "message": "Vidutinis", "description": "Font-size option." },
+  "settings_font_large": { "message": "Didelis", "description": "Font-size option." },
+  "settings_open_in_tab": { "message": "Atidaryti skirtuke", "description": "Setting label." },
+  "settings_open_in_tab_desc": {
+    "message": "Spustelėjus įrankių juostos piktogramą, ChemPal atidaromas visame naršyklės skirtuke, o ne iššokančiajame lange.",
+    "description": "Setting description."
+  },
+  "settings_auto_hide_empty_columns": {
+    "message": "Automatiškai slėpti tuščius stulpelius",
+    "description": "Setting label."
+  },
+  "settings_auto_hide_empty_columns_desc": {
+    "message": "Automatiškai slėpti rezultatų stulpelius, kuriuose dabartinei paieškai nėra duomenų.",
+    "description": "Setting description."
+  },
+  "settings_group_product_variants": {
+    "message": "Grupuoti produktų variantus",
+    "description": "Setting label."
+  },
+  "settings_group_product_variants_desc": {
+    "message": "Kai įjungta, produkto variantai grupuojami po jo eilute. Išjunkite, kad kiekvienas variantas turėtų atskirą eilutę, o rikiavimas ir filtravimas būtų taikomi visiems variantams.",
+    "description": "Setting description."
+  },
+  "settings_suggest_advanced_query": {
+    "message": "Siūlyti išplėstinę paiešką",
+    "description": "Setting label."
+  },
+  "settings_suggest_advanced_query_desc": {
+    "message": "Kai paprasta paieška nieko neranda, siūlyti išplėstinę paiešką, jungiančią dažniausius junginio pavadinimus ir CAS numerį.",
+    "description": "Setting description."
+  },
+  "settings_excluded_empty": {
+    "message": "Neįtrauktų produktų nėra.",
+    "description": "Empty-state text."
+  },
+  "settings_remove": { "message": "Pašalinti", "description": "Tooltip for the remove button." },
+  "settings_remove_item": {
+    "message": "Pašalinti: $item$",
+    "placeholders": { "item": { "content": "$1" } }
+  },
+  "settings_clear_all": { "message": "Išvalyti viską", "description": "Button label." },
+  "settings_fuzz_scorer": { "message": "Apytikslio atitikimo metodas", "description": "Setting label (dev)." },
+  "settings_fuzz_scorer_helper": {
+    "message": "Pakeičia kiekvieno tiekėjo numatytąjį vertinimo algoritmą",
+    "description": "Helper text (dev)."
+  },
+  "settings_remote_log_levels": {
+    "message": "Diagnostikos žurnalų lygiai",
+    "description": "Label for the advanced multi-select of log levels sent as diagnostic logs."
+  },
+  "settings_remote_log_levels_helper": {
+    "message": "Kurių lygių žurnalai siunčiami, kai įjungtas naudojimo duomenų bendrinimas",
+    "description": "Helper text under the diagnostic log levels select."
+  },
+  "settings_fuzz_scorer_default": {
+    "message": "Numatytasis (pagal tiekėją)",
+    "description": "Default scorer option (dev)."
+  },
+  "settings_max_search_time": {
+    "message": "Maks. paieškos trukmė (sekundėmis)",
+    "description": "Setting label (dev)."
+  },
+  "settings_max_search_time_helper": {
+    "message": "Pakeičia kiekvieno tiekėjo paieškos laiko limitą. Tuščia = numatytoji reikšmė ($seconds$ s); 0 = be limito",
+    "placeholders": { "seconds": { "content": "$1" } },
+    "description": "Helper text; the placeholder is the default budget in seconds."
+  },
+  "settings_disable_fuzzy": {
+    "message": "Išjungti apytikslį filtravimą",
+    "description": "Setting label (dev)."
+  },
+  "settings_disable_fuzzy_desc": {
+    "message": "Rodyti neapdorotus rezultatus (paprasta paieška) arba tik loginius atitikmenis (išplėstinė paieška) be apytikslio vertinimo",
+    "description": "Description for the disable-fuzzy setting (dev)."
+  },
+  "settings_restore_defaults": { "message": "Atkurti numatytuosius", "description": "Button label." },
+
+  "settings_full_reset": { "message": "Visiškas atkūrimas", "description": "Button label; clears all stored data and reloads." },
+  "settings_full_reset_confirm_title": { "message": "Atkurti viską?", "description": "Confirmation dialog title." },
+  "settings_full_reset_confirm_body": { "message": "Visi ChemPal duomenys – nustatymai, paieškos istorija, talpyklos, kainų istorija ir išsaugoti eksportai – bus negrįžtamai ištrinti, o plėtinys įkeltas iš naujo. Šio veiksmo anuliuoti negalima.", "description": "Confirmation dialog body." },
+  "settings_full_reset_confirm": { "message": "Atkurti viską", "description": "Confirm button in the full-reset dialog." },
+
+  "speed_dial_clear_results": { "message": "Išvalyti rezultatus", "description": "Speed-dial action." },
+  "speed_dial_clear_cache": { "message": "Išvalyti talpyklą", "description": "Speed-dial action." },
+  "speed_dial_toggle_theme": { "message": "Perjungti temą", "description": "Speed-dial action." },
+  "speed_dial_stats": { "message": "Statistika", "description": "Speed-dial action (dev)." },
+  "speed_dial_price_history": {
+    "message": "Kainų istorija",
+    "description": "Speed-dial action (dev)."
+  },
+  "speed_dial_about": { "message": "Apie", "description": "Speed-dial action." },
+  "speed_dial_report_bug": { "message": "Pranešti apie klaidą", "description": "Speed-dial action." },
+  "settings_report_bug": { "message": "Pranešti apie klaidą", "description": "Settings action button label." },
+  "error_boundary_report": { "message": "Pranešti apie klaidą", "description": "Button in the crash fallback to report the error." },
+  "report_dialog_title": { "message": "Pranešti apie šią klaidą", "description": "Title of the bug-report dialog." },
+  "report_dialog_desc": { "message": "Toliau pateiktą informaciją užpildysime iš anksto. Prieš siųsdami galite viską redaguoti.", "description": "Explains that report details are prefilled and editable." },
+  "report_via_github": { "message": "Pranešti per GitHub", "description": "Button: open a prefilled GitHub issue." },
+  "report_via_google": { "message": "Pranešti per Google", "description": "Button: open a prefilled Google Form." },
+  "report_copy": { "message": "Kopijuoti informaciją", "description": "Button: copy report details to the clipboard." },
+  "report_copied": { "message": "Nukopijuota", "description": "Confirmation shown after copying report details." },
+  "report_close": { "message": "Uždaryti", "description": "Button: dismiss the bug-report dialog." },
+  "offline_title": { "message": "Nėra interneto ryšio", "description": "Title of the full-screen offline overlay." },
+  "offline_message": { "message": "Iškilo tinklo ryšio problema. Šis pranešimas išnyks, kai ryšys bus atkurtas.", "description": "Body of the offline overlay." },
+  "settings_share_usage_data": { "message": "Bendrinti naudojimo duomenis", "description": "Settings toggle label: opt in/out of usage analytics." },
+  "settings_share_usage_data_desc": { "message": "Siųsti naudojimo ir klaidų statistiką (paieškas, rezultatų skaičių, kainų įspėjimų skaičių, diegimus, naujinimus, strigtis) ir diagnostikos žurnalus, kad ChemPal būtų galima tobulinti. Duomenys siejami su įrenginio identifikatoriumi, o ne su jūsų vardu ar paskyra.", "description": "Description under the usage-data toggle." },
+  "speed_dial_aria": {
+    "message": "SpeedDial meniu",
+    "description": "Accessible label for the speed dial."
+  },
+  "speed_dial_hint": {
+    "message": "Norėdami atidaryti meniu, perkelkite žymeklį į apatinį dešinįjį ekrano kampą",
+    "description": "Help tooltip explaining how to open the speed dial."
+  },
+
+  "context_menu_copy_title": {
+    "message": "Kopijuoti pavadinimą",
+    "description": "Context menu option to copy the title."
+  },
+  "context_menu_copy_url": {
+    "message": "Kopijuoti URL",
+    "description": "Context menu option to copy the URL."
+  },
+  "context_menu_copy_product_info": {
+    "message": "Kopijuoti produkto informaciją",
+    "description": "Context menu option to copy the product info."
+  },
+  "context_menu_copy_product_info_json": {
+    "message": "Kopijuoti produkto informaciją kaip JSON",
+    "description": "Context menu option to copy the product info as JSON."
+  },
+  "context_menu_ignore_product": {
+    "message": "Nepaisyti produkto",
+    "description": "Context menu option to ignore the product."
+  },
+  "context_menu_enable_price_alerts": {
+    "message": "Įjungti kainos sumažėjimo įspėjimus",
+    "description": "Context menu option to watch the product for price drops."
+  },
+  "context_menu_disable_price_alerts": {
+    "message": "Išjungti kainos sumažėjimo įspėjimus",
+    "description": "Context menu option to stop watching the product for price drops."
+  },
+  "context_menu_remove_product_from_cache": {
+    "message": "Pašalinti produktą iš talpyklos",
+    "description": "Context menu option to remove the product from the cache."
+  },
+  "context_menu_open_in_new_tab": {
+    "message": "Atidaryti naujame skirtuke",
+    "description": "Context menu option to open the product in a new tab."
+  },
+  "context_menu_expand_all": {
+    "message": "Išskleisti visas matomas eilutes",
+    "description": "Context menu option to expand every visible row in the results table."
+  },
+  "context_menu_collapse_all": {
+    "message": "Suskleisti visas matomas eilutes",
+    "description": "Context menu option to collapse every visible row in the results table."
+  },
+  "context_menu_create_bookmark": {
+    "message": "Sukurti žymę",
+    "description": "Context menu option to create a bookmark."
+  },
+  "context_menu_search_similar": {
+    "message": "Ieškoti panašių",
+    "description": "Context menu option to search for similar products."
+  },
+  "context_menu_share": {
+    "message": "Bendrinti",
+    "description": "Context menu option to share the product."
+  },
+  "context_menu_view_details": {
+    "message": "Peržiūrėti išsamią informaciją",
+    "description": "Context menu option to view the details of the product."
+  },
+  "context_menu_cache_remove_unavailable": {
+    "message": "Šio produkto negalima pašalinti iš talpyklos",
+    "description": "Shown when a product can't be removed from the cache."
+  },
+  "context_menu_removed_from_cache": {
+    "message": "Iš talpyklos pašalinta: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+  "context_menu_search_selection": {
+    "message": "Ieškoti „%s“ naudojant ChemPal",
+    "description": "Right-click context menu label; %s is the selected text (substituted by Chrome)."
+  },
+  "omnibox_default_suggestion": {
+    "message": "Ieškokite pas cheminių medžiagų tiekėjus su ChemPal",
+    "description": "Address-bar (omnibox) hint shown after the user types the ChemPal keyword."
+  },
+
+  "copy_info_price": {
+    "message": "Kaina: $price$",
+    "placeholders": { "price": { "content": "$1" } }
+  },
+  "copy_info_supplier": {
+    "message": "Tiekėjas: $supplier$",
+    "placeholders": { "supplier": { "content": "$1" } }
+  },
+  "copy_info_url": {
+    "message": "URL: $url$",
+    "placeholders": { "url": { "content": "$1" } }
+  },
+  "copy_info_description": {
+    "message": "Aprašymas: $description$",
+    "placeholders": { "description": { "content": "$1" } }
+  },
+
+  "share_fallback_title": {
+    "message": "Cheminis produktas",
+    "description": "Fallback title used when sharing a product with no title."
+  },
+  "share_text": {
+    "message": "Pažiūrėkite šį cheminį produktą: $product$",
+    "placeholders": { "product": { "content": "$1" } }
+  },
+
+  "bookmark_favorites_folder": {
+    "message": "ChemPal mėgstamiausi",
+    "description": "Name of the ChemPal favorites bookmark folder."
+  },
+  "bookmark_already_exists": {
+    "message": "Žymė jau yra aplanke $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+  "bookmark_created": {
+    "message": "Žymė sukurta aplanke $folder$",
+    "placeholders": { "folder": { "content": "$1" } }
+  },
+
+  "product_detail_cas": { "message": "CAS", "description": "Product detail field label." },
+  "product_detail_formula": { "message": "Formulė", "description": "Product detail field label." },
+  "product_detail_molecular_weight": {
+    "message": "Molekulinė masė",
+    "description": "Product detail field label."
+  },
+  "product_detail_iupac_name": {
+    "message": "IUPAC pavadinimas",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchikey": {
+    "message": "InChIKey",
+    "description": "Product detail field label."
+  },
+  "product_detail_inchi": { "message": "InChI", "description": "Product detail field label." },
+  "product_detail_smiles": { "message": "SMILES", "description": "Product detail field label." },
+  "product_detail_purity": { "message": "Grynumas", "description": "Product detail field label." },
+  "product_detail_grade": { "message": "Klasė", "description": "Product detail field label." },
+  "product_detail_concentration": {
+    "message": "Koncentracija",
+    "description": "Product detail field label."
+  },
+  "product_detail_manufacturer": {
+    "message": "Gamintojas",
+    "description": "Product detail field label."
+  },
+  "product_detail_pubchem": { "message": "PubChem", "description": "Product detail field label." },
+  "product_detail_pubchem_cid": {
+    "message": "PubChem CID $cid$",
+    "placeholders": { "cid": { "content": "$1" } }
+  },
+  "product_detail_pubchem_view": {
+    "message": "Peržiūrėti PubChem",
+    "description": "Title for the PubChem link."
+  },
+  "product_detail_sds": {
+    "message": "Saugos duomenų lapas (SDS)",
+    "description": "Label/title for the SDS document link."
+  },
+  "product_detail_tds": {
+    "message": "Techninių duomenų lapas (TDS)",
+    "description": "Label/title for the TDS document link."
+  },
+  "product_detail_coa": {
+    "message": "Analizės sertifikatas (COA)",
+    "description": "Label/title for the COA document link."
+  },
+  "product_detail_open_full_image": {
+    "message": "Atidaryti viso dydžio paveikslėlį: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_detail_prev_image": {
+    "message": "Ankstesnis paveikslėlis",
+    "description": "Accessible label for the previous-image button."
+  },
+  "product_detail_next_image": {
+    "message": "Kitas paveikslėlis",
+    "description": "Accessible label for the next-image button."
+  },
+  "product_detail_view_images": {
+    "message": "Peržiūrėti paveikslėlius: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_title": {
+    "message": "Paveikslėliai: $title$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "product_image_modal_thumbnail": {
+    "message": "Rodyti $number$ paveikslėlį",
+    "placeholders": { "number": { "content": "$1" } }
+  },
+  "product_image_modal_close": {
+    "message": "Uždaryti",
+    "description": "Accessible label for the button that closes the image gallery modal."
+  },
+  "product_detail_sparkline_aria": {
+    "message": "Kainų istorijos minidiagrama",
+    "description": "Accessible label for the price-history sparkline."
+  },
+  "product_detail_price_history_currency": {
+    "message": "Kainų istorija ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_points": {
+    "message": "Taškų: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "product_detail_no_history": {
+    "message": "Istorijos dar nėra",
+    "description": "Shown when a product has no recorded price history."
+  },
+  "product_detail_price_history_col_date": {
+    "message": "Data",
+    "description": "Column header for the date of a price-history point in the variant trend popover."
+  },
+  "product_detail_price_history_col_price": {
+    "message": "Kaina",
+    "description": "Column header for the price of a price-history point in the variant trend popover."
+  },
+  "price_history_panel_title": {
+    "message": "Kainų istorija",
+    "description": "Price history panel title (advanced mode)."
+  },
+  "price_history_panel_empty": {
+    "message": "Kainų pokyčių dar neužfiksuota.",
+    "description": "Shown in the price history panel when no series has more than one recorded price."
+  },
+  "price_history_panel_col_date": {
+    "message": "Data",
+    "description": "Price history panel column header for the date a price change was recorded."
+  },
+  "price_history_panel_col_old_price": {
+    "message": "Sena kaina",
+    "description": "Price history panel column header for the price before a change."
+  },
+  "price_history_panel_col_new_price": {
+    "message": "Nauja kaina",
+    "description": "Price history panel column header for the price after a change."
+  },
+  "product_detail_variants_currency": {
+    "message": "Variantai ($currency$)",
+    "placeholders": { "currency": { "content": "$1" } }
+  },
+  "product_detail_parent_product": {
+    "message": "Pagrindinis produktas",
+    "description": "Label linking an ungrouped variant row back to its main product."
+  },
+  "product_detail_store_only_ebay": {
+    "message": "Iš savo eBay parduotuvės siunčia su mažiau apribojimų nei iš savo svetainės.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via eBay than from their own site."
+  },
+  "product_detail_store_only_amazon": {
+    "message": "Iš savo Amazon parduotuvės siunčia su mažiau apribojimų nei iš savo svetainės.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via Amazon than from their own site."
+  },
+  "product_detail_store_only_both": {
+    "message": "Iš savo eBay ir Amazon parduotuvių siunčia su mažiau apribojimų nei iš savo svetainės.",
+    "description": "Notice in the expanded product row when a supplier ships more freely via both eBay and Amazon than from their own site."
+  },
+  "product_detail_store_more_ebay": {
+    "message": "Jų eBay parduotuvėje yra daugiau produktų nei jų svetainėje.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on eBay."
+  },
+  "product_detail_store_more_amazon": {
+    "message": "Jų Amazon parduotuvėje yra daugiau produktų nei jų svetainėje.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on Amazon."
+  },
+  "product_detail_store_more_both": {
+    "message": "Jų eBay ir Amazon parduotuvėse yra daugiau produktų nei jų svetainėje.",
+    "description": "Notice in the expanded product row when a supplier lists additional products on both eBay and Amazon."
+  },
+  "product_detail_store_only_ebay_link": {
+    "message": "eBay parduotuvė",
+    "description": "Link text pointing to the supplier's eBay storefront."
+  },
+  "product_detail_store_only_amazon_link": {
+    "message": "Amazon parduotuvė",
+    "description": "Link text pointing to the supplier's Amazon storefront."
+  },
+
+  "stats_title": { "message": "Tiekėjų statistika", "description": "Stats panel title." },
+  "stats_calls": {
+    "message": "Užklausų: $count$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_call_single": {
+    "message": "$count$ užklausa",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "stats_clear": { "message": "Išvalyti statistiką", "description": "Tooltip for the clear-stats button." },
+  "stats_empty": {
+    "message": "Statistikos dar nėra. Atlikite paiešką, kad pradėtumėte ją kaupti.",
+    "description": "Stats empty state."
+  },
+  "stats_tab_by_supplier": { "message": "Pagal tiekėją", "description": "Stats tab label." },
+  "stats_tab_daily": { "message": "Pagal dieną", "description": "Stats tab label." },
+  "stats_tab_totals": { "message": "Iš viso", "description": "Stats tab label." },
+  "stats_toggle_http": { "message": "HTTP užklausos", "description": "Stats pie view toggle." },
+  "stats_toggle_parsed": { "message": "Išanalizuoti duomenys", "description": "Stats pie view toggle." },
+  "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
+  "stats_center_parsed": { "message": "Išanalizuota", "description": "Stats pie center label." },
+  "stats_successes": { "message": "Sėkmingos", "description": "Stats pie segment label." },
+  "stats_fails": { "message": "Nesėkmingos", "description": "Stats pie segment label." },
+  "stats_pie_inner_tooltip": {
+    "message": "$value$ iš $total$ ($percent$ %)",
+    "placeholders": {
+      "value": { "content": "$1" },
+      "total": { "content": "$2" },
+      "percent": { "content": "$3" }
+    }
+  },
+  "stats_pie_outer_tooltip": {
+    "message": "$value$ ($percent$ %)",
+    "placeholders": { "value": { "content": "$1" }, "percent": { "content": "$2" } }
+  },
+  "stats_col_supplier": { "message": "Tiekėjas", "description": "Stats table column header." },
+  "stats_col_queries": { "message": "Užklausos", "description": "Stats table column header." },
+  "stats_col_success": { "message": "Pavyko", "description": "Stats table column header." },
+  "stats_col_failure": { "message": "Nepavyko", "description": "Stats table column header." },
+  "stats_col_products": { "message": "Produktai", "description": "Stats table column header." },
+  "stats_col_parse_errors": {
+    "message": "Analizės klaidos",
+    "description": "Stats table column header."
+  },
+  "stats_range_label": {
+    "message": "Laikotarpis",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_all": {
+    "message": "Visas laikas",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last30": {
+    "message": "Paskutinės 30 dienų",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last7": {
+    "message": "Paskutinės 7 dienos",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_month": {
+    "message": "Šis mėnuo",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_week": {
+    "message": "Ši savaitė",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_today": {
+    "message": "Šiandien",
+    "description": "Supplier stats panel."
+  },
+  "stats_empty_range": {
+    "message": "Šiuo laikotarpiu veiklos neužfiksuota.",
+    "description": "Supplier stats panel."
+  },
+  "stats_col_status": {
+    "message": "Būsena",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_ok": {
+    "message": "Gerai",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_disabled": {
+    "message": "Išjungta",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_errors": {
+    "message": "Per daug analizės klaidų",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_parse_failure": {
+    "message": "Nepavyko nieko išanalizuoti",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_connection_errors": {
+    "message": "Per daug ryšio klaidų",
+    "description": "Supplier stats panel."
+  },
+  "stats_status_no_success": {
+    "message": "Nėra sėkmingų užklausų",
+    "description": "Supplier stats panel."
+  },
+
+  "hotkeys_title": {
+    "message": "Spartieji klavišai",
+    "description": "Title of the keyboard shortcuts modal."
+  },
+  "hotkeys_group_general": { "message": "Bendrieji", "description": "Hotkey group name." },
+  "hotkeys_group_search": { "message": "Paieška", "description": "Hotkey group name." },
+  "hotkeys_group_navigation": { "message": "Naršymas", "description": "Hotkey group name." },
+  "hotkeys_group_results": { "message": "Rezultatai", "description": "Hotkey group name." },
+  "hotkeys_desc_showhotkeyhelp": {
+    "message": "Rodyti šį sparčiųjų klavišų sąrašą",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearandretrysearch": {
+    "message": "Išvalyti talpyklą ir rezultatus, tada pakartoti dabartinę paiešką",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_gotosearch": {
+    "message": "Eiti į paieškos skydelį",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_openhistory": {
+    "message": "Atidaryti paieškos istoriją šoniniame skydelyje",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_opensearchdrawer": {
+    "message": "Atidaryti paieškos filtrų skydelį",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_focusglobalfilter": {
+    "message": "Perkelti židinį į bendrąjį filtrą rezultatų skydelyje",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglecolumnfilters": {
+    "message": "Rodyti arba slėpti stulpelių filtrus rezultatų lentelėje",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_abortsearch": {
+    "message": "Nutraukti šiuo metu vykdomą paiešką",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_expandallrows": {
+    "message": "Išskleisti visas rezultatų lentelės eilutes",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_collapseallrows": {
+    "message": "Suskleisti visas rezultatų lentelės eilutes",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_scrollresultstotop": {
+    "message": "Slinkti į rezultatų lentelės viršų",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_showallrows": {
+    "message": "Rodyti visas eilutes viename puslapyje",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_clearcolumnfilters": {
+    "message": "Išvalyti visus stulpelių filtrus",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_togglegroupvariants": {
+    "message": "Įjungti arba išjungti produktų variantų grupavimą",
+    "description": "Hotkey description."
+  },
+  "hotkeys_desc_konami": { "message": "Pasisveikinti", "description": "Hotkey description." },
+  "hotkeys_flash_clearandretrysearch": {
+    "message": "Talpykla išvalyta, paieška paleista iš naujo",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_on": {
+    "message": "Išplėstinis režimas įjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_advanced_off": {
+    "message": "Išplėstinis režimas išjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_on": {
+    "message": "Variantų grupavimas įjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_group_variants_off": {
+    "message": "Variantų grupavimas išjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_openhistory": {
+    "message": "Paieškos istorija atidaryta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_opensearchdrawer": {
+    "message": "Paieškos filtrai atidaryti",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_abortsearch": {
+    "message": "Paieška nutraukta",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_expandallrows": {
+    "message": "Visos eilutės išskleistos",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_collapseallrows": {
+    "message": "Visos eilutės suskleistos",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_showallrows": {
+    "message": "Rodomos visos eilutės",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_clearcolumnfilters": {
+    "message": "Stulpelių filtrai išvalyti",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_search_placeholder": {
+    "message": "Ieškoti sparčiųjų klavišų…",
+    "description": "Placeholder for the hotkey modal search box."
+  },
+  "hotkeys_no_matches": {
+    "message": "Atitinkančių sparčiųjų klavišų nerasta",
+    "description": "Shown when a hotkey search returns nothing."
+  },
+  "migration_title": {
+    "message": "Aptiktas versijos atnaujinimas",
+    "description": "Title of the cache version-update prompt shown on open."
+  },
+  "migration_body": {
+    "message": "Yra naujų funkcijų ir pakeitimų, kuriuos reikia pritaikyti jūsų dabartinei versijai. Spustelėkite „Taikyti naujinimus“, kad pritaikytumėte juos dabar, arba „Atšaukti“, kad išvalytumėte talpykloje saugomus duomenis ir pradėtumėte iš naujo.",
+    "description": "Body text of the cache version-update prompt."
+  },
+  "migration_apply": {
+    "message": "Taikyti naujinimus",
+    "description": "Button that applies the pending cache migrations."
+  },
+  "migration_cancel": {
+    "message": "Atšaukti",
+    "description": "Button that clears the cache and starts fresh."
+  },
+  "migration_step": {
+    "message": "$from$ → $to$: $description$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "description": {
+        "content": "$3"
+      }
+    },
+    "description": "One pending migration line: from-version, to-version, description."
+  },
+  "migration_error": {
+    "message": "Taikant naujinimus įvyko klaida. Galite bandyti dar kartą arba spustelėti „Atšaukti“, kad išvalytumėte talpykloje saugomus duomenis ir pradėtumėte iš naujo.",
+    "description": "Shown when applying the cache migrations failed."
+  },
+  "purity_ungraded": {
+    "message": "Klasė nenurodyta",
+    "description": "Shown when a product has no purity or grade."
+  },
+  "update_whats_new": {
+    "message": "Kas naujo",
+    "description": "Snackbar action that opens the what's-new modal."
+  },
+  "update_modal_title": {
+    "message": "Kas naujo v$version$ versijoje",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Title of the what's-new modal; the placeholder is the new version number."
+  },
+  "update_later": {
+    "message": "Vėliau",
+    "description": "Button that closes the what's-new modal without updating."
+  },
+  "update_notes_unavailable": {
+    "message": "Nepavyko įkelti laidos pastabų.",
+    "description": "Shown in the what's-new modal when the release notes could not be fetched."
+  },
+  "update_installed_message": {
+    "message": "ChemPal atnaujintas į v$version$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Snackbar text shown after the extension updates itself; the placeholder is the new version number."
+  },
+  "update_got_it": {
+    "message": "Supratau",
+    "description": "Button that acknowledges the what's-new notes for an already-installed release."
+  },
+  "update_available_message": {
+    "message": "Galima ChemPal v$version$ versija.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    },
+    "description": "Update snackbar text; the placeholder is the new version number."
+  },
+  "update_action_view": {
+    "message": "Peržiūrėti laidą",
+    "description": "Snackbar action opening the GitHub release page (manual installs)."
+  },
+  "update_action_reload": {
+    "message": "Įkelti iš naujo dabar",
+    "description": "Snackbar action reloading the extension to apply a staged update."
+  },
+  "update_dismiss": {
+    "message": "Atmesti",
+    "description": "Accessible label for the button that dismisses the update snackbar."
+  },
+  "review_prompt_message": {
+    "message": "ChemPal naudojate jau $days$ d., atlikote paieškų: $searches$, o jos grąžino produktų: $products$. Patinka? Palikite atsiliepimą.",
+    "placeholders": {
+      "days": { "content": "$1" },
+      "searches": { "content": "$2" },
+      "products": { "content": "$3" }
+    },
+    "description": "Review prompt snackbar text; placeholders are days installed, searches run, and total products returned."
+  },
+  "review_prompt_action": {
+    "message": "Palikti atsiliepimą",
+    "description": "Snackbar action that opens the Chrome Web Store reviews page."
+  },
+
+  "context_menu_export_all": {"message": "Eksportuoti visus rezultatus", "description": "Context-menu action to export all results to an xlsx file."},
+  "context_menu_export_filtered": {"message": "Eksportuoti filtruotus rezultatus", "description": "Context-menu action to export the filtered results to an xlsx file."},
+  "export_success": {"message": "Eksportuota rezultatų: $count$", "placeholders": {"count": {"content": "$1"}}},
+  "export_failed": {"message": "Eksportuoti nepavyko", "description": "Status message shown when an xlsx export fails."},
+  "export_sheet_summary": {"message": "Suvestinė", "description": "Worksheet name for the summary sheet in the xlsx export."},
+  "export_sheet_results": {"message": "Rezultatai", "description": "Worksheet name for the results sheet in the xlsx export."},
+  "export_summary_version": {"message": "ChemPal versija", "description": "Summary-sheet label for the ChemPal app version."},
+  "export_summary_query": {"message": "Paieškos užklausa", "description": "Summary-sheet label for the originating search query."},
+  "export_summary_scope": {"message": "Eksporto apimtis", "description": "Summary-sheet label for the export scope (all vs filtered)."},
+  "export_summary_scope_all": {"message": "Visi rezultatai", "description": "Summary-sheet value for an all-results export."},
+  "export_summary_scope_filtered": {"message": "Filtruoti rezultatai", "description": "Summary-sheet value for a filtered-results export."},
+  "export_summary_date": {"message": "Eksporto data", "description": "Summary-sheet label for the export date/time."},
+  "export_summary_result_count": {"message": "Rezultatų skaičius", "description": "Summary-sheet label for the number of exported results."},
+  "export_summary_filters": {"message": "Aktyvūs filtrai", "description": "Summary-sheet label for the active filters section."},
+  "export_summary_filter_global": {"message": "Paieškos filtras", "description": "Summary-sheet label for the global search filter."},
+  "export_summary_no_filters": {"message": "Nėra", "description": "Summary-sheet value shown when no filters are active."},
+  "history_section_search": {"message": "Paieškos istorija", "description": "Accordion section title for the search history."},
+  "history_section_exports": {"message": "Eksportuoti duomenys", "description": "Accordion section title for the cached data exports."},
+  "exports_count_single": {"message": "$count$ eksportas", "placeholders": {"count": {"content": "$1"}}},
+  "exports_count_plural": {"message": "Eksportų: $count$", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_single": {"message": "$count$ rezultatas", "placeholders": {"count": {"content": "$1"}}},
+  "exports_result_plural": {"message": "Rezultatų: $count$", "placeholders": {"count": {"content": "$1"}}},
+  "exports_empty": {"message": "Eksportų dar nėra.", "description": "Empty-state text for the exports list."},
+  "exports_clear": {"message": "Išvalyti eksportus", "description": "Tooltip/label for the clear-exports button."},
+  "exports_download": {"message": "Atsisiųsti eksportą", "description": "Tooltip/label for the download-export button."},
+  "exports_delete": {"message": "Ištrinti eksportą", "description": "Tooltip/label for the delete-export button."},
+  "chem_info_searched_for": { "message": "Ieškota:" },
+  "chem_info_chip_aria": { "message": "Rodyti cheminę informaciją: $name$", "placeholders": { "name": { "content": "$1" } } },
+  "chem_info_loading": { "message": "Įkeliama cheminė informacija…" },
+  "chem_info_not_found": { "message": "Šiam terminui cheminių duomenų nerasta." },
+  "chem_info_source_loading": { "message": "Įkeliama: $source$…", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_source_unavailable": { "message": "Šaltinis $source$ šiuo metu nepasiekiamas", "placeholders": { "source": { "content": "$1" } } },
+  "chem_info_iupac": { "message": "IUPAC pavadinimas" },
+  "chem_info_cas": { "message": "CAS" },
+  "chem_info_formula": { "message": "Formulė" },
+  "chem_info_mass": { "message": "Molinė masė" },
+  "chem_info_smiles": { "message": "SMILES" },
+  "chem_info_inchikey": { "message": "InChIKey" },
+  "chem_info_synonyms": { "message": "Sinonimai" },
+  "chem_info_properties": { "message": "Savybės" },
+  "chem_info_appearance": { "message": "Išvaizda" },
+  "chem_info_boiling": { "message": "Virimo temperatūra" },
+  "chem_info_melting": { "message": "Lydymosi temperatūra" },
+  "chem_info_flash": { "message": "Pliūpsnio temperatūra" },
+  "chem_info_vapor": { "message": "Garų slėgis" },
+  "chem_info_density": { "message": "Santykinis tankis" },
+  "chem_info_solubility": { "message": "Tirpumas" },
+  "chem_info_hazards": { "message": "Pavojai" },
+  "chem_info_signal": { "message": "Signalinis žodis" },
+  "chem_info_exposure": { "message": "Poveikio ribinės vertės" },
+  "chem_info_carcinogen": { "message": "Kancerogenas" },
+  "chem_info_sources": { "message": "Šaltiniai: OSHA OBIS, PubChem, NIST WebBook" },
+  "chem_info_pubchem_link": { "message": "Peržiūrėti PubChem" },
+  "chem_info_close": { "message": "Uždaryti" },
+  "chem_info_wikipedia_link": { "message": "Peržiūrėti Vikipedijoje" },
+  "chem_info_nist_link": { "message": "Peržiūrėti NIST WebBook" },
+  "chem_info_niosh_link": { "message": "NIOSH kišeninis vadovas" },
+  "chem_info_cameo_link": { "message": "Peržiūrėti CAMEO Chemicals" },
+  "supplier_status_summary": {
+    "message": "Atsakė tiekėjų: $responded$ iš $total$",
+    "description": "Chip in the results header: how many searched suppliers finished without a problem.",
+    "placeholders": {
+      "responded": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "supplier_status_aria": {
+    "message": "Rodyti tiekėjų būseną",
+    "description": "Accessible label for the chip that opens the per-supplier status list."
+  },
+  "supplier_status_failed": {
+    "message": "Nepavyko",
+    "description": "Heading for suppliers whose search hit an error."
+  },
+  "supplier_status_rate_limited": {
+    "message": "Ribojamas užklausų dažnis",
+    "description": "Heading for suppliers that throttled our requests (HTTP 429)."
+  },
+  "supplier_status_stopped": {
+    "message": "Sustabdyta anksčiau laiko",
+    "description": "Heading for suppliers cut short by Stop or the time limit."
+  },
+  "supplier_status_empty": {
+    "message": "Rezultatų nėra",
+    "description": "Heading for suppliers that finished but found nothing."
+  },
+  "supplier_status_ok": {
+    "message": "Pateikė rezultatų",
+    "description": "Heading for suppliers that returned products."
+  },
+  "settings_show_supplier_status": {
+    "message": "Rodyti tiekėjų būseną",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_show_supplier_status_desc": {
+    "message": "Rezultatų antraštėje rodyti, kaip baigėsi paieška pas kiekvieną tiekėją",
+    "description": "Description for the show-supplier-status setting (advanced mode only)."
+  },
+  "settings_translator_mode": {
+    "message": "Vertėjo režimas",
+    "description": "Setting label (advanced mode only)."
+  },
+  "settings_translator_mode_desc": {
+    "message": "Peržiūrėkite ir redaguokite sąsajos tekstą vietoje, tada išsiųskite savo pataisymus",
+    "description": "Description for the translator-mode setting (advanced mode only)."
+  },
+  "hotkeys_flash_translator_on": {
+    "message": "Vertėjo režimas įjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "hotkeys_flash_translator_off": {
+    "message": "Vertėjo režimas išjungtas",
+    "description": "Hotkey status-bar flash."
+  },
+  "translator_bar_hint": {
+    "message": "Laikykite nuspaudę $key$ ir spustelėkite bet kurį tekstą, kad jį redaguotumėte",
+    "description": "Hint in the translator-mode bar. $key$ is the name of a keyboard key (Alt or Option).",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_bar_review": {
+    "message": "Peržiūrėti ($count$)",
+    "description": "Button in the translator-mode bar that opens the review dialog. $count$ is the number of edits made.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_bar_exit": {
+    "message": "Išeiti iš vertėjo režimo",
+    "description": "Accessible label for the button that leaves translator mode."
+  },
+  "translator_editor_source": {
+    "message": "Anglų k.",
+    "description": "Label above the original English text in the translation editor."
+  },
+  "translator_editor_translation": {
+    "message": "Vertimas",
+    "description": "Label of the field holding the translated text in the translation editor."
+  },
+  "translator_editor_placeholders": {
+    "message": "Šiuos vietos rezervavimo ženklus palikite nepakeistus: $names$",
+    "description": "Helper text in the translation editor. $names$ is a list of placeholder tokens that must stay in the text unchanged.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_missing_placeholder": {
+    "message": "Trūksta vietos rezervavimo ženklo: $names$",
+    "description": "Error text in the translation editor. $names$ is a list of placeholder tokens missing from the text.",
+    "placeholders": {
+      "names": { "content": "$1" }
+    }
+  },
+  "translator_editor_no_description": {
+    "message": "Šio teksto aprašymo nėra.",
+    "description": "Shown in the translation editor when a text has no explanatory description."
+  },
+  "translator_editor_reset": {
+    "message": "Atkurti",
+    "description": "Button: discard the edit and restore the original text."
+  },
+  "translator_editor_save": {
+    "message": "Įrašyti",
+    "description": "Button: save the edited translation."
+  },
+  "translator_editor_cancel": {
+    "message": "Atšaukti",
+    "description": "Button: close the translation editor without saving."
+  },
+  "translator_dialog_tab_edits": {
+    "message": "Jūsų pakeitimai ($count$)",
+    "description": "Tab listing the user's own translation edits. $count$ is how many there are.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_tab_all": {
+    "message": "Visas tekstas",
+    "description": "Tab listing every piece of interface text."
+  },
+  "translator_dialog_empty": {
+    "message": "Pakeitimų dar nėra. Laikykite nuspaudę $key$ ir spustelėkite bet kurį tekstą arba pasirinkite jį skiltyje „Visas tekstas“.",
+    "description": "Shown when the user has made no translation edits. $key$ is the name of a keyboard key (Alt or Option). 'All text' is the name of the neighbouring tab.",
+    "placeholders": {
+      "key": { "content": "$1" }
+    }
+  },
+  "translator_dialog_search": {
+    "message": "Ieškoti teksto arba rakto",
+    "description": "Placeholder of the search field that filters the list of interface texts."
+  },
+  "translator_dialog_more": {
+    "message": "Rodomi pirmieji atitikmenys ($count$). Patikslinkite paiešką, kad matytumėte daugiau.",
+    "description": "Shown under a truncated list of interface texts. $count$ is how many are shown.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "translator_dialog_revert": {
+    "message": "Anuliuoti šį pakeitimą",
+    "description": "Accessible label for the button that undoes one translation edit."
+  },
+  "translator_dialog_sent_chip": {
+    "message": "Išsiųsta",
+    "description": "Small tag on a translation edit that has already been sent to the developer."
+  },
+  "translator_dialog_note": {
+    "message": "Pastaba (neprivaloma)",
+    "description": "Label of an optional free-text field sent along with the translation edits."
+  },
+  "translator_dialog_disclosure": {
+    "message": "Spustelėjus „Siųsti“, jūsų $locale$ pakeitimai ir ši pastaba bus perduoti ChemPal kūrėjui.",
+    "description": "Explains what pressing Send transmits. $locale$ is a language code such as PL.",
+    "placeholders": {
+      "locale": { "content": "$1" }
+    }
+  },
+  "translator_dialog_send": {
+    "message": "Siųsti",
+    "description": "Button: send the translation edits to the developer."
+  },
+  "translator_dialog_sent": {
+    "message": "Išsiųsta, ačiū!",
+    "description": "Shown on the send button after the translation edits were sent."
+  },
+  "translator_dialog_copy": {
+    "message": "Kopijuoti",
+    "description": "Button: copy the translation edits to the clipboard."
+  },
+  "hotkeys_desc_toggletranslatormode": {
+    "message": "Įjungti arba išjungti vertėjo režimą",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "settings_clear_translations": {
+    "message": "Išvalyti vertimo pakeitimus",
+    "description": "Button in settings that discards all of the user's own translation edits (advanced mode only)."
+  },
+  "settings_translations_cleared": {
+    "message": "Vertimo pakeitimai išvalyti",
+    "description": "Confirmation shown after the user's translation edits were discarded."
+  },
+  "hotkeys_desc_cleartranslationedits": {
+    "message": "Išvalyti savo vertimo pakeitimus",
+    "description": "Hotkey description (shown in advanced mode only)."
+  },
+  "hotkeys_flash_cleartranslationedits": {
+    "message": "Vertimo pakeitimai išvalyti",
+    "description": "Hotkey status-bar flash."
+  },
+  "results_columns_reset": {
+    "message": "Atkurti numatytuosius",
+    "description": "Item at the bottom of the results table's column-visibility menu that restores the default set of visible columns."
+  },
+  "advanced_intro_title": {
+    "message": "Išplėstinis režimas atrakintas",
+    "description": "Advanced mode first-time intro dialog: title."
+  },
+  "advanced_intro_body": {
+    "message": "Štai ką jis prideda. Norėdami išeiti iš išplėstinio režimo, įveskite kodą dar kartą.",
+    "description": "Advanced mode first-time intro dialog: sentence above the list of features."
+  },
+  "advanced_intro_dismiss": {
+    "message": "Supratau",
+    "description": "Advanced mode first-time intro dialog: button that closes it for good."
+  },
+  "advanced_intro_stats": {
+    "message": "Paieškos statistika",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_stats_desc": {
+    "message": "Jūsų paieškų ir tiekėjų našumo diagramos, atidaromos iš veiksmų meniu",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_matching": {
+    "message": "Atitikimo derinimas",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_matching_desc": {
+    "message": "Pasirinkite, kaip produktų pavadinimai lyginami su jūsų užklausa, arba išjunkite apytikslį filtravimą",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_logs": {
+    "message": "Diagnostikos žurnalų lygiai",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_logs_desc": {
+    "message": "Pasirinkite, kurių lygių žurnalai siunčiami, įskaitant „debug“ ir „trace“",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  },
+  "advanced_intro_console": {
+    "message": "Derinimo konsolė",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_console_desc": {
+    "message": "Pagalbinės komandos naršyklės konsolėje, pasiekiamos per window.chempal",
+    "description": "Advanced mode first-time intro dialog: feature description. window.chempal is code and must stay as is."
+  },
+  "advanced_intro_hotkeys": {
+    "message": "Papildomi spartieji klavišai",
+    "description": "Advanced mode first-time intro dialog: feature name."
+  },
+  "advanced_intro_hotkeys_desc": {
+    "message": "Tik išplėstiniam režimui skirti spartieji klavišai pateikti sparčiųjų klavišų žinyne",
+    "description": "Advanced mode first-time intro dialog: feature description."
+  }
+}

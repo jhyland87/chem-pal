@@ -233,6 +233,37 @@ export function getAvailableLocales(): string[] {
 }
 
 /**
+ * Maps a language tag to the shipped locale that best matches it. Shipped codes follow
+ * Chrome's folder naming (`"zh_CN"`), while stored and browser languages are BCP 47
+ * (`"zh-CN"`), so the match ignores case and the separator. Tries the full tag, then the
+ * base language, then any regional variant of that language.
+ * @category Helpers
+ * @param tag - A language tag or locale code, e.g. `"en-US"`, `"zh-CN"` or `"pt_BR"`.
+ * @returns The shipped locale code, or `undefined` when none matches.
+ * @example
+ * ```ts
+ * resolveLocale("en-US"); // => "en"
+ * resolveLocale("zh-CN"); // => "zh_CN"
+ * resolveLocale("pt"); // => "pt_BR"
+ * resolveLocale("xx"); // => undefined
+ * ```
+ * @source
+ */
+export function resolveLocale(tag: string): string | undefined {
+  const wanted = tag.replace(/_/g, '-').toLowerCase();
+  const base = wanted.split('-')[0];
+  const normalized = availableLocales.map((code) => ({
+    code,
+    tag: code.replace(/_/g, '-').toLowerCase(),
+  }));
+  const match =
+    normalized.find((locale) => locale.tag === wanted) ??
+    normalized.find((locale) => locale.tag === base) ??
+    normalized.find((locale) => locale.tag.split('-')[0] === base);
+  return match?.code;
+}
+
+/**
  * The currently-active locale code that {@link i18n} resolves against.
  * @category Helpers
  * @returns The active locale code, e.g. `"en"`.
@@ -248,12 +279,12 @@ export function getLocale(): string {
 
 /**
  * Switches the active UI locale and notifies subscribers so the React tree
- * re-renders with the new language. A locale that doesn't ship a `messages.json`
- * falls back to the default; a no-op when the locale is unchanged. Non-default locales
+ * re-renders with the new language. The locale is matched to a shipped one with
+ * {@link resolveLocale}; one that doesn't ship a `messages.json` falls back to the default; a no-op when the locale is unchanged. Non-default locales
  * are loaded on demand, so the switch happens once the table has loaded; if another
  * `setLocale` call arrives meanwhile, the older one is dropped.
  * @category Helpers
- * @param locale - The target locale code (e.g. `"pl"`).
+ * @param locale - The target locale code or language tag (e.g. `"pl"` or `"pl-PL"`).
  * @returns A promise that resolves once the locale has been applied (or dropped).
  * @example
  * ```ts
@@ -262,7 +293,7 @@ export function getLocale(): string {
  * @source
  */
 export async function setLocale(locale: string): Promise<void> {
-  const next = availableLocales.includes(locale) ? locale : DEFAULT_LOCALE;
+  const next = resolveLocale(locale) ?? DEFAULT_LOCALE;
   requestedLocale = next;
   if (!messageTables[next]) {
     try {

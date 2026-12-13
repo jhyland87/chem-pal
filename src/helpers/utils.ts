@@ -586,15 +586,17 @@ export function getUserLanguage(): string {
 /**
  * Resolves a locale code to a human-readable language name in that language itself
  * (e.g. "Deutsch"), using the browser's built-in `Intl.DisplayNames`. The first letter
- * is upper-cased, since `Intl` returns some names lower-case ("polski"). Falls back to
- * the raw code when the language is unknown or the code is malformed.
+ * is upper-cased, since `Intl` returns some names lower-case ("polski"). A BCP 47 region
+ * is dropped, but a shipped regional locale code (`"pt_BR"`) keeps its region in the name.
+ * Falls back to the raw code when the language is unknown or the code is malformed.
  * @category Helpers
- * @param locale - A locale or language code, e.g. `"de-DE"` or `"de"`; undefined yields undefined
+ * @param locale - A locale or language code, e.g. `"de-DE"`, `"de"` or `"pt_BR"`; undefined yields undefined
  * @returns The language's display name, or undefined when no locale is given
  * @example
  * ```typescript
  * getLanguageName("en-US") // Returns "English"
  * getLanguageName("de-DE") // Returns "Deutsch"
+ * getLanguageName("pt_BR") // Returns "Português (Brasil)"
  * getLanguageName(undefined) // Returns undefined
  * ```
  * @source
@@ -603,12 +605,14 @@ export function getLanguageName(locale?: string): string | undefined {
   if (!locale) {
     return undefined;
   }
-  const base = locale.split('-')[0].toLowerCase();
+  const tag = locale.includes('_')
+    ? locale.replace(/_/g, '-').toLowerCase()
+    : locale.split('-')[0].toLowerCase();
   try {
-    const name = new Intl.DisplayNames([base], { type: 'language' }).of(base);
+    const name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag);
     // `of` echoes the code back for a language it doesn't know.
-    if (name && name.toLowerCase() !== base) {
-      return name.charAt(0).toLocaleUpperCase(base) + name.slice(1);
+    if (name && name.toLowerCase() !== tag) {
+      return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
     }
   } catch {
     // A malformed language code throws a RangeError; fall through to the raw code.
