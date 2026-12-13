@@ -225,6 +225,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'international',
     supportsPriceAlerts: true,
   },
+  SupplierFichema: {
+    displayName: 'Fichema',
+    country: 'CZ',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierFtfScientific: {
     displayName: 'FTF Scientific',
     country: 'US',

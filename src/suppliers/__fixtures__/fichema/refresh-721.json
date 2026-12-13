@@ -1,0 +1,5 @@
+{
+  "product_prices": "  <div class=\"product-prices\">\n    \n          \n\n    \n      <div\n        class=\"product-price h5 \"\n        itemprop=\"offers\"\n        itemscope\n        itemtype=\"https://schema.org/Offer\"\n      >\n        <link itemprop=\"availability\" href=\"https://schema.org/PreOrder\"/>\n        <meta itemprop=\"priceCurrency\" content=\"CZK\">\n\n        <div class=\"current-price\">\n          <span itemprop=\"price\" content=\"59\">59,00 Kč</span>\n\n                  </div>\n\n        \n                  \n      </div>\n    \n\n    \n          \n\n    \n          \n\n    \n          \n\n    \n\n    <div class=\"tax-shipping-delivery-label\">\n              S DPH\n            \n      \n                        </div>\n  </div>\n",
+  "product_url": "https://fichema.cz/kyselina-vinna/721-kyselina-vinna-01-kg-hroznova-e334-8592861156047.html",
+  "id_product_attribute": 0
+}
