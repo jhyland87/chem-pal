@@ -14,6 +14,9 @@ const FRACTIONAL_PACK_PATTERN = /\b0[.,](\d+)\s*(kg|l)\b/i;
 /** The marker Fichema puts in the name of products it only hands over in person. */
 const PICKUP_ONLY_PATTERN = /nezasíláme/i;
 
+/** The same marker as it appears in a product URL, which drops the accents. */
+const PICKUP_ONLY_URL_PATTERN = /nezasilame/i;
+
 /**
  * Fichema, a Czech seller of technical and food grade chemicals to private buyers. The store
  * runs PrestaShop, whose search answers in JSON when asked for it. Product names are Czech
@@ -175,7 +178,8 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
   }
 
   /**
-   * Refetches specific products, one `refresh` request each.
+   * Refetches specific products, one `refresh` request each. Products the store now only hands
+   * over in person are reported as unavailable, as search leaves them out.
    * @param refs - The products to refetch
    * @returns The builders found, and the refs whose request failed
    * @example
@@ -187,7 +191,13 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
   protected override async queryProductsById(
     refs: readonly ProductRef[],
   ): Promise<ProductLookup<Product>> {
-    return this.refreshViaDetail(refs, (builder, ref) => this.refetchProduct(builder, ref));
+    const lookup = await this.refreshViaDetail(refs, (builder, ref) =>
+      this.refetchProduct(builder, ref),
+    );
+    const inStock = lookup.builders.filter(
+      (builder) => builder.get('availability') === AVAILABILITY.IN_STOCK,
+    );
+    return { ...lookup, builders: inStock };
   }
 
   /**
@@ -232,7 +242,12 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
       throw new Error(`Fichema returned no price for product ${ref.cacheKey}`);
     }
 
-    builder.setPricing(price, 'CZK', 'Kč').setAvailability(AVAILABILITY.IN_STOCK);
+    // The refresh response has no product name, so the pickup-only marker is read from its URL.
+    const pickupOnly =
+      isFichemaProductRefresh(body) && PICKUP_ONLY_URL_PATTERN.test(body.product_url ?? '');
+    builder
+      .setPricing(price, 'CZK', 'Kč')
+      .setAvailability(pickupOnly ? AVAILABILITY.OUT_OF_STOCK : AVAILABILITY.IN_STOCK);
     return this.applyPackSize(builder, ref.title);
   }
 

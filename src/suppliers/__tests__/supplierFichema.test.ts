@@ -124,6 +124,11 @@ describe('SupplierFichema refreshProducts', () => {
   const ANSWERS: Record<string, unknown> = {
     '721': refresh721,
     blank: { product_prices: '<div class="product-prices"></div>' },
+    pickup: {
+      ...refresh721,
+      product_url:
+        'https://fichema.cz/kyseliny/2037-kyselina-chlorovodikova-33-10-l-nezasilame-8592861709045.html',
+    },
   };
 
   const ref = (cacheKey: string): ProductRef => ({
@@ -171,6 +176,11 @@ describe('SupplierFichema refreshProducts', () => {
 
   it.each([
     ['a product the store no longer has', 'missing', PRODUCT_REFRESH_STATUS.UNAVAILABLE],
+    [
+      'a product the store now only hands over in person',
+      'pickup',
+      PRODUCT_REFRESH_STATUS.UNAVAILABLE,
+    ],
     ['a response with no price', 'blank', PRODUCT_REFRESH_STATUS.FAILED],
   ])('reports %s', async (_case, id, status) => {
     const { results } = await refresh([id]);

@@ -33,6 +33,8 @@ declare global {
   interface FichemaProductRefresh {
     /** HTML fragment holding the product's price as schema.org microdata. */
     product_prices: string;
+    /** The product's current URL, whose slug follows the product name. */
+    product_url?: string;
   }
 }
 

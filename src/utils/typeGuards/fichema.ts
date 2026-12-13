@@ -23,6 +23,7 @@ const searchResponseSchema = v.object({
 
 const productRefreshSchema = v.object({
   product_prices: v.string(),
+  product_url: v.optional(v.string()),
 });
 
 /**
