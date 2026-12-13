@@ -17,6 +17,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 - New supplier: Aus Chem Source.
 - New supplier: Biomus.
+- New supplier: Bonnymans.
 - New supplier: Lab Supply.
 
 ### Changed

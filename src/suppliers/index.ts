@@ -36,6 +36,7 @@ export { SupplierAsisScientific } from './SupplierAsisScientific';
 export { SupplierAusChemSource } from './SupplierAusChemSource';
 export { SupplierBioFuranChem } from './SupplierBioFuranChem';
 export { SupplierBiomus } from './SupplierBiomus';
+export { SupplierBonnymans } from './SupplierBonnymans';
 export { SupplierBVV } from './SupplierBVV';
 export { SupplierCarolina } from './SupplierCarolina';
 export { SupplierCarolinaChemical } from './SupplierCarolinaChemical';

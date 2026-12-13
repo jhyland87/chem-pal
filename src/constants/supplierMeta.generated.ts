@@ -148,6 +148,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierBonnymans: {
+    displayName: 'Bonnymans',
+    country: 'GB',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierBVV: {
     displayName: 'BVV',
     country: 'US',
