@@ -205,9 +205,9 @@ declare global {
       /** Sizes of the image */
       sizes: string;
       /** Thumbnail srcset of the image */
-      thumbnail_srcset: string;
+      thumbnail_srcset?: string;
       /** Thumbnail sizes of the image */
-      thumbnail_sizes: string;
+      thumbnail_sizes?: string;
       /** Name of the image */
       name: string;
       /** Alt text of the image */

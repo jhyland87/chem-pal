@@ -95,6 +95,13 @@ export abstract class SupplierBaseWoocommerce
   };
 
   /**
+   * Extra query parameters sent with every Store API request: searches, by-id fetches and
+   * variation fetches. Empty by default; a multilingual store sets its language here.
+   * @source
+   */
+  protected readonly storeApiParams: Record<string, string> = {};
+
+  /**
    * Queries the WooCommerce API for products matching the given search term.
    * Makes a GET request to the WooCommerce Store API v1 products endpoint.
    *
@@ -121,6 +128,7 @@ export abstract class SupplierBaseWoocommerce
 
       params: {
         ...this.productSearchFilters,
+        ...this.storeApiParams,
         search: query,
         per_page: this.fetchObjectSizeLimit,
       },
@@ -311,6 +319,7 @@ export abstract class SupplierBaseWoocommerce
       path: `/wp-json/wc/store/v1/products`,
 
       params: {
+        ...this.storeApiParams,
         per_page: this.fetchObjectSizeLimit,
         ...(type && { type }),
         include: ids.join(','),
@@ -419,6 +428,22 @@ export abstract class SupplierBaseWoocommerce
     item: WooCommerceSearchResponseItem,
   ): string[] {
     return [];
+  }
+
+  /**
+   * Whether a variation attribute holds the pack size. Stores name it `Size` by default;
+   * subclasses override this when theirs differs (e.g. `Size & Grade`).
+   * @param name - The attribute name as the Store API returns it
+   * @returns True when the attribute's value should be parsed as the variant's quantity
+   * @example
+   * ```typescript
+   * this.isSizeAttribute('Size'); // true
+   * this.isSizeAttribute('Colour'); // false
+   * ```
+   * @source
+   */
+  protected isSizeAttribute(name: string): boolean {
+    return name.toLowerCase() === 'size';
   }
 
   /**
@@ -568,8 +593,8 @@ export abstract class SupplierBaseWoocommerce
           };
 
           if (Array.isArray(variation.attributes)) {
-            const size = variation.attributes.find(
-              (attribute) => attribute.name.toLowerCase() === 'size',
+            const size = variation.attributes.find((attribute) =>
+              this.isSizeAttribute(attribute.name),
             );
             if (!size || typeof size !== 'object' || !size.value) {
               return;
