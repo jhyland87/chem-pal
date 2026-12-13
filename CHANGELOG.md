@@ -13,6 +13,8 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-12
+
 ### Added
 
 - New supplier: Aus Chem Source.
