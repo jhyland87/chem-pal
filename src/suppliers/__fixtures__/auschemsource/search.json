@@ -1,0 +1,745 @@
+{
+  "data": {
+    "products": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo4NjY4ODQwNjg5ODM3LCJsYXN0X3ZhbHVlIjoxLjE3MTMyODMsIm9mZnNldCI6NH0="
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/8668707422381",
+            "handle": "sodium-molybdate",
+            "title": "Sodium Molybdate",
+            "vendor": "AUS CHEM SOURCE PTY LTD",
+            "productType": "",
+            "tags": [
+              "10102-40-6",
+              "molybdate",
+              "sm070",
+              "sodium",
+              "sodium molybdate"
+            ],
+            "descriptionHtml": "<style>\n.table_component {\n    overflow: auto;\n    width: 100%;\n}\n\n.table_component table {\n    border: 1px solid #dededf;\n    height: 100%;\n    width: 100%;\n    table-layout: fixed;\n    border-collapse: collapse;\n    border-spacing: 1px;\n    text-align: left;\n}\n\n.table_component caption {\n    caption-side: top;\n    text-align: left;\n}\n\n.table_component th {\n    border: 1px solid #dededf;\n    background-color: #9fe2fe;\n    color: #000000;\n    padding: 5px;\n}\n\n.table_component td {\n    border: 1px solid #dededf;\n    background-color: #ffffff;\n    color: #000000;\n    padding: 5px;\n}\n</style>\n<div class=\"table_component\" role=\"region\" tabindex=\"0\">\n<table>\n    <thead>\n        <tr>\n            <th colspan=\"2\" style=\"text-align:center;\">\n            SODIUM MOLYBDATE\n            </th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Alternative Names</td>\n            <td>-</td>\n        </tr>\n        <tr>\n            <td>Chemical Formula</td>\n            <td>Na<sub>2</sub>MoO<sub>4</sub>·2H<sub>2</sub>O\n</td>\n        </tr>\n        <tr>\n            <td>CAS Number</td>\n            <td>10102-40-6</td>\n        </tr>\n        <tr>\n            <td>Purity</td>\n            <td>≥99.0%</td>\n        </tr>\n        <tr>\n            <td>Grade</td>\n            <td>Technical</td>\n        </tr>\n        <tr>\n            <td>Product Code</td>\n            <td>SM070</td>\n        </tr>\n        <tr>\n            <td>Dangerous Goods (Y/N)</td>\n            <td>NO</td>\n        </tr>\n        <tr>\n            <td>SDS (MSDS)</td>\n            <td><a href=\"https://cdn.shopify.com/s/files/1/0741/2010/2061/files/sm070msds.pdf?v=1784536126\" target=\"_blank\" rel=\"noopener noreferrer\">View/Download</a></td>\n        </tr>\n    </tbody>\n</table>\n</div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://auschemsource.com.au/products/sodium-molybdate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SM070-B_Thumbnail_150x150_crop_center.jpg?v=1784536321",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "21.99",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "215.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/31488712114349",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SM070-B_Thumbnail.jpg?v=1784536321",
+                      "width": 1280,
+                      "height": 1280
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/31488712081581",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SM070-P_Thumbnail.jpg?v=1784536321",
+                      "width": 1280,
+                      "height": 1280
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916416685",
+                    "title": "POUCH / 100G",
+                    "sku": "SM070-P100G",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 50.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "21.99",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "100G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916449453",
+                    "title": "POUCH / 250G",
+                    "sku": "SM070-P250G",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 125.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "36.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "250G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916482221",
+                    "title": "POUCH / 500G",
+                    "sku": "SM070-P500G",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 250.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "66.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916514989",
+                    "title": "POUCH / 1KG",
+                    "sku": "SM070-P1KG",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 500.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "120.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916547757",
+                    "title": "POUCH / 2KG",
+                    "sku": "SM070-P2KG",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "210.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "2KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916580525",
+                    "title": "BOTTLE / 500G",
+                    "sku": "SM070-B500G",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.5,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "70.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916613293",
+                    "title": "BOTTLE / 1KG",
+                    "sku": "SM070-B1KG",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 1.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "125.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46876916646061",
+                    "title": "BOTTLE / 2KG",
+                    "sku": "SM070-B2KG",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 2.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "215.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "2KG"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8667059519661",
+            "handle": "sodium-benzoate",
+            "title": "Sodium Benzoate",
+            "vendor": "AUS CHEM SOURCE PTY LTD",
+            "productType": "",
+            "tags": [
+              "532-32-1",
+              "benzoate",
+              "sb007",
+              "sodium",
+              "sodium benzoate"
+            ],
+            "descriptionHtml": "<style>\n.table_component {\n    overflow: auto;\n    width: 100%;\n}\n\n.table_component table {\n    border: 1px solid #dededf;\n    height: 100%;\n    width: 100%;\n    table-layout: fixed;\n    border-collapse: collapse;\n    border-spacing: 1px;\n    text-align: left;\n}\n\n.table_component caption {\n    caption-side: top;\n    text-align: left;\n}\n\n.table_component th {\n    border: 1px solid #dededf;\n    background-color: #9fe2fe;\n    color: #000000;\n    padding: 5px;\n}\n\n.table_component td {\n    border: 1px solid #dededf;\n    background-color: #ffffff;\n    color: #000000;\n    padding: 5px;\n}\n</style>\n<div role=\"region\" class=\"table_component\" tabindex=\"0\">\n<table style=\"width: 100%; height: 178.875px;\">\n<thead>\n<tr style=\"height: 19.5938px;\">\n<th style=\"text-align: center; width: 96%; height: 19.5938px;\" colspan=\"2\">SODIUM BENZOATE</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">Alternative Names</td>\n<td style=\"width: 48%; height: 19.5938px;\">benzoate of soda, E211</td>\n</tr>\n<tr style=\"height: 22.125px;\">\n<td style=\"width: 48%; height: 22.125px;\">Chemical Formula</td>\n<td style=\"width: 48%; height: 22.125px;\">C<sub>7</sub>H<sub>5</sub>NaO<sub>2</sub>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">CAS Number</td>\n<td style=\"width: 48%; height: 19.5938px;\">532-32-1</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">Purity</td>\n<td style=\"width: 48%; height: 19.5938px;\">≥99.3%</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">Grade</td>\n<td style=\"width: 48%; height: 19.5938px;\">Food</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">Product Code</td>\n<td style=\"width: 48%; height: 19.5938px;\">SB007</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">Dangerous Goods (Y/N)</td>\n<td style=\"width: 48%; height: 19.5938px;\">NO</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 48%; height: 19.5938px;\">SDS (MSDS)</td>\n<td style=\"width: 48%; height: 19.5938px;\"><a href=\"https://cdn.shopify.com/s/files/1/0741/2010/2061/files/Sodium_Benzoate_SB007_-_MSDS.pdf?v=1784371785\" target=\"_blank\" rel=\"noopener noreferrer\">View/Download</a></td>\n</tr>\n</tbody>\n</table>\n</div>",
+            "availableForSale": false,
+            "onlineStoreUrl": "https://auschemsource.com.au/products/sodium-benzoate",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SB007-B_Thumbnail_150x150_crop_center.jpg?v=1784385160",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "12.5",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "80.0",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/31483696939181",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SB007-B_Thumbnail.jpg?v=1784385160",
+                      "width": 1280,
+                      "height": 1280
+                    }
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/31483696906413",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/SB007-P_Thumbnail.jpg?v=1784385160",
+                      "width": 1280,
+                      "height": 1280
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399315117",
+                    "title": "POUCH / 100G",
+                    "sku": "SB007-P100G",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 100.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "12.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "100G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399347885",
+                    "title": "POUCH / 250G",
+                    "sku": "SB007-P250G",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 250.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "16.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "250G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399380653",
+                    "title": "POUCH / 500G",
+                    "sku": "SB007-P500G",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 500.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "26.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399413421",
+                    "title": "POUCH / 1KG",
+                    "sku": "SB007-P1KG",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 1000.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "30.99",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399446189",
+                    "title": "POUCH / 2KG",
+                    "sku": "SB007-P2KG",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 2000.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "46.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "POUCH"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "2KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399478957",
+                    "title": "BOTTLE / 500G",
+                    "sku": "SB007-B500G",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 1000.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "35.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500G"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399511725",
+                    "title": "BOTTLE / 1KG",
+                    "sku": "SB007-B1KG",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 2000.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "45.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1KG"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46872399544493",
+                    "title": "BOTTLE / 2KG",
+                    "sku": "SB007-B2KG",
+                    "availableForSale": false,
+                    "currentlyNotInStock": false,
+                    "weight": 4000.0,
+                    "weightUnit": "GRAMS",
+                    "price": {
+                      "amount": "80.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "BOTTLE"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "2KG"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8669592453293",
+            "handle": "acetone",
+            "title": "Acetone",
+            "vendor": "AUS CHEM SOURCE PTY LTD",
+            "productType": "",
+            "tags": [
+              "67-64-1",
+              "a026",
+              "acetone",
+              "solvent"
+            ],
+            "descriptionHtml": "<style>\n.table_component {\n    overflow: auto;\n    width: 100%;\n}\n\n.table_component table {\n    border: 1px solid #dededf;\n    height: 100%;\n    width: 100%;\n    table-layout: fixed;\n    border-collapse: collapse;\n    border-spacing: 1px;\n    text-align: left;\n}\n\n.table_component caption {\n    caption-side: top;\n    text-align: left;\n}\n\n.table_component th {\n    border: 1px solid #dededf;\n    background-color: #9fe2fe;\n    color: #000000;\n    padding: 5px;\n}\n\n.table_component td {\n    border: 1px solid #dededf;\n    background-color: #ffffff;\n    color: #000000;\n    padding: 5px;\n}\n</style>\n<div class=\"table_component\" role=\"region\" tabindex=\"0\">\n<table>\n    <thead>\n        <tr>\n            <th colspan=\"2\" style=\"text-align:center;\">\n            ACETONE\n            </th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Alternative Names</td>\n            <td>-</td>\n        </tr>\n        <tr>\n            <td>Chemical Formula</td>\n            <td>C<sub>3</sub>H<sub>6</sub>O\n</td>\n        </tr>\n        <tr>\n            <td>CAS Number</td>\n            <td>67-64-1</td>\n        </tr>\n        <tr>\n            <td>Purity</td>\n            <td>≥99.0%</td>\n        </tr>\n        <tr>\n            <td>Grade</td>\n            <td>Technical</td>\n        </tr>\n        <tr>\n            <td>Product Code</td>\n            <td>A026</td>\n        </tr>\n        <tr>\n            <td>Dangerous Goods (Y/N)</td>\n            <td>YES</td>\n        </tr>\n        <tr>\n            <td>SDS (MSDS)</td>\n            <td><a href=\"https://cdn.shopify.com/s/files/1/0741/2010/2061/files/Acetone_A026_-_MSDS.pdf?v=1784631183\" target=\"_blank\" rel=\"noopener noreferrer\">View/Download</a></td>\n        </tr>\n    </tbody>\n</table>\n</div>",
+            "availableForSale": true,
+            "onlineStoreUrl": "https://auschemsource.com.au/products/acetone",
+            "featuredImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/PXL_20210604_092547243_150x150_crop_center.jpg?v=1784631336",
+              "altText": null
+            },
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "25.0",
+                "currencyCode": "AUD"
+              },
+              "maxVariantPrice": {
+                "amount": "57.5",
+                "currencyCode": "AUD"
+              }
+            },
+            "media": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/MediaImage/31497784131757",
+                    "mediaContentType": "IMAGE",
+                    "alt": "",
+                    "image": {
+                      "url": "https://cdn.shopify.com/s/files/1/0741/2010/2061/files/PXL_20210604_092547243.jpg?v=1784631336",
+                      "width": 1280,
+                      "height": 1280
+                    }
+                  }
+                }
+              ]
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46881039286445",
+                    "title": "HDPE Plastic / 500ML",
+                    "sku": "A026-P500ML",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "25.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "HDPE Plastic"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500ML"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46881039319213",
+                    "title": "HDPE Plastic / 1L",
+                    "sku": "A026-P1L",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "26.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "HDPE Plastic"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1L"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46881039351981",
+                    "title": "HDPE Plastic / 4L",
+                    "sku": "A026-P4L",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "45.0",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "HDPE Plastic"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "4L"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46881039384749",
+                    "title": "Amber Glass / 500ML",
+                    "sku": "A026-G500ML",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "32.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "Amber Glass"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "500ML"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/46881039417517",
+                    "title": "Amber Glass / 1L",
+                    "sku": "A026-G1L",
+                    "availableForSale": true,
+                    "currentlyNotInStock": false,
+                    "weight": 0.0,
+                    "weightUnit": "KILOGRAMS",
+                    "price": {
+                      "amount": "57.5",
+                      "currencyCode": "AUD"
+                    },
+                    "compareAtPrice": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Packaging",
+                        "value": "Amber Glass"
+                      },
+                      {
+                        "name": "Pack Size",
+                        "value": "1L"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 199
+    }
+  }
+}

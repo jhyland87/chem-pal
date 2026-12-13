@@ -15,6 +15,7 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ### Added
 
+- New supplier: Aus Chem Source.
 - New supplier: Lab Supply.
 
 ### Changed

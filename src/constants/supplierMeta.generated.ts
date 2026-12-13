@@ -131,6 +131,12 @@ export const SUPPLIER_META: Readonly<Record<SupplierClassName, SupplierMetaEntry
     shipping: 'domestic',
     supportsPriceAlerts: true,
   },
+  SupplierAusChemSource: {
+    displayName: 'Aus Chem Source',
+    country: 'AU',
+    shipping: 'domestic',
+    supportsPriceAlerts: true,
+  },
   SupplierBioFuranChem: {
     displayName: 'BioFuran Chem',
     country: 'US',
