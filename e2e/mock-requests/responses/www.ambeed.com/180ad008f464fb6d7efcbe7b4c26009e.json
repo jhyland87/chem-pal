@@ -1,0 +1,8 @@
+{
+  "contentType": "application/json",
+  "content": "JTdCJTIydGltZSUyMiUzQSUyMjIwMjYxMjE0MDU1NzQ1NDgyNjY0JTIyJTJDJTIyc291cmNlJTIyJTNBMTAwMCUyQyUyMmxhbmclMjIlM0ElMjJ6aF9DTiUyMiUyQyUyMmNvZGUlMjIlM0EyMDAlMkMlMjJ2YWx1ZSUyMiUzQSU3QiUyMnJlc3VsdCUyMiUzQSU1QiU1RCUyQyUyMm1lbnVfcmVzJTIyJTNBJTdCJTIyb25lX21lbnVfbGlzdCUyMiUzQSU1QiU1RCUyQyUyMnN1Ym1lbnVfbGlzdCUyMiUzQSU1QiU1RCUyQyUyMm1lbnVfY291bnQlMjIlM0EwJTJDJTIybWVudV9saXN0JTIyJTNBJTVCJTVEJTdEJTdEJTdE",
+  "_request": {
+    "url": "https://www.ambeed.com/webapi/v1/productlistbykeyword?params=eyJrZXl3b3JkIjoiMS4wTSBIeWRyb2NobG9yaWMgQWNpZCBTb2x1dGlvbiJ9",
+    "method": "GET"
+  }
+}

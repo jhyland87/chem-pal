@@ -1,0 +1,8 @@
+{
+  "contentType": "application/json",
+  "content": "JTdCJTIyZXJyb3JzJTIyJTNBJTVCJTdCJTIybWVzc2FnZSUyMiUzQSUyMkdyYXBoUUwlMjBpcyUyMG5vdCUyMGF2YWlsYWJsZS4lMjIlN0QlNUQlN0Q=",
+  "_request": {
+    "url": "https://www.labproservices.com/graphql",
+    "method": "POST"
+  }
+}

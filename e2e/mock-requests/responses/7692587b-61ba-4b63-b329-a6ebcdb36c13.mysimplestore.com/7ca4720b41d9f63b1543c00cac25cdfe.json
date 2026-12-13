@@ -1,0 +1,8 @@
+{
+  "contentType": "application/json",
+  "content": "JTdCJTIyY291bnQlMjIlM0EwJTJDJTIydG90YWxfY291bnQlMjIlM0EwJTJDJTIyY3VycmVudF9wYWdlJTIyJTNBMSUyQyUyMnBlcl9wYWdlJTIyJTNBJTIyNSUyMiUyQyUyMnBhZ2luYXRpb24lMjIlM0FudWxsJTJDJTIycGFnZXMlMjIlM0EwJTJDJTIyZG9tYWluJTIyJTNBbnVsbCUyQyUyMmJhc2VfZG9tYWluX3VybCUyMiUzQW51bGwlMkMlMjJwcm9kdWN0cyUyMiUzQSU1QiU1RCU3RA==",
+  "_request": {
+    "url": "https://7692587b-61ba-4b63-b329-a6ebcdb36c13.mysimplestore.com/api/v2/products?app=vnext&page=1&per_page=5&q%5Bkeywords%5D=1.0M+Hydrochloric+Acid+Solution&q%5Bname_or_description_text_cont%5D=1.0M+Hydrochloric+Acid+Solution&q%5Bdescend_by_match%5D=true",
+    "method": "GET"
+  }
+}
