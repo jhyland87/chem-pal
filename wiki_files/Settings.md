@@ -54,7 +54,7 @@ it. **Clear All** empties the list. When empty, it reads *"No excluded products.
 
 ## Supplier Status
 
-A switch for each of the 50 [supported suppliers](Supported-Suppliers), in a list
+A switch for each of the 58 [supported suppliers](Supported-Suppliers), in a list
 that scrolls within the section. Turning one off removes it from **all** searches
 and from the supplier filters. Use this to
 permanently exclude suppliers you never want to see.
