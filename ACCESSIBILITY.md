@@ -14,7 +14,7 @@ a verified result. In practice that means focusing on:
 - **Keyboard support.** Every control reachable and operable without a mouse.
 - **Screen reader compatibility.** Meaningful names, roles, and announcements.
 - **Readable content.** Text that scales, adequate contrast, and light/dark themes.
-- **Translations.** The interface is available in 7 languages (see below).
+- **Translations.** The interface is available in 17 languages (see below).
 - **Motion.** Animation respects the system "reduce motion" setting.
 
 ### What exists today
@@ -92,7 +92,7 @@ find a combination that fails, please tell us which one.
 
 When changing UI or user-facing text:
 
-- Give every interactive element an accessible name; add the label to **all 7 locales**.
+- Give every interactive element an accessible name; add the label to **all 17 locales**.
 - Check that the change works with the keyboard alone, including focus order and focus
   visibility.
 - Don't convey information by color alone, and keep text readable in both themes.
