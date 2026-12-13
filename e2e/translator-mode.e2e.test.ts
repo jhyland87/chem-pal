@@ -3,8 +3,8 @@ import { execSync } from 'node:child_process';
 import path from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, it, expect as vitestExpect } from 'vitest';
-import { analytics } from '../config.json';
 import { launchExtensionContext } from './helpers/launchOptions';
+import { enablePosthog, isPosthogRequest, mockPosthog } from './helpers/posthog';
 
 /**
  * Translator mode end to end: unlock it from advanced mode, Alt-click a piece of
@@ -30,9 +30,9 @@ describe('Chem-Pal translator mode', () => {
     execSync('pnpm build:e2e', { cwd: repoRoot, stdio: 'inherit' });
     context = await launchExtensionContext(buildDir);
     // Never reach PostHog; just record what would have been sent.
-    await context.route(`${analytics.host}/**`, (route) => route.abort());
+    await mockPosthog(context);
     context.on('request', (request) => {
-      if (!request.url().startsWith(analytics.host)) return;
+      if (!isPosthogRequest(request.url())) return;
       const { event, properties } = JSON.parse(request.postData() ?? '{}');
       if (event === 'translation_suggestion') suggestions.push(properties);
     });
@@ -42,6 +42,8 @@ describe('Chem-Pal translator mode', () => {
     // Translate into Polish, and opt out of usage sharing: Send must still work.
     const seed = await context.newPage();
     await seed.goto(`chrome-extension://${extensionId}/index.html`);
+    // This file asserts on the suggestion event, so let the build send it.
+    await enablePosthog(seed);
     await seed.evaluate(
       () =>
         new Promise<void>((resolve) => {

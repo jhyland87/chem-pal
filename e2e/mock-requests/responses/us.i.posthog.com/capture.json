@@ -1,0 +1,8 @@
+{
+  "contentType": "application/json",
+  "content": "JTdCJTIyc3RhdHVzJTIyJTNBJTIyT2slMjIlN0Q=",
+  "_request": {
+    "url": "https://us.i.posthog.com/i/v0/e/",
+    "method": "POST"
+  }
+}

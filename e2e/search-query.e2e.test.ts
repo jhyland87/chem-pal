@@ -4,6 +4,7 @@ import type { BrowserContext, Page } from 'playwright';
 import { HEADED, launchExtensionContext } from './helpers/launchOptions';
 import { afterAll, beforeAll, beforeEach, describe, it, expect as vitestExpect } from 'vitest';
 import { setupMockRoutes } from './helpers/mockRoutes';
+import { enablePosthog, isPosthogRequest } from './helpers/posthog';
 
 const buildDir = path.resolve(__dirname, '..', 'build');
 const mockResponsesDir = path.resolve(__dirname, 'mock-requests/responses');
@@ -280,12 +281,13 @@ describe('Chem-Pal search query', () => {
     'should report a cancelled search as terminated early, not as a completed one',
     async () => {
       const page = await openExtension();
+      await enablePosthog(page);
 
       // Same analytics sniffer as the happy-path test below, but keeping the
       // full property bag so the termination reason can be asserted.
       const analyticsPayloads: Record<string, Record<string, unknown>> = {};
       page.on('request', (request) => {
-        if (!request.url().includes('posthog')) return;
+        if (!isPosthogRequest(request.url())) return;
         const body = request.postData();
         if (!body) return;
         const captured = JSON.parse(body);
@@ -329,17 +331,18 @@ describe('Chem-Pal search query', () => {
     "should query for 'sodium borohydride' and return at least 10 results from mock data",
     async () => {
       const page = await openExtension();
+      await enablePosthog(page);
 
-      // Capture attempted analytics sends. This is the only test that exercises
-      // the whole chain — useSearch emits on the search-event bus,
-      // useSearchAnalytics forwards it, and helpers/analytics POSTs it — so it's
-      // where a break in any link shows up. The "abort" fallback in
-      // `openExtension()` kills the request, so nothing actually leaves the
+      // Capture analytics sends. This is the only test that exercises the whole
+      // chain — useSearch emits on the search-event bus, useSearchAnalytics
+      // forwards it, and helpers/analytics POSTs it — so it's where a break in
+      // any link shows up. The mock routes in `openExtension()` answer the
+      // request with the recorded PostHog response, so nothing leaves the
       // machine; the `request` event still fires, and postData is readable.
       const analyticsEvents: string[] = [];
       const analyticsPayloads: Record<string, Record<string, unknown>> = {};
       page.on('request', (request) => {
-        if (!request.url().includes('posthog')) return;
+        if (!isPosthogRequest(request.url())) return;
         const body = request.postData();
         if (!body) return;
         const captured = JSON.parse(body);

@@ -1,0 +1,8 @@
+{
+  "contentType": "text/javascript",
+  "content": "JTdCJTIydG90YWxJdGVtcyUyMiUzQTAlMkMlMjJoYXNJdGVtcyUyMiUzQWZhbHNlJTJDJTIyc3RhcnRJbmRleCUyMiUzQTAlMkMlMjJpdGVtc1BlclBhZ2UlMjIlM0EyMDAlMkMlMjJjdXJyZW50SXRlbUNvdW50JTIyJTNBMCUyQyUyMml0ZW1zJTIyJTNBJTVCJTVEJTdE",
+  "_request": {
+    "url": "https://searchserverapi1.com/getresults?api_key=4p4M0R6q0N&maxResults=200&startIndex=0&sortBy=relevance&items=true&pageStartIndex=0&queryBy%5Btitle%5D=1.0M+Hydrochloric+Acid+Solution&pagesMaxResults=1&vendorsMaxResults=200&output=json&_=1797199071907",
+    "method": "GET"
+  }
+}
