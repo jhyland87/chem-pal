@@ -9,6 +9,7 @@ const items = searchResponse as unknown as WooCommerceSearchResponseItem[];
 
 /** The supplier's protected surface, exposed for the tests. */
 type Internals = {
+  queryProducts: (query: string, limit?: number) => Promise<unknown>;
   initProductBuilders: (results: WooCommerceSearchResponseItem[]) => ProductBuilder<Product>[];
   fetchItemBatch: (ids: number[]) => Promise<WooCommerceSearchResponseItem[] | undefined>;
   httpGetJson: (options: { path: string; params: Record<string, unknown> }) => Promise<unknown>;
@@ -46,6 +47,17 @@ describe('SupplierBiomus', () => {
   it('accepts search results whose images have no thumbnail srcset', () => {
     expect(items[0].images?.[0]).not.toHaveProperty('thumbnail_srcset');
     expect(isSearchResponse(searchResponse)).toBe(true);
+  });
+
+  it('asks for the English catalog when searching', async () => {
+    const instance = supplier();
+    const get = vi.spyOn(instance, 'httpGetJson').mockResolvedValue([]);
+    await instance.queryProducts('sodium', 5);
+    expect(get).toHaveBeenCalledWith(
+      expect.objectContaining({
+        params: expect.objectContaining({ lang: 'en', search: 'sodium' }),
+      }),
+    );
   });
 
   it('asks for the English catalog when refetching products by id', async () => {
