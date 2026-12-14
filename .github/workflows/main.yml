@@ -162,6 +162,11 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    # One Pages deploy at a time: two merges in quick succession otherwise
+    # overlap, and the second deploy hangs until it times out.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
