@@ -48,9 +48,6 @@ vi.mock('@/helpers/analytics', () => ({
   getSessionId: vi.fn().mockResolvedValue('test-session'),
 }));
 
-// Mock specific MUI CSS file
-vi.mock('@mui/x-data-grid/esm/index.css', () => ({}));
-
 // Mock all CSS imports
 vi.mock('*.css', () => ({}));
 vi.mock('*.scss', () => ({}));

@@ -1,6 +1,11 @@
 allowBuilds:
+  '@parcel/watcher': false
   '@posthog/cli': true
   '@swc/core': true
   core-js: false
   esbuild: true
   msw: true
+overrides:
+  # 0.3.10 added an es-abstract polyfill tree that fails to load under vitest;
+  # 0.3.9 has no dependencies.
+  traverse: 0.3.9
