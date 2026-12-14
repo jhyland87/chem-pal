@@ -14,7 +14,6 @@
   "plugin": [
     "typedoc-plugin-mark-react-functional-components",
     "typedoc-plugin-expand-object-like-types",
-    //"typedoc-theme-category-nav",
     //"typedoc-theme-hierarchy",
     "typedoc-plugin-rename-defaults",
     "typedoc-plugin-coverage",
@@ -24,8 +23,6 @@
     "typedoc-plugin-missing-exports",
     "typedoc-plugin-not-exported",
     "typedoc-plugin-inline-sources",
-    //"typedoc-theme-oxide",
-    //"typedoc-unhoax-theme",,
     //"typedoc-plugin-mermaid",
     "../plugins/typedoc-mermaid-plugin/index.mjs",
     "../plugins/typedoc-linkify-plugin/index.mjs",
