@@ -142,8 +142,8 @@ importers:
         specifier: ^1.66.0
         version: 1.66.0
       '@posthog/cli':
-        specifier: ^0.18.12
-        version: 0.18.12
+        specifier: 0.18.1
+        version: 0.18.1
       '@posthog/rollup-plugin':
         specifier: ^1.8.1
         version: 1.8.1(rollup@4.71.0)
@@ -1845,8 +1845,8 @@ packages:
   '@posthog/browser-common@0.16.4':
     resolution: {integrity: sha512-XmaiMUa85PZ88P+l65oWxJKF7TTmJBgS7/+u7hlWopvhoN15UxrCZ1zlFAJxKQ3CfLHLm7f6OALOJj/GuiRlfw==}
 
-  '@posthog/cli@0.18.12':
-    resolution: {integrity: sha512-/eT9riWOkBb9uwsdOxQgW3fan/T3hwT8rvwZCzPl3DAgSBEhzpP59usD0fyFS++X2967E5AQe74nrBw1rywf6A==}
+  '@posthog/cli@0.18.1':
+    resolution: {integrity: sha512-JRxa9fxpDaYsHmZRsfoQH1aJOkBaeNFjcZS3z2pkmCatVrY3tsTbNcN0g0nc7Z3VqDc21dYviSr9Rtz/+yBJ1A==}
     engines: {node: '>=14.14', npm: '>=6'}
     hasBin: true
 
@@ -7396,7 +7396,7 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@posthog/cli@0.18.12':
+  '@posthog/cli@0.18.1':
     dependencies:
       detect-libc: 2.1.2
 

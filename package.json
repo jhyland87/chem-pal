@@ -131,7 +131,7 @@
     "@microsoft/tsdoc": "^0.15.1",
     "@microsoft/tsdoc-config": "^0.17.1",
     "@playwright/test": "^1.66.0",
-    "@posthog/cli": "^0.18.12",
+    "@posthog/cli": "0.18.1",
     "@posthog/rollup-plugin": "^1.8.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "~6.9.1",
