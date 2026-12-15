@@ -315,7 +315,7 @@ export type SupplierFailureReason =
   (typeof SUPPLIER_FAILURE_REASON)[keyof typeof SUPPLIER_FAILURE_REASON];
 
 /**
- * The kind of failure a supplier error represents. Each {@link SupplierError} subclass has
+ * The kind of failure a supplier error represents. Each `SupplierError` subclass has
  * exactly one code, so a `catch` (or a stats chart) can branch on it without `instanceof`.
  * @category Constants
  * @source
