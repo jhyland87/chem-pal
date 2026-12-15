@@ -20,7 +20,7 @@ const NO_RESULTS = fixture('search-none.html');
 const ITEM = fixture('item-1sn.html');
 
 /** A request to the stubbed store. */
-type Call = { path: string; params?: Record<string, unknown>; rethrowErrors?: boolean };
+type Call = { path: string; params?: Record<string, unknown> };
 
 /** The supplier's protected surface, exposed for the tests. */
 type Internals = {
@@ -186,7 +186,6 @@ describe('SupplierDudaDiesel refreshProducts', () => {
     expect(calls[0][0]).toEqual({
       path: '/choose_item.php',
       params: { id: '1sn' },
-      rethrowErrors: true,
     });
     expect(results).toMatchObject([
       {

@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError, SupplierUnexpectedError } from '@/helpers/supplierErrors';
 import { UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity, toBaseQuantity } from '@/helpers/quantity';
@@ -305,11 +306,10 @@ export abstract class SupplierBaseMySimpleStore
       path: `/api/v2/products/${slug}`,
       params: { app: 'vnext' },
       headers: { accept: 'application/json' },
-      rethrowErrors: true,
     });
     const detail: unknown = await response?.json();
     if (!isProductDetail(detail)) {
-      throw new Error(`Invalid MySimpleStore product detail for ${slug}`);
+      throw new SupplierResponseFormatError(`Invalid MySimpleStore product detail for ${slug}`);
     }
     return detail;
   }
@@ -346,11 +346,11 @@ export abstract class SupplierBaseMySimpleStore
       const url = builder.get('url');
       const slug = typeof url === 'string' ? this.slugFromUrl(url) : undefined;
       if (!slug || typeof url !== 'string') {
-        throw new Error('MySimpleStore product has no slug');
+        throw new SupplierUnexpectedError('MySimpleStore product has no slug');
       }
       this.applyDetail(builder, await this.fetchProductDetail(slug), url);
       if (typeof builder.get('price') !== 'number') {
-        throw new Error(`MySimpleStore product ${slug} has no price`);
+        throw new SupplierResponseFormatError(`MySimpleStore product ${slug} has no price`);
       }
       return builder;
     });

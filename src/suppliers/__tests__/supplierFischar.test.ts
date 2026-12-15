@@ -23,7 +23,6 @@ type Call = {
   path: string;
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
-  rethrowErrors?: boolean;
 };
 
 /** The supplier's protected surface, exposed for the tests. */
@@ -131,7 +130,6 @@ describe('SupplierFischar refreshProducts', () => {
         path: '/rest/io/variations',
         params: { variationIds: { 0: '1004', 1: '1013', 2: '9999' } },
         headers: { accept: 'application/json' },
-        rethrowErrors: true,
       },
     ]);
     expect(results).toMatchObject([

@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -259,7 +260,7 @@ export abstract class SupplierBaseMagento2
     this.logger.debug('Received products response', { response });
     if (!isValidMagento2SearchResponse(response)) {
       this.logger.error('Invalid Magento2 products response', { response, variables });
-      throw new Error('Invalid Magento2 products response', {
+      throw new SupplierResponseFormatError('Invalid Magento2 products response', {
         cause: { response, variables, supplier: this.supplierName },
       });
     }

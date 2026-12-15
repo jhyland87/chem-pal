@@ -24,7 +24,6 @@ type Call = {
   path: string;
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
-  rethrowErrors?: boolean;
 };
 
 /** The supplier's protected surface, exposed for the tests. */
@@ -158,7 +157,6 @@ describe('SupplierFichema refreshProducts', () => {
       path: '/index.php',
       params: { controller: 'product', id_product: '721', action: 'refresh', ajax: 1, qty: 1 },
       headers: { accept: 'application/json' },
-      rethrowErrors: true,
     });
     expect(results).toMatchObject([
       {

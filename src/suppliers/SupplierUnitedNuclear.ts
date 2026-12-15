@@ -1,6 +1,6 @@
+import { SupplierHttpError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
-import { HttpError } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import { firstMap, mapDefined } from '@/helpers/utils';
@@ -238,7 +238,9 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
     });
     const refreshed = html ? this.applyProductPage(builder, html) : undefined;
     if (!refreshed) {
-      throw new Error(`United Nuclear returned no product page for ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `United Nuclear returned no product page for ${ref.cacheKey}`,
+      );
     }
     return refreshed;
   }
@@ -250,7 +252,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @param path - A path on the store, or an absolute product URL
    * @param params - Query parameters to append
    * @returns The page's HTML
-   * @throws HttpError when the store answers with an error status
+   * @throws SupplierHttpError when the store answers with an error status
    * @example
    * ```typescript
    * const html = await this.fetchPage('/index.php', { main_page: 'product_info', products_id: 191 });
@@ -258,9 +260,15 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @source
    */
   private async fetchPage(path: string, params?: RequestParams): Promise<string> {
-    const response = await this.backgroundFetch(this.href(path, params));
+    const url = this.href(path, params);
+    const response = await this.backgroundFetch(url);
     if (!response.ok) {
-      throw new HttpError(response.status, response.statusText);
+      throw new SupplierHttpError(`HTTP Error: ${response.status} ${response.statusText}`, {
+        url,
+        method: 'GET',
+        status: response.status,
+        statusText: response.statusText,
+      });
     }
     return response.text();
   }

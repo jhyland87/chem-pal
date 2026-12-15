@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { findCAS } from '@/helpers/cas';
@@ -137,7 +138,9 @@ export abstract class SupplierBaseShopify
     );
     if (!isValidShopifySearchResponse(searchRequest)) {
       this.logger.error('Invalid Shopify search response', { response: searchRequest });
-      throw new Error('Invalid Shopify search response', { cause: { searchRequest } });
+      throw new SupplierResponseFormatError('Invalid Shopify search response', {
+        cause: { searchRequest },
+      });
       //return;
     }
 
@@ -220,7 +223,9 @@ export abstract class SupplierBaseShopify
       ids: refs.map((ref) => ref.cacheKey),
     });
     if (!isShopifyNodesResponse(response)) {
-      throw new Error('Invalid Shopify products response', { cause: { response } });
+      throw new SupplierResponseFormatError('Invalid Shopify products response', {
+        cause: { response },
+      });
     }
 
     // Nodes come back in request order.

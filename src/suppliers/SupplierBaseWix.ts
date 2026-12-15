@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -172,7 +173,7 @@ export abstract class SupplierBaseWix
     });
 
     if (!isValidSearchResponse(response)) {
-      throw new Error('Invalid or empty Wix query response', {
+      throw new SupplierResponseFormatError('Invalid or empty Wix query response', {
         cause: { response, graphQLQuery, graphQLVariables, supplier: this.supplierName },
       });
     }

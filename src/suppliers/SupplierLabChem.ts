@@ -1,6 +1,11 @@
+import {
+  ProductUnavailableError,
+  SupplierEmptyResponseError,
+  SupplierResponseFormatError,
+  SupplierUnexpectedError,
+} from '@/helpers/supplierErrors';
 import { AVAILABILITY, CACHE, UOM } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
-import { HttpStatus } from '@/constants/httpStatus';
 import { findCAS } from '@/helpers/cas';
 import { parseQuantity } from '@/helpers/quantity';
 import { findFormulaInText, findMolarMass } from '@/helpers/science';
@@ -24,7 +29,7 @@ import {
 } from '@/utils/typeGuards/labchem';
 import { type JsonValue } from 'type-fest';
 import { SupplierBase } from './SupplierBase';
-import { HttpError, getErrorMessage } from '@/helpers/exceptions';
+import { getErrorMessage } from '@/helpers/exceptions';
 
 /** ePages catalog-search endpoint (relative to `baseURL`). */
 const SEARCH_PATH = '/api/v2/search';
@@ -489,12 +494,12 @@ export class SupplierLabChem
   private async refetchProduct(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const masterId = String(builder.get('id') ?? builder.get('cacheKey') ?? '');
     if (!masterId) {
-      throw new Error('LabChem product has no id');
+      throw new SupplierUnexpectedError('LabChem product has no id');
     }
 
     const variations = await this.fetchJsonStrict(`${this.apiUrl}products/${masterId}/variations`);
     if (!isEpagesVariationsResponse(variations)) {
-      throw new Error(`Invalid LabChem variations for ${masterId}`);
+      throw new SupplierResponseFormatError(`Invalid LabChem variations for ${masterId}`);
     }
     const items = this.purchasableVariations(variations);
 
@@ -502,7 +507,7 @@ export class SupplierLabChem
       items.map(async (item) => {
         const page = await this.fetchJsonStrict(item.link.href);
         if (!isEpagesProductPage(page)) {
-          throw new Error(`Invalid LabChem product page ${item.link.href}`);
+          throw new SupplierResponseFormatError(`Invalid LabChem product page ${item.link.href}`);
         }
         return page;
       }),
@@ -510,12 +515,12 @@ export class SupplierLabChem
     const pages = fetched.filter((page) => page.forSale === true);
     if (pages.length === 0) {
       // The search path drops a product with nothing for sale, so it is unavailable.
-      throw new HttpError(HttpStatus.NOT_FOUND, 'No LabChem variation for sale');
+      throw new ProductUnavailableError('No LabChem variation for sale');
     }
 
     this.applyPages(builder, pages);
     if (typeof builder.get('price') !== 'number') {
-      throw new Error(`LabChem product ${masterId} has no price`);
+      throw new SupplierResponseFormatError(`LabChem product ${masterId} has no price`);
     }
     return builder;
   }
@@ -629,10 +634,9 @@ export class SupplierLabChem
     const response = await this.httpGet({
       path: url,
       headers: { accept: 'application/json' },
-      rethrowErrors: true,
     });
     if (!response) {
-      throw new Error(`No response from ${url}`);
+      throw new SupplierEmptyResponseError(`No response from ${url}`);
     }
     return response.json();
   }

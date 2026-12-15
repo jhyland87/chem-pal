@@ -1,7 +1,15 @@
+import {
+  ProductUnavailableError,
+  SupplierAuthError,
+  SupplierEmptyResponseError,
+  SupplierError,
+  SupplierResponseError,
+  SupplierResponseFormatError,
+  SupplierUnexpectedError,
+} from '@/helpers/supplierErrors';
 import { AVAILABILITY } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { HttpStatus } from '@/constants/httpStatus';
-import { HttpError } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { mapDefined } from '@/helpers/utils';
@@ -19,26 +27,8 @@ import {
 } from '@/utils/typeGuards/macklin';
 import { Queue } from 'async-await-queue';
 import { md5 } from 'js-md5';
+import { getErrorMessage } from '@/helpers/exceptions';
 import { SupplierBase } from './SupplierBase';
-
-class MacklinApiError extends Error {
-  constructor(
-    message: string,
-    public code?: number,
-    public status?: number,
-    public details?: unknown,
-  ) {
-    super(message);
-    this.name = 'ApiError';
-  }
-}
-
-class TimeoutError extends Error {
-  constructor(ms: number) {
-    super(`Request timeout after ${ms}ms`);
-    this.name = 'TimeoutError';
-  }
-}
 
 /**
  * Macklin is a Chineese based chemical supply company. This module handles API requests with
@@ -273,7 +263,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    * 3. Setting up the headers with the correct values
    *
    * @returns void
-   * @throws MacklinApiError If the timestamp request fails or response is invalid
+   * @throws SupplierError If the timestamp request fails or response is invalid
    * @source
    */
   protected async setup(): Promise<void> {
@@ -306,7 +296,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    * @param limit - Maximum number of products to return (after fuzzy filtering a search
    * limited to 90 results))
    * @returns Array of ProductBuilder instances or void if the request fails
-   * @throws MacklinApiError if the API request fails or response is invalid
+   * @throws SupplierError if the API request fails or response is invalid
    * @source
    */
   protected async queryProducts(
@@ -363,7 +353,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    *
    * @param product - The ProductBuilder instance to enrich with details
    * @returns The enriched ProductBuilder or void if the request fails
-   * @throws MacklinApiError if the API request fails or response is invalid
+   * @throws SupplierError if the API request fails or response is invalid
    * @source
    */
   protected async getProductData(
@@ -488,15 +478,15 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
   private async refreshPrices(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const itemCode = builder.get('uuid');
     if (typeof itemCode !== 'string') {
-      throw new Error('Macklin product ref has no item code');
+      throw new SupplierUnexpectedError('Macklin product ref has no item code');
     }
     const listVariants = await this.fetchProductList(itemCode);
     if (!listVariants) {
-      throw new Error('Invalid Macklin product list response');
+      throw new SupplierResponseFormatError('Invalid Macklin product list response');
     }
     const priced = this.applyListVariants(builder, itemCode, listVariants);
     if (!priced) {
-      throw new HttpError(HttpStatus.NOT_FOUND, 'Macklin has no in-stock size of the product');
+      throw new ProductUnavailableError('Macklin has no in-stock size of the product');
     }
     return priced;
   }
@@ -837,14 +827,13 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    * @param path - The API endpoint to call
    * @param options - Request configuration
    * @returns The API response
-   * @throws ApiError If the request fails or response is invalid
-   * @throws TimeoutError If the request times out
+   * @throws SupplierError If the request fails or response is invalid
    * @source
    */
   private async request<T>(path: string, options: MacklinApiRequestOptions = {}): Promise<T> {
     try {
       if (!isTimestampStorage(this.localStorage.MklTmKey)) {
-        throw new Error('Missing or invalid timestamp in localStorage');
+        throw new SupplierUnexpectedError('Missing or invalid timestamp in localStorage');
       }
       // X-Timestamp must track the *current* server time, not the value synced
       // at setup. The server compares it against its own clock with a tight
@@ -930,7 +919,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
             });
 
       if (!httpResponse) {
-        throw new MacklinApiError('No response from Macklin API');
+        throw new SupplierEmptyResponseError('No response from Macklin API');
       }
 
       this.trackRateLimit(httpResponse.headers);
@@ -938,12 +927,12 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
       const response: unknown = await httpResponse.json();
 
       if (!isMacklinApiResponse<T>(response)) {
-        throw new MacklinApiError('Invalid API response format');
+        throw new SupplierResponseFormatError('Invalid API response format');
       }
 
       // Handle authentication errors exactly like api-client.js
       if (isAuthCheckEndpoint(path) && response.code === 1005) {
-        throw new MacklinApiError('Authentication required');
+        throw new SupplierAuthError('Authentication required');
       }
 
       // Anything other than 200 (OK) is a failure (e.g. 504 "Signature failed").
@@ -960,13 +949,12 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
 
       return response.data;
     } catch (error) {
-      if (error instanceof TimeoutError) {
+      if (error instanceof SupplierError) {
         throw error;
       }
-      if (error instanceof MacklinApiError) {
-        throw error;
-      }
-      throw new MacklinApiError('API request failed', undefined, undefined, error);
+      throw new SupplierResponseError(`Macklin API request failed: ${getErrorMessage(error)}`, {
+        cause: error,
+      });
     }
   }
 
@@ -1022,7 +1010,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    * 13 minutes).
    * @todo Add the timestamp to the chrome.storage.local
    * @returns The server timestamp
-   * @throws MacklinApiError If the timestamp request fails or response is invalid
+   * @throws SupplierError If the timestamp request fails or response is invalid
    * @source
    */
   private async fetchServerTimestamp(): Promise<number> {
@@ -1032,7 +1020,7 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
     });
 
     if (!isMacklinApiResponse<TimestampResponse>(response)) {
-      throw new MacklinApiError('Invalid API response format');
+      throw new SupplierResponseFormatError('Invalid API response format');
     }
 
     this.logger.debug('Received server timestamp response', { response });

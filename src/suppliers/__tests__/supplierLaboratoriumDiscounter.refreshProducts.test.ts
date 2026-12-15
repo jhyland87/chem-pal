@@ -41,7 +41,7 @@ type Internals = {
 };
 
 /** A request to the stubbed API: its path and params. */
-type Call = { path: string; params?: Record<string, unknown>; rethrowErrors?: boolean };
+type Call = { path: string; params?: Record<string, unknown> };
 
 const details = [citricAcidMonohydrate, malicAcid, citricAcid500g];
 
@@ -95,7 +95,7 @@ describe('SupplierLaboratoriumDiscounter refreshProducts', () => {
     expect(watched).toHaveLength(3);
     expect(get).toHaveBeenCalledTimes(3);
     const [call] = get.mock.calls[0] as [Call];
-    expect(call).toMatchObject({ params: { format: 'json' }, rethrowErrors: true });
+    expect(call).toMatchObject({ params: { format: 'json' } });
     expect(call.path).toMatch(/^en\//);
     expect(html).not.toHaveBeenCalled();
     expect(results.map((result) => result.status)).toEqual(

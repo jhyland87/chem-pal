@@ -24,6 +24,7 @@ import {
   type SupplierErrorContext,
   type SupplierHttpErrorOptions,
 } from '@/helpers/supplierErrors';
+import type { Logger } from '@/utils/Logger';
 
 const MS_PER_SECOND = 1000;
 
@@ -194,4 +195,52 @@ export function toSupplierError(
     return new SupplierParseError(message, { ...context, cause: error });
   }
   return new SupplierUnexpectedError(message, { ...context, cause: error });
+}
+
+/**
+ * Logs a {@link SupplierError} at its own `level`, with the request and response details
+ * alongside the error itself so they reach remote logs as searchable attributes.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param logger - The logger to write to
+ * @param message - What happened, as a short phrase (the error's message is appended)
+ * @param error - The error being reported
+ * @param details - Anything else worth logging with it
+ * @example
+ * ```typescript
+ * logSupplierError(this.logger, 'Error executing supplier', error);
+ * // SupplierRateLimitError  -> logger.warn('Error executing supplier: HTTP Error: 429', {...})
+ * // SearchAbortedError      -> logger.debug(...)
+ * // SupplierParseError      -> logger.error(...)
+ * ```
+ * @source
+ */
+export function logSupplierError(
+  logger: Logger,
+  message: string,
+  error: SupplierError,
+  details: Readonly<Record<string, unknown>> = {},
+): void {
+  const text = `${message}: ${error.message}`;
+  const context = {
+    error,
+    code: error.code,
+    supplier: error.supplier,
+    sentQuery: error.sentQuery,
+    url: error.url,
+    method: error.method,
+    status: error.status,
+    responseSize: error.responseSize,
+    ...details,
+  };
+  switch (error.level) {
+    case 'debug':
+      logger.debug(text, { ...context });
+      return;
+    case 'warn':
+      logger.warn(text, { ...context });
+      return;
+    default:
+      logger.error(text, { ...context });
+  }
 }

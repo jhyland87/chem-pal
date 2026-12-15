@@ -27,7 +27,7 @@ const NO_RESULTS = '<html><body><div class="alert">No products found.</div></bod
 const PRODUCT_ID = '019cd854b19473649170f2671ba55d62';
 
 /** A request to the stubbed store. */
-type Call = { path: string; params?: Record<string, unknown>; rethrowErrors?: boolean };
+type Call = { path: string; params?: Record<string, unknown> };
 
 /** The supplier's protected surface, exposed for the tests. */
 type Internals = {
@@ -167,7 +167,7 @@ describe('SupplierChemiekontor refreshProducts', () => {
 
   it('refetches a product page by product id', async () => {
     const { results, calls } = await refresh([PRODUCT_ID]);
-    expect(calls[0][0]).toEqual({ path: `/en/detail/${PRODUCT_ID}`, rethrowErrors: true });
+    expect(calls[0][0]).toEqual({ path: `/en/detail/${PRODUCT_ID}` });
     expect(results).toMatchObject([
       {
         status: PRODUCT_REFRESH_STATUS.OK,

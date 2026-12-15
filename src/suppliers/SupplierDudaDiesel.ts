@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -211,7 +212,6 @@ export class SupplierDudaDiesel extends SupplierBase<Element, Product> implement
     const response = await this.httpGet({
       path: '/choose_item.php',
       params: { id: ref.cacheKey },
-      rethrowErrors: true,
     });
     const html = (await response?.text()) ?? '';
     const item = new DOMParser()
@@ -219,7 +219,9 @@ export class SupplierDudaDiesel extends SupplierBase<Element, Product> implement
       .querySelector(SupplierDudaDiesel.ITEM_SELECTOR);
     const refreshed = item ? this.applyItem(builder, item) : undefined;
     if (!refreshed) {
-      throw new Error(`Duda Diesel returned no orderable item for ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `Duda Diesel returned no orderable item for ${ref.cacheKey}`,
+      );
     }
     return refreshed;
   }

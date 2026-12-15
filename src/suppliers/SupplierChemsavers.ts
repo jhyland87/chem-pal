@@ -1,6 +1,6 @@
+import { SupplierAuthError } from '@/helpers/supplierErrors';
 import { CACHE } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
-import { HttpError, getErrorMessage } from '@/helpers/exceptions';
+import { getErrorMessage } from '@/helpers/exceptions';
 import { parseQuantity } from '@/helpers/quantity';
 import { parseChemicalSpecs, parseGrade, parsePurity } from '@/helpers/science';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -395,16 +395,16 @@ export class SupplierChemsavers
    * Whether an error is an HTTP `401 Unauthorized` — the signal that the Typesense API
    * key is stale and should be rehydrated.
    * @param error - The value thrown by {@link searchTypesense}.
-   * @returns `true` when the error is an {@link HttpError} with `status` 401.
+   * @returns `true` when the error is a `SupplierAuthError` (a `401` answer).
    * @example
    * ```typescript
-   * this.isUnauthorized(new HttpError(401, "Unauthorized")); // => true
-   * this.isUnauthorized(new HttpError(500, "Server Error")); // => false
+   * this.isUnauthorized(new SupplierAuthError('HTTP Error: 401'));             // => true
+   * this.isUnauthorized(new SupplierHttpError('HTTP Error: 500', { status: 500 })); // => false
    * ```
    * @source
    */
   private isUnauthorized(error: unknown): boolean {
-    return error instanceof HttpError && error.status === HttpStatus.UNAUTHORIZED;
+    return error instanceof SupplierAuthError;
   }
 
   /**

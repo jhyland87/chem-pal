@@ -6,6 +6,7 @@ import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isCAS, isPopulatedObject } from '@/utils/typeGuards/common';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import { SearchAbortedError } from '@/helpers/supplierErrors';
 
 /**
  * One product parsed from a LabStuff search response: the title from the result markup joined
@@ -242,23 +243,32 @@ export class SupplierLabStuff extends SupplierBase<Partial<Product>, Product> im
     const rows = new Map<string, LabStuffRow>();
     let anyResponse = false;
     for (const term of await this.buildSearchTerms(query)) {
-      const html = await this.httpGetHtml({
-        path: '/contents/phpsearch/search.php',
-        params: {
-          searchphrase: term,
-          start_page: 1,
-          searchFormSortBy: 'R-A',
-          searchFormRootUse: 'A',
-          lang: this.storeLanguage,
-          filterproc: 'filtersearch',
-          fmt: 'html',
-          searchFormDisplayStyle: 'L',
-          design: 'sfx-372_1',
-          limitResultsPerPage: this.searchResultsLimit,
-          searchtermEnabled: 0,
-          pagereset: 1,
-        },
-      });
+      let html: Maybe<string>;
+      try {
+        html = await this.httpGetHtml({
+          path: '/contents/phpsearch/search.php',
+          params: {
+            searchphrase: term,
+            start_page: 1,
+            searchFormSortBy: 'R-A',
+            searchFormRootUse: 'A',
+            lang: this.storeLanguage,
+            filterproc: 'filtersearch',
+            fmt: 'html',
+            searchFormDisplayStyle: 'L',
+            design: 'sfx-372_1',
+            limitResultsPerPage: this.searchResultsLimit,
+            searchtermEnabled: 0,
+            pagereset: 1,
+          },
+        });
+      } catch (error) {
+        if (error instanceof SearchAbortedError) {
+          throw error;
+        }
+        this.logger.warn(`Search for term failed: ${getErrorMessage(error)}`, { error, term });
+        continue;
+      }
       if (!html) {
         continue;
       }

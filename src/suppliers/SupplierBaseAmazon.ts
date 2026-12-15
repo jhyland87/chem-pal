@@ -1,3 +1,4 @@
+import { SupplierEmptyResponseError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY } from '@/constants/common';
 import { getCurrencyCodeFromSymbol, parsePrice } from '@/helpers/currency';
 import { findElementWithText } from '@/helpers/dom';
@@ -177,7 +178,7 @@ export abstract class SupplierBaseAmazon
 
     this.logger.debug('Fetched search result pages', { query, resultPages });
     if (!resultPages || !Array.isArray(resultPages) || resultPages.length === 0) {
-      throw new Error('Result pages not found');
+      throw new SupplierResponseFormatError('Result pages not found');
     }
 
     const searchTerm = `${this.queryPrefix ?? this.supplierName}+${query}`;
@@ -349,7 +350,7 @@ export abstract class SupplierBaseAmazon
       }
 
       if (!documentBody) {
-        throw new Error('Document body not found');
+        throw new SupplierEmptyResponseError('Document body not found');
       }
 
       const stockElement = findElementWithText(documentBody, 'left in stock', 'span');

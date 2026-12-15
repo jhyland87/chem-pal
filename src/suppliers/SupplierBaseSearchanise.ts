@@ -1,6 +1,7 @@
+import { SupplierHttpError, SupplierResponseError } from '@/helpers/supplierErrors';
 import { CACHE } from '@/constants/common';
 import { findCAS } from '@/helpers/cas';
-import { HttpError, getErrorMessage, isExpectedAbort } from '@/helpers/exceptions';
+import { getErrorMessage, isExpectedAbort } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { findMolarity, findMolarMass, findPurity } from '@/helpers/science';
@@ -264,7 +265,7 @@ export abstract class SupplierBaseSearchanise
     if (ids.length > 0) {
       const found = await this.fetchItems({ restrictBy: { product_id: ids.join('|') } });
       if (!found) {
-        throw new Error('Searchanise products request failed');
+        throw new SupplierResponseError('Searchanise products request failed');
       }
       items.push(...found);
     }
@@ -482,17 +483,15 @@ export abstract class SupplierBaseSearchanise
         host: this.apiHost,
         params,
         headers: { accept: ['application/json', 'text/plain', '*/*'].join(',') },
-        rethrowErrors: true,
       });
     } catch (error) {
-      // httpGet already logged the failure; here we only look for a rejected key.
-      if (error instanceof HttpError && this.isApiKeyRejected(error.body)) {
+      // A rejected key is recoverable (the caller fetches a fresh one); anything else is a failure.
+      if (error instanceof SupplierHttpError && this.isApiKeyRejected(error.body)) {
         return { kind: 'expired' };
       }
       return { kind: 'failed' };
     }
 
-    // Undefined when the request was aborted or failed (already logged by httpGet).
     if (!response) {
       return { kind: 'failed' };
     }

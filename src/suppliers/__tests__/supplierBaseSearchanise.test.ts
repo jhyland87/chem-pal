@@ -2,6 +2,7 @@ import { CACHE, PRODUCT_REFRESH_STATUS } from '@/constants/common';
 import { productSeriesKey, variantSeriesKey } from '@/helpers/priceHistory';
 import type { ProductRef } from '@/helpers/productRef';
 import { HttpError } from '@/helpers/exceptions';
+import { toSupplierError } from '@/helpers/toSupplierError';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import byIdResponse from '../__fixtures__/laballey/products-by-id.json';
@@ -317,11 +318,13 @@ describe('SupplierBaseSearchanise', () => {
       ['a 200 ENGINE_REMOVED reply', () => reply('ENGINE_REMOVED')],
       [
         'a 400 INVALID_API_KEY reply',
-        () => Promise.reject(new HttpError(400, 'Bad Request', 'INVALID_API_KEY')),
+        () =>
+          Promise.reject(toSupplierError(new HttpError(400, 'Bad Request', 'INVALID_API_KEY'), {})),
       ],
       [
         'a 400 ENGINE_REMOVED reply',
-        () => Promise.reject(new HttpError(400, 'Bad Request', 'ENGINE_REMOVED')),
+        () =>
+          Promise.reject(toSupplierError(new HttpError(400, 'Bad Request', 'ENGINE_REMOVED'), {})),
       ],
     ])('when Searchanise answers with %s', (_label, rejection) => {
       it('drops the dead key, re-scrapes once, and retries', async () => {
@@ -360,7 +363,7 @@ describe('SupplierBaseSearchanise', () => {
     it('does not rescrape for an unrelated failure', async () => {
       storageState.data[STORAGE_KEY] = FRESH;
       const get = vi.fn(async () => {
-        throw new HttpError(500, 'Server Error', 'oops');
+        throw toSupplierError(new HttpError(500, 'Server Error', 'oops'), {});
       });
       const { anySupplier, html } = makeSupplier({ get });
 

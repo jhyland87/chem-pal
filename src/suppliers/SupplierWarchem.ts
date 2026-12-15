@@ -1,3 +1,4 @@
+import { SupplierEmptyResponseError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, type Availability } from '@/constants/common';
 import { FUZZ_SCORERS, type FuzzScorerFn } from '@/constants/fuzzScorers';
 import { findCAS } from '@/helpers/cas';
@@ -190,7 +191,7 @@ export class SupplierWarchem extends SupplierBase<Partial<Product>, Product> imp
     // Create a new DOM to do the travesing/parsing
     const parsedHTML = createDOM(response);
     if (!parsedHTML || parsedHTML === null) {
-      throw new Error('No data found when loading HTML');
+      throw new SupplierEmptyResponseError('No data found when loading HTML');
     }
 
     const productContainers = parsedHTML.querySelectorAll(

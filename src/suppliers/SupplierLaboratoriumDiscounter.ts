@@ -521,7 +521,6 @@ export class SupplierLaboratoriumDiscounter
       path,
       params: { format: 'json' },
       headers: { accept: 'application/json,text/plain,*/*' },
-      rethrowErrors: true,
     });
     const productResponse: unknown = await response?.json();
     return this.applyProductJSON(builder, productResponse, path);

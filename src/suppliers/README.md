@@ -189,7 +189,7 @@ serialized to a query string and `path` may be relative to `baseURL`.
 | `httpGetHtml({ path, params })` | response body as a `string` |
 | `httpGetJson({ path, params })` | parsed JSON (`JsonValue`) |
 | `httpPostJson({ path, body, headers })` | parsed JSON from a POST |
-| `httpGet({ path, rethrowErrors })` | the raw response (branch on status / content type yourself) |
+| `httpGet({ path })` | the raw response (branch on content type yourself) |
 
 The query the store actually searches is `this.effectiveQuery` — when the user's input is a
 CAS/formula/SMILES identifier the base swaps it for the resolved chemical name, unless the

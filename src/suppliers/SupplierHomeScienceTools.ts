@@ -1,6 +1,5 @@
+import { ProductUnavailableError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
-import { HttpError } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import { decodeHTMLEntities, mapDefined } from '@/helpers/utils';
@@ -213,15 +212,16 @@ export class SupplierHomeScienceTools
       path: SupplierHomeScienceTools.SEARCH_PATH,
       host: this.apiURL,
       params: { siteId: SupplierHomeScienceTools.SITE_ID, 'bgfilter.sku': ref.cacheKey },
-      rethrowErrors: true,
     });
     const body: unknown = await response?.json();
     if (!isHomeScienceToolsSearchResponse(body)) {
-      throw new Error(`Home Science Tools returned no product list for ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `Home Science Tools returned no product list for ${ref.cacheKey}`,
+      );
     }
     const item = body.results.find((result) => result.sku === ref.cacheKey);
     if (!item) {
-      throw new HttpError(HttpStatus.NOT_FOUND, 'Not Found');
+      throw new ProductUnavailableError('Product is no longer listed');
     }
     return this.applyItem(builder, item);
   }

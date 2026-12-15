@@ -30,12 +30,15 @@ import { incrementParseError } from '@/utils/SupplierStatsStore';
 import { Queue } from 'async-await-queue';
 import * as suppliers from '.';
 import { SupplierBase } from './SupplierBase';
+import { getErrorMessage, isExpectedAbort, isRateLimited } from '@/helpers/exceptions';
 import {
-  getErrorMessage,
-  isAbortError,
-  isExpectedAbort,
-  isRateLimited,
-} from '@/helpers/exceptions';
+  SearchAbortedError,
+  SupplierChallengeError,
+  SupplierNetworkError,
+  SupplierRateLimitError,
+  type SupplierError,
+} from '@/helpers/supplierErrors';
+import { logSupplierError, toSupplierError } from '@/helpers/toSupplierError';
 
 /** Constructor signature for supplier classes used by the factory */
 type SupplierConstructor<P extends Product> = new (
@@ -590,7 +593,7 @@ export class SupplierFactory<P extends Product> {
           }
         } catch (e) {
           this.recordSupplierFailure(e, supplier);
-          if (!isAbortError(e)) errors.push({ error: e, supplier });
+          if (!isExpectedAbort(e)) errors.push({ error: e, supplier });
         } finally {
           this.suppliersCompleted++;
         }
@@ -680,7 +683,7 @@ export class SupplierFactory<P extends Product> {
         } catch (e) {
           status = this.classifyFailure(e);
           this.recordSupplierFailure(e, supplier);
-          if (!isAbortError(e)) errors.push({ error: e, supplier });
+          if (!isExpectedAbort(e)) errors.push({ error: e, supplier });
         } finally {
           status ??= this.classifyCompletion(resultCount, supplier.stoppedEarly);
           outcomes.push({
@@ -766,38 +769,44 @@ export class SupplierFactory<P extends Product> {
   }
 
   /**
-   * Logs why a supplier's `execute()` threw. A deliberate stop (the user pressing Stop) is
-   * expected and logged at `debug`; anything else is a real failure and logged at `error`.
-   * Only the supplier's name is logged, not the whole instance.
+   * Logs why a supplier's `execute()` threw, at the level the error itself carries: `debug` for
+   * a deliberate stop, `warn` when the supplier is pushing back (throttling, a bot check), and
+   * `error` for a real failure. Only the supplier's name is logged, not the whole instance.
    * @param error - The value the supplier threw.
    * @param supplier - The supplier that threw it.
    * @example
    * ```ts
    * this.logSupplierFailure('user_aborted', supplier); // debug: 'Supplier stopped by abort'
+   * this.logSupplierFailure(new SupplierRateLimitError('429'), supplier); // warn: 'Supplier is rate limiting'
    * this.logSupplierFailure(new TypeError('bad'), supplier); // error: 'Error executing supplier'
    * ```
    * @source
    */
   private logSupplierFailure(error: unknown, supplier: SupplierBase<unknown, P>): void {
-    const supplierName = supplier.supplierName;
-    if (isExpectedAbort(error)) {
-      this.logger.debug(`Supplier stopped by abort: ${getErrorMessage(error)}`, {
-        error,
-        supplier: supplierName,
-      });
-      return;
-    }
-    if (isRateLimited(error)) {
-      this.logger.warn(`Supplier is rate limiting: ${getErrorMessage(error)}`, {
-        error,
-        supplier: supplierName,
-      });
-      return;
-    }
-    this.logger.error(`Error executing supplier: ${getErrorMessage(error)}`, {
-      error,
-      supplier: supplierName,
-    });
+    // execute() already converts what it throws; this covers anything that got past it.
+    const supplierError = toSupplierError(error, { supplier: supplier.supplierName });
+    logSupplierError(this.logger, this.failureMessage(supplierError), supplierError);
+  }
+
+  /**
+   * Picks the log message for a supplier failure from the kind of error it is.
+   * @param error - The error the supplier threw.
+   * @returns A short phrase saying what happened; the error's own message is appended to it.
+   * @example
+   * ```ts
+   * this.failureMessage(new SearchAbortedError('x'));     // "Supplier stopped by abort"
+   * this.failureMessage(new SupplierRateLimitError('x')); // "Supplier is rate limiting"
+   * this.failureMessage(new SupplierChallengeError('x')); // "Supplier blocked by a bot check"
+   * this.failureMessage(new SupplierParseError('x'));     // "Error executing supplier"
+   * ```
+   * @source
+   */
+  private failureMessage(error: SupplierError): string {
+    if (error instanceof SearchAbortedError) return 'Supplier stopped by abort';
+    if (error instanceof SupplierRateLimitError) return 'Supplier is rate limiting';
+    if (error instanceof SupplierChallengeError) return 'Supplier blocked by a bot check';
+    if (error instanceof SupplierNetworkError) return 'Supplier could not be reached';
+    return 'Error executing supplier';
   }
 
   /**

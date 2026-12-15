@@ -5,6 +5,7 @@ import {
 } from '@/__fixtures__/helpers/chrome/storageMock';
 import { PRODUCT_REFRESH_STATUS } from '@/constants/common';
 import { HttpError } from '@/helpers/exceptions';
+import { toSupplierError } from '@/helpers/toSupplierError';
 import { collectNativePrices } from '@/helpers/priceAlerts';
 import { toProductRef } from '@/helpers/productRef';
 import { ProductBuilder } from '@/utils/ProductBuilder';
@@ -372,7 +373,7 @@ describe('SupplierVWR refreshProducts', () => {
     const supplier = new SupplierVWR('sodium chloride', 5) as any;
     vi.spyOn(supplier, 'ensureAccessToken').mockResolvedValue(undefined);
     vi.spyOn(supplier, 'httpGet').mockRejectedValue(
-      new HttpError(400, 'Bad Request', JSON.stringify(ordertableUnknown)),
+      toSupplierError(new HttpError(400, 'Bad Request', JSON.stringify(ordertableUnknown)), {}),
     );
     const ref = toProductRef(searched);
     if (!ref) throw new Error('no ref');
@@ -384,7 +385,9 @@ describe('SupplierVWR refreshProducts', () => {
     const searched = await searchPath('4560992');
     const supplier = new SupplierVWR('sodium chloride', 5) as any;
     vi.spyOn(supplier, 'ensureAccessToken').mockResolvedValue(undefined);
-    vi.spyOn(supplier, 'httpGet').mockRejectedValue(new HttpError(500, 'Server Error', 'oops'));
+    vi.spyOn(supplier, 'httpGet').mockRejectedValue(
+      toSupplierError(new HttpError(500, 'Server Error', 'oops'), {}),
+    );
     const ref = toProductRef(searched);
     if (!ref) throw new Error('no ref');
     const [result] = await supplier.refreshProducts([ref]);

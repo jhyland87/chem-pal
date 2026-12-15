@@ -2,6 +2,11 @@
 import { HttpError } from '@/helpers/exceptions';
 import { Logger } from '@/utils/Logger';
 import { ProductBuilder } from '@/utils/ProductBuilder';
+import {
+  SupplierRateLimitError,
+  SupplierResponseFormatError,
+  SupplierUnexpectedError,
+} from '@/helpers/supplierErrors';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SupplierBase } from '../SupplierBase';
 
@@ -101,7 +106,9 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
     async function throttle(supplier: ReturnType<typeof makeSupplier>, count: number) {
       vi.spyOn(supplier, 'fetch').mockRejectedValue(new HttpError(429, 'Too Many Requests'));
       for (let i = 0; i < count; i += 1) {
-        await supplier.httpGet({ path: '/x' });
+        await expect(supplier.httpGet({ path: '/x' })).rejects.toBeInstanceOf(
+          SupplierRateLimitError,
+        );
       }
     }
 
@@ -194,5 +201,52 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
     expect(warn.mock.calls.map(([message]: unknown[]) => String(message))).not.toContain(
       'Unable to finish product - Minimum data not set',
     );
+  });
+
+  describe('errors leaving execute()', () => {
+    /** Runs a search whose queryProducts throws `thrown`, and returns what execute() rejects with. */
+    async function failSearch(query: string, thrown: unknown): Promise<unknown> {
+      const supplier = new TestSupplier(query, 5, new AbortController());
+      supplier.initCache();
+      vi.spyOn(
+        supplier as unknown as { queryProducts: () => Promise<void> },
+        'queryProducts',
+      ).mockRejectedValue(thrown);
+      try {
+        for await (const _product of supplier.execute()) {
+          // no products
+        }
+      } catch (caught) {
+        return caught;
+      }
+      return undefined;
+    }
+
+    it('wraps an unknown error with the supplier and query', async () => {
+      const cause = new TypeError('x is undefined');
+      const failure = await failSearch('acetone', cause);
+
+      expect(failure).toBeInstanceOf(SupplierUnexpectedError);
+      expect(failure).toMatchObject({
+        supplier: 'RateLimitTestSupplier',
+        query: 'acetone',
+        sentQuery: 'acetone',
+        cause,
+      });
+    });
+
+    it('adds context to a supplier error thrown without any, keeping its type', async () => {
+      const thrown = new SupplierResponseFormatError('Invalid products response');
+      const failure = await failSearch('acetone', thrown);
+
+      expect(failure).toBe(thrown);
+      expect(thrown.supplier).toBe('RateLimitTestSupplier');
+    });
+
+    it('records the term actually sent when an advanced query is split up', async () => {
+      const failure = await failSearch('sodium OR potassium', new TypeError('boom'));
+
+      expect(failure).toMatchObject({ query: 'sodium OR potassium', sentQuery: 'sodium' });
+    });
   });
 });
