@@ -141,6 +141,13 @@ export function StatsExceptionsTab({ stats }: StatsExceptionsTabProps) {
     );
   }
 
+  /**
+   * The series colour for an error code in the current theme mode; codes without their own
+   * slot share the neutral "Other" colour.
+   * @param code - The error code to colour.
+   * @returns A CSS colour.
+   * @source
+   */
   const colorOf = (code: SupplierErrorCode): string => {
     const slot = COLORED_CODES.indexOf(code);
     return (slot === -1 ? OTHER_COLOR : SERIES_COLORS[slot])[mode];

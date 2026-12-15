@@ -1394,7 +1394,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     headers,
   }: RequestOptions): Promise<Maybe<Response>> {
     if (typeof body !== 'object' || body === null) {
-      throw new TypeError('httpPostFormData| Body must be an object');
+      throw new SupplierUnexpectedError('httpPostFormData body must be an object', {
+        ...this.errorContext(),
+      });
     }
 
     headers = {
