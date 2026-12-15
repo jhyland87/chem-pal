@@ -1,8 +1,9 @@
-import { search } from '@/../config.json';
+import { search, supplierErrors as errorConfig } from '@/../config.json';
 import {
   PRODUCT_REFRESH_STATUS,
   SEARCH_ABORT_REASON,
   UOM,
+  SUPPLIER_ERROR_CODE,
   type SupplierErrorCode,
   type SupplierSearchTally,
 } from '@/constants/common';
@@ -723,6 +724,22 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
 
   /** Errors already in {@link exceptionTally}, so one caught at several levels counts once. */
   private readonly talliedErrors = new WeakSet<SupplierError>();
+
+  /**
+   * How many errors of each kind in `supplierErrors.haltAfter` (config.json) this search has
+   * seen, by code; see {@link noteHaltStrike}.
+   */
+  private readonly haltStrikes: Partial<Record<SupplierErrorCode, number>> = {};
+
+  /**
+   * Set once this supplier is blocked, down or throttled badly enough that more requests are
+   * pointless or harmful. Every later request in this search fails with it, without being sent.
+   * Per supplier and per search: each search builds a fresh instance of each supplier.
+   */
+  private haltError?: SupplierError;
+
+  /** Whether the per-product handler has already reported {@link haltError} once. */
+  private haltReported = false;
 
   /**
    * The term most recently sent to the supplier's search, which differs from {@link query} when
@@ -2661,6 +2678,41 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }
 
   /**
+   * Counts a failed request toward stopping this supplier for the rest of the search. Some
+   * errors mean every further request will fail the same way, or make things worse: a bot check
+   * or block, a site that is down, rejected credentials, repeated throttling or network
+   * failures. Once an error's code reaches its limit in `supplierErrors.haltAfter`
+   * (config.json), {@link fetch} stops sending requests and rethrows that error instead.
+   * @param error - The error a request just failed with
+   * @example
+   * ```typescript
+   * this.noteHaltStrike(new SupplierChallengeError('Shopify 430: …')); // limit 1: halted
+   * this.noteHaltStrike(new SupplierRateLimitError('HTTP Error: 429')); // 1 of 3: carries on
+   * this.noteHaltStrike(new SupplierParseError('Bad JSON'));            // never halts
+   * ```
+   * @source
+   */
+  private noteHaltStrike(error: SupplierError): void {
+    const limits: Partial<Record<SupplierErrorCode, number>> = errorConfig.haltAfter;
+    const limit = limits[error.code];
+    if (this.haltError !== undefined || limit === undefined) {
+      return;
+    }
+    const strikes = (this.haltStrikes[error.code] ?? 0) + 1;
+    this.haltStrikes[error.code] = strikes;
+    if (strikes < limit) {
+      return;
+    }
+    this.haltError = error;
+    this.logger.warn(`Stopping further requests for this search: ${error.message}`, {
+      error,
+      code: error.code,
+      strikes,
+      requestCount: this.requestCount,
+    });
+  }
+
+  /**
    * Counts an error toward this supplier's per-exception stats and this search's tally. Both
    * ignore an error they have already counted, so this is safe at every level an error passes
    * through.
@@ -2756,6 +2808,16 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     details: Readonly<Record<string, unknown>> = {},
   ): void {
     const supplierError = this.toSupplierError(error);
+    if (supplierError === this.haltError) {
+      // Reported once; every product after the halt fails with the same error.
+      if (this.haltReported) {
+        this.logger.debug(`Product skipped, requests are stopped: ${supplierError.message}`, {
+          ...details,
+        });
+        return;
+      }
+      this.haltReported = true;
+    }
     if (
       supplierError instanceof SearchAbortedError ||
       supplierError instanceof ProductUnavailableError
@@ -3682,11 +3744,14 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @source
    */
   protected async backgroundFetch(url: string, init?: BackgroundFetchInit): Promise<Response> {
+    if (this.haltError !== undefined) {
+      throw this.haltError;
+    }
     this.logger.debug(`Background fetching: ${url}`);
     try {
       return await backgroundFetch(url, init);
     } catch (error: unknown) {
-      throw this.countError(
+      const supplierError = this.countError(
         this.refineError(
           toSupplierError(
             error,
@@ -3695,6 +3760,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           ),
         ),
       );
+      this.noteHaltStrike(supplierError);
+      throw supplierError;
     }
   }
 
@@ -3705,7 +3772,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @param args - Arguments to pass to fetchDecorator (usually a Request or URL and options)
    * @returns The response from the fetchDecorator
    * @throws SupplierRequestLimitError if request count exceeds hard limit
-   * @throws SupplierError for any failed request, with this supplier's context attached
+   * @throws SupplierError for any failed request, with this supplier's context attached. Once
+   * requests are stopped for this search (see {@link noteHaltStrike}), the error that stopped
+   * them, without a request being made
    *
    * @example
    * ```typescript
@@ -3732,6 +3801,10 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     ...args: Parameters<typeof fetchDecorator>
   ): Promise<FetchDecoratorResponse> {
     const [input, init] = args;
+    // Stopped for this search (see noteHaltStrike): fail the same way without a request.
+    if (this.haltError !== undefined) {
+      throw this.haltError;
+    }
     this.logger.debug(`Fetching: ${input}`);
     const context: SupplierErrorContext = {
       ...this.errorContext(),
@@ -3772,9 +3845,14 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         }
         incrementSuccess(this.supplierName);
         this.tally.requestsSucceeded++;
+        // Network trouble only halts when it is unbroken; an answer clears the run.
+        this.haltStrikes[SUPPLIER_ERROR_CODE.NETWORK] = 0;
+        this.haltStrikes[SUPPLIER_ERROR_CODE.TIMEOUT] = 0;
         return response;
       } catch (thrown: unknown) {
-        const error = this.countError(toSupplierError(thrown, context, 'request'));
+        const error = this.countError(
+          this.refineError(toSupplierError(thrown, context, 'request')),
+        );
         if (this.shouldRetryChallenge(error) && attempt < maxAttempts) {
           this.logger.warn('Retrying after 403 (WAF cookie handshake)', {
             attempt,
@@ -3786,6 +3864,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         }
         incrementFailure(this.supplierName);
         this.tally.requestsFailed++;
+        this.noteHaltStrike(error);
         throw error;
       }
     }

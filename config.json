@@ -145,6 +145,14 @@
     "recentWindowMinutes": 60
   },
   "supplierErrors": {
+    "haltAfter": {
+      "challenge": 1,
+      "unavailable": 1,
+      "auth": 2,
+      "rate_limited": 3,
+      "network": 3,
+      "timeout": 3
+    },
     "challengeStatuses": [403, 503],
     "challengeBodyMarkers": [
       "just a moment",

@@ -5,6 +5,7 @@ import {
   supplierShipsTo,
 } from '@/constants/supplierMeta';
 import {
+  SUPPLIER_ERROR_CODE,
   SUPPLIER_OUTCOME,
   type SupplierOutcome,
   type SupplierOutcomeStatus,
@@ -31,13 +32,7 @@ import { Queue } from 'async-await-queue';
 import * as suppliers from '.';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage, isExpectedAbort, isRateLimited } from '@/helpers/exceptions';
-import {
-  SearchAbortedError,
-  SupplierChallengeError,
-  SupplierNetworkError,
-  SupplierRateLimitError,
-  type SupplierError,
-} from '@/helpers/supplierErrors';
+import type { SupplierError } from '@/helpers/supplierErrors';
 import { logSupplierError, toSupplierError } from '@/helpers/toSupplierError';
 
 /** Constructor signature for supplier classes used by the factory */
@@ -789,7 +784,7 @@ export class SupplierFactory<P extends Product> {
   }
 
   /**
-   * Picks the log message for a supplier failure from the kind of error it is.
+   * Picks the log message for a supplier failure from the error's `code`.
    * @param error - The error the supplier threw.
    * @returns A short phrase saying what happened; the error's own message is appended to it.
    * @example
@@ -797,16 +792,27 @@ export class SupplierFactory<P extends Product> {
    * this.failureMessage(new SearchAbortedError('x'));     // "Supplier stopped by abort"
    * this.failureMessage(new SupplierRateLimitError('x')); // "Supplier is rate limiting"
    * this.failureMessage(new SupplierChallengeError('x')); // "Supplier blocked by a bot check"
+   * this.failureMessage(new SupplierTimeoutError('x'));   // "Supplier could not be reached"
    * this.failureMessage(new SupplierParseError('x'));     // "Error executing supplier"
    * ```
    * @source
    */
   private failureMessage(error: SupplierError): string {
-    if (error instanceof SearchAbortedError) return 'Supplier stopped by abort';
-    if (error instanceof SupplierRateLimitError) return 'Supplier is rate limiting';
-    if (error instanceof SupplierChallengeError) return 'Supplier blocked by a bot check';
-    if (error instanceof SupplierNetworkError) return 'Supplier could not be reached';
-    return 'Error executing supplier';
+    switch (error.code) {
+      case SUPPLIER_ERROR_CODE.ABORTED:
+        return 'Supplier stopped by abort';
+      case SUPPLIER_ERROR_CODE.RATE_LIMITED:
+        return 'Supplier is rate limiting';
+      case SUPPLIER_ERROR_CODE.CHALLENGE:
+        return 'Supplier blocked by a bot check';
+      case SUPPLIER_ERROR_CODE.UNAVAILABLE:
+        return 'Supplier site is down';
+      case SUPPLIER_ERROR_CODE.NETWORK:
+      case SUPPLIER_ERROR_CODE.TIMEOUT:
+        return 'Supplier could not be reached';
+      default:
+        return 'Error executing supplier';
+    }
   }
 
   /**
