@@ -7,6 +7,9 @@
  * Uses an in-memory buffer to avoid race conditions from concurrent
  * fire-and-forget writes. Flushes to IndexedDB on a debounced timer.
  *
+ * Suppliers don't call this module. They emit supplier events, and {@link startStatsRecording}
+ * subscribes the counters below to them.
+ *
  * All stat calls use `supplierName` from SupplierBase (e.g. "Carolina"),
  * NOT the class name (e.g. "SupplierCarolina"), to keep keys consistent.
  *
@@ -22,6 +25,7 @@
 
 import type { SupplierErrorCode } from '@/constants/common';
 import { SearchAbortedError, type SupplierError } from '@/helpers/supplierErrors';
+import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { RECENT_WINDOW_MS, toDateKey } from '@/helpers/supplierStats';
 import {
   getSupplierStatsEntry,
@@ -88,21 +92,48 @@ const EMPTY_STATS: SupplierDayStats = {
   parseErrorCount: 0,
 };
 
-/** Whether increments are recorded; see {@link disableStatsRecording}. */
-let recordingEnabled = true;
+/** Removes the stats listeners, while recording is on; see {@link startStatsRecording}. */
+let stopRecording: (() => void) | undefined;
 
 /**
- * Stops recording supplier stats in this context. The service worker calls this so scheduled
- * price checks don't inflate stats that describe the user's own searches.
+ * Starts recording supplier stats in this context, by listening for the supplier events
+ * ({@link "../events/supplierEvents"}). Call it once at startup, before the first search. A
+ * context that never calls it records nothing: the service worker doesn't, so scheduled price
+ * checks stay out of stats that describe the user's own searches.
  * @category Utils
+ * @returns A function that stops recording again
  * @example
  * ```ts
- * disableStatsRecording();
+ * const stop = startStatsRecording(); // in the app's entry point
+ * stop(); // supplier events are no longer counted
  * ```
  * @source
  */
-export function disableStatsRecording(): void {
-  recordingEnabled = false;
+export function startStatsRecording(): () => void {
+  if (stopRecording !== undefined) {
+    return stopRecording;
+  }
+  const unsubscribers = [
+    onSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, ({ supplier }) =>
+      incrementSearchQueryCount(supplier),
+    ),
+    onSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, ({ supplier }) => incrementSuccess(supplier)),
+    onSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, ({ supplier }) => incrementFailure(supplier)),
+    onSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, ({ supplier }) =>
+      incrementProductCount(supplier),
+    ),
+    onSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, ({ supplier }) => incrementParseError(supplier)),
+    onSupplierEvent(SUPPLIER_EVENT.ERROR, ({ supplier, error }) =>
+      incrementException(supplier, error),
+    ),
+  ];
+  stopRecording = () => {
+    for (const unsubscribe of unsubscribers) {
+      unsubscribe();
+    }
+    stopRecording = undefined;
+  };
+  return stopRecording;
 }
 
 /**
@@ -135,7 +166,6 @@ function currentRun(): number {
  * @source
  */
 function bufferIncrement(supplier: string, field: CounterField): void {
-  if (!recordingEnabled) return;
   addPending({ date: todayDateKey(), run: currentRun(), supplier, field, delta: 1 });
   scheduleFlush();
 }
@@ -342,7 +372,7 @@ export function incrementParseError(supplier: string): void {
  * @source
  */
 export function incrementException(supplier: string, error: SupplierError): void {
-  if (!recordingEnabled || error instanceof SearchAbortedError || countedErrors.has(error)) {
+  if (error instanceof SearchAbortedError || countedErrors.has(error)) {
     return;
   }
   countedErrors.add(error);

@@ -27,7 +27,7 @@ import { detectTermType } from '@/utils/search-query/detectTermType';
 import { extractAllPositiveTerms } from '@/utils/search-query/extractPositiveTerms';
 import { parseSearchQuery } from '@/utils/search-query/parseSearchQuery';
 import type { ParsedSearchQuery } from '@/utils/search-query/types';
-import { incrementParseError } from '@/utils/SupplierStatsStore';
+import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { Queue } from 'async-await-queue';
 import * as suppliers from '.';
 import { SupplierBase } from './SupplierBase';
@@ -759,7 +759,7 @@ export class SupplierFactory<P extends Product> {
   private recordSupplierFailure(error: unknown, supplier: SupplierBase<unknown, P>): void {
     this.logSupplierFailure(error, supplier);
     if (!isExpectedAbort(error)) {
-      incrementParseError(supplier.supplierName);
+      emitSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, { supplier: supplier.supplierName });
     }
   }
 

@@ -8,6 +8,7 @@ import {
   SupplierParseError,
   SupplierRateLimitError,
 } from '@/helpers/supplierErrors';
+import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { toDateKey } from '@/helpers/supplierStats';
 import {
   clearSupplierStats,
@@ -27,6 +28,7 @@ import {
   incrementProductCount,
   incrementSearchQueryCount,
   incrementSuccess,
+  startStatsRecording,
 } from '../SupplierStatsStore';
 
 describe('SupplierStatsStore', () => {
@@ -91,15 +93,61 @@ describe('SupplierStatsStore', () => {
     expect(stats[today]['Ambeed'].successCount).toBe(3);
   });
 
-  it('records nothing once recording is disabled', async () => {
-    vi.resetModules();
-    const fresh = await import('../SupplierStatsStore');
-    fresh.disableStatsRecording();
-    fresh.incrementSuccess('Ambeed');
-    vi.useRealTimers();
-    await fresh.flushPendingStats();
+  describe('recording from supplier events', () => {
+    const emitAll = () => {
+      emitSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, { supplier: 'Ambeed' });
+      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: 'Ambeed' });
+      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: 'Ambeed' });
+      emitSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, { supplier: 'Ambeed' });
+      emitSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, { supplier: 'Ambeed' });
+      emitSupplierEvent(SUPPLIER_EVENT.ERROR, {
+        supplier: 'Ambeed',
+        error: new SupplierParseError('Bad JSON'),
+      });
+    };
 
-    expect(await fresh.getStats()).toEqual({});
+    it('records nothing until recording is started', async () => {
+      emitAll();
+      vi.useRealTimers();
+
+      expect(await getStats()).toEqual({});
+    });
+
+    it('counts each event once recording is started', async () => {
+      const stop = startStatsRecording();
+      emitAll();
+      stop();
+      vi.useRealTimers();
+
+      const stats = await getStats();
+      expect(stats[toDateKey(new Date())].Ambeed).toEqual({
+        searchQueryCount: 1,
+        successCount: 1,
+        failureCount: 1,
+        uniqueProductCount: 1,
+        parseErrorCount: 1,
+        exceptionCounts: { parse: 1 },
+      });
+    });
+
+    it('stops counting when recording is stopped', async () => {
+      startStatsRecording()();
+      emitAll();
+      vi.useRealTimers();
+
+      expect(await getStats()).toEqual({});
+    });
+
+    it('subscribes only once however often it is started', async () => {
+      const stop = startStatsRecording();
+      expect(startStatsRecording()).toBe(stop);
+      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: 'Ambeed' });
+      stop();
+      vi.useRealTimers();
+
+      const stats = await getStats();
+      expect(stats[toDateKey(new Date())].Ambeed.successCount).toBe(1);
+    });
   });
 
   it('increments failureCount for a supplier', async () => {

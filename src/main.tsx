@@ -32,6 +32,7 @@ import './main.scss';
 import { isTabView } from './utils/displayContext';
 import { IS_DEV_BUILD } from './utils/isDevBuild';
 import { initThemeAwareToolbarIcon } from './utils/themeIcon';
+import { startStatsRecording } from './utils/SupplierStatsStore';
 import { Logger } from '@/utils/Logger';
 import { getErrorMessage } from '@/helpers/exceptions';
 
@@ -40,6 +41,9 @@ const logger = new Logger('main');
 // Capture uncaught errors and unhandled rejections into the shared ring buffer,
 // so a later bug report can include recent exceptions.
 installErrorCapture();
+
+// Count what suppliers do during searches made here (the service worker never starts this).
+startStatsRecording();
 
 // Expose chemistry helpers on window.chempal for manual console testing. Dynamically imported and
 // gated by IS_DEV_BUILD so it (and its dependencies) are tree-shaken out of production builds.

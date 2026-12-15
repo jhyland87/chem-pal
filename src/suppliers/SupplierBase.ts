@@ -50,14 +50,7 @@ import { extractOrGroups } from '@/utils/search-query/extractPositiveTerms';
 import { parseSearchQuery } from '@/utils/search-query/parseSearchQuery';
 import type { ParsedSearchQuery } from '@/utils/search-query/types';
 import { SupplierCache } from '@/utils/SupplierCache';
-import {
-  incrementException,
-  incrementFailure,
-  incrementParseError,
-  incrementProductCount,
-  incrementSearchQueryCount,
-  incrementSuccess,
-} from '@/utils/SupplierStatsStore';
+import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import {
   isHtmlResponse,
   isHttpResponse,
@@ -2454,7 +2447,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     // limit, so this is safe.
     const excludedForSupplier = await countExcludedProductsForSupplier(this.supplierName);
     const fetchLimit = this.limit + excludedForSupplier;
-    incrementSearchQueryCount(this.supplierName);
+    emitSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, { supplier: this.supplierName });
 
     // Optional per-supplier search-time budget; see armSearchTimeout. When it elapses the
     // race below wins via SEARCH_TIMEOUT and flushes any not-yet-yielded products.
@@ -2713,9 +2706,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }
 
   /**
-   * Counts an error toward this supplier's per-exception stats and this search's tally. Both
-   * ignore an error they have already counted, so this is safe at every level an error passes
-   * through.
+   * Counts an error toward this search's tally and announces it as a `SUPPLIER_EVENT.ERROR`
+   * (which the stats store listens for). An error is counted and announced once, and a stopped
+   * search not at all, so this is safe at every level an error passes through.
    * @param error - The error being thrown or handled
    * @returns The same error, so the call can wrap a `throw`
    * @example
@@ -2725,11 +2718,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @source
    */
   private countError<E extends SupplierError>(error: E): E {
-    incrementException(this.supplierName, error);
     if (error instanceof SearchAbortedError || this.talliedErrors.has(error)) {
       return error;
     }
     this.talliedErrors.add(error);
+    emitSupplierEvent(SUPPLIER_EVENT.ERROR, { supplier: this.supplierName, error });
     this.exceptionTally[error.code] = (this.exceptionTally[error.code] ?? 0) + 1;
     return error;
   }
@@ -2834,7 +2827,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     } else {
       logSupplierError(this.logger, message, supplierError, details);
     }
-    incrementParseError(this.supplierName);
+    emitSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, { supplier: this.supplierName });
     this.tally.parseErrors++;
   }
 
@@ -3593,7 +3586,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         return undefined;
       }
       if (resultBuilder) {
-        incrementProductCount(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, { supplier: this.supplierName });
         // Skip caching when the search was aborted (e.g. supplierSearchTimeBudgetSec) — the enrichment
         // fetch was cancelled, so the data is incomplete and a later search should retry it.
         if (
@@ -3823,7 +3816,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       // identical to the previous single increment.
       this.requestCount++;
       if (this.requestCount > this.httpRequestHardLimit) {
-        incrementFailure(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: this.supplierName });
         this.tally.requestsFailed++;
         throw this.countError(
           new SupplierRequestLimitError(
@@ -3843,7 +3836,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
             responseSize: 0,
           });
         }
-        incrementSuccess(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: this.supplierName });
         this.tally.requestsSucceeded++;
         // Network trouble only halts when it is unbroken; an answer clears the run.
         this.haltStrikes[SUPPLIER_ERROR_CODE.NETWORK] = 0;
@@ -3862,7 +3855,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           await sleep(this.challengeRetryDelayMs);
           continue;
         }
-        incrementFailure(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: this.supplierName });
         this.tally.requestsFailed++;
         this.noteHaltStrike(error);
         throw error;

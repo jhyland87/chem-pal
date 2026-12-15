@@ -11,6 +11,7 @@ import {
   type SupplierError,
 } from '@/helpers/supplierErrors';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { SupplierBase } from '../SupplierBase';
 
 const net = vi.hoisted(() => ({ fetchDecorator: vi.fn() }));
@@ -19,14 +20,6 @@ vi.mock('@/helpers/fetch', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/helpers/fetch')>()),
   fetchDecorator: (...args: unknown[]) => net.fetchDecorator(...args),
 }));
-vi.mock('@/utils/SupplierStatsStore', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/utils/SupplierStatsStore')>()),
-  incrementException: vi.fn(),
-  incrementFailure: vi.fn(),
-  incrementSuccess: vi.fn(),
-  incrementParseError: vi.fn(),
-}));
-
 class TestSupplier extends SupplierBase<unknown, Product> {
   public static readonly supplierName = 'HaltTestSupplier';
   public static readonly baseURL = 'https://example.invalid';
@@ -116,6 +109,25 @@ describe('SupplierBase halting a supplier for the rest of a search', () => {
       exceptions: { unavailable: 1 },
     });
     expect(supplier.requestCount).toBe(1);
+  });
+
+  it('announces the error and the failed request once, not once per request that was not sent', async () => {
+    const supplier = makeSupplier();
+    const errors = vi.fn();
+    const failures = vi.fn();
+    const stopErrors = onSupplierEvent(SUPPLIER_EVENT.ERROR, errors);
+    const stopFailures = onSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, failures);
+    net.fetchDecorator.mockRejectedValue(new HttpError(522, ''));
+
+    const halt = await request(supplier);
+    await request(supplier);
+    await request(supplier);
+    stopErrors();
+    stopFailures();
+
+    expect(errors).toHaveBeenCalledTimes(1);
+    expect(errors).toHaveBeenCalledWith({ supplier: 'HaltTestSupplier', error: halt });
+    expect(failures).toHaveBeenCalledTimes(1);
   });
 
   it('says once that it is stopping', async () => {

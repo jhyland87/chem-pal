@@ -393,6 +393,39 @@ describe('Chem-Pal search query', () => {
       vitestExpect(searchResults.result_count).toBeGreaterThan(0);
       vitestExpect(searchResults.suppliers_queried).toBeGreaterThan(0);
       vitestExpect(searchResults.suppliers_completed).toBe(searchResults.suppliers_queried);
+      vitestExpect(typeof searchResults.exception_count).toBe('number');
+
+      // Suppliers only announce what they do; the stats store records it because the app's
+      // entry point started recording. If that call goes missing, stats silently stop, so
+      // check the search left both a day record and a per-search run behind.
+      const recorded = await page.evaluate(async () => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const req = indexedDB.open('chempal');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        const rows = await new Promise<
+          {
+            dateKey: string;
+            suppliers: Record<string, { successCount: number }>;
+            runs?: unknown[];
+          }[]
+        >((resolve, reject) => {
+          const req = db.transaction('supplier_stats').objectStore('supplier_stats').getAll();
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        const days = rows.filter((row) => row.dateKey !== 'recent');
+        return {
+          successes: days
+            .flatMap((row) => Object.values(row.suppliers))
+            .reduce((sum, supplier) => sum + supplier.successCount, 0),
+          runs: rows.find((row) => row.dateKey === 'recent')?.runs?.length ?? 0,
+        };
+      });
+      vitestExpect(recorded.successes).toBeGreaterThan(0);
+      vitestExpect(recorded.runs).toBeGreaterThan(0);
 
       // Change the page size to "All" so all rows are visible
       // MUI Select renders a custom dropdown — target the trigger div by aria-label

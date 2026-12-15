@@ -8,14 +8,12 @@ import {
   SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { SupplierBase } from '../SupplierBase';
 
 const stats = vi.hoisted(() => ({ incrementParseError: vi.fn() }));
 
-vi.mock('@/utils/SupplierStatsStore', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/utils/SupplierStatsStore')>()),
-  incrementParseError: (...args: unknown[]) => stats.incrementParseError(...args),
-}));
+onSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, ({ supplier }) => stats.incrementParseError(supplier));
 vi.mock('@/utils/SupplierCache', () => ({
   SupplierCache: class {
     generateCacheKey(query: string) {
