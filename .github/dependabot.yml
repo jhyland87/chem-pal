@@ -1,10 +1,17 @@
 version: 2
 updates:
-  # GitHub Actions only. The npm ecosystem was dropped: its grouped bumps
-  # repeatedly failed CI on the pnpm minimumReleaseAge supply-chain guard
-  # (freshly-published transitive deps) and on lockfile merge conflicts.
-  # Action version bumps have no lockfile and never tripped either, so they
-  # stay automated — grouped into one weekly PR with a release cooldown.
+  # npm: security fixes only. A limit of 0 turns off routine version bumps,
+  # whose grouped PRs kept failing CI on the pnpm minimumReleaseAge guard and
+  # on lockfile conflicts. Security PRs still open, one per advisory, and need
+  # "Dependabot security updates" enabled in the repo settings.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  # Action version bumps have no lockfile, so they stay automated: grouped
+  # into one weekly PR with a release cooldown.
   - package-ecosystem: github-actions
     directory: /
     schedule:
