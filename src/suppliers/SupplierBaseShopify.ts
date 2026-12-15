@@ -1,5 +1,12 @@
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
-import { AVAILABILITY, UOM } from '@/constants/common';
+import {
+  SupplierChallengeError,
+  SupplierHttpError,
+  SupplierResponseFormatError,
+  SupplierUnavailableError,
+  type SupplierError,
+} from '@/helpers/supplierErrors';
+import { httpErrorOptions } from '@/helpers/toSupplierError';
+import { AVAILABILITY, SUPPLIER_ERROR_CODE, UOM } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { findCAS } from '@/helpers/cas';
 import { parsePrice } from '@/helpers/currency';
@@ -22,6 +29,22 @@ import { SupplierBase } from './SupplierBase';
 
 /** Width (px) requested from the Shopify CDN for derived image thumbnails. */
 const SHOPIFY_THUMBNAIL_WIDTH = 200;
+
+/**
+ * Status codes Shopify uses in its own way: one it invented (`430`, `540`) or a standard one it
+ * gives a store-wide meaning (`402`, `423`).
+ * @see https://shopify.dev/docs/api/usage/response-codes
+ */
+const SHOPIFY_STATUS = {
+  /** The shop is frozen until its owner pays the outstanding balance. */
+  SHOP_FROZEN: 402,
+  /** The shop is locked, for exceeding API limits or an account issue. */
+  SHOP_LOCKED: 423,
+  /** Shopify rejected the request as possibly malicious. */
+  SECURITY_REJECTION: 430,
+  /** The endpoint is temporarily disabled and will be back shortly. */
+  TEMPORARILY_DISABLED: 540,
+} as const;
 
 /**
  * Base class for Shopify-based suppliers that provides common functionality for
@@ -66,6 +89,51 @@ export abstract class SupplierBaseShopify
 
   // One request fetches the whole batch.
   protected refreshBatchSize: number = 100;
+
+  /**
+   * Gives Shopify's own status codes their meaning: a `430` security rejection is a bot check,
+   * and a frozen (`402`), locked (`423`) or temporarily disabled (`540`) shop is unavailable.
+   * Cloudflare's codes, which Shopify stores also return, are already handled for every supplier.
+   * @param error - The error as the shared normalizer classified it
+   * @returns A more specific error for one of Shopify's codes, else the error unchanged
+   * @example
+   * ```typescript
+   * this.refineError(new SupplierHttpError('HTTP Error: 430', { status: 430 }));
+   * // => SupplierChallengeError: Shopify 430: request rejected as possibly malicious
+   * this.refineError(new SupplierHttpError('HTTP Error: 540', { status: 540 }));
+   * // => SupplierUnavailableError: Shopify 540: endpoint temporarily disabled
+   * this.refineError(new SupplierHttpError('HTTP Error: 500', { status: 500 })); // unchanged
+   * ```
+   * @source
+   */
+  protected override refineError(error: SupplierError): SupplierError {
+    // Only a plain HTTP error; anything narrower has been classified already.
+    if (!(error instanceof SupplierHttpError) || error.code !== SUPPLIER_ERROR_CODE.HTTP) {
+      return error;
+    }
+    const options = httpErrorOptions(error);
+    switch (error.status) {
+      case SHOPIFY_STATUS.SECURITY_REJECTION:
+        return new SupplierChallengeError(
+          'Shopify 430: request rejected as possibly malicious',
+          options,
+        );
+      case SHOPIFY_STATUS.TEMPORARILY_DISABLED:
+        return new SupplierUnavailableError('Shopify 540: endpoint temporarily disabled', options);
+      case SHOPIFY_STATUS.SHOP_FROZEN:
+        return new SupplierUnavailableError('Shopify 402: the shop is frozen', {
+          ...options,
+          retryable: false,
+        });
+      case SHOPIFY_STATUS.SHOP_LOCKED:
+        return new SupplierUnavailableError('Shopify 423: the shop is locked', {
+          ...options,
+          retryable: false,
+        });
+      default:
+        return error;
+    }
+  }
 
   /**
    * Derives the unique product key from a Shopify product node: its globally

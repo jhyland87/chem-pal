@@ -533,6 +533,29 @@ export class SupplierChallengeError extends SupplierHttpError {
 }
 
 /**
+ * The supplier's site is down or switched off. The request reached the CDN or store platform in
+ * front of it, which answered on the site's behalf: a Cloudflare `52x`/`530` (the server behind
+ * Cloudflare isn't responding), or a platform status such as Shopify's `540`.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @example
+ * ```typescript
+ * if (error instanceof SupplierUnavailableError) {
+ *   // nothing wrong with the request or the supplier class; the store itself is offline
+ * }
+ * ```
+ * @source
+ */
+export class SupplierUnavailableError extends SupplierHttpError {
+  static override readonly defaults: SupplierErrorDefaults = {
+    name: 'SupplierUnavailableError',
+    code: SUPPLIER_ERROR_CODE.UNAVAILABLE,
+    level: 'warn',
+    retryable: true,
+  };
+}
+
+/**
  * The supplier refused our credentials: a `401`, or an API key or token it no longer accepts.
  * @category Exceptions
  * @group Supplier Errors

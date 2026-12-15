@@ -1557,6 +1557,10 @@
     "message": "Авторизация",
     "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
   },
+  "stats_exception_unavailable": {
+    "message": "Сайт не работает",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
   "stats_exception_bad_response": {
     "message": "Некорректный ответ",
     "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."

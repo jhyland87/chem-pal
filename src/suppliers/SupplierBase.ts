@@ -2633,8 +2633,31 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    */
   private toSupplierError(error: unknown, request?: Request): SupplierError {
     return this.countError(
-      toSupplierError(error, this.errorContext(request), request ? 'request' : 'processing'),
+      this.refineError(
+        toSupplierError(error, this.errorContext(request), request ? 'request' : 'processing'),
+      ),
     );
+  }
+
+  /**
+   * A hook for platform bases to narrow an error using what only they know, such as a status
+   * code their platform invented. Runs on every error before it is counted or thrown; return
+   * the error unchanged when there is nothing to add.
+   * @param error - The error as the shared normalizer classified it
+   * @returns The same error, or a more specific one built from it
+   * @example
+   * ```typescript
+   * protected override refineError(error: SupplierError): SupplierError {
+   *   if (error instanceof SupplierHttpError && error.status === 540) {
+   *     return new SupplierUnavailableError('Temporarily disabled', httpErrorOptions(error));
+   *   }
+   *   return error;
+   * }
+   * ```
+   * @source
+   */
+  protected refineError(error: SupplierError): SupplierError {
+    return error;
   }
 
   /**
@@ -3664,10 +3687,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       return await backgroundFetch(url, init);
     } catch (error: unknown) {
       throw this.countError(
-        toSupplierError(
-          error,
-          { ...this.errorContext(), url, method: init?.method ?? 'GET' },
-          'request',
+        this.refineError(
+          toSupplierError(
+            error,
+            { ...this.errorContext(), url, method: init?.method ?? 'GET' },
+            'request',
+          ),
         ),
       );
     }

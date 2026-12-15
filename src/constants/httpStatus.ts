@@ -95,3 +95,36 @@ export enum HttpStatus {
   /** A gateway or proxy timed out waiting for upstream. */
   GATEWAY_TIMEOUT = 504,
 }
+
+/**
+ * Cloudflare's own status codes, sent in place of a standard one when Cloudflare is working but
+ * the site behind it (the "origin") is not. Any site can sit behind Cloudflare, so these can
+ * come back from any supplier.
+ * @see https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/
+ * @category Constants
+ * @group Constants
+ * @example
+ * ```ts
+ * if (response.status === CloudflareStatus.WEB_SERVER_DOWN) return 'the store is offline';
+ * CloudflareStatus.CONNECTION_TIMED_OUT; // => 522
+ * ```
+ * @source
+ */
+export enum CloudflareStatus {
+  /** The origin sent Cloudflare an empty, unknown or unexpected response. */
+  UNKNOWN_ERROR = 520,
+  /** The origin refused Cloudflare's connection. */
+  WEB_SERVER_DOWN = 521,
+  /** Cloudflare timed out connecting to the origin. */
+  CONNECTION_TIMED_OUT = 522,
+  /** Cloudflare could not reach the origin at all. */
+  ORIGIN_UNREACHABLE = 523,
+  /** Cloudflare connected, but the origin did not answer in time. */
+  TIMEOUT_OCCURRED = 524,
+  /** Cloudflare and the origin could not complete a TLS handshake. */
+  SSL_HANDSHAKE_FAILED = 525,
+  /** Cloudflare could not validate the origin's TLS certificate. */
+  INVALID_SSL_CERTIFICATE = 526,
+  /** Cloudflare could not resolve the origin's hostname (served with a 1xxx error in the body). */
+  ORIGIN_DNS_ERROR = 530,
+}

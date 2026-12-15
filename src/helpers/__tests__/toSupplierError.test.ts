@@ -9,9 +9,15 @@ import {
   SupplierRateLimitError,
   SupplierResponseFormatError,
   SupplierTimeoutError,
+  SupplierUnavailableError,
   SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
-import { isChallengeResponse, toSupplierError } from '@/helpers/toSupplierError';
+import {
+  describeCloudflareStatus,
+  httpErrorOptions,
+  isChallengeResponse,
+  toSupplierError,
+} from '@/helpers/toSupplierError';
 import { describe, expect, it } from 'vitest';
 
 const context = { supplier: 'Ambeed', query: 'acetone', url: 'https://a.example/s', method: 'GET' };
@@ -26,6 +32,11 @@ describe('isChallengeResponse', () => {
     expect(isChallengeResponse(403, {}, '<div class="g-recaptcha">CAPTCHA</div>')).toBe(true);
   });
 
+  it("recognizes Cloudflare's 1xxx block pages", () => {
+    expect(isChallengeResponse(403, {}, 'error code: 1020')).toBe(true);
+    expect(isChallengeResponse(403, {}, '<span>Error code: 1006</span>')).toBe(true);
+  });
+
   it('ignores ordinary error responses', () => {
     expect(isChallengeResponse(403, {}, '{"error":"forbidden"}')).toBe(false);
     expect(isChallengeResponse(403, {})).toBe(false);
@@ -34,7 +45,59 @@ describe('isChallengeResponse', () => {
   });
 });
 
+describe('describeCloudflareStatus', () => {
+  it.each([520, 521, 522, 523, 524, 525, 526, 530])('explains %i', (status) => {
+    expect(describeCloudflareStatus(status)).toEqual(expect.any(String));
+  });
+
+  it.each([500, 502, 503, 504, 527, 540])('leaves %i alone', (status) => {
+    expect(describeCloudflareStatus(status)).toBeUndefined();
+  });
+});
+
+describe('httpErrorOptions', () => {
+  it('copies the context, response details and cause', () => {
+    const cause = new HttpError(540, '');
+    const error = new SupplierHttpError('HTTP Error: 540', {
+      ...context,
+      sentQuery: 'acetone',
+      status: 540,
+      statusText: 'x',
+      body: 'off',
+      headers: { server: 'cloudflare' },
+      responseSize: 3,
+      cause,
+    });
+    expect(httpErrorOptions(error)).toEqual({
+      ...context,
+      sentQuery: 'acetone',
+      status: 540,
+      statusText: 'x',
+      body: 'off',
+      headers: { server: 'cloudflare' },
+      responseSize: 3,
+      cause,
+    });
+  });
+});
+
 describe('toSupplierError', () => {
+  it.each([520, 521, 522, 523, 524, 525, 526, 530])(
+    'treats Cloudflare %i as the supplier being unavailable',
+    (status) => {
+      const error = new HttpError(status, '', 'error code: ' + status);
+      const result = toSupplierError(error, context, 'request');
+      expect(result.constructor).toBe(SupplierUnavailableError);
+      expect(result.message).toMatch(new RegExp(`^Cloudflare ${status}: `));
+      expect(result).toMatchObject({ status, retryable: true, level: 'warn', cause: error });
+    },
+  );
+
+  it('still treats a Cloudflare challenge on a 5xx status as a bot check', () => {
+    const error = new HttpError(520, '', '', { headers: { 'cf-mitigated': 'challenge' } });
+    expect(toSupplierError(error, context).constructor).toBe(SupplierChallengeError);
+  });
+
   it('passes a supplier error through, adding only missing context', () => {
     const original = new SupplierResponseFormatError('bad shape', { url: 'https://b.example' });
     const result = toSupplierError(original, context);

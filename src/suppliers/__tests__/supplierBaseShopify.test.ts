@@ -3,6 +3,15 @@ import type { ProductRef } from '@/helpers/productRef';
 import { productSeriesKey, variantSeriesKey } from '@/helpers/priceHistory';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { ProductBuilder } from '@/utils/ProductBuilder';
+import { HttpError } from '@/helpers/exceptions';
+import {
+  SupplierChallengeError,
+  SupplierHttpError,
+  SupplierRateLimitError,
+  SupplierResponseFormatError,
+  SupplierUnavailableError,
+  type SupplierError,
+} from '@/helpers/supplierErrors';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import withVariantsResponse from '../__fixtures__/thelabstockroom/product-with-variants.json';
 import byIdResponse from '../__fixtures__/thelabstockroom/products-by-id.json';
@@ -73,6 +82,12 @@ class TestShopify extends SupplierBaseShopify {
   public static readonly paymentMethods = [] as PaymentMethod[];
   protected static readonly apiURL = 'test.myshopify.com';
 
+  public callRefineError(error: SupplierError): SupplierError {
+    return (this as unknown as { refineError: (e: SupplierError) => SupplierError }).refineError(
+      error,
+    );
+  }
+
   public callInitProductBuilders(nodes: ShopifyProductNode[]) {
     return (
       this as unknown as {
@@ -89,6 +104,66 @@ class TestShopify extends SupplierBaseShopify {
     ).filterProducts(nodes);
   }
 }
+
+describe('SupplierBaseShopify refineError', () => {
+  const supplier = new TestShopify('acetone', 5, new AbortController());
+  const httpError = (status: number) =>
+    new SupplierHttpError(`HTTP Error: ${status}`, {
+      status,
+      supplier: 'TestShopify',
+      url: 'https://test.myshopify.com/api/graphql.json',
+      body: 'nope',
+    });
+
+  it.each([
+    [430, SupplierChallengeError, true],
+    [540, SupplierUnavailableError, true],
+    [402, SupplierUnavailableError, false],
+    [423, SupplierUnavailableError, false],
+  ] as const)('turns a %i into its own error', (status, expected, retryable) => {
+    const refined = supplier.callRefineError(httpError(status));
+
+    expect(refined.constructor).toBe(expected);
+    expect(refined.message).toMatch(new RegExp(`^Shopify ${status}: `));
+    expect(refined).toMatchObject({
+      status,
+      retryable,
+      supplier: 'TestShopify',
+      url: 'https://test.myshopify.com/api/graphql.json',
+      body: 'nope',
+    });
+  });
+
+  it('leaves other statuses and already-specific errors alone', () => {
+    const serverError = httpError(500);
+    const rateLimited = new SupplierRateLimitError('HTTP Error: 429', { status: 429 });
+    const refinedOnce = supplier.callRefineError(httpError(430));
+    const formatError = new SupplierResponseFormatError('Invalid Shopify search response');
+
+    expect(supplier.callRefineError(serverError)).toBe(serverError);
+    expect(supplier.callRefineError(rateLimited)).toBe(rateLimited);
+    expect(supplier.callRefineError(refinedOnce)).toBe(refinedOnce);
+    expect(supplier.callRefineError(formatError)).toBe(formatError);
+  });
+
+  it('applies when the supplier converts a failed response', () => {
+    const converted = (
+      supplier as unknown as { toSupplierError: (e: unknown) => SupplierError }
+    ).toSupplierError(new HttpError(540, ''));
+
+    expect(converted).toBeInstanceOf(SupplierUnavailableError);
+    expect(converted.supplier).toBe('TestShopify');
+  });
+
+  it("gets Cloudflare's codes from the shared handling, like any supplier", () => {
+    const converted = (
+      supplier as unknown as { toSupplierError: (e: unknown) => SupplierError }
+    ).toSupplierError(new HttpError(530, ''));
+
+    expect(converted).toBeInstanceOf(SupplierUnavailableError);
+    expect(converted.message).toMatch(/^Cloudflare 530: /);
+  });
+});
 
 describe('SupplierBaseShopify initProductBuilders', () => {
   afterEach(() => vi.restoreAllMocks());

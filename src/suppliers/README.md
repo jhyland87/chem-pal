@@ -220,8 +220,10 @@ and `url`/`status` if known; `SupplierBase` adds the supplier, query and request
 | A bug or bad internal input | `SupplierUnexpectedError` |
 
 Network, timeout, HTTP status, rate-limit (`SupplierRateLimitError`), bot-check
-(`SupplierChallengeError`) and abort (`SearchAbortedError`) errors come out of
-`SupplierBase.fetch`; don't construct them. Branch with `instanceof`, and log with
+(`SupplierChallengeError`), site-down (`SupplierUnavailableError`, e.g. Cloudflare's `52x`/`530`)
+and abort (`SearchAbortedError`) errors come out of `SupplierBase.fetch`; don't construct them.
+A platform base that has its own status codes maps them by overriding `refineError`
+(see `SupplierBaseShopify`). Branch with `instanceof`, and log with
 `logSupplierError(logger, message, error)`.
 
 ---

@@ -8,7 +8,7 @@
  */
 import { supplierErrors as errorConfig } from '@/../config.json';
 import { SEARCH_ABORT_REASON } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
+import { CloudflareStatus, HttpStatus } from '@/constants/httpStatus';
 import { getErrorMessage, HttpError, isAbortError } from '@/helpers/exceptions';
 import {
   SearchAbortedError,
@@ -20,6 +20,7 @@ import {
   SupplierParseError,
   SupplierRateLimitError,
   SupplierTimeoutError,
+  SupplierUnavailableError,
   SupplierUnexpectedError,
   type SupplierErrorContext,
   type SupplierHttpErrorOptions,
@@ -41,7 +42,8 @@ export type SupplierErrorPhase = 'request' | 'processing';
 /**
  * Tells a bot check apart from an ordinary error response. A `cf-mitigated: challenge` header
  * is Cloudflare saying so outright; otherwise a blocked status whose body carries one of the
- * markers in `config.json` (`supplierErrors.challengeBodyMarkers`) counts.
+ * markers in `config.json` (`supplierErrors.challengeBodyMarkers`) counts. That includes
+ * Cloudflare's `error code: 10xx` block pages (banned IP, access denied), which arrive as a `403`.
  * @category Exceptions
  * @group Supplier Errors
  * @param status - The HTTP status of the response
@@ -52,6 +54,7 @@ export type SupplierErrorPhase = 'request' | 'processing';
  * ```typescript
  * isChallengeResponse(403, { 'cf-mitigated': 'challenge' });            // true
  * isChallengeResponse(503, {}, '<title>Just a moment...</title>');      // true
+ * isChallengeResponse(403, {}, 'error code: 1020');                     // true
  * isChallengeResponse(403, {}, '{"error":"forbidden"}');                // false
  * isChallengeResponse(200, {}, '<title>Just a moment...</title>');      // false
  * ```
@@ -70,6 +73,71 @@ export function isChallengeResponse(
   }
   const text = body.toLowerCase();
   return errorConfig.challengeBodyMarkers.some((marker) => text.includes(marker));
+}
+
+/**
+ * What each of Cloudflare's own statuses says about the site behind it, for the error message.
+ * @source
+ */
+const CLOUDFLARE_STATUS_TEXT: Readonly<Record<number, string>> = {
+  [CloudflareStatus.UNKNOWN_ERROR]: 'the server sent Cloudflare an unknown or empty response',
+  [CloudflareStatus.WEB_SERVER_DOWN]: 'the server refused the connection from Cloudflare',
+  [CloudflareStatus.CONNECTION_TIMED_OUT]: 'Cloudflare timed out connecting to the server',
+  [CloudflareStatus.ORIGIN_UNREACHABLE]: 'Cloudflare could not reach the server',
+  [CloudflareStatus.TIMEOUT_OCCURRED]: 'the server did not answer Cloudflare in time',
+  [CloudflareStatus.SSL_HANDSHAKE_FAILED]: 'the TLS handshake with the server failed',
+  [CloudflareStatus.INVALID_SSL_CERTIFICATE]: "the server's TLS certificate is invalid",
+  [CloudflareStatus.ORIGIN_DNS_ERROR]: "Cloudflare could not resolve the server's hostname",
+};
+
+/**
+ * Explains one of Cloudflare's own status codes, which mean Cloudflare is up but the supplier's
+ * server behind it is not.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param status - The HTTP status of the response
+ * @returns What went wrong at the supplier's server, or `undefined` for any other status
+ * @example
+ * ```typescript
+ * describeCloudflareStatus(522); // 'Cloudflare timed out connecting to the server'
+ * describeCloudflareStatus(530); // "Cloudflare could not resolve the server's hostname"
+ * describeCloudflareStatus(503); // undefined
+ * ```
+ * @source
+ */
+export function describeCloudflareStatus(status: number): string | undefined {
+  return CLOUDFLARE_STATUS_TEXT[status];
+}
+
+/**
+ * Copies a failed response's details off an HTTP error, for rebuilding it as a narrower class.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param error - The error to copy from
+ * @returns Its context and response details, with the same `cause`
+ * @example
+ * ```typescript
+ * // A platform base turning its own status code into a specific error:
+ * if (error.status === 540) {
+ *   return new SupplierUnavailableError('Shopify 540: temporarily disabled', httpErrorOptions(error));
+ * }
+ * ```
+ * @source
+ */
+export function httpErrorOptions(error: SupplierHttpError): SupplierHttpErrorOptions {
+  return {
+    supplier: error.supplier,
+    query: error.query,
+    sentQuery: error.sentQuery,
+    url: error.url,
+    method: error.method,
+    status: error.status,
+    responseSize: error.responseSize,
+    statusText: error.statusText,
+    body: error.body,
+    headers: error.headers,
+    cause: error.cause,
+  };
 }
 
 /**
@@ -100,11 +168,13 @@ function parseRetryAfter(value?: string): number | undefined {
  * Picks the {@link SupplierHttpError} subclass that matches a failed response.
  * @param error - The transport error from `fetchDecorator`
  * @param context - Where the request was made
- * @returns A rate-limit, challenge or auth error when the response is one, else the base class
+ * @returns A rate-limit, challenge, unavailable or auth error when the response is one, else the
+ * base class
  * @example
  * ```typescript
  * fromHttpError(new HttpError(429, 'Too Many Requests'), {}); // SupplierRateLimitError
  * fromHttpError(new HttpError(401, 'Unauthorized'), {});      // SupplierAuthError
+ * fromHttpError(new HttpError(522, ''), {});                  // SupplierUnavailableError
  * fromHttpError(new HttpError(500, 'Server Error'), {});      // SupplierHttpError (retryable)
  * ```
  * @source
@@ -127,6 +197,10 @@ function fromHttpError(error: HttpError, context: SupplierErrorContext): Supplie
   }
   if (isChallengeResponse(error.status, error.headers, error.body)) {
     return new SupplierChallengeError(error.message, options);
+  }
+  const cloudflare = describeCloudflareStatus(error.status);
+  if (cloudflare !== undefined) {
+    return new SupplierUnavailableError(`Cloudflare ${error.status}: ${cloudflare}`, options);
   }
   if (error.status === HttpStatus.UNAUTHORIZED) {
     return new SupplierAuthError(error.message, options);

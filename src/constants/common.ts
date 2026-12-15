@@ -337,6 +337,8 @@ export const SUPPLIER_ERROR_CODE = {
   AUTH: 'auth',
   /** The response arrived but could not be used. */
   BAD_RESPONSE: 'bad_response',
+  /** The supplier's site is down or switched off, as reported by its CDN or store platform. */
+  UNAVAILABLE: 'unavailable',
   /** The response had no body. */
   EMPTY_RESPONSE: 'empty_response',
   /** The body was not valid JSON or HTML. */

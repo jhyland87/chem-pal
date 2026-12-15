@@ -25,7 +25,8 @@ typed) say what was requested; the stats panel's Exceptions tab counts them per 
 day. A `SupplierResponseFormatError` or `SupplierEmptyResponseError` means the shape
 changed (fix the parser or its type guard); `SupplierParseError` means the body isn't the
 expected JSON/HTML; `SupplierChallengeError`, `SupplierAuthError` or a 403 point at a bot
-check or key, not markup. `ProductUnavailableError` is a delisted product, not a break.
+check or key, not markup. `ProductUnavailableError` is a delisted product, not a break. `SupplierUnavailableError`
+means the store itself is down (a Cloudflare `52x`/`530`, a disabled Shopify shop): wait, don't fix.
 Source of truth: `src/helpers/supplierErrors.ts`.
 
 ## 2. Update the fixture first
