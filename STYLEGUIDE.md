@@ -236,6 +236,11 @@ There are zero `!` assertions; keep it that way.
   it to show it's deliberate.
 - **`throw new Error('…')`** — always `new`, always an `Error` (or subclass), never a
   string, and never reject a promise with a non-Error. Non-Errors carry no stack trace.
+- **Supplier code throws a `SupplierError` subclass**, never a bare `Error` or `HttpError`
+  (`@/helpers/supplierErrors` lists them). Pass the lower-level error as `cause` rather than
+  discarding it.
+- **Branch on a caught supplier error with `instanceof`** (or `error.code`), not by matching
+  `error.message`.
 - **In `catch`, assume the value is an `Error`.** Don't write defensive non-Error handling
   unless a specific API is known to violate that, and comment where it comes from.
 - **Never leave an empty `catch {}`.** If doing nothing is right, the comment explains why.

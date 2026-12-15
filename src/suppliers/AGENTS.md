@@ -12,4 +12,6 @@ Loaded when working in this directory. Overview: [README.md](README.md). Checkli
 - `ProductBuilder` optional setters take `unknown`; pass raw scraped values straight in.
 - Tests that import `SupplierBase` import `ProductBuilder` **first** (module-init cycle).
 - A supplier's hosts must be in `public/manifest.json` or every request fails.
+- Throw `SupplierError` subclasses (`@/helpers/supplierErrors`), never bare `Error`/`HttpError`.
+  The `httpGet*` helpers throw on failure and never return `undefined`; no `if (!response)` guard.
 - Parked suppliers live in `disabled/` and are not wired into `index.ts`.

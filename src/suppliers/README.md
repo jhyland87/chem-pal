@@ -191,10 +191,38 @@ serialized to a query string and `path` may be relative to `baseURL`.
 | `httpPostJson({ path, body, headers })` | parsed JSON from a POST |
 | `httpGet({ path })` | the raw response (branch on content type yourself) |
 
+Every helper **throws** on failure (network, timeout, HTTP status, 429, bot check, abort) as a
+`SupplierError`; none returns `undefined`, so don't guard the result for failure. A throw in
+`queryProducts` fails that supplier's search; a throw in `getProductData` skips just that
+product. Where one failed request must not sink the rest (later pages, optional enrichment),
+wrap it in a narrow `try/catch` that rethrows `SearchAbortedError`, logs at `warn` and
+continues — see `SupplierFichema.queryProducts` and `SupplierVWR.httpGetJsonOptional`.
+
 The query the store actually searches is `this.effectiveQuery` — when the user's input is a
 CAS/formula/SMILES identifier the base swaps it for the resolved chemical name, unless the
 supplier sets `supportsCAS` / `supportsFormula` / `supportsSMILES` (its search understands
 that identifier natively). Use `this.effectiveQuery` in `queryProducts` unless you've opted in.
+
+### Errors
+
+Supplier code throws a `SupplierError` subclass from `@/helpers/supplierErrors` (the source of
+truth for the hierarchy), never a bare `Error` or `HttpError`. Pass a message, plus `cause`
+and `url`/`status` if known; `SupplierBase` adds the supplier, query and request.
+
+| Situation | Throw |
+| --- | --- |
+| A type guard rejected the response's shape | `SupplierResponseFormatError` |
+| No body, or none of the expected content | `SupplierEmptyResponseError` |
+| Body isn't valid JSON/HTML | `SupplierParseError` |
+| A refetched product is no longer listed | `ProductUnavailableError` (reported as unavailable) |
+| API key/token rejected | `SupplierAuthError` |
+| Usable response, problem with no narrower class | `SupplierResponseError` |
+| A bug or bad internal input | `SupplierUnexpectedError` |
+
+Network, timeout, HTTP status, rate-limit (`SupplierRateLimitError`), bot-check
+(`SupplierChallengeError`) and abort (`SearchAbortedError`) errors come out of
+`SupplierBase.fetch`; don't construct them. Branch with `instanceof`, and log with
+`logSupplierError(logger, message, error)`.
 
 ---
 
@@ -209,6 +237,7 @@ scrapes each product's HTML detail page.
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity } from '@/helpers/quantity';
 import { findCAS } from '@/helpers/cas';
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isPopulatedObject } from '@/utils/typeGuards/common';
@@ -257,8 +286,7 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
     });
 
     if (!isPopulatedObject(response) || !Array.isArray(response.items)) {
-      this.logger.error('No search results', { query });
-      return;
+      throw new SupplierResponseFormatError('Search response has no items array');
     }
 
     // Rank/filter the raw items by title before building — the base scores each
@@ -317,7 +345,7 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
     return this.getProductDataWithCache(product, async (builder) => {
       const detail = await this.httpGetJson({ path: `/api/product/${builder.get('id')}` });
       if (!isPopulatedObject(detail)) {
-        return builder;
+        throw new SupplierResponseFormatError('Product detail is not an object');
       }
 
       const quantity = parseQuantity(detail.pack_size);
@@ -364,7 +392,7 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
 
 Key points:
 
-- **`httpGetJson`**, never `fetch`. `params` becomes the query string.
+- **`httpGetJson`**, never `fetch`. `params` becomes the query string. It throws on failure.
 - **Validate with a type guard** (`isSearchResultItem`), don't cast — assertions are banned
   outside tests. Guards live in [`src/utils/typeGuards/`](../utils/typeGuards/).
 - **`fuzzyFilterAst`** does the ranking; you just feed it the raw items and it calls your
@@ -381,6 +409,7 @@ product nodes. This mirrors [`SupplierLoudwolf.ts`](SupplierLoudwolf.ts).
 ```typescript
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity } from '@/helpers/quantity';
+import { SupplierEmptyResponseError } from '@/helpers/supplierErrors';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { SupplierBase } from './SupplierBase';
@@ -428,8 +457,7 @@ export class SupplierBeakerSupply
     });
 
     if (!html) {
-      this.logger.error('No search response', { query });
-      return;
+      throw new SupplierEmptyResponseError('Search page was empty');
     }
 
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -488,7 +516,7 @@ export class SupplierBeakerSupply
     return this.getProductDataWithCache(product, async (builder) => {
       const html = await this.httpGetHtml({ path: builder.get('url') });
       if (!html) {
-        return builder;
+        throw new SupplierEmptyResponseError('Product page was empty');
       }
 
       const doc = new DOMParser().parseFromString(html, 'text/html');
