@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import * as v from 'valibot';
 
 const searchResponseItemSchema = v.object({
@@ -211,7 +212,7 @@ export function isValidSearchResponse(response: unknown): response is Chemsavers
  *
  * @category Typeguards
  * @param response - Response object to validate
- * @throws Error if response is not a valid SearchResponse
+ * @throws SupplierResponseFormatError if response is not a valid SearchResponse
  * @example
  * ```typescript
  * try {
@@ -228,6 +229,6 @@ export function assertValidSearchResponse(
   response: unknown,
 ): asserts response is ChemsaversSearchResponse {
   if (!isValidSearchResponse(response)) {
-    throw new Error('Invalid search response', { cause: response });
+    throw new SupplierResponseFormatError('Invalid search response', { cause: response });
   }
 }

@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import * as v from 'valibot';
 
 const ambeedProductListResponseSchema = v.object({
@@ -36,7 +37,7 @@ export function isAmbeedProductListResponse(data: unknown): data is AmbeedProduc
  *
  * @category Typeguards
  * @param data - The response data to assert
- * @throws Error if the data is not a valid AmbeedProductListResponse
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductListResponse
  * @example
  * ```typescript
  * try {
@@ -53,7 +54,7 @@ export function assertIsAmbeedProductListResponse(
   data: unknown,
 ): asserts data is AmbeedProductListResponse {
   if (!isAmbeedProductListResponse(data)) {
-    throw new Error('assertIsAmbeedProductListResponse failed');
+    throw new SupplierResponseFormatError('assertIsAmbeedProductListResponse failed');
   }
 }
 
@@ -215,7 +216,7 @@ export function isAmbeedProductPriceResponse(data: unknown): data is AmbeedProdu
  * Throws an error if the data does not match the expected structure.
  * @category Typeguards
  * @param data - The response data to assert
- * @throws Error if the data is not a valid AmbeedProductPriceResponse
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductPriceResponse
  * @example
  * ```typescript
  * assertIsAmbeedProductPriceResponse(response);
@@ -228,7 +229,7 @@ export function assertIsAmbeedProductPriceResponse(
   data: unknown,
 ): asserts data is AmbeedProductPriceResponse {
   if (!isAmbeedProductPriceResponse(data)) {
-    throw new Error('assertIsAmbeedProductPriceResponse failed');
+    throw new SupplierResponseFormatError('assertIsAmbeedProductPriceResponse failed');
   }
 }
 
@@ -273,7 +274,7 @@ export function isAmbeedGetSearchProductAndRecommendedProductsByCASResponse(
  * does not match the expected structure.
  * @category Typeguards
  * @param data - The response data to assert
- * @throws Error if the data is not a valid
+ * @throws SupplierResponseFormatError if the data is not a valid
  *   AmbeedGetSearchProductAndRecommendedProductsByCASResponse
  * @example
  * ```typescript
@@ -287,7 +288,9 @@ export function assertIsAmbeedGetSearchProductAndRecommendedProductsByCASRespons
   data: unknown,
 ): asserts data is AmbeedGetSearchProductAndRecommendedProductsByCASResponse {
   if (!isAmbeedGetSearchProductAndRecommendedProductsByCASResponse(data)) {
-    throw new Error('assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse failed');
+    throw new SupplierResponseFormatError(
+      'assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse failed',
+    );
   }
 }
 
@@ -326,7 +329,7 @@ export function isAmbeedProductStockResponse(data: unknown): data is AmbeedProdu
  *
  * @category Typeguards
  * @param data - The response data to assert
- * @throws Error if the data is not a valid AmbeedProductStockResponse
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductStockResponse
  * @example
  * ```typescript
  * assertIsAmbeedProductStockResponse(response);
@@ -338,7 +341,7 @@ export function assertIsAmbeedProductStockResponse(
   data: unknown,
 ): asserts data is AmbeedProductStockResponse {
   if (!isAmbeedProductStockResponse(data)) {
-    throw new Error('assertIsAmbeedProductStockResponse failed');
+    throw new SupplierResponseFormatError('assertIsAmbeedProductStockResponse failed');
   }
 }
 
@@ -381,7 +384,7 @@ export function isAmbeedGetPmsSdsByAmsResponse(
  *
  * @category Typeguards
  * @param data - The response data to assert
- * @throws Error if the data is not a valid AmbeedGetPmsSdsByAmsResponse
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedGetPmsSdsByAmsResponse
  * @example
  * ```typescript
  * assertIsAmbeedGetPmsSdsByAmsResponse(response);
@@ -393,6 +396,6 @@ export function assertIsAmbeedGetPmsSdsByAmsResponse(
   data: unknown,
 ): asserts data is AmbeedGetPmsSdsByAmsResponse {
   if (!isAmbeedGetPmsSdsByAmsResponse(data)) {
-    throw new Error('assertIsAmbeedGetPmsSdsByAmsResponse failed');
+    throw new SupplierResponseFormatError('assertIsAmbeedGetPmsSdsByAmsResponse failed');
   }
 }

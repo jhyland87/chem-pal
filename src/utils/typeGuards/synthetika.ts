@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import * as v from 'valibot';
 import { Logger } from '@/utils/Logger';
 
@@ -58,11 +59,15 @@ export function assertIsSynthetikaSearchResponse(
   data: unknown,
 ): asserts data is SynthetikaSearchResponse {
   if (!data || typeof data !== 'object') {
-    throw new Error('isSynthetikaSearchResponse: data is falsey or not an object');
+    throw new SupplierResponseFormatError(
+      'isSynthetikaSearchResponse: data is falsey or not an object',
+    );
   }
 
   if (!isSynthetikaSearchResponse(data)) {
-    throw new Error('isSynthetikaSearchResponse: data is not a SynthetikaSearchResponse');
+    throw new SupplierResponseFormatError(
+      'isSynthetikaSearchResponse: data is not a SynthetikaSearchResponse',
+    );
   }
 }
 
@@ -177,11 +182,15 @@ export function assertIsSynthetikaProductPrice(
 ): asserts data is SynthetikaProductPrice {
   if (!data || typeof data !== 'object') {
     logger.debug('isSynthetikaProductPrice: data is falsey or not an object');
-    throw new Error('isSynthetikaProductPrice: data is falsey or not an object');
+    throw new SupplierResponseFormatError(
+      'isSynthetikaProductPrice: data is falsey or not an object',
+    );
   }
 
   if (!isSynthetikaProductPrice(data)) {
     logger.debug('isSynthetikaProductPrice: data is missing base or final');
-    throw new Error('isSynthetikaProductPrice: data is missing base or final');
+    throw new SupplierResponseFormatError(
+      'isSynthetikaProductPrice: data is missing base or final',
+    );
   }
 }
