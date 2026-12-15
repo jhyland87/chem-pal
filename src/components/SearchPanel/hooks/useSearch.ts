@@ -15,6 +15,7 @@ import {
 } from '@/../config.json';
 import { useStatusBar } from '@/components/StatusBar';
 import { loadSupplierHealth, recordSearchHealth, suppliersToSkip } from '@/helpers/supplierHealth';
+import { summarizeSearchExceptions } from '@/helpers/supplierStats';
 import { useAppContext } from '@/context';
 import { SearchEvent, emitSearchEvent, type SearchOutcomeDetail } from '@/events/searchEvents';
 import { getErrorMessage } from '@/helpers/exceptions';
@@ -777,6 +778,7 @@ export function useSearch() {
         durationMs: Math.round(performance.now() - startSearchTime),
         suppliersQueried: productQueryFactory?.suppliersQueried ?? 0,
         suppliersCompleted: productQueryFactory?.suppliersCompleted ?? 0,
+        exceptions: summarizeSearchExceptions(productQueryFactory?.supplierOutcomes ?? []),
       });
 
       /**

@@ -293,6 +293,8 @@ export interface SupplierSearchTally {
   requestsFailed: number;
   /** Responses or products that could not be parsed. */
   parseErrors: number;
+  /** How many supplier errors of each kind were thrown; absent when there were none. */
+  exceptions?: Partial<Record<SupplierErrorCode, number>>;
   /** Requests answered `429 Too Many Requests`. */
   rateLimitedRequests: number;
 }

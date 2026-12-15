@@ -222,6 +222,24 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
       return undefined;
     }
 
+    it('tallies an error that ends the search', async () => {
+      const supplier = new TestSupplier('acetone', 5, new AbortController());
+      supplier.initCache();
+      const thrown = new SupplierResponseFormatError('Invalid products response');
+      vi.spyOn(
+        supplier as unknown as { queryProducts: () => Promise<void> },
+        'queryProducts',
+      ).mockRejectedValue(thrown);
+
+      await expect(async () => {
+        for await (const _product of supplier.execute()) {
+          // no products
+        }
+      }).rejects.toBe(thrown);
+
+      expect(supplier.searchTally.exceptions).toEqual({ unexpected_format: 1 });
+    });
+
     it('wraps an unknown error with the supplier and query', async () => {
       const cause = new TypeError('x is undefined');
       const failure = await failSearch('acetone', cause);

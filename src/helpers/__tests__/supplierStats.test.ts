@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   aggregateExceptionCounts,
+  summarizeSearchExceptions,
   classifySupplierHealth,
   EXCESSIVE_RATIO,
   filterStatsByRange,
@@ -197,6 +198,48 @@ describe('statusLabelKey', () => {
     const keys = statuses.map(statusLabelKey);
     expect(new Set(keys).size).toBe(statuses.length);
     expect(keys.every((k) => k.startsWith('stats_status_'))).toBe(true);
+  });
+});
+
+describe('summarizeSearchExceptions', () => {
+  const tally = { successes: 0, failures: 0, rateLimited: 0, parseErrors: 0 };
+
+  it('adds up the errors by type and by supplier', () => {
+    const summary = summarizeSearchExceptions([
+      {
+        supplier: 'Ambeed',
+        status: 'rate_limited',
+        resultCount: 0,
+        tally: { ...tally, exceptions: { rate_limited: 3 } },
+      },
+      {
+        supplier: 'VWR',
+        status: 'ok',
+        resultCount: 4,
+        tally: { ...tally, exceptions: { parse: 1, rate_limited: 1 } },
+      },
+    ] as unknown as Parameters<typeof summarizeSearchExceptions>[0]);
+
+    expect(summary).toEqual({
+      total: 5,
+      byType: { rate_limited: 4, parse: 1 },
+      bySupplier: { Ambeed: { rate_limited: 3 }, VWR: { parse: 1, rate_limited: 1 } },
+    });
+  });
+
+  it('leaves out suppliers that threw nothing or have no tally', () => {
+    const summary = summarizeSearchExceptions([
+      { supplier: 'Loudwolf', status: 'ok', resultCount: 2 },
+      { supplier: 'Carolina', status: 'ok', resultCount: 1, tally },
+      {
+        supplier: 'Odd',
+        status: 'failed',
+        resultCount: 0,
+        tally: { ...tally, exceptions: { bogus: 2, parse: 0 } },
+      },
+    ] as unknown as Parameters<typeof summarizeSearchExceptions>[0]);
+
+    expect(summary).toEqual({ total: 0, byType: {}, bySupplier: {} });
   });
 });
 

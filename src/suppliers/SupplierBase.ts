@@ -3,6 +3,7 @@ import {
   PRODUCT_REFRESH_STATUS,
   SEARCH_ABORT_REASON,
   UOM,
+  type SupplierErrorCode,
   type SupplierSearchTally,
 } from '@/constants/common';
 import { FUZZ_SCORERS, isFuzzScorerName, type FuzzScorerFn } from '@/constants/fuzzScorers';
@@ -715,6 +716,15 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   private readonly tally = { requestsSucceeded: 0, requestsFailed: 0, parseErrors: 0 };
 
   /**
+   * Supplier errors thrown during this search, by code, reported through {@link searchTally}.
+   * A stopped search is not an error of the supplier's, so it is left out.
+   */
+  private readonly exceptionTally: Partial<Record<SupplierErrorCode, number>> = {};
+
+  /** Errors already in {@link exceptionTally}, so one caught at several levels counts once. */
+  private readonly talliedErrors = new WeakSet<SupplierError>();
+
+  /**
    * The term most recently sent to the supplier's search, which differs from {@link query} when
    * an advanced query is split into terms. Attached to errors as `sentQuery`.
    */
@@ -848,12 +858,20 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @example
    * ```typescript
    * supplier.searchTally;
-   * // => { requestsSucceeded: 0, requestsFailed: 4, parseErrors: 0, rateLimitedRequests: 0 }
+   * // => { requestsSucceeded: 0, requestsFailed: 4, parseErrors: 0, rateLimitedRequests: 0,
+   * //      exceptions: { network: 4 } }
    * ```
    * @source
    */
   public get searchTally(): SupplierSearchTally {
-    return { ...this.tally, rateLimitedRequests: this.rateLimitedRequests };
+    const tally: SupplierSearchTally = {
+      ...this.tally,
+      rateLimitedRequests: this.rateLimitedRequests,
+    };
+    if (Object.keys(this.exceptionTally).length > 0) {
+      tally.exceptions = { ...this.exceptionTally };
+    }
+    return tally;
   }
 
   /**
@@ -2618,8 +2636,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }
 
   /**
-   * Counts an error toward this supplier's per-exception stats. The store ignores an error it
-   * has already counted, so this is safe at every level an error passes through.
+   * Counts an error toward this supplier's per-exception stats and this search's tally. Both
+   * ignore an error they have already counted, so this is safe at every level an error passes
+   * through.
    * @param error - The error being thrown or handled
    * @returns The same error, so the call can wrap a `throw`
    * @example
@@ -2630,6 +2649,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    */
   private countError<E extends SupplierError>(error: E): E {
     incrementException(this.supplierName, error);
+    if (error instanceof SearchAbortedError || this.talliedErrors.has(error)) {
+      return error;
+    }
+    this.talliedErrors.add(error);
+    this.exceptionTally[error.code] = (this.exceptionTally[error.code] ?? 0) + 1;
     return error;
   }
 

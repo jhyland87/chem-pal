@@ -22,6 +22,8 @@
  * hotkey events). Use the enum member everywhere — never the raw string.
  * @source
  */
+import type { SearchExceptionSummary } from '@/helpers/supplierStats';
+
 export enum SearchEvent {
   /** A search has started; the loading animation should begin. */
   STARTED = 'chempal:search-started',
@@ -50,6 +52,8 @@ export interface SearchOutcomeDetail {
   suppliersQueried: number;
   /** How many of those had finished when the search ended. */
   suppliersCompleted: number;
+  /** The supplier errors thrown during the search, in total, by type and by supplier. */
+  exceptions?: SearchExceptionSummary;
 }
 
 /**

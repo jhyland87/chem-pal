@@ -9,7 +9,11 @@
  * @source
  */
 
-import { SUPPLIER_ERROR_CODE, type SupplierErrorCode } from '@/constants/common';
+import {
+  SUPPLIER_ERROR_CODE,
+  type SupplierErrorCode,
+  type SupplierOutcome,
+} from '@/constants/common';
 
 /**
  * Selectable window for the stats views.
@@ -346,4 +350,57 @@ export function aggregateExceptionCounts(stats: SupplierStatsData): SupplierExce
   return [...bySupplier.values()].sort(
     (a, b) => b.total - a.total || a.supplier.localeCompare(b.supplier),
   );
+}
+
+/**
+ * The supplier errors thrown during one search, for the end-of-search analytics event.
+ * @category Helpers
+ * @group Types
+ * @source
+ */
+export interface SearchExceptionSummary {
+  /** Every supplier error thrown during the search. */
+  total: number;
+  /** How many of each kind were thrown, keyed by error code. */
+  byType: Partial<Record<SupplierErrorCode, number>>;
+  /** The same counts per supplier. Suppliers that threw nothing are absent. */
+  bySupplier: Record<string, Partial<Record<SupplierErrorCode, number>>>;
+}
+
+/**
+ * Adds up the supplier errors thrown during one search from each supplier's outcome.
+ * @param outcomes - How each supplier's part of the search ended.
+ * @returns The total, the counts by error code, and the counts by supplier.
+ * @example
+ * ```ts
+ * summarizeSearchExceptions([
+ *   { supplier: 'Ambeed', status: 'rate_limited', resultCount: 0,
+ *     tally: { ...counts, exceptions: { rate_limited: 3 } } },
+ *   { supplier: 'VWR', status: 'ok', resultCount: 4,
+ *     tally: { ...counts, exceptions: { parse: 1, rate_limited: 1 } } },
+ *   { supplier: 'Loudwolf', status: 'ok', resultCount: 2 },
+ * ]);
+ * // => { total: 5, byType: { rate_limited: 4, parse: 1 },
+ * //      bySupplier: { Ambeed: { rate_limited: 3 }, VWR: { parse: 1, rate_limited: 1 } } }
+ * ```
+ * @category Helpers
+ * @group Stats
+ * @source
+ */
+export function summarizeSearchExceptions(
+  outcomes: readonly SupplierOutcome[],
+): SearchExceptionSummary {
+  const summary: SearchExceptionSummary = { total: 0, byType: {}, bySupplier: {} };
+  for (const { supplier, tally } of outcomes) {
+    for (const [code, count] of Object.entries(tally?.exceptions ?? {})) {
+      if (!isSupplierErrorCode(code) || !(count > 0)) {
+        continue;
+      }
+      summary.total += count;
+      summary.byType[code] = (summary.byType[code] ?? 0) + count;
+      summary.bySupplier[supplier] ??= {};
+      summary.bySupplier[supplier][code] = (summary.bySupplier[supplier][code] ?? 0) + count;
+    }
+  }
+  return summary;
 }
