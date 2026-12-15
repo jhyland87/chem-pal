@@ -1,29 +1,5 @@
-import {
-  EmptyResponseError,
-  HttpError,
-  isAbortError,
-  isExpectedAbort,
-  isRateLimited,
-} from '@/helpers/exceptions';
+import { HttpError, isAbortError, isExpectedAbort, isRateLimited } from '@/helpers/exceptions';
 import { describe, expect, it } from 'vitest';
-
-describe('EmptyResponseError', () => {
-  it('is an Error with the given message and name', () => {
-    const err = new EmptyResponseError('Response is empty');
-    expect(err).toBeInstanceOf(Error);
-    expect(err).toBeInstanceOf(EmptyResponseError);
-    expect(err.message).toBe('Response is empty');
-    expect(err.name).toBe('EmptyResponseError');
-  });
-
-  it('is catchable via instanceof', () => {
-    try {
-      throw new EmptyResponseError('empty');
-    } catch (error) {
-      expect(error instanceof EmptyResponseError).toBe(true);
-    }
-  });
-});
 
 describe('HttpError', () => {
   it('carries status and statusText and builds the message', () => {

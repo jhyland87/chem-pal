@@ -141,6 +141,16 @@
       "maxStackChars": 1000
     }
   },
+  "supplierErrors": {
+    "challengeStatuses": [403, 503],
+    "challengeBodyMarkers": [
+      "just a moment",
+      "cf-chl",
+      "challenge-platform",
+      "attention required",
+      "captcha"
+    ]
+  },
   "errorBuffer": {
     "maxErrors": 20,
     "stackLimit": 1500

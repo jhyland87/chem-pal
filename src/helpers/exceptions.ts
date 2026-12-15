@@ -1,32 +1,31 @@
 import { SEARCH_ABORT_REASON } from '@/constants/common';
 import { HttpStatus } from '@/constants/httpStatus';
+import { SearchAbortedError, SupplierRateLimitError } from '@/helpers/supplierErrors';
 
 /**
- * Error thrown when a response is empty.
+ * What else is known about a failed response, beyond its status and body.
  * @category Exceptions
- * @param message - The message to display
- * @returns The EmptyResponseError instance
- * @example
- * ```typescript
- * throw new EmptyResponseError("Response is empty");
- * ```
  * @source
  */
-export class EmptyResponseError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'EmptyResponseError';
-  }
+export interface HttpErrorDetails {
+  /** The response headers, keyed by lower-case name. */
+  readonly headers?: Readonly<Record<string, string>>;
+  /** The size of the whole response body in bytes (`body` itself is truncated). */
+  readonly bodySize?: number;
 }
 
 /**
  * Error thrown when an HTTP response has a non-2xx status. Carries the numeric
- * status so callers can branch on it (e.g. retrying a `403` WAF cookie
- * challenge) rather than string-matching the message.
+ * status so callers can branch on it rather than string-matching the message.
+ *
+ * This is the transport-level error from `fetchDecorator`, which knows nothing about
+ * suppliers. Supplier code never sees it: `SupplierBase` converts it to a
+ * `SupplierHttpError` (or a narrower subclass) with the supplier and query attached.
  * @category Exceptions
  * @param status - The HTTP status code (e.g. 403)
  * @param statusText - The HTTP status text (e.g. "Forbidden")
  * @param body - The (truncated) response body, when it could be read
+ * @param details - The response headers and full body size, when known
  * @returns The HttpError instance
  * @example
  * ```typescript
@@ -36,23 +35,27 @@ export class EmptyResponseError extends Error {
  *   if (error instanceof HttpError && error.status === 403) {
  *     // retry the request
  *   }
- *   if (error instanceof HttpError && error.body?.includes('INVALID_API_KEY')) {
- *     // the API told us why it refused the request
+ *   if (error instanceof HttpError && error.headers['retry-after']) {
+ *     // the server said how long to wait
  *   }
  * }
  * ```
  * @source
  */
 export class HttpError extends Error {
-  public readonly status: number;
-  public readonly statusText: string;
-  public readonly body?: string;
-  constructor(status: number, statusText: string, body?: string) {
+  readonly status: number;
+  readonly statusText: string;
+  readonly body?: string;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly bodySize?: number;
+  constructor(status: number, statusText: string, body?: string, details: HttpErrorDetails = {}) {
     super(statusText ? `HTTP Error: ${status} ${statusText}` : `HTTP Error: ${status}`);
     this.name = 'HttpError';
     this.status = status;
     this.statusText = statusText;
     this.body = body;
+    this.headers = details.headers ?? {};
+    this.bodySize = details.bodySize;
   }
 }
 
@@ -110,14 +113,16 @@ export function isAbortError(error: unknown): boolean {
 }
 
 /**
- * True when something stopped because the search was deliberately aborted: an `AbortError`,
- * or one of the bare `SEARCH_ABORT_REASON` strings that a fetch rejects with when
- * `controller.abort(reason)` is given a string. Use it to log such stops at `debug`.
+ * True when something stopped because the search was deliberately aborted: a
+ * {@link SearchAbortedError}, an `AbortError`, or one of the bare `SEARCH_ABORT_REASON` strings
+ * that a fetch rejects with when `controller.abort(reason)` is given a string. Use it to log
+ * such stops at `debug`.
  * @category Exceptions
  * @param error - Whatever was thrown or rejected with
  * @returns `true` for an expected stop, `false` for a real failure
  * @example
  * ```typescript
+ * isExpectedAbort(new SearchAbortedError('Stopped'));     // true
  * isExpectedAbort('user_aborted');                       // true
  * isExpectedAbort('time_budget_exceeded');               // true
  * isExpectedAbort(new DOMException('x', 'AbortError'));  // true
@@ -126,7 +131,7 @@ export function isAbortError(error: unknown): boolean {
  * @source
  */
 export function isExpectedAbort(error: unknown): boolean {
-  if (isAbortError(error)) {
+  if (error instanceof SearchAbortedError || isAbortError(error)) {
     return true;
   }
   return typeof error === 'string' && Object.values<string>(SEARCH_ABORT_REASON).includes(error);
@@ -137,9 +142,10 @@ export function isExpectedAbort(error: unknown): boolean {
  * a bug here, so callers log it at `warn` instead of `error`.
  * @category Exceptions
  * @param error - Whatever was thrown or rejected with
- * @returns `true` for an `HttpError` with status 429
+ * @returns `true` for a {@link SupplierRateLimitError}, or an `HttpError` with status 429
  * @example
  * ```typescript
+ * isRateLimited(new SupplierRateLimitError('Throttled'));  // true
  * isRateLimited(new HttpError(429, 'Too Many Requests')); // true
  * isRateLimited(new HttpError(403, 'Forbidden'));         // false
  * isRateLimited(new Error('HTTP Error: 429'));            // false (not an HttpError)
@@ -147,5 +153,8 @@ export function isExpectedAbort(error: unknown): boolean {
  * @source
  */
 export function isRateLimited(error: unknown): boolean {
+  if (error instanceof SupplierRateLimitError) {
+    return true;
+  }
   return error instanceof HttpError && error.status === HttpStatus.TOO_MANY_REQUESTS;
 }

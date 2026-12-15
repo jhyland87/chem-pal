@@ -11,13 +11,7 @@ import { supplierClassNameFor } from '@/constants/supplierMeta';
 import { backgroundFetch, type BackgroundFetchInit } from '@/helpers/backgroundFetch';
 import { omit } from '@/helpers/collectionUtils';
 import { setCookie } from '@/helpers/cookies';
-import {
-  EmptyResponseError,
-  HttpError,
-  getErrorMessage,
-  isExpectedAbort,
-  isRateLimited,
-} from '@/helpers/exceptions';
+import { HttpError, getErrorMessage, isExpectedAbort, isRateLimited } from '@/helpers/exceptions';
 import {
   countExcludedProductsForSupplier,
   loadExcludedProductKeys,
@@ -25,6 +19,7 @@ import {
 import { fetchDecorator, type FetchDecoratorResponse } from '@/helpers/fetch';
 import type { ProductLookup, ProductRef, ProductRefreshResult } from '@/helpers/productRef';
 import { stripQuantityFromString } from '@/helpers/quantity';
+import { SupplierEmptyResponseError } from '@/helpers/supplierErrors';
 import { pickBroadestName } from '@/helpers/science';
 import { shipsToCountry } from '@/helpers/shipping';
 import type { ResolvedStructure } from '@/helpers/smiles';
@@ -3562,7 +3557,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         this.logger.debug(`Response Status: ${response.status}`);
         this.logger.debug('Computed response request hash', { requestHash: response.requestHash });
         if (typeof response.data === 'string' && response.data?.length === 0) {
-          throw new EmptyResponseError(`Invalid response: ${response.data}`);
+          throw new SupplierEmptyResponseError('Response body is empty');
         }
         incrementSuccess(this.supplierName);
         this.tally.requestsSucceeded++;
