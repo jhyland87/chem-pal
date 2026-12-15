@@ -1217,6 +1217,98 @@
   "stats_tab_by_supplier": { "message": "Pēc piegādātāja", "description": "Stats tab label." },
   "stats_tab_daily": { "message": "Pa dienām", "description": "Stats tab label." },
   "stats_tab_totals": { "message": "Kopā", "description": "Stats tab label." },
+  "stats_tab_exceptions": {
+    "message": "Izņēmumi",
+    "description": "Stats tab label."
+  },
+  "stats_exception_network": {
+    "message": "Tīkls",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_timeout": {
+    "message": "Noildze",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_http": {
+    "message": "HTTP kļūda",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_rate_limited": {
+    "message": "Ierobežots ātrums",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_challenge": {
+    "message": "Botu pārbaude",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_auth": {
+    "message": "Autentifikācija",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_bad_response": {
+    "message": "Nederīga atbilde",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_empty_response": {
+    "message": "Tukša atbilde",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_parse": {
+    "message": "Parsēšana",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected_format": {
+    "message": "Neparedzēts formāts",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_request_limit": {
+    "message": "Pieprasījumu limits",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_product_unavailable": {
+    "message": "Produkts nav pieejams",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_aborted": {
+    "message": "Pārtraukts",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected": {
+    "message": "Neparedzēts",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_other": {
+    "message": "Citi",
+    "description": "Chart series label combining the less common kinds of supplier error."
+  },
+  "stats_col_total": {
+    "message": "Kopā",
+    "description": "Stats table column header."
+  },
+  "stats_exceptions_filter_types": {
+    "message": "Izņēmumu veidi",
+    "description": "Accessible label for the group of chips that show or hide exception types."
+  },
+  "stats_exceptions_filter_suppliers": {
+    "message": "Piegādātāji",
+    "description": "Label of the supplier picker on the stats Exceptions tab."
+  },
+  "stats_exceptions_select_all": {
+    "message": "Visi",
+    "description": "Button that selects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_clear": {
+    "message": "Neviens",
+    "description": "Button that deselects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_empty": {
+    "message": "Šajā periodā izņēmumi netika reģistrēti.",
+    "description": "Shown on the stats Exceptions tab when no supplier threw an error."
+  },
+  "stats_exceptions_none_selected": {
+    "message": "Šai atlasei nav ko rādīt.",
+    "description": "Shown on the stats Exceptions tab when the chosen suppliers and exception types have no data."
+  },
   "stats_toggle_http": { "message": "HTTP izsaukumi", "description": "Stats pie view toggle." },
   "stats_toggle_parsed": { "message": "Parsētie dati", "description": "Stats pie view toggle." },
   "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },

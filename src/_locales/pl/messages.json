@@ -1528,6 +1528,98 @@
     "message": "Łącznie",
     "description": "Stats tab label."
   },
+  "stats_tab_exceptions": {
+    "message": "Wyjątki",
+    "description": "Stats tab label."
+  },
+  "stats_exception_network": {
+    "message": "Sieć",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_timeout": {
+    "message": "Przekroczenie czasu",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_http": {
+    "message": "Błąd HTTP",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_rate_limited": {
+    "message": "Limit żądań",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_challenge": {
+    "message": "Weryfikacja botów",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_auth": {
+    "message": "Uwierzytelnianie",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_bad_response": {
+    "message": "Błędna odpowiedź",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_empty_response": {
+    "message": "Pusta odpowiedź",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_parse": {
+    "message": "Parsowanie",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected_format": {
+    "message": "Nieoczekiwany format",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_request_limit": {
+    "message": "Limit zapytań",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_product_unavailable": {
+    "message": "Produkt niedostępny",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_aborted": {
+    "message": "Przerwano",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected": {
+    "message": "Nieoczekiwany",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_other": {
+    "message": "Inne",
+    "description": "Chart series label combining the less common kinds of supplier error."
+  },
+  "stats_col_total": {
+    "message": "Łącznie",
+    "description": "Stats table column header."
+  },
+  "stats_exceptions_filter_types": {
+    "message": "Typy wyjątków",
+    "description": "Accessible label for the group of chips that show or hide exception types."
+  },
+  "stats_exceptions_filter_suppliers": {
+    "message": "Dostawcy",
+    "description": "Label of the supplier picker on the stats Exceptions tab."
+  },
+  "stats_exceptions_select_all": {
+    "message": "Wszystkie",
+    "description": "Button that selects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_clear": {
+    "message": "Brak",
+    "description": "Button that deselects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_empty": {
+    "message": "W tym okresie nie zarejestrowano wyjątków.",
+    "description": "Shown on the stats Exceptions tab when no supplier threw an error."
+  },
+  "stats_exceptions_none_selected": {
+    "message": "Brak danych do wyświetlenia dla tego wyboru.",
+    "description": "Shown on the stats Exceptions tab when the chosen suppliers and exception types have no data."
+  },
   "stats_toggle_http": {
     "message": "Wywołania HTTP",
     "description": "Stats pie view toggle."

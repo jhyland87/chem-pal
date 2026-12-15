@@ -1217,6 +1217,98 @@
   "stats_tab_by_supplier": { "message": "サプライヤー別", "description": "Stats tab label." },
   "stats_tab_daily": { "message": "日別", "description": "Stats tab label." },
   "stats_tab_totals": { "message": "合計", "description": "Stats tab label." },
+  "stats_tab_exceptions": {
+    "message": "例外",
+    "description": "Stats tab label."
+  },
+  "stats_exception_network": {
+    "message": "ネットワーク",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_timeout": {
+    "message": "タイムアウト",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_http": {
+    "message": "HTTP エラー",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_rate_limited": {
+    "message": "レート制限",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_challenge": {
+    "message": "ボット確認",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_auth": {
+    "message": "認証",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_bad_response": {
+    "message": "不正な応答",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_empty_response": {
+    "message": "空の応答",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_parse": {
+    "message": "解析",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected_format": {
+    "message": "予期しない形式",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_request_limit": {
+    "message": "リクエスト上限",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_product_unavailable": {
+    "message": "製品利用不可",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_aborted": {
+    "message": "中止",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected": {
+    "message": "予期しないエラー",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_other": {
+    "message": "その他",
+    "description": "Chart series label combining the less common kinds of supplier error."
+  },
+  "stats_col_total": {
+    "message": "合計",
+    "description": "Stats table column header."
+  },
+  "stats_exceptions_filter_types": {
+    "message": "例外の種類",
+    "description": "Accessible label for the group of chips that show or hide exception types."
+  },
+  "stats_exceptions_filter_suppliers": {
+    "message": "サプライヤー",
+    "description": "Label of the supplier picker on the stats Exceptions tab."
+  },
+  "stats_exceptions_select_all": {
+    "message": "すべて",
+    "description": "Button that selects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_clear": {
+    "message": "なし",
+    "description": "Button that deselects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_empty": {
+    "message": "この期間に記録された例外はありません。",
+    "description": "Shown on the stats Exceptions tab when no supplier threw an error."
+  },
+  "stats_exceptions_none_selected": {
+    "message": "この選択に表示できるデータはありません。",
+    "description": "Shown on the stats Exceptions tab when the chosen suppliers and exception types have no data."
+  },
   "stats_toggle_http": { "message": "HTTP 呼び出し", "description": "Stats pie view toggle." },
   "stats_toggle_parsed": { "message": "解析済みデータ", "description": "Stats pie view toggle." },
   "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },

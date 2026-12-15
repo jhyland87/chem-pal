@@ -34,6 +34,7 @@ import { useDrawingArea } from '@mui/x-charts/hooks';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
 import styles from './StatsPanel.module.scss';
+import { StatsExceptionsTab } from './StatsExceptionsTab';
 import { BackButton } from './StyledComponents';
 import { Logger } from '@/utils/Logger';
 import { getErrorMessage } from '@/helpers/exceptions';
@@ -436,6 +437,7 @@ const StatsPanel: FC = () => {
             <Tab label={i18n('stats_tab_by_supplier')} />
             <Tab label={i18n('stats_tab_daily')} />
             <Tab label={i18n('stats_tab_totals')} />
+            <Tab label={i18n('stats_tab_exceptions')} />
           </Tabs>
 
           <Paper className={styles['stats-panel__content']} elevation={2}>
@@ -572,6 +574,9 @@ const StatsPanel: FC = () => {
                 />
               </div>
             )}
+
+            {/* Tab 3: Exceptions thrown per supplier, by type */}
+            {hasRangedData && activeTab === 3 && <StatsExceptionsTab stats={rangedStats} />}
           </Paper>
         </>
       )}
