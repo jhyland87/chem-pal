@@ -59,14 +59,12 @@ const makeSupplier = () => new SupplierScienceLab('sodium hexametaphosphate', 5)
  */
 const runGetProductData = async (pageFixture: string, url: string) => {
   const supplier = makeSupplier() as unknown as ScienceLabInternals;
-  vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(fixture(pageFixture) as never);
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+  vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(fixture(pageFixture) as never);
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
     b: ProductBuilder<Product>,
     fetcher: (b: ProductBuilder<Product>) => unknown,
   ) => fetcher(b)) as never);
-  vi.spyOn(supplier as never, 'httpPostJson').mockImplementation((async (opts: {
-    body?: string;
-  }) => {
+  vi.spyOn(supplier as any, 'httpPostJson').mockImplementation((async (opts: { body?: string }) => {
     const params = new URLSearchParams(opts.body ?? '');
     let valueId: string | undefined;
     for (const [key, value] of params) {
@@ -148,7 +146,7 @@ describe('SupplierScienceLab queryProducts', () => {
     const supplier = makeSupplier();
     const internals = supplier as unknown as ScienceLabInternals;
     // Page 1 yields the whole catalog; page 2 is empty, ending the walk.
-    vi.spyOn(supplier as never, 'fetchSitemapPage')
+    vi.spyOn(supplier as any, 'fetchSitemapPage')
       .mockResolvedValueOnce(sitemapXml as never)
       .mockResolvedValue(undefined as never);
 
@@ -174,7 +172,7 @@ describe('SupplierScienceLab queryProducts', () => {
 describe('SupplierScienceLab identifier search', () => {
   const mockCatalog = (supplier: SupplierScienceLab) =>
     vi
-      .spyOn(supplier as never, 'fetchSitemapPage')
+      .spyOn(supplier as any, 'fetchSitemapPage')
       .mockResolvedValueOnce(sitemapXml as never)
       .mockResolvedValue(undefined as never);
 
@@ -401,8 +399,8 @@ describe('SupplierScienceLab getProductData', () => {
       '<meta property="product:price:amount" content="42" />' +
       '<meta property="og:availability" content="instock" />' +
       '</head><body></body></html>';
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(html as never);
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(html as never);
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       b: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(b)) as never);
@@ -422,7 +420,7 @@ describe('SupplierScienceLab fetchVariantPrice', () => {
 
   it('reads the without-tax value from the product-attributes response', async () => {
     const supplier = makeSupplier() as unknown as ScienceLabInternals;
-    vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(variantAttributes as never);
+    vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(variantAttributes as never);
 
     // The captured fixture prices this combination at $109.
     expect(await supplier.fetchVariantPrice('667', '667', '1337')).toBe(109);
@@ -430,7 +428,7 @@ describe('SupplierScienceLab fetchVariantPrice', () => {
 
   it('returns undefined when the response carries no price (call-for-price / OOS)', async () => {
     const supplier = makeSupplier() as unknown as ScienceLabInternals;
-    vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(
+    vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(
       variantAttributesNoPricing as never,
     );
 
@@ -439,7 +437,7 @@ describe('SupplierScienceLab fetchVariantPrice', () => {
 
   it('returns undefined when the POST throws', async () => {
     const supplier = makeSupplier() as unknown as ScienceLabInternals;
-    vi.spyOn(supplier as never, 'httpPostJson').mockRejectedValue(new Error('network') as never);
+    vi.spyOn(supplier as any, 'httpPostJson').mockRejectedValue(new Error('network') as never);
 
     expect(await supplier.fetchVariantPrice('665', '658', '1338')).toBeUndefined();
   });

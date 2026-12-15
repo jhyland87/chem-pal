@@ -55,7 +55,7 @@ function makeSupplier(post: ReturnType<typeof vi.fn>) {
   const supplier = new SupplierChemsavers('sodium acetate', 20, new AbortController());
   const rehydrate = vi.fn(async () => undefined);
   Object.assign(supplier, { httpPostJson: post, rehydrateApiKey: rehydrate });
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((list: unknown) => list);
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((list: unknown) => list);
   return { supplier, rehydrate, internals: supplier as never as Record<string, never> };
 }
 

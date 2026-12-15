@@ -51,7 +51,7 @@ function makeSupplier(query = 'benzanilide') {
     'prmap_2.js': fixture('prmap_2.js'),
     'pgmap_0.js': fixture('pgmap_0.js'),
   };
-  vi.spyOn(supplier as never, 'httpGet').mockImplementation((async ({ path }: { path: string }) => {
+  vi.spyOn(supplier as any, 'httpGet').mockImplementation((async ({ path }: { path: string }) => {
     const body = files[path.split('/').pop() ?? ''];
     return body === undefined ? undefined : { ok: true, text: async () => body };
   }) as never);
@@ -157,7 +157,7 @@ describe('SupplierLabStuff.getProductUrl', () => {
 
   it('falls back when the lookup file is unavailable', async () => {
     const { supplier, internals } = makeSupplier();
-    vi.spyOn(supplier as never, 'httpGet').mockResolvedValue(undefined as never);
+    vi.spyOn(supplier as any, 'httpGet').mockResolvedValue(undefined as never);
     expect(await internals.getProductUrl('P5876', 'Benzanilide, 50 gram')).toContain('search.php');
   });
 });
@@ -179,7 +179,7 @@ describe('SupplierLabStuff.queryProducts', () => {
   it('returns a priced, linked, in-stock product from one search request', async () => {
     const { supplier, internals } = makeSupplier();
     const get = vi
-      .spyOn(supplier as never, 'httpGetHtml')
+      .spyOn(supplier as any, 'httpGetHtml')
       .mockResolvedValue(BENZANILIDE_HTML as never);
 
     const builders = await internals.queryProducts('benzanilide', 5);
@@ -203,7 +203,7 @@ describe('SupplierLabStuff.queryProducts', () => {
     mockLocalizedNames.mockResolvedValue(['Benzanilide']);
     const { supplier, internals } = makeSupplier('93-98-1');
     const get = vi
-      .spyOn(supplier as never, 'httpGetHtml')
+      .spyOn(supplier as any, 'httpGetHtml')
       .mockResolvedValue(BENZANILIDE_HTML as never);
 
     const builders = await internals.queryProducts('93-98-1', 5);
@@ -214,7 +214,7 @@ describe('SupplierLabStuff.queryProducts', () => {
 
   it('returns undefined when no search request succeeds', async () => {
     const { supplier, internals } = makeSupplier();
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(undefined as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(undefined as never);
     expect(await internals.queryProducts('benzanilide', 5)).toBeUndefined();
   });
 });
@@ -260,8 +260,8 @@ describe('SupplierLabStuff.getProductData', () => {
   /** Runs the detail phase for a search-phase builder, serving the category page from the fixture. */
   async function detail(builder: ProductBuilder<Product>, html: string | undefined) {
     const { supplier, internals } = makeSupplier('zoutzuur');
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(html as never);
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(html as never);
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       product: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => Promise<unknown>,
     ) => fetcher(product)) as never);

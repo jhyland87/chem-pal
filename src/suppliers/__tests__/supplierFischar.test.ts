@@ -49,9 +49,9 @@ const htmlLabelledJson = (body: unknown): Response =>
 /** A supplier whose requests are answered by `answer`, with the fuzzy filter bypassed. */
 const makeSupplier = (answer: (request: Call) => Response | undefined) => {
   const supplier = new SupplierFischar('natriumhydroxid', 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
   const httpGet = vi
-    .spyOn(supplier as never, 'httpGet')
+    .spyOn(supplier as any, 'httpGet')
     .mockImplementation((async (request: Call) => answer(request)) as never) as unknown as {
     mock: { calls: [Call][] };
   };

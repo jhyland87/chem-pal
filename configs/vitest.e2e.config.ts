@@ -20,10 +20,6 @@ export default defineConfig({
     environment: 'node',
     // Single thread to avoid multiple browser instances
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    maxWorkers: 1,
   },
 });

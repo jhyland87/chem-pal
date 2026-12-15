@@ -411,7 +411,7 @@ describe('SupplierBaseShopify queryProductsById', () => {
   /** A supplier whose Storefront API answers with `response`. */
   const makeSupplier = (response: unknown) => {
     const supplier = new TestShopify('', 5, new AbortController());
-    const post = vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(response as never);
+    const post = vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(response as never);
     return { supplier, post };
   };
 
@@ -487,7 +487,7 @@ describe('SupplierBaseShopify queryProductsById', () => {
   it('does not apply filterProducts to refetched products', async () => {
     const { supplier } = makeSupplier(byIdResponse);
     const filter = vi
-      .spyOn(supplier as never, 'filterProducts')
+      .spyOn(supplier as any, 'filterProducts')
       .mockImplementation(() => [] as never);
 
     const results = await supplier.refreshProducts([ref(GID_1)]);
@@ -504,8 +504,8 @@ describe('SupplierBaseShopify queryProductsById', () => {
     async (_label, node) => {
       const searchResponse = { data: { products: { edges: [{ node }], pageInfo: {} } } };
       const search = new TestShopify('acetone', 5, new AbortController());
-      vi.spyOn(search as never, 'httpPostJson').mockResolvedValue(searchResponse as never);
-      vi.spyOn(search as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+      vi.spyOn(search as any, 'httpPostJson').mockResolvedValue(searchResponse as never);
+      vi.spyOn(search as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
       const searched = await (
         search as unknown as {
           queryProducts: (q: string, l: number) => Promise<ProductBuilder<Product>[]>;

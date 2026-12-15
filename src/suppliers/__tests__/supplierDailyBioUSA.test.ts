@@ -151,8 +151,8 @@ describe('SupplierDailyBioUSA queryProductsById', () => {
   /** A supplier whose Wix API answers with `response`, with the access-token step skipped. */
   const makeBySupplier = (response: unknown = byIdResponse) => {
     const supplier = makeSupplier();
-    const setup = vi.spyOn(supplier as never, 'setup').mockResolvedValue(undefined as never);
-    const get = vi.spyOn(supplier as never, 'httpGetJson').mockResolvedValue(response as never);
+    const setup = vi.spyOn(supplier as any, 'setup').mockResolvedValue(undefined as never);
+    const get = vi.spyOn(supplier as any, 'httpGetJson').mockResolvedValue(response as never);
     return { supplier, get, setup };
   };
 
@@ -221,7 +221,7 @@ describe('SupplierDailyBioUSA queryProductsById', () => {
 
   it('keeps the same product and variant series as a search of the same products', async () => {
     const { supplier: searcher } = makeBySupplier();
-    vi.spyOn(searcher as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+    vi.spyOn(searcher as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
     const searched = await (
       searcher as unknown as {
         queryProducts: (q: string, l: number) => Promise<ProductBuilder<Product>[]>;

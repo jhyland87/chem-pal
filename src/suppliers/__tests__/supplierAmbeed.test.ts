@@ -148,10 +148,8 @@ describe('SupplierAmbeed SDS', () => {
   describe('getSdsUrls', () => {
     it('maps each product id to its preferred-type SDS url in one request', async () => {
       const supplier = new SupplierAmbeed('test', 1) as unknown as AmbeedSdsSupplier;
-      vi.spyOn(supplier as never, 'getSdsType').mockResolvedValue('am-de-de' as never);
-      const post = vi
-        .spyOn(supplier as never, 'httpPostJson')
-        .mockResolvedValue(sdsFixture as never);
+      vi.spyOn(supplier as any, 'getSdsType').mockResolvedValue('am-de-de' as never);
+      const post = vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(sdsFixture as never);
 
       const urls = await supplier.getSdsUrls(['A491321', 'A1159477']);
 
@@ -167,8 +165,8 @@ describe('SupplierAmbeed SDS', () => {
     it('falls back to the am (English) url when the preferred type is unavailable', async () => {
       const supplier = new SupplierAmbeed('test', 1) as unknown as AmbeedSdsSupplier;
       // "amgm-de-de" isn't present in the fixture, so it should fall back to "am".
-      vi.spyOn(supplier as never, 'getSdsType').mockResolvedValue('amgm-de-de' as never);
-      vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(sdsFixture as never);
+      vi.spyOn(supplier as any, 'getSdsType').mockResolvedValue('amgm-de-de' as never);
+      vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(sdsFixture as never);
 
       const urls = await supplier.getSdsUrls(['A491321']);
 
@@ -179,7 +177,7 @@ describe('SupplierAmbeed SDS', () => {
 
     it('returns {} and makes no request for an empty id list', async () => {
       const supplier = new SupplierAmbeed('test', 1) as unknown as AmbeedSdsSupplier;
-      const post = vi.spyOn(supplier as never, 'httpPostJson');
+      const post = vi.spyOn(supplier as any, 'httpPostJson');
 
       expect(await supplier.getSdsUrls([])).toEqual({});
       expect(post).not.toHaveBeenCalled();
@@ -187,8 +185,8 @@ describe('SupplierAmbeed SDS', () => {
 
     it('returns {} when the response fails the typeguard', async () => {
       const supplier = new SupplierAmbeed('test', 1) as unknown as AmbeedSdsSupplier;
-      vi.spyOn(supplier as never, 'getSdsType').mockResolvedValue('am' as never);
-      vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue({ nope: true } as never);
+      vi.spyOn(supplier as any, 'getSdsType').mockResolvedValue('am' as never);
+      vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue({ nope: true } as never);
 
       expect(await supplier.getSdsUrls(['A491321'])).toEqual({});
     });

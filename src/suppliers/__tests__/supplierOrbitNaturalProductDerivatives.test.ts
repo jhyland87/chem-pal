@@ -100,11 +100,11 @@ describe('SupplierOrbitNaturalProductDerivatives getProductData', () => {
   it('enumerates variants and promotes the smallest to parent fields', async () => {
     const supplier = makeSupplier() as unknown as MySimpleStoreInternals;
 
-    vi.spyOn(supplier as never, 'httpGet').mockResolvedValue(
+    vi.spyOn(supplier as any, 'httpGet').mockResolvedValue(
       new Response(JSON.stringify(geraniolDetail)) as never,
     );
     // Bypass the cache wrapper and run the fetcher directly.
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       b: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(b)) as never);
@@ -152,7 +152,7 @@ describe('SupplierOrbitNaturalProductDerivatives queryProducts', () => {
 
   it('fetches, fuzzy-filters, and builds from the search listing', async () => {
     const supplier = makeSupplier() as unknown as MySimpleStoreInternals;
-    vi.spyOn(supplier as never, 'httpGetJson').mockResolvedValue(searchResponse as never);
+    vi.spyOn(supplier as any, 'httpGetJson').mockResolvedValue(searchResponse as never);
 
     const builders = await supplier.queryProducts('geraniol', 5);
     expect(builders).toBeDefined();

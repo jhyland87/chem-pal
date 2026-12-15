@@ -40,9 +40,9 @@ afterEach(() => vi.restoreAllMocks());
 /** A supplier whose search returns `response`, with the fuzzy filter bypassed. */
 const makeSupplier = (response: unknown = searchResponse) => {
   const supplier = new SupplierHomeScienceTools('sodium', 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
   const httpGetJson = vi
-    .spyOn(supplier as never, 'httpGetJson')
+    .spyOn(supplier as any, 'httpGetJson')
     .mockResolvedValue(response as never) as unknown as { mock: { calls: [Call][] } };
   return { supplier: supplier as unknown as Internals, httpGetJson };
 };
@@ -120,7 +120,7 @@ describe('SupplierHomeScienceTools refreshProducts', () => {
   /** Refreshes the given SKUs against {@link ANSWERS}. */
   const refresh = async (skus: string[]) => {
     const { supplier } = makeSupplier();
-    const httpGet = vi.spyOn(supplier as never, 'httpGet').mockImplementation((async (
+    const httpGet = vi.spyOn(supplier as any, 'httpGet').mockImplementation((async (
       request: Call,
     ) => {
       const answer = ANSWERS[String(request.params?.['bgfilter.sku'])];

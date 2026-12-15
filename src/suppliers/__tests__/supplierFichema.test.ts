@@ -46,8 +46,8 @@ afterEach(() => vi.restoreAllMocks());
 /** A supplier whose search pages are served from `pages` in order, the fuzzy filter bypassed. */
 const makeSupplier = (...pages: unknown[]) => {
   const supplier = new SupplierFichema('kyselina', 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
-  const httpGetJson = vi.spyOn(supplier as never, 'httpGetJson') as unknown as {
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  const httpGetJson = vi.spyOn(supplier as any, 'httpGetJson') as unknown as {
     mock: { calls: [Call][] };
     mockResolvedValueOnce: (value: never) => unknown;
   };
@@ -142,7 +142,7 @@ describe('SupplierFichema refreshProducts', () => {
   /** Refreshes the given product ids against {@link ANSWERS}. */
   const refresh = async (ids: string[]) => {
     const { supplier } = makeSupplier();
-    const httpGet = vi.spyOn(supplier as never, 'httpGet').mockImplementation((async (
+    const httpGet = vi.spyOn(supplier as any, 'httpGet').mockImplementation((async (
       request: Call,
     ) => {
       const answer = ANSWERS[String(request.params?.id_product)];
