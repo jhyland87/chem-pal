@@ -17,6 +17,8 @@
  * @source
  */
 
+import type { SupplierErrorCode } from '@/constants/common';
+import { SearchAbortedError, type SupplierError } from '@/helpers/supplierErrors';
 import { toDateKey } from '@/helpers/supplierStats';
 import {
   getSupplierStatsEntry,
@@ -33,8 +35,23 @@ const logger = new Logger('SupplierStatsStore');
 const RETENTION_DAYS = 30;
 const FLUSH_DELAY_MS = 500;
 
-/** In-memory pending increments, keyed by date:supplier:field */
-const pendingIncrements: Map<string, number> = new Map();
+/** The plain counters of a supplier's day, i.e. everything but the per-exception breakdown. */
+type CounterField = Exclude<keyof SupplierDayStats, 'exceptionCounts'>;
+
+/** One buffered increment: either to a counter (`field`) or to an exception's count (`code`). */
+interface PendingIncrement {
+  readonly date: string;
+  readonly supplier: string;
+  readonly field?: CounterField;
+  readonly code?: SupplierErrorCode;
+  delta: number;
+}
+
+/** In-memory pending increments, keyed by date, supplier and counter. */
+const pendingIncrements: Map<string, PendingIncrement> = new Map();
+
+/** Errors already counted, so one that is caught and rethrown at several levels counts once. */
+const countedErrors = new WeakSet<SupplierError>();
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 
 /**
@@ -82,11 +99,55 @@ export function disableStatsRecording(): void {
  * Buffer an increment in memory and schedule a debounced flush to storage.
  * @source
  */
-function bufferIncrement(supplier: string, field: keyof SupplierDayStats): void {
+function bufferIncrement(supplier: string, field: CounterField): void {
   if (!recordingEnabled) return;
-  const key = `${todayDateKey()}:${supplier}:${field}`;
-  pendingIncrements.set(key, (pendingIncrements.get(key) ?? 0) + 1);
+  addPending({ date: todayDateKey(), supplier, field, delta: 1 });
   scheduleFlush();
+}
+
+/**
+ * Adds an increment to the buffer, merging it into a pending one for the same counter.
+ * @param increment - The increment to buffer
+ * @example
+ * ```ts
+ * addPending({ date: '2026-07-18', supplier: 'Ambeed', field: 'successCount', delta: 1 });
+ * addPending({ date: '2026-07-18', supplier: 'Ambeed', code: 'rate_limited', delta: 1 });
+ * ```
+ * @source
+ */
+function addPending(increment: PendingIncrement): void {
+  const counter = increment.field ?? `exception:${increment.code}`;
+  const key = [increment.date, increment.supplier, counter].join('\u0000');
+  const existing = pendingIncrements.get(key);
+  if (existing) {
+    existing.delta += increment.delta;
+    return;
+  }
+  pendingIncrements.set(key, { ...increment });
+}
+
+/**
+ * Applies one buffered increment to a supplier's stats for the day.
+ * @param stats - The supplier's stats, changed in place
+ * @param increment - The increment to apply
+ * @example
+ * ```ts
+ * applyIncrement(stats, { date, supplier, code: 'parse', delta: 2 });
+ * // stats.exceptionCounts.parse goes up by 2
+ * ```
+ * @source
+ */
+function applyIncrement(stats: SupplierDayStats, increment: PendingIncrement): void {
+  if (increment.field !== undefined) {
+    stats[increment.field] += increment.delta;
+    return;
+  }
+  if (increment.code === undefined) {
+    return;
+  }
+  stats.exceptionCounts ??= {};
+  stats.exceptionCounts[increment.code] =
+    (stats.exceptionCounts[increment.code] ?? 0) + increment.delta;
 }
 
 /** Schedule a flush if one isn't already pending */
@@ -110,22 +171,20 @@ async function flushToStorage(): Promise<void> {
   pendingIncrements.clear();
 
   // Group increments by date
-  const byDate: Record<string, Array<[string, string, keyof SupplierDayStats, number]>> = {};
-  for (const [key, delta] of batch) {
-    // Keys are built internally by bufferIncrement as `date:supplier:field`, so the
-    // tuple shape is guaranteed; split() only ever returns the wider string[] type.
-    const [date, supplier, field] = key.split(':') as [string, string, keyof SupplierDayStats];
-    if (!byDate[date]) byDate[date] = [];
-    byDate[date].push([date, supplier, field, delta]);
+  const byDate = new Map<string, PendingIncrement[]>();
+  for (const increment of batch.values()) {
+    const group = byDate.get(increment.date) ?? [];
+    group.push(increment);
+    byDate.set(increment.date, group);
   }
 
   try {
-    for (const dateKey of Object.keys(byDate)) {
+    for (const [dateKey, increments] of byDate) {
       const existing = (await getSupplierStatsEntry(dateKey)) ?? {};
 
-      for (const [, supplier, field, delta] of byDate[dateKey]) {
-        if (!existing[supplier]) existing[supplier] = { ...EMPTY_STATS };
-        existing[supplier][field] += delta;
+      for (const increment of increments) {
+        existing[increment.supplier] ??= { ...EMPTY_STATS };
+        applyIncrement(existing[increment.supplier], increment);
       }
 
       await putSupplierStatsEntry(dateKey, existing);
@@ -135,8 +194,8 @@ async function flushToStorage(): Promise<void> {
     await pruneOldEntries();
   } catch (error) {
     logger.warn(`Failed to flush supplier stats: ${getErrorMessage(error)}`, { error });
-    for (const [key, delta] of batch) {
-      pendingIncrements.set(key, (pendingIncrements.get(key) ?? 0) + delta);
+    for (const increment of batch.values()) {
+      addPending(increment);
     }
     scheduleFlush();
   }
@@ -194,6 +253,31 @@ export function incrementProductCount(supplier: string): void {
  */
 export function incrementParseError(supplier: string): void {
   bufferIncrement(supplier, 'parseErrorCount');
+}
+
+/**
+ * Counts a supplier error under its code, for the per-exception breakdown in the stats panel.
+ * An error is counted once however many times it is passed in, and a deliberately stopped
+ * search is not counted at all, since that says nothing about the supplier.
+ * @category Utils
+ * @param supplier - The supplier's name (`supplierName`, not the class name)
+ * @param error - The error the supplier threw
+ * @example
+ * ```ts
+ * const error = new SupplierRateLimitError('HTTP Error: 429');
+ * incrementException('Ambeed', error); // Ambeed's `rate_limited` count goes up by one
+ * incrementException('Ambeed', error); // same error again: ignored
+ * incrementException('Ambeed', new SearchAbortedError('Stopped')); // ignored
+ * ```
+ * @source
+ */
+export function incrementException(supplier: string, error: SupplierError): void {
+  if (!recordingEnabled || error instanceof SearchAbortedError || countedErrors.has(error)) {
+    return;
+  }
+  countedErrors.add(error);
+  addPending({ date: todayDateKey(), supplier, code: error.code, delta: 1 });
+  scheduleFlush();
 }
 
 /**

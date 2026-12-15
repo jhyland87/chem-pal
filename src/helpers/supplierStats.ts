@@ -9,6 +9,8 @@
  * @source
  */
 
+import { SUPPLIER_ERROR_CODE, type SupplierErrorCode } from '@/constants/common';
+
 /**
  * Selectable window for the stats views.
  * @category Helpers
@@ -272,4 +274,76 @@ export function classifySupplierHealth(
 
   const status = SEVERITY_ORDER.find((candidate) => reasons.includes(candidate)) ?? 'ok';
   return { status, reasons };
+}
+
+/**
+ * One supplier's exceptions over the selected range, for the Exceptions tab.
+ * @category Helpers
+ * @group Types
+ * @source
+ */
+export interface SupplierExceptionRow {
+  /** The supplier's name. */
+  supplier: string;
+  /** Every exception the supplier threw in the range. */
+  total: number;
+  /** How many of each kind it threw, keyed by error code. Kinds it never threw are absent. */
+  counts: Partial<Record<SupplierErrorCode, number>>;
+}
+
+/**
+ * Narrows a stored exception key to a known error code. Stored data outlives the code that
+ * wrote it, so a code removed in a later version must not reach the chart.
+ * @param value - A key read from a day's `exceptionCounts`
+ * @returns `true` for one of the `SUPPLIER_ERROR_CODE` values
+ * @example
+ * ```ts
+ * isSupplierErrorCode('rate_limited'); // true
+ * isSupplierErrorCode('gremlins');     // false
+ * ```
+ * @source
+ */
+function isSupplierErrorCode(value: string): value is SupplierErrorCode {
+  return Object.values<string>(SUPPLIER_ERROR_CODE).includes(value);
+}
+
+/**
+ * Adds up how many times each supplier threw each kind of exception across the given days.
+ * Pass it the output of {@link filterStatsByRange} to respect the selected range. Suppliers
+ * that threw nothing are left out; the rest come back with the most exceptions first.
+ * @param stats - Recorded stats, keyed by date then supplier.
+ * @returns One row per supplier that threw at least one exception.
+ * @example
+ * ```ts
+ * aggregateExceptionCounts({
+ *   '2026-07-17': { Ambeed: { ...counters, exceptionCounts: { rate_limited: 2 } } },
+ *   '2026-07-18': {
+ *     Ambeed: { ...counters, exceptionCounts: { rate_limited: 1, parse: 1 } },
+ *     Loudwolf: { ...counters },
+ *   },
+ * });
+ * // => [{ supplier: 'Ambeed', total: 4, counts: { rate_limited: 3, parse: 1 } }]
+ * ```
+ * @category Helpers
+ * @group Stats
+ * @source
+ */
+export function aggregateExceptionCounts(stats: SupplierStatsData): SupplierExceptionRow[] {
+  const bySupplier = new Map<string, SupplierExceptionRow>();
+  for (const day of Object.values(stats)) {
+    for (const [supplier, dayStats] of Object.entries(day)) {
+      for (const [code, count] of Object.entries(dayStats.exceptionCounts ?? {})) {
+        if (!isSupplierErrorCode(code) || !(count > 0)) {
+          continue;
+        }
+        const row = bySupplier.get(supplier) ?? { supplier, total: 0, counts: {} };
+        row.counts[code] = (row.counts[code] ?? 0) + count;
+        row.total += count;
+        bySupplier.set(supplier, row);
+      }
+    }
+  }
+  return [...bySupplier.values()].sort(
+    (a, b) => b.total - a.total || a.supplier.localeCompare(b.supplier),
+  );
 }

@@ -3,13 +3,19 @@ import {
   restoreChromeStorageMock,
   setupChromeStorageMock,
 } from '@/__fixtures__/helpers/chrome/storageMock';
+import {
+  SearchAbortedError,
+  SupplierParseError,
+  SupplierRateLimitError,
+} from '@/helpers/supplierErrors';
 import { toDateKey } from '@/helpers/supplierStats';
-import { clearSupplierStats } from '@/utils/idbCache';
+import { clearSupplierStats, putSupplierStatsEntry } from '@/utils/idbCache';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   clearStats,
   flushPendingStats,
   getStats,
+  incrementException,
   incrementFailure,
   incrementParseError,
   incrementProductCount,
@@ -132,6 +138,63 @@ describe('SupplierStatsStore', () => {
     const today = toDateKey(new Date());
 
     expect(stats[today]['Himedia'].parseErrorCount).toBe(1);
+  });
+
+  describe('incrementException', () => {
+    /** Flushes and reads back one supplier's stats for today. */
+    const readToday = async (supplier: string) => {
+      await flushStore();
+      vi.useRealTimers();
+      const stats = await getStats();
+      return stats[toDateKey(new Date())]?.[supplier];
+    };
+
+    it('counts errors under their code, alongside the plain counters', async () => {
+      incrementFailure('Ambeed');
+      incrementException('Ambeed', new SupplierRateLimitError('429'));
+      incrementException('Ambeed', new SupplierRateLimitError('429'));
+      incrementException('Ambeed', new SupplierParseError('bad json'));
+
+      const day = await readToday('Ambeed');
+      expect(day?.failureCount).toBe(1);
+      expect(day?.exceptionCounts).toEqual({ rate_limited: 2, parse: 1 });
+    });
+
+    it('counts the same error instance only once', async () => {
+      const error = new SupplierParseError('bad json');
+      incrementException('Ambeed', error);
+      incrementException('Ambeed', error);
+      incrementException('Ambeed', error);
+
+      expect((await readToday('Ambeed'))?.exceptionCounts).toEqual({ parse: 1 });
+    });
+
+    it('does not count a stopped search', async () => {
+      incrementException('Ambeed', new SearchAbortedError('stopped'));
+
+      expect(await readToday('Ambeed')).toBeUndefined();
+    });
+
+    it('adds to a day that was stored before exceptions were counted', async () => {
+      const today = toDateKey(new Date());
+      // The IndexedDB mock resolves on real timers.
+      vi.useRealTimers();
+      await putSupplierStatsEntry(today, {
+        Ambeed: {
+          searchQueryCount: 4,
+          successCount: 3,
+          failureCount: 1,
+          uniqueProductCount: 2,
+          parseErrorCount: 0,
+        },
+      });
+      vi.useFakeTimers();
+      incrementException('Ambeed', new SupplierParseError('bad json'));
+
+      const day = await readToday('Ambeed');
+      expect(day?.searchQueryCount).toBe(4);
+      expect(day?.exceptionCounts).toEqual({ parse: 1 });
+    });
   });
 
   it('tracks multiple suppliers independently', async () => {

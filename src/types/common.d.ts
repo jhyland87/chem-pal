@@ -287,6 +287,11 @@ declare global {
     uniqueProductCount: number;
     /** Number of exceptions thrown while parsing/processing results */
     parseErrorCount: number;
+    /**
+     * How many times each kind of supplier error was thrown, keyed by its code. Absent on days
+     * recorded before errors were counted, and on days with none.
+     */
+    exceptionCounts?: Partial<Record<import('@/constants/common').SupplierErrorCode, number>>;
   }
 
   /**

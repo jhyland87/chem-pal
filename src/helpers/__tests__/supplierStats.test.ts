@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  aggregateExceptionCounts,
   classifySupplierHealth,
   EXCESSIVE_RATIO,
   filterStatsByRange,
@@ -196,5 +197,65 @@ describe('statusLabelKey', () => {
     const keys = statuses.map(statusLabelKey);
     expect(new Set(keys).size).toBe(statuses.length);
     expect(keys.every((k) => k.startsWith('stats_status_'))).toBe(true);
+  });
+});
+
+describe('aggregateExceptionCounts', () => {
+  const counters = {
+    searchQueryCount: 1,
+    successCount: 1,
+    failureCount: 0,
+    uniqueProductCount: 0,
+    parseErrorCount: 0,
+  };
+  const recorded: SupplierStatsData = {
+    '2026-07-17': {
+      Ambeed: { ...counters, exceptionCounts: { rate_limited: 2 } },
+      VWR: { ...counters, exceptionCounts: { challenge: 5 } },
+    },
+    '2026-07-18': {
+      Ambeed: { ...counters, exceptionCounts: { rate_limited: 1, parse: 1 } },
+      Loudwolf: { ...counters },
+    },
+  };
+
+  it('sums each kind per supplier across days, most exceptions first', () => {
+    expect(aggregateExceptionCounts(recorded)).toEqual([
+      { supplier: 'VWR', total: 5, counts: { challenge: 5 } },
+      { supplier: 'Ambeed', total: 4, counts: { rate_limited: 3, parse: 1 } },
+    ]);
+  });
+
+  it('leaves out suppliers that threw nothing and days recorded before exceptions were counted', () => {
+    expect(aggregateExceptionCounts({ '2026-07-18': { Loudwolf: { ...counters } } })).toEqual([]);
+    expect(aggregateExceptionCounts({})).toEqual([]);
+  });
+
+  it('respects a range applied with filterStatsByRange', () => {
+    const today = filterStatsByRange(recorded, 'today', new Date(2026, 6, 18, 10));
+    expect(aggregateExceptionCounts(today)).toEqual([
+      { supplier: 'Ambeed', total: 2, counts: { rate_limited: 1, parse: 1 } },
+    ]);
+  });
+
+  it('ignores stored codes it does not know and non-positive counts', () => {
+    const odd = {
+      '2026-07-18': {
+        Ambeed: { ...counters, exceptionCounts: { gremlins: 4, parse: 0, http: 2 } },
+      },
+    } as unknown as SupplierStatsData;
+    expect(aggregateExceptionCounts(odd)).toEqual([
+      { supplier: 'Ambeed', total: 2, counts: { http: 2 } },
+    ]);
+  });
+
+  it('breaks ties by supplier name', () => {
+    const tied: SupplierStatsData = {
+      '2026-07-18': {
+        Zeta: { ...counters, exceptionCounts: { http: 1 } },
+        Alpha: { ...counters, exceptionCounts: { parse: 1 } },
+      },
+    };
+    expect(aggregateExceptionCounts(tied).map((row) => row.supplier)).toEqual(['Alpha', 'Zeta']);
   });
 });
