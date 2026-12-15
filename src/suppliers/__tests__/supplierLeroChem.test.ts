@@ -184,7 +184,7 @@ describe('SupplierLeroChem applyDocumentLinks', () => {
 describe('SupplierLeroChem parseVariants', () => {
   it('prices the default size from the page and other sizes via the refresh AJAX', async () => {
     const supplier = makeSupplier() as unknown as LeroChemInternals;
-    vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(variantRefresh as never);
+    vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(variantRefresh as never);
 
     const builder = new ProductBuilder<Product>('https://lerochem.eu');
     builder.setPrice(5.2);
@@ -231,7 +231,7 @@ describe('SupplierLeroChem queryProducts', () => {
   it('fetches, fuzzy-filters, and builds from the search listing', async () => {
     const supplier = new SupplierLeroChem('sulfuric', 5);
     const internals = supplier as unknown as LeroChemInternals;
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(searchListingHtml as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(searchListingHtml as never);
 
     const results = await internals.queryProducts('sulfuric', 5);
 
@@ -247,10 +247,10 @@ describe('SupplierLeroChem getProductData', () => {
 
   it('parses the ld+json, data-product, spec table, and variants', async () => {
     const supplier = makeSupplier() as unknown as LeroChemInternals;
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(productPageHtml as never);
-    vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(variantRefresh as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(productPageHtml as never);
+    vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(variantRefresh as never);
     // Bypass the cache wrapper and run the fetcher directly.
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       b: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(b)) as never);

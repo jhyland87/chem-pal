@@ -57,14 +57,14 @@ afterEach(() => vi.restoreAllMocks());
 /** A supplier whose search returns `html`, with the fuzzy filter and detail cache bypassed. */
 const makeSupplier = (html: string = SEARCH) => {
   const supplier = new SupplierUnitedNuclear('sodium', 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
     builder: ProductBuilder<Product>,
     fetcher: (builder: ProductBuilder<Product>) => unknown,
   ) => fetcher(builder)) as never);
   // A fresh Response per call: a body can only be read once.
   const backgroundFetch = vi
-    .spyOn(supplier as never, 'backgroundFetch')
+    .spyOn(supplier as any, 'backgroundFetch')
     .mockImplementation((async () => new Response(html)) as never) as unknown as MockInstance<
     (url: string, init?: unknown) => Promise<Response>
   >;

@@ -72,7 +72,7 @@ describe('SupplierLabProServices.queryProducts', () => {
   it('posts the category-scoped query and returns builders', async () => {
     const supplier = makeSupplier('benzoic', 20);
     const postSpy = vi
-      .spyOn(supplier as never, 'httpPostJson')
+      .spyOn(supplier as any, 'httpPostJson')
       .mockResolvedValue(benzoicSearch as never);
 
     const builders = await asInternals(supplier).queryProducts('benzoic', 20);
@@ -94,7 +94,7 @@ describe('SupplierLabProServices.queryProducts', () => {
 
   it('returns void when the response has no items', async () => {
     const supplier = makeSupplier('nonexistent', 20);
-    vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue({
+    vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue({
       data: { products: { items: [] } },
     } as never);
 
@@ -116,7 +116,7 @@ describe('SupplierLabProServices queryProductsById', () => {
 
   const makeBySupplier = (response: unknown = bySku) => {
     const supplier = makeSupplier('');
-    const post = vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue(response as never);
+    const post = vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(response as never);
     return { supplier, post };
   };
 
@@ -166,8 +166,8 @@ describe('SupplierLabProServices queryProductsById', () => {
 
   it('keeps the same product series as a search of the same items', async () => {
     const searcher = makeSupplier('benzoic');
-    vi.spyOn(searcher as never, 'httpPostJson').mockResolvedValue(bySku as never);
-    vi.spyOn(searcher as never, 'fuzzyFilterAst').mockImplementation((list: unknown) => list);
+    vi.spyOn(searcher as any, 'httpPostJson').mockResolvedValue(bySku as never);
+    vi.spyOn(searcher as any, 'fuzzyFilterAst').mockImplementation((list: unknown) => list);
     const searched = await asInternals(searcher).queryProducts('benzoic', 20);
     const searchedProducts = await Promise.all((searched ?? []).map((b) => b.build()));
     expect(searchedProducts).toHaveLength(2);

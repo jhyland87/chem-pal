@@ -69,7 +69,8 @@ describe('ErrorBoundary crash logging', () => {
 
       expect(style.display).toBe('block');
       expect(style.cursor).toBe('pointer');
-      expect(style.background).toContain('transparent');
+      // jsdom reports the keyword or its rgba() form depending on the version.
+      expect(style.background).toMatch(/transparent|rgba\(0, 0, 0, 0\)/);
       expect(style.border).toContain('1px solid');
       expect(style.margin).toContain('auto');
       expect(style.padding).toBe('6px 14px');

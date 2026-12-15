@@ -16,7 +16,7 @@ describe('SupplierLoudwolf identifier search', () => {
       supplier.setResolvedStructures(new Map([[query, resolved]]));
     }
     const spy = vi
-      .spyOn(supplier as never, 'httpGetHtml')
+      .spyOn(supplier as any, 'httpGetHtml')
       .mockResolvedValue('<html><body></body></html>' as never);
 
     await (supplier as unknown as LoudwolfInternals).queryProducts(query, 5);

@@ -46,9 +46,9 @@ const listed = listByIds.list;
  */
 const makeSupplier = (overrides?: (ids: string[]) => unknown) => {
   const supplier = new SupplierSynthetika('citric acid', 10);
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
   const get = vi
-    .spyOn(supplier as never, 'httpGetJson')
+    .spyOn(supplier as any, 'httpGetJson')
     .mockImplementation(async (request: unknown) => {
       const { path } = request as Call;
       if (path.includes('/search/')) return searchCitricAcid;

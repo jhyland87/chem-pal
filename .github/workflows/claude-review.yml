@@ -7,7 +7,8 @@ name: Claude PR review
 # never requests changes, pushes commits, or merges.
 #
 # It always skips the recorded response fixtures (e2e/mock-requests/responses/
-# and src/__mocks__/responses/), which are captured from supplier sites.
+# and src/__mocks__/responses/), which are captured from supplier sites, and
+# pnpm-lock.yaml, which pnpm generates.
 #
 # A pull request too large to read because of translations can be labelled
 # `skip-translation-review`: the review then skips the translated locale files,
@@ -91,6 +92,11 @@ jobs:
             captured from supplier sites by the aggregate build, not written by
             hand: do not read or comment on them, and they do not count toward
             reading the whole diff.
+
+            Also skip pnpm-lock.yaml. pnpm generates it from package.json and
+            pnpm-workspace.yaml: do not read or comment on it, and it does not
+            count toward reading the whole diff. Still review package.json and
+            pnpm-workspace.yaml in full.
 
             Translated locale files are every src/_locales/<lang>/messages.json
             except src/_locales/en. When SKIP TRANSLATION REVIEW above is true, a

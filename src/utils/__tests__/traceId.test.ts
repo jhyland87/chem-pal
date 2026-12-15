@@ -15,8 +15,8 @@ describe('generateTraceId', () => {
   it('never returns an all-zero id, which OpenTelemetry treats as invalid', () => {
     const getRandomValues = vi
       .spyOn(crypto, 'getRandomValues')
-      .mockImplementationOnce(<T extends ArrayBufferView | null>(array: T) => array)
-      .mockImplementation(<T extends ArrayBufferView | null>(array: T) => {
+      .mockImplementationOnce(<T extends ArrayBufferView>(array: T): T => array)
+      .mockImplementation(<T extends ArrayBufferView>(array: T): T => {
         if (array instanceof Uint8Array) array.fill(0xab);
         return array;
       });

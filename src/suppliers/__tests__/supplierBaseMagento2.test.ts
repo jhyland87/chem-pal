@@ -201,7 +201,7 @@ describe('SupplierBaseMagento2 queryProductsById', () => {
   /** A supplier whose GraphQL endpoint answers with `response`. */
   const makeBySupplier = (response: unknown = bySku) => {
     const by = new TestMagento2('', 5, new AbortController());
-    const post = vi.spyOn(by as never, 'httpPostJson').mockResolvedValue(response as never);
+    const post = vi.spyOn(by as any, 'httpPostJson').mockResolvedValue(response as never);
     return { by, post };
   };
 

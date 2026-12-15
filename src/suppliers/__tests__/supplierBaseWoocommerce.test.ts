@@ -180,9 +180,7 @@ describe('SupplierBaseWoocommerce queryProductsById', () => {
   ) => {
     const supplier = new RealWoo('', 5, new AbortController());
     supplier.initCache();
-    const get = vi.spyOn(supplier as never, 'httpGetJson').mockImplementation((async (
-      call: Call,
-    ) => {
+    const get = vi.spyOn(supplier as any, 'httpGetJson').mockImplementation((async (call: Call) => {
       if (call.params.type !== 'variation') return products;
       const wanted = String(call.params.include).split(',').map(Number);
       return variationItems.filter((item) => wanted.includes((item as { id: number }).id));

@@ -30,10 +30,10 @@ describe('SupplierLiMac getProductData', () => {
     const supplier = makeSupplier() as unknown as {
       getProductData: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>;
     };
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
     // Bypass the cache/exclusion wrapper (needs IndexedDB + an initialized
     // cache) and run the fetcher directly so we exercise the extraction logic.
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       builder: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(builder)) as never);
@@ -88,8 +88,8 @@ describe('SupplierLiMac getProductData', () => {
     const supplier = new SupplierLiMac('acetone', 1) as unknown as {
       getProductData: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>;
     };
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       builder: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(builder)) as never);
@@ -121,7 +121,7 @@ describe('SupplierLiMac queryProducts', () => {
     const supplier = makeSupplier() as unknown as {
       queryProducts: (query: string, limit?: number) => Promise<ProductBuilder<Product>[] | void>;
     };
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(searchResultsFixture as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(searchResultsFixture as never);
 
     const builders = await supplier.queryProducts('sodium borohydride', 10);
 
@@ -141,7 +141,7 @@ describe('SupplierLiMac queryProducts', () => {
     const supplier = makeSupplier() as unknown as {
       queryProducts: (query: string, limit?: number) => Promise<ProductBuilder<Product>[] | void>;
     };
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(searchResultsFixture as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(searchResultsFixture as never);
 
     const builders = await supplier.queryProducts('sodium borohydride', 1);
     expect(builders).toHaveLength(1);

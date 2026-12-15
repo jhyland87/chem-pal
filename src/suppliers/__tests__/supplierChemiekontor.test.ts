@@ -52,13 +52,13 @@ afterEach(() => vi.restoreAllMocks());
  */
 const makeSupplier = (searchHtml: string = SEARCH, productHtml: string = PRODUCT) => {
   const supplier = new SupplierChemiekontor('ethanol', 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
     builder: ProductBuilder<Product>,
     fetcher: (builder: ProductBuilder<Product>) => unknown,
   ) => fetcher(builder)) as never);
   const httpGetHtml = vi
-    .spyOn(supplier as never, 'httpGetHtml')
+    .spyOn(supplier as any, 'httpGetHtml')
     .mockImplementation((async (request: Call) =>
       request.path === '/en/search' ? searchHtml : productHtml) as never) as unknown as {
     mock: { calls: [Call][] };
@@ -155,7 +155,7 @@ describe('SupplierChemiekontor refreshProducts', () => {
   /** Refreshes the given product ids against {@link PAGES}. */
   const refresh = async (ids: string[]) => {
     const { supplier } = makeSupplier();
-    const httpGet = vi.spyOn(supplier as never, 'httpGet').mockImplementation((async (
+    const httpGet = vi.spyOn(supplier as any, 'httpGet').mockImplementation((async (
       request: Call,
     ) => {
       const page = PAGES[request.path.replace('/en/detail/', '')];

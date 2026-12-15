@@ -45,11 +45,11 @@ const asInternals = (supplier: SupplierLabChem) => supplier as unknown as LabChe
 
 /** Routes the detail-phase HTTP calls to fixtures and bypasses the cache wrapper. */
 const stubEnrichment = (supplier: SupplierLabChem) => {
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation((async (
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation((async (
     builder: ProductBuilder<Product>,
     fetcher: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>,
   ) => fetcher(builder)) as never);
-  vi.spyOn(supplier as never, 'httpGetJson').mockImplementation((async ({
+  vi.spyOn(supplier as any, 'httpGetJson').mockImplementation((async ({
     path,
   }: {
     path: string;
@@ -105,7 +105,7 @@ describe('SupplierLabChem', () => {
   describe('queryProducts', () => {
     it('keeps catalog titles matching the query as a substring', async () => {
       const supplier = makeSupplier('aceton', 5);
-      vi.spyOn(supplier as never, 'loadCatalog').mockResolvedValue(acetonSearch.products as never);
+      vi.spyOn(supplier as any, 'loadCatalog').mockResolvedValue(acetonSearch.products as never);
 
       const builders = await asInternals(supplier).queryProducts('aceton', 5);
       expect(builders).toBeDefined();
@@ -121,7 +121,7 @@ describe('SupplierLabChem', () => {
         { productId: 'n1', name: 'Saponin', title: 'Saponin - LabChem Röttinger', links: [] },
         { productId: 'n2', name: 'Pepsin', title: 'Pepsin - LabChem Röttinger', links: [] },
       ];
-      vi.spyOn(supplier as never, 'loadCatalog').mockResolvedValue(catalog as never);
+      vi.spyOn(supplier as any, 'loadCatalog').mockResolvedValue(catalog as never);
 
       const builders = await asInternals(supplier).queryProducts('acet', 5);
       expect(builders?.length).toBe(1);
@@ -149,7 +149,7 @@ describe('SupplierLabChem', () => {
           links: [],
         },
       ];
-      vi.spyOn(supplier as never, 'loadCatalog').mockResolvedValue(catalog as never);
+      vi.spyOn(supplier as any, 'loadCatalog').mockResolvedValue(catalog as never);
 
       const builders = await asInternals(supplier).queryProducts('acet', 5);
       expect(builders?.length).toBe(3);
@@ -158,7 +158,7 @@ describe('SupplierLabChem', () => {
 
     it('respects MAX_CANDIDATES over a large limit', async () => {
       const supplier = makeSupplier('labchem', 50);
-      vi.spyOn(supplier as never, 'loadCatalog').mockResolvedValue(
+      vi.spyOn(supplier as any, 'loadCatalog').mockResolvedValue(
         catalogAllProducts.products as never,
       );
 
@@ -176,9 +176,7 @@ describe('SupplierLabChem', () => {
         products: catalogAllProducts.products.slice(0, 3),
         totalNumberOfProducts: 3,
       };
-      const postSpy = vi
-        .spyOn(supplier as never, 'httpPostJson')
-        .mockResolvedValue(trimmed as never);
+      const postSpy = vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue(trimmed as never);
 
       const first = await asInternals(supplier).loadCatalog();
       const second = await asInternals(supplier).loadCatalog();
@@ -214,11 +212,11 @@ describe('SupplierLabChem', () => {
     it('skips a product whose variations are all non-purchasable', async () => {
       const supplier = makeSupplier();
       const [builder] = asInternals(supplier).initProductBuilders([acetonSearch.products[0]]);
-      vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation((async (
+      vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation((async (
         b: ProductBuilder<Product>,
         fetcher: (x: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>,
       ) => fetcher(b)) as never);
-      vi.spyOn(supplier as never, 'httpGetJson').mockImplementation((async () => ({
+      vi.spyOn(supplier as any, 'httpGetJson').mockImplementation((async () => ({
         results: 0,
         items: [],
       })) as never);

@@ -52,22 +52,20 @@ const detailFor = (path: string) =>
 /** A supplier whose shop serves the fixtures: the search on `httpGetJson`, pages on `httpGet`. */
 const makeSupplier = (page: (path: string) => unknown = detailFor) => {
   const supplier = new SupplierLaboratoriumDiscounter('citric acid', 10);
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
-  vi.spyOn(supplier as never, 'httpGetJson').mockImplementation(async (request: unknown) => {
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'httpGetJson').mockImplementation(async (request: unknown) => {
     const { path } = request as Call;
     return path.includes('/search/') ? searchResponse : page(path);
   });
-  const get = vi
-    .spyOn(supplier as never, 'httpGet')
-    .mockImplementation(async (request: unknown) => {
-      const { path } = request as Call;
-      const body = page(path);
-      if (body === undefined) throw new HttpError(404, 'Not Found');
-      return new Response(JSON.stringify(body), {
-        headers: { 'content-type': 'application/json' },
-      });
+  const get = vi.spyOn(supplier as any, 'httpGet').mockImplementation(async (request: unknown) => {
+    const { path } = request as Call;
+    const body = page(path);
+    if (body === undefined) throw new HttpError(404, 'Not Found');
+    return new Response(JSON.stringify(body), {
+      headers: { 'content-type': 'application/json' },
     });
-  const html = vi.spyOn(supplier as never, 'httpGetHtml');
+  });
+  const html = vi.spyOn(supplier as any, 'httpGetHtml');
   return { supplier, internals: supplier as unknown as Internals, get, html };
 };
 

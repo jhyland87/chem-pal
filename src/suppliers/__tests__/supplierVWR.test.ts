@@ -46,11 +46,11 @@ const firstProduct = () => searchFixture.products[0];
  * layer and routes each endpoint to its fixture.
  */
 const stubEnrichment = (supplier: SupplierVWR) => {
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation((async (
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation((async (
     builder: ProductBuilder<Product>,
     fetcher: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>,
   ) => fetcher(builder)) as never);
-  vi.spyOn(supplier as never, 'httpGetJson').mockImplementation((async ({
+  vi.spyOn(supplier as any, 'httpGetJson').mockImplementation((async ({
     path,
   }: {
     path: string;
@@ -61,7 +61,7 @@ const stubEnrichment = (supplier: SupplierVWR) => {
     if (path.includes('chemical/specification')) return specificationFixture;
     return undefined;
   }) as never);
-  vi.spyOn(supplier as never, 'httpPostJson').mockImplementation((async ({
+  vi.spyOn(supplier as any, 'httpPostJson').mockImplementation((async ({
     path,
   }: {
     path: string;
@@ -71,7 +71,7 @@ const stubEnrichment = (supplier: SupplierVWR) => {
     return undefined;
   }) as never);
   // canonicalurlandhref returns a plain-text href via httpGet().text().
-  vi.spyOn(supplier as never, 'httpGet').mockImplementation((async () => ({
+  vi.spyOn(supplier as any, 'httpGet').mockImplementation((async () => ({
     text: async () => CANONICAL_URL,
   })) as never);
 };
@@ -141,7 +141,7 @@ describe('SupplierVWR', () => {
     // Identity fuzzy filter so these tests isolate pagination/filtering from ranking.
     const stubFuzz = (supplier: SupplierVWR) =>
       vi
-        .spyOn(supplier as never, 'fuzzyFilterAst')
+        .spyOn(supplier as any, 'fuzzyFilterAst')
         .mockImplementation(((data: unknown[]) => data) as never);
     // Pin the parallel batch size for deterministic request counts.
     const setBatchSize = (supplier: SupplierVWR, size: number) => {
@@ -155,7 +155,7 @@ describe('SupplierVWR', () => {
       stubFuzz(supplier);
       setBatchSize(supplier, 1);
       // Single page (totalPages: 1) so pagination stops after the first request.
-      vi.spyOn(supplier as never, 'httpPostJson').mockResolvedValue({
+      vi.spyOn(supplier as any, 'httpPostJson').mockResolvedValue({
         ...searchFixture,
         pagination: { totalPages: 1 },
       } as never);
@@ -174,7 +174,7 @@ describe('SupplierVWR', () => {
       stubFuzz(supplier);
       setBatchSize(supplier, 2);
       const httpPostJson = vi
-        .spyOn(supplier as never, 'httpPostJson')
+        .spyOn(supplier as any, 'httpPostJson')
         .mockImplementation((async ({ params }: { params: { currentPage: number } }) =>
           page(
             [searchProduct(`A${params.currentPage}`), searchProduct(`B${params.currentPage}`)],
@@ -193,7 +193,7 @@ describe('SupplierVWR', () => {
       stubFuzz(supplier);
       setBatchSize(supplier, 2);
       const httpPostJson = vi
-        .spyOn(supplier as never, 'httpPostJson')
+        .spyOn(supplier as any, 'httpPostJson')
         .mockImplementation((async ({ params }: { params: { currentPage: number } }) =>
           params.currentPage === 0 ? page([searchProduct('A')], 10) : page([], 10)) as never);
 

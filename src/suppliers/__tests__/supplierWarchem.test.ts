@@ -166,9 +166,9 @@ describe('SupplierWarchem getProductData', () => {
 
   it('sets the product image from the og:image meta tag', async () => {
     const supplier = makeSupplier() as unknown as WarchemInternals;
-    vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(productPageHtml as never);
+    vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(productPageHtml as never);
     // Bypass the cache wrapper and run the fetcher directly.
-    vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+    vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
       b: ProductBuilder<Product>,
       fetcher: (b: ProductBuilder<Product>) => unknown,
     ) => fetcher(b)) as never);

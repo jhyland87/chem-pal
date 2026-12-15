@@ -140,7 +140,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
         // no products
       }
 
-      expect(warn.mock.calls.map(([message]) => String(message))).not.toContainEqual(
+      expect(warn.mock.calls.map(([message]: unknown[]) => String(message))).not.toContainEqual(
         expect.stringContaining('Supplier rate limited'),
       );
     });
@@ -191,7 +191,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
       'Unable to finish product - Minimum data not set',
       expect.any(Object),
     );
-    expect(warn.mock.calls.map(([message]) => String(message))).not.toContain(
+    expect(warn.mock.calls.map(([message]: unknown[]) => String(message))).not.toContain(
       'Unable to finish product - Minimum data not set',
     );
   });

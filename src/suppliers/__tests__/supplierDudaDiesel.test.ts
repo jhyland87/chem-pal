@@ -42,13 +42,13 @@ afterEach(() => vi.restoreAllMocks());
 /** A supplier whose search returns `html`, with the fuzzy filter and detail cache bypassed. */
 const makeSupplier = (html: string = SEARCH, query: string = 'sodium') => {
   const supplier = new SupplierDudaDiesel(query, 10, new AbortController());
-  vi.spyOn(supplier as never, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
-  vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation(((
+  vi.spyOn(supplier as any, 'fuzzyFilterAst').mockImplementation((items: unknown) => items);
+  vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation(((
     builder: ProductBuilder<Product>,
     fetcher: (builder: ProductBuilder<Product>) => unknown,
   ) => fetcher(builder)) as never);
   const httpGetHtml = vi
-    .spyOn(supplier as never, 'httpGetHtml')
+    .spyOn(supplier as any, 'httpGetHtml')
     .mockResolvedValue(html as never) as unknown as { mock: { calls: [Call][] } };
   return { supplier: supplier as unknown as Internals, httpGetHtml };
 };
@@ -171,7 +171,7 @@ describe('SupplierDudaDiesel refreshProducts', () => {
   /** Refreshes the given part numbers against {@link PAGES}. */
   const refresh = async (ids: string[]) => {
     const { supplier } = makeSupplier();
-    const httpGet = vi.spyOn(supplier as never, 'httpGet').mockImplementation((async (
+    const httpGet = vi.spyOn(supplier as any, 'httpGet').mockImplementation((async (
       request: Call,
     ) => {
       const page = PAGES[String(request.params?.id)];

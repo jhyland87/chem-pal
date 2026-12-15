@@ -142,7 +142,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
         httpGetJson: (...args: unknown[]) => Promise<unknown>;
       };
       const httpGetJson = vi
-        .spyOn(supplier, 'httpGetJson' as never)
+        .spyOn(supplier, 'httpGetJson')
         .mockResolvedValue(individualProduct as never);
 
       const builder = makeBuilder('10-camphorsulfonic-acid-980t-25g.html');
@@ -169,7 +169,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
         ) => Promise<ProductBuilder<Product> | void>;
       };
       const httpGetJson = vi
-        .spyOn(supplier as never, 'httpGetJson')
+        .spyOn(supplier as any, 'httpGetJson')
         .mockResolvedValue(individualProduct as never);
 
       const builder = makeBuilder('en/10-camphorsulfonic-acid-980t-25g.html');
@@ -185,7 +185,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
           b: ProductBuilder<Product>,
         ) => Promise<ProductBuilder<Product> | void>;
       };
-      vi.spyOn(supplier as never, 'httpGetJson').mockResolvedValue({
+      vi.spyOn(supplier as any, 'httpGetJson').mockResolvedValue({
         not: 'a product',
       } as never);
 
@@ -204,7 +204,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
           b: ProductBuilder<Product>,
         ) => Promise<ProductBuilder<Product> | void>;
       };
-      vi.spyOn(supplier as never, 'httpGetJson').mockResolvedValue(undefined as never);
+      vi.spyOn(supplier as any, 'httpGetJson').mockResolvedValue(undefined as never);
 
       const builder = makeBuilder('missing.html');
       const result = await supplier.getProductDataFromJSON(
@@ -222,7 +222,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
           b: ProductBuilder<Product>,
         ) => Promise<ProductBuilder<Product> | void>;
       };
-      vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
+      vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(productHTMLFixture as never);
 
       const builder = makeBuilder('4-nitrophenyl-phosphate-disodium-salt-hexahydrate.html');
       const result = await supplier.getProductDataFromHTML(
@@ -258,7 +258,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
         ) => Promise<ProductBuilder<Product> | void>;
       };
       const httpGetHtml = vi
-        .spyOn(supplier as never, 'httpGetHtml')
+        .spyOn(supplier as any, 'httpGetHtml')
         .mockResolvedValue(productHTMLFixture as never);
 
       const builder = makeBuilder('test-product.html');
@@ -274,7 +274,7 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
           b: ProductBuilder<Product>,
         ) => Promise<ProductBuilder<Product> | void>;
       };
-      vi.spyOn(supplier as never, 'httpGetHtml').mockResolvedValue(undefined as never);
+      vi.spyOn(supplier as any, 'httpGetHtml').mockResolvedValue(undefined as never);
 
       const builder = makeBuilder('missing.html');
       const result = await supplier.getProductDataFromHTML(
@@ -302,14 +302,14 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
       };
 
       // Bypass cache: just invoke the callback.
-      vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation((async (
+      vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation((async (
         b: ProductBuilder<Product>,
         fetcher: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>,
       ) => fetcher(b)) as never);
       const fromJsonSpy = vi
-        .spyOn(supplier as never, 'getProductDataFromJSON')
+        .spyOn(supplier as any, 'getProductDataFromJSON')
         .mockImplementation((async (b: ProductBuilder<Product>) => b) as never);
-      const fromHtmlSpy = vi.spyOn(supplier as never, 'getProductDataFromHTML');
+      const fromHtmlSpy = vi.spyOn(supplier as any, 'getProductDataFromHTML');
 
       const builder = makeBuilder('test-product.html');
       const result = await supplier.getProductData(builder as unknown as ProductBuilder<Product>);
@@ -324,15 +324,15 @@ describe('SupplierLaboratoriumDiscounter getProductData methods', () => {
         getProductData: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>;
       };
 
-      vi.spyOn(supplier as never, 'getProductDataWithCache').mockImplementation((async (
+      vi.spyOn(supplier as any, 'getProductDataWithCache').mockImplementation((async (
         b: ProductBuilder<Product>,
         fetcher: (b: ProductBuilder<Product>) => Promise<ProductBuilder<Product> | void>,
       ) => fetcher(b)) as never);
       const fromJsonSpy = vi
-        .spyOn(supplier as never, 'getProductDataFromJSON')
+        .spyOn(supplier as any, 'getProductDataFromJSON')
         .mockImplementation((async () => undefined) as never);
       const fromHtmlSpy = vi
-        .spyOn(supplier as never, 'getProductDataFromHTML')
+        .spyOn(supplier as any, 'getProductDataFromHTML')
         .mockImplementation((async (b: ProductBuilder<Product>) => b) as never);
 
       const builder = makeBuilder('test-product.html');
