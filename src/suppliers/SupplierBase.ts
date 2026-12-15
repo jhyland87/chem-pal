@@ -3773,7 +3773,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @returns The response from the fetchDecorator
    * @throws SupplierRequestLimitError if request count exceeds hard limit
    * @throws SupplierError for any failed request, with this supplier's context attached. Once
-   * requests are stopped for this search (see {@link noteHaltStrike}), the error that stopped
+   * requests are stopped for this search (see `noteHaltStrike`), the error that stopped
    * them, without a request being made
    *
    * @example

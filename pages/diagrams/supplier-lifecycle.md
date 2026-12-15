@@ -1,6 +1,6 @@
 # Supplier Lifecycle
 
-This document provides mermaid diagrams covering the supplier system architecture: the execution lifecycle, class hierarchy, data strategy patterns, and the SupplierFactory orchestration.
+This document provides mermaid diagrams covering the supplier system architecture: the execution lifecycle, class hierarchy, data strategy patterns, and the SupplierFactory orchestration. What happens when a request or a parse fails is covered in [Supplier Exceptions](./supplier-exceptions.md).
 
 ## Supplier Execution Lifecycle
 
@@ -45,8 +45,16 @@ flowchart TD
     O -->|Invalid| Q["Skip product"]
     K -.->|"supplierSearchTimeBudgetSec elapsed"| TO["Abort outstanding fetches;\nyield remaining products with\nbasic data (uncached)"]
     TO --> P
+    N -.->|"request or parse fails"| ERR["SupplierError\ntyped, counted once\n(see Supplier Exceptions)"]
+    ERR -->|"this product only"| Q
+    ERR -->|"blocked, down, or\nthrottled past its limit"| HALT["Halt this supplier\nfor the rest of the search"]
+    HALT -.->|"remaining requests fail\nwithout being sent"| K
+    E -.->|"search request fails"| FAIL["execute() throws the SupplierError;\nthe factory logs it and records\nthe supplier's outcome"]
 
     style A fill:#4a9eff,color:#fff
+    style ERR fill:#e67e22,color:#fff
+    style HALT fill:#e74c3c,color:#fff
+    style FAIL fill:#e74c3c,color:#fff
     style P fill:#2ecc71,color:#fff
     style J fill:#95a5a6,color:#fff
     style Q fill:#e67e22,color:#fff
@@ -61,6 +69,7 @@ flowchart TD
     D_K("Each product's details are fetched in parallel, capped per supplier")
     D_M("Reuse a product's details if we already fetched them in another search")
     D_TO("If a supplier runs too long, stop and return whatever's ready")
+    D_ERR("One product failing never fails the search; a blocked or offline supplier stops asking")
     D_A ~~~ A
     D_C ~~~ C
     D_F ~~~ F
@@ -68,9 +77,10 @@ flowchart TD
     D_K ~~~ K
     D_M ~~~ M
     D_TO ~~~ TO
-    class D_A,D_C,D_F,D_X,D_K,D_M,D_TO descriptor
-    %% Hide the connector lines for the descriptor notes (the last 7 links).
-    linkStyle 22,23,24,25,26,27,28 stroke-width:0px,stroke:transparent
+    D_ERR ~~~ ERR
+    class D_A,D_C,D_F,D_X,D_K,D_M,D_TO,D_ERR descriptor
+    %% Hide the connector lines for the descriptor notes (the last 8 links).
+    linkStyle 27,28,29,30,31,32,33,34 stroke-width:0px,stroke:transparent
 ```
 
 ## Class Hierarchy
@@ -97,6 +107,8 @@ classDiagram
         #getProductData(product)
         #getProductDataWithCache(product)
         #finishProduct(product)
+        #fetch(input, init)
+        #refineError(error)
     }
 
     class SupplierBaseWix {
@@ -110,6 +122,7 @@ classDiagram
     class SupplierBaseShopify {
         <<abstract>>
         Shopify GraphQL API
+        #refineError(error)
     }
     class SupplierBaseWoocommerce {
         <<abstract>>
@@ -347,6 +360,7 @@ sequenceDiagram
     SN-->>SF: yield Product Na
     SF-->>Caller: yield Product Na
 
+    Note over SN,SF: A supplier whose execute() throws a SupplierError is logged at the<br/>error's level and recorded as failed, rate limited or stopped.<br/>The other suppliers carry on.
     Note over Caller,SF: AbortController.abort() cancels all in-flight requests
 ```
 
