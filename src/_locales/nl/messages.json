@@ -1364,6 +1364,14 @@
     "message": "Vandaag",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "Laatste uur",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "Laatste zoekopdracht",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "Geen activiteit vastgelegd in dit tijdsbereik.",
     "description": "Supplier stats panel."

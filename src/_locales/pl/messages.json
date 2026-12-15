@@ -1721,6 +1721,14 @@
     "message": "Dzisiaj",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "Ostatnia godzina",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "Ostatnie wyszukiwanie",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "W tym zakresie czasu nie zarejestrowano aktywności.",
     "description": "Supplier stats panel."

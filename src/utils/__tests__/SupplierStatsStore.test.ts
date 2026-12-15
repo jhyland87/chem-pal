@@ -9,11 +9,17 @@ import {
   SupplierRateLimitError,
 } from '@/helpers/supplierErrors';
 import { toDateKey } from '@/helpers/supplierStats';
-import { clearSupplierStats, putSupplierStatsEntry } from '@/utils/idbCache';
+import {
+  clearSupplierStats,
+  putRecentSupplierStatsRuns,
+  putSupplierStatsEntry,
+} from '@/utils/idbCache';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  beginStatsRun,
   clearStats,
   flushPendingStats,
+  getRecentRuns,
   getStats,
   incrementException,
   incrementFailure,
@@ -194,6 +200,66 @@ describe('SupplierStatsStore', () => {
       const day = await readToday('Ambeed');
       expect(day?.searchQueryCount).toBe(4);
       expect(day?.exceptionCounts).toEqual({ parse: 1 });
+    });
+  });
+
+  describe('recent runs', () => {
+    it('records each search run separately, alongside the day totals', async () => {
+      const now = Date.now();
+      vi.setSystemTime(now - 10 * 60_000);
+      beginStatsRun();
+      incrementSuccess('Ambeed');
+      incrementSuccess('Ambeed');
+      vi.setSystemTime(now);
+      beginStatsRun();
+      incrementSuccess('Ambeed');
+      incrementException('Ambeed', new SupplierParseError('Bad JSON'));
+      vi.useRealTimers();
+
+      const runs = await getRecentRuns();
+      const stats = await getStats();
+
+      expect(runs.map((run) => run.suppliers.Ambeed.successCount)).toEqual([2, 1]);
+      expect(runs[1].suppliers.Ambeed.exceptionCounts).toEqual({ parse: 1 });
+      expect(runs[0].startedAt).toBeLessThan(runs[1].startedAt);
+      const total = Object.values(stats).reduce(
+        (sum, dayStats) => sum + (dayStats.Ambeed?.successCount ?? 0),
+        0,
+      );
+      expect(total).toBe(3);
+    });
+
+    it('keeps the recent-runs row out of the day stats', async () => {
+      beginStatsRun();
+      incrementSuccess('Ambeed');
+      vi.useRealTimers();
+
+      expect(Object.keys(await getStats())).toEqual([toDateKey(new Date())]);
+    });
+
+    it('drops runs older than the window but always keeps the newest', async () => {
+      vi.useRealTimers();
+      const now = Date.now();
+      await putRecentSupplierStatsRuns([
+        { startedAt: now - 3 * 3_600_000, suppliers: {} },
+        { startedAt: now - 2 * 3_600_000, suppliers: {} },
+      ]);
+      beginStatsRun();
+      incrementSuccess('Ambeed');
+      const afterNewRun = await getRecentRuns();
+      expect(afterNewRun).toHaveLength(1);
+      expect(afterNewRun[0].suppliers.Ambeed.successCount).toBe(1);
+    });
+
+    it('clearStats removes the recent runs', async () => {
+      beginStatsRun();
+      incrementSuccess('Ambeed');
+      vi.useRealTimers();
+      await flushPendingStats();
+
+      await clearStats();
+
+      expect(await getRecentRuns()).toEqual([]);
     });
   });
 

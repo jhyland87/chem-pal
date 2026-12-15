@@ -4,13 +4,13 @@ import { i18n } from '@/helpers/i18n';
 import { hexToRgba, SUPPLIER_COLORS } from '@/theme/colors';
 import {
   classifySupplierHealth,
-  filterStatsByRange,
+  selectStatsForRange,
   STATS_RANGES,
   statusLabelKey,
   type StatsRange,
   type SupplierHealthStatus,
 } from '@/helpers/supplierStats';
-import { clearStats, getStats } from '@/utils/SupplierStatsStore';
+import { clearStats, getRecentRuns, getStats } from '@/utils/SupplierStatsStore';
 import { IDB_SUPPLIER_STATS_UPDATED } from '@/utils/idbCache';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -95,6 +95,7 @@ type PieView = 'http' | 'parsed';
 const StatsPanel: FC = () => {
   const appContext = useAppContext();
   const [stats, setStats] = useState<SupplierStatsData>({});
+  const [recentRuns, setRecentRuns] = useState<SupplierStatsRun[]>([]);
   const [activeTab, setActiveTab] = useState(0);
   const [pieView, setPieView] = useState<PieView>('http');
   const [range, setRange] = useState<StatsRange>('all');
@@ -104,6 +105,7 @@ const StatsPanel: FC = () => {
       try {
         const data = await getStats();
         setStats(data);
+        setRecentRuns(await getRecentRuns());
       } catch (error) {
         logger.warn(`Failed to load supplier stats: ${getErrorMessage(error)}`, { error });
       }
@@ -119,6 +121,7 @@ const StatsPanel: FC = () => {
     try {
       await clearStats();
       setStats({});
+      setRecentRuns([]);
     } catch (error) {
       logger.warn(`Failed to clear supplier stats: ${getErrorMessage(error)}`, { error });
     }
@@ -133,7 +136,10 @@ const StatsPanel: FC = () => {
   }, [appContext?.userSettings?.suppliers?.disabled]);
 
   // Every view (pies, daily chart, totals) reflects the selected range.
-  const rangedStats = useMemo(() => filterStatsByRange(stats, range), [stats, range]);
+  const rangedStats = useMemo(
+    () => selectStatsForRange(stats, recentRuns, range),
+    [stats, recentRuns, range],
+  );
 
   // Aggregate stats across the days in range
   const aggregatedBySupplier = useMemo(() => {

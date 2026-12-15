@@ -1364,6 +1364,14 @@
     "message": "今日",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "過去 1 時間",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "直近の検索",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "この期間に記録されたアクティビティはありません。",
     "description": "Supplier stats panel."

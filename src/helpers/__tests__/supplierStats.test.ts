@@ -5,6 +5,8 @@ import {
   classifySupplierHealth,
   EXCESSIVE_RATIO,
   filterStatsByRange,
+  recentRunsToStats,
+  selectStatsForRange,
   STATS_RANGES,
   statusLabelKey,
   toDateKey,
@@ -198,6 +200,89 @@ describe('statusLabelKey', () => {
     const keys = statuses.map(statusLabelKey);
     expect(new Set(keys).size).toBe(statuses.length);
     expect(keys.every((k) => k.startsWith('stats_status_'))).toBe(true);
+  });
+});
+
+describe('recentRunsToStats', () => {
+  const zeros = {
+    searchQueryCount: 0,
+    successCount: 0,
+    failureCount: 0,
+    uniqueProductCount: 0,
+    parseErrorCount: 0,
+  };
+  const minutesAgo = (minutes: number) => NOW.getTime() - minutes * 60_000;
+  const RUNS: SupplierStatsRun[] = [
+    { startedAt: minutesAgo(120), suppliers: { Carolina: { ...zeros, successCount: 9 } } },
+    {
+      startedAt: minutesAgo(30),
+      suppliers: {
+        Carolina: { ...zeros, successCount: 2, exceptionCounts: { parse: 1 } },
+        Ambeed: { ...zeros, failureCount: 3, exceptionCounts: { rate_limited: 3 } },
+      },
+    },
+    {
+      startedAt: minutesAgo(5),
+      suppliers: { Carolina: { ...zeros, successCount: 1, exceptionCounts: { parse: 2 } } },
+    },
+  ];
+
+  it('keeps only the newest run for lastSearch, whatever order they come in', () => {
+    expect(recentRunsToStats([RUNS[2], RUNS[0], RUNS[1]], 'lastSearch', NOW)).toEqual({
+      '2026-07-15': { Carolina: { ...zeros, successCount: 1, exceptionCounts: { parse: 2 } } },
+    });
+  });
+
+  it('still shows the newest run for lastSearch when it is older than an hour', () => {
+    expect(recentRunsToStats([RUNS[0]], 'lastSearch', NOW)).toEqual({
+      '2026-07-15': { Carolina: { ...zeros, successCount: 9 } },
+    });
+  });
+
+  it('adds up the runs started within the last hour for lastHour', () => {
+    expect(recentRunsToStats(RUNS, 'lastHour', NOW)).toEqual({
+      '2026-07-15': {
+        Carolina: { ...zeros, successCount: 3, exceptionCounts: { parse: 3 } },
+        Ambeed: { ...zeros, failureCount: 3, exceptionCounts: { rate_limited: 3 } },
+      },
+    });
+  });
+
+  it('groups runs under the local day they started on', () => {
+    const justAfterMidnight = new Date(2026, 6, 15, 0, 20);
+    const runs = [
+      { startedAt: justAfterMidnight.getTime() - 30 * 60_000, suppliers: day() },
+      { startedAt: justAfterMidnight.getTime() - 5 * 60_000, suppliers: day() },
+    ];
+    expect(Object.keys(recentRunsToStats(runs, 'lastHour', justAfterMidnight)).sort()).toEqual([
+      '2026-07-14',
+      '2026-07-15',
+    ]);
+  });
+
+  it('returns nothing when there are no runs', () => {
+    expect(recentRunsToStats([], 'lastSearch', NOW)).toEqual({});
+    expect(recentRunsToStats([], 'lastHour', NOW)).toEqual({});
+  });
+
+  it('does not change the runs it reads', () => {
+    const before = structuredClone(RUNS);
+    recentRunsToStats(RUNS, 'lastHour', NOW);
+    expect(RUNS).toEqual(before);
+  });
+});
+
+describe('selectStatsForRange', () => {
+  const runs = [{ startedAt: NOW.getTime() - 60_000, suppliers: day() }];
+
+  it('reads the recorded days for day-based ranges', () => {
+    expect(selectStatsForRange(STATS, runs, 'last7', NOW)).toEqual(
+      filterStatsByRange(STATS, 'last7', NOW),
+    );
+  });
+
+  it.each(['lastHour', 'lastSearch'] as const)('reads the recent runs for %s', (range) => {
+    expect(selectStatsForRange(STATS, runs, range, NOW)).toEqual({ '2026-07-15': day() });
   });
 });
 

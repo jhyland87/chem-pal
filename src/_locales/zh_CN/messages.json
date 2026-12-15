@@ -1364,6 +1364,14 @@
     "message": "今天",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "最近 1 小时",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "最近一次搜索",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "此时间范围内没有活动记录。",
     "description": "Supplier stats panel."

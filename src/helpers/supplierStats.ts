@@ -9,6 +9,7 @@
  * @source
  */
 
+import { stats as statsConfig } from '@/../config.json';
 import {
   SUPPLIER_ERROR_CODE,
   type SupplierErrorCode,
@@ -21,7 +22,22 @@ import {
  * @group Types
  * @source
  */
-export type StatsRange = 'all' | 'today' | 'week' | 'month' | 'last7' | 'last30';
+export type StatsRange =
+  | 'all'
+  | 'today'
+  | 'week'
+  | 'month'
+  | 'last7'
+  | 'last30'
+  | 'lastHour'
+  | 'lastSearch';
+
+/**
+ * How far back the recent search runs reach, and so the width of the `lastHour` range.
+ * @category Helpers
+ * @source
+ */
+export const RECENT_WINDOW_MS = statsConfig.recentWindowMinutes * 60_000;
 
 /**
  * Ordered range options for the dropdown, each with its i18n label key. Ordered
@@ -37,6 +53,8 @@ export const STATS_RANGES: ReadonlyArray<{ value: StatsRange; labelKey: string }
   { value: 'month', labelKey: 'stats_range_month' },
   { value: 'week', labelKey: 'stats_range_week' },
   { value: 'today', labelKey: 'stats_range_today' },
+  { value: 'lastHour', labelKey: 'stats_range_last_hour' },
+  { value: 'lastSearch', labelKey: 'stats_range_last_search' },
 ];
 
 /**
@@ -127,6 +145,111 @@ export function filterStatsByRange(
     }
   }
   return filtered;
+}
+
+/**
+ * Adds one supplier's counters, including its per-exception counts, onto another's.
+ * @param into - The stats to add to, changed in place.
+ * @param from - The stats to add.
+ * @example
+ * ```ts
+ * addSupplierStats(total, { ...zeros, successCount: 2, exceptionCounts: { parse: 1 } });
+ * // total.successCount is up by 2 and total.exceptionCounts.parse by 1
+ * ```
+ * @source
+ */
+function addSupplierStats(into: SupplierDayStats, from: SupplierDayStats): void {
+  into.searchQueryCount += from.searchQueryCount;
+  into.successCount += from.successCount;
+  into.failureCount += from.failureCount;
+  into.uniqueProductCount += from.uniqueProductCount;
+  into.parseErrorCount += from.parseErrorCount;
+  for (const [code, count] of Object.entries(from.exceptionCounts ?? {})) {
+    if (!isSupplierErrorCode(code)) {
+      continue;
+    }
+    into.exceptionCounts ??= {};
+    into.exceptionCounts[code] = (into.exceptionCounts[code] ?? 0) + count;
+  }
+}
+
+/**
+ * Builds day-keyed stats from the recent search runs, for the two ranges the day buckets are too
+ * coarse for: `lastSearch` keeps only the newest run, `lastHour` the runs that started within
+ * {@link RECENT_WINDOW_MS} of `now`. Runs are grouped under the local day they started on.
+ * @param runs - The recent runs, in any order.
+ * @param range - `lastSearch` or `lastHour`.
+ * @param now - Reference time; defaults to the current time. Injectable for tests.
+ * @returns The selected runs' stats, in the same shape as the recorded days.
+ * @example
+ * ```ts
+ * const now = new Date('2026-07-18T10:00:00');
+ * const runs = [
+ *   { startedAt: now.getTime() - 2 * 3_600_000, suppliers: { Ambeed: { ...zeros, successCount: 4 } } },
+ *   { startedAt: now.getTime() - 600_000, suppliers: { Ambeed: { ...zeros, successCount: 1 } } },
+ *   { startedAt: now.getTime() - 60_000, suppliers: { VWR: { ...zeros, failureCount: 2 } } },
+ * ];
+ * recentRunsToStats(runs, 'lastSearch', now);
+ * // => { '2026-07-18': { VWR: { …, failureCount: 2 } } }
+ * recentRunsToStats(runs, 'lastHour', now);
+ * // => { '2026-07-18': { Ambeed: { …, successCount: 1 }, VWR: { …, failureCount: 2 } } }
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function recentRunsToStats(
+  runs: readonly SupplierStatsRun[],
+  range: 'lastHour' | 'lastSearch',
+  now: Date = new Date(),
+): SupplierStatsData {
+  const newest = Math.max(...runs.map((run) => run.startedAt));
+  const earliest = range === 'lastSearch' ? newest : now.getTime() - RECENT_WINDOW_MS;
+  const result: SupplierStatsData = {};
+  for (const run of runs) {
+    if (run.startedAt < earliest) {
+      continue;
+    }
+    const day = (result[toDateKey(new Date(run.startedAt))] ??= {});
+    for (const [supplier, supplierStats] of Object.entries(run.suppliers)) {
+      day[supplier] ??= {
+        searchQueryCount: 0,
+        successCount: 0,
+        failureCount: 0,
+        uniqueProductCount: 0,
+        parseErrorCount: 0,
+      };
+      addSupplierStats(day[supplier], supplierStats);
+    }
+  }
+  return result;
+}
+
+/**
+ * Picks the stats a range shows: the recent runs for `lastSearch` and `lastHour`, and the
+ * recorded days (see {@link filterStatsByRange}) for every other range.
+ * @param stats - All recorded stats, keyed by date then supplier.
+ * @param runs - The recent search runs.
+ * @param range - The selected range.
+ * @param now - Reference time; defaults to the current time. Injectable for tests.
+ * @returns The stats inside the range, keyed by date then supplier.
+ * @example
+ * ```ts
+ * selectStatsForRange(stats, runs, 'last7'); // => the last seven recorded days
+ * selectStatsForRange(stats, runs, 'lastSearch'); // => only the newest search's stats
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function selectStatsForRange(
+  stats: SupplierStatsData,
+  runs: readonly SupplierStatsRun[],
+  range: StatsRange,
+  now: Date = new Date(),
+): SupplierStatsData {
+  if (range === 'lastHour' || range === 'lastSearch') {
+    return recentRunsToStats(runs, range, now);
+  }
+  return filterStatsByRange(stats, range, now);
 }
 
 /**

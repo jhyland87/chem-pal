@@ -1360,6 +1360,8 @@
   "stats_range_month": { "message": "Tässä kuussa", "description": "Supplier stats panel." },
   "stats_range_week": { "message": "Tällä viikolla", "description": "Supplier stats panel." },
   "stats_range_today": { "message": "Tänään", "description": "Supplier stats panel." },
+  "stats_range_last_hour": { "message": "Viimeinen tunti", "description": "Supplier stats panel." },
+  "stats_range_last_search": { "message": "Viimeisin haku", "description": "Supplier stats panel." },
   "stats_empty_range": {
     "message": "Tällä aikavälillä ei ole kirjattua toimintaa.",
     "description": "Supplier stats panel."

@@ -1364,6 +1364,14 @@
     "message": "오늘",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "최근 1시간",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "마지막 검색",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "이 기간에 기록된 활동이 없습니다.",
     "description": "Supplier stats panel."

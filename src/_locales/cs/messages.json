@@ -1364,6 +1364,14 @@
     "message": "Dnes",
     "description": "Supplier stats panel."
   },
+  "stats_range_last_hour": {
+    "message": "Poslední hodina",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "Poslední vyhledávání",
+    "description": "Supplier stats panel."
+  },
   "stats_empty_range": {
     "message": "V tomto časovém období nebyla zaznamenána žádná aktivita.",
     "description": "Supplier stats panel."

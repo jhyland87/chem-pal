@@ -310,6 +310,17 @@ declare global {
   }
 
   /**
+   * The stats of one search run, kept for a short while so the stats panel can show the last
+   * search and the last hour, which the day buckets of {@link SupplierStatsData} can't.
+   */
+  interface SupplierStatsRun {
+    /** Epoch ms the run started; also what identifies it. */
+    startedAt: number;
+    /** What each supplier did during the run. */
+    suppliers: { [supplierName: string]: SupplierDayStats };
+  }
+
+  /**
    * A single observed price for a product/variant at a point in time. Values
    * are stored in standardized USD so they stay comparable across time and can
    * be converted to the user's currency at display time.

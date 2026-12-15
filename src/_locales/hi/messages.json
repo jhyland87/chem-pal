@@ -1339,6 +1339,8 @@
   "stats_range_month": { "message": "इस महीने", "description": "Supplier stats panel." },
   "stats_range_week": { "message": "इस सप्ताह", "description": "Supplier stats panel." },
   "stats_range_today": { "message": "आज", "description": "Supplier stats panel." },
+  "stats_range_last_hour": { "message": "पिछला घंटा", "description": "Supplier stats panel." },
+  "stats_range_last_search": { "message": "पिछली खोज", "description": "Supplier stats panel." },
   "stats_empty_range": {
     "message": "इस समय सीमा में कोई गतिविधि दर्ज नहीं की गई।",
     "description": "Supplier stats panel."

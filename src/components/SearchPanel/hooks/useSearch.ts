@@ -46,7 +46,7 @@ import { recordSearch } from '@/utils/reviewStats';
 import { extractAllPositiveTerms } from '@/utils/search-query/extractPositiveTerms';
 import { hasAdvancedSyntax, parseSearchQuery } from '@/utils/search-query/parseSearchQuery';
 import { cstorage } from '@/utils/storage';
-import { flushPendingStats } from '@/utils/SupplierStatsStore';
+import { beginStatsRun, flushPendingStats } from '@/utils/SupplierStatsStore';
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
 
 const logger = new Logger('useSearch');
@@ -650,6 +650,7 @@ export function useSearch() {
       // this run, so logs can be grouped by query and told apart between repeated runs of it.
       const traceId = generateTraceId();
       Logger.setContext({ search_query: normalizedQuery, trace_id: traceId });
+      beginStatsRun();
 
       const { searchFilters } = appContext;
       const filtersActive = hasActiveFilters(searchFilters, appContext.userSettings);

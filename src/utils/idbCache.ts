@@ -38,6 +38,9 @@ const CHEMICAL_DB_KEY = 'current';
 
 /** Single-row key used by the `app_meta` store (mirrors the `"current"` pattern of `search_results`). */
 const APP_META_KEY = 'current';
+
+/** Key of the `supplier_stats` row holding the recent search runs, next to the `YYYY-MM-DD` days. */
+const RECENT_STATS_KEY = 'recent';
 // Cache-capacity caps live in config.json alongside the other build-time tunables.
 const MAX_SUPPLIER_QUERY_CACHE_ENTRIES = storage.maxSupplierQueryCacheEntries;
 const MAX_SUPPLIER_PRODUCT_CACHE_ENTRIES = storage.maxSupplierProductCacheEntries;
@@ -119,6 +122,8 @@ interface ChemPalDBSchema extends DBSchema {
     value: {
       dateKey: string;
       suppliers: Record<string, SupplierDayStats>;
+      /** Only on the {@link RECENT_STATS_KEY} row. */
+      runs?: SupplierStatsRun[];
     };
   };
   excluded_products: {
@@ -930,6 +935,54 @@ export async function putSupplierStatsEntry(
 }
 
 /**
+ * Reads the recent search runs, which back the stats panel's "last search" and "last hour" ranges.
+ * @category Utils
+ * @returns The stored runs, or `[]` when none exist or the read fails.
+ * @example
+ * ```ts
+ * const runs = await getRecentSupplierStatsRuns();
+ * runs[0]; // => { startedAt: 1784372400000, suppliers: { Loudwolf: { … } } }
+ * ```
+ * @source
+ */
+export async function getRecentSupplierStatsRuns(): Promise<SupplierStatsRun[]> {
+  try {
+    const db = await getDB();
+    const record = await db.get(IDB_STORE.SUPPLIER_STATS, RECENT_STATS_KEY);
+    return record?.runs ?? [];
+  } catch (error) {
+    logger.error(`Failed to get recent supplier stats from IndexedDB: ${getErrorMessage(error)}`, {
+      error,
+    });
+    return [];
+  }
+}
+
+/**
+ * Replaces the recent search runs and notifies open surfaces by dispatching
+ * {@link IDB_SUPPLIER_STATS_UPDATED}.
+ * @category Utils
+ * @param runs - The runs to keep.
+ * @returns Resolves once the write completes.
+ * @example
+ * ```ts
+ * await putRecentSupplierStatsRuns([{ startedAt: Date.now(), suppliers: {} }]);
+ * ```
+ * @source
+ */
+export async function putRecentSupplierStatsRuns(runs: SupplierStatsRun[]): Promise<void> {
+  try {
+    const db = await getDB();
+    await db.put(IDB_STORE.SUPPLIER_STATS, { dateKey: RECENT_STATS_KEY, suppliers: {}, runs });
+    emitIdbEvent(IDB_SUPPLIER_STATS_UPDATED);
+  } catch (error) {
+    logger.error(`Failed to put recent supplier stats in IndexedDB: ${getErrorMessage(error)}`, {
+      error,
+    });
+  }
+}
+
+/**
  * Reads every day of supplier stats, flattened into a `dateKey -> suppliers` map.
  * @category Utils
  * @returns All recorded stats, or `{}` when none exist or the read fails.
@@ -946,6 +999,9 @@ export async function getAllSupplierStats(): Promise<SupplierStatsData> {
     const all = await db.getAll(IDB_STORE.SUPPLIER_STATS);
     const result: SupplierStatsData = {};
     for (const record of all) {
+      if (record.dateKey === RECENT_STATS_KEY) {
+        continue;
+      }
       result[record.dateKey] = record.suppliers;
     }
     return result;

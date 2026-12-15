@@ -1357,6 +1357,8 @@
   "stats_range_month": { "message": "Este mes", "description": "Supplier stats panel." },
   "stats_range_week": { "message": "Esta semana", "description": "Supplier stats panel." },
   "stats_range_today": { "message": "Hoy", "description": "Supplier stats panel." },
+  "stats_range_last_hour": { "message": "Última hora", "description": "Supplier stats panel." },
+  "stats_range_last_search": { "message": "Última búsqueda", "description": "Supplier stats panel." },
   "stats_empty_range": {
     "message": "No se registró actividad en este intervalo.",
     "description": "Supplier stats panel."

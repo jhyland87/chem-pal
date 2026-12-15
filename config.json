@@ -141,6 +141,9 @@
       "maxStackChars": 1000
     }
   },
+  "stats": {
+    "recentWindowMinutes": 60
+  },
   "supplierErrors": {
     "challengeStatuses": [403, 503],
     "challengeBodyMarkers": [
