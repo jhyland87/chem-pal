@@ -52,9 +52,9 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierLaboratoriumDiscounter();
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product);
- * }
+ * });
  * ```
  * @source
  */

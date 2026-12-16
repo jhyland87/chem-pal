@@ -19,10 +19,10 @@ const SIZE_LABEL_PATTERN = /^size\s*&\s*grade:\s*/i;
  * @example
  * ```typescript
  * const supplier = new SupplierLabSupply('acetone', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Acetone" 87 "AUD" 500 "ml"
- * }
+ * });
  * ```
  *
  * @see https://labsupply.com.au/

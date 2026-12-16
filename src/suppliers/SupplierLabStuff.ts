@@ -99,9 +99,9 @@ interface DepartmentRef {
  * @example
  * ```typescript
  * const supplier = new SupplierLabStuff("hydrochloric acid", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.url);
- * }
+ * });
  * ```
  * @source
  */

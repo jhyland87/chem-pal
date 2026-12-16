@@ -222,6 +222,10 @@ error code reaches its limit, that supplier's remaining requests in the search f
 with the same error, without being sent. Requests that were never sent are not counted in the
 stats, the tally or the request count.
 
+The supplier's queue is cleared at the same time, so products still waiting for their details
+are not dropped: they show with the data the search returned, or with their cached details if
+there are any.
+
 | Error | Halts after | Why |
 | --- | --- | --- |
 | `challenge` | 1 | More requests only deepen a block |

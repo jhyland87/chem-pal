@@ -14,10 +14,10 @@ import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
  * @example
  * ```typescript
  * const supplier = new SupplierBiomus('sodium hydroxide', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium hydroxide. Wodorotlenek sodu 500g" 19.9 "PLN" 500 "g"
- * }
+ * });
  * ```
  *
  * @see https://sklep.biomus.eu/en/

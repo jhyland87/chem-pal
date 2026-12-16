@@ -31,10 +31,10 @@ const MILLILITERS_PER_PINT = 473;
  * @example
  * ```typescript
  * const supplier = new SupplierSeattlePotterySupply('sodium bicarbonate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Bicarbonate" 5.2 453.59 "g"
- * }
+ * });
  * ```
  * @source
  */

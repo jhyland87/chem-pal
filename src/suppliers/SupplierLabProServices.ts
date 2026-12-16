@@ -26,9 +26,9 @@ import { SupplierBaseMagento2 } from './SupplierBaseMagento2';
  * @example
  * ```typescript
  * const supplier = new SupplierLabProServices("benzoic acid", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */

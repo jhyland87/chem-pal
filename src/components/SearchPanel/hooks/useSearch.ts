@@ -848,11 +848,6 @@ export function useSearch() {
             : [...(appContext.userSettings.suppliers?.disabled ?? []), ...autoDisabled],
         });
 
-        // Execute the search for all suppliers.
-        const productQueryResults = await productQueryFactory.executeAllStream(
-          searchConfig.supplierConcurrency,
-        );
-
         // Tracks supplier-scoped identities already emitted this search so the
         // streaming branch can skip a product that arrives more than once,
         // keeping duplicates out of both the live table and storage.
@@ -863,8 +858,8 @@ export function useSearch() {
         if (filtersActive) {
           const allResults: Product[] = [];
 
-          // Collect all streamed results
-          for await (const result of productQueryResults) {
+          // Collect all results as they arrive
+          await productQueryFactory.execute((result) => {
             allResults.push(result);
 
             // Show progress while collecting
@@ -874,7 +869,7 @@ export function useSearch() {
                 status: i18n('search_status_fetching', [String(allResults.length)]),
               }));
             });
-          }
+          }, searchConfig.supplierConcurrency);
 
           // Drop products that streamed in more than once (same supplier-scoped
           // identity) before filtering, so duplicates never reach state/storage
@@ -962,12 +957,12 @@ export function useSearch() {
           };
 
           try {
-            for await (const result of productQueryResults) {
+            await productQueryFactory.execute((result) => {
               // Skip a product whose identity already streamed in this search, so
               // the same product is never appended (and persisted) twice.
               const dedupeKey = getProductDedupeKey(result);
               if (dedupeKey !== undefined) {
-                if (seenKeys.has(dedupeKey)) continue;
+                if (seenKeys.has(dedupeKey)) return;
                 seenKeys.add(dedupeKey);
               }
 
@@ -993,7 +988,7 @@ export function useSearch() {
               streamed.push(productWithId);
               pendingBatch.push(productWithId);
               flushTimer ??= setTimeout(flushBatch, searchConfig.streamFlushIntervalMs);
-            }
+            }, searchConfig.supplierConcurrency);
           } finally {
             // Show and persist whatever arrived, even when the stream threw.
             clearTimeout(flushTimer);
@@ -1008,7 +1003,6 @@ export function useSearch() {
         logger.debug(`Found ${totalResults} products in ${outcome.durationMs} milliseconds`, {
           query,
           fetchLimit,
-          productQueryResults,
           startSearchTime,
           outcome,
         });

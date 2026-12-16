@@ -14,10 +14,10 @@ import { SupplierBaseWix } from './SupplierBaseWix';
  * @example
  * ```typescript
  * const supplier = new SupplierBonnymans('sodium metasilicate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium Metasilicate Pentahydrate, Metso 520" 9.5 "GBP" 1 "kg"
- * }
+ * });
  * ```
  *
  * @see https://www.bonnymans.co.uk/

@@ -16,7 +16,7 @@ beforeEach(() => {
 });
 
 /**
- * Drives executeAllStream far enough to build the supplier instances, capturing the
+ * Drives execute far enough to build the supplier instances, capturing the
  * array the include/deny guard produced. filterByShipping is stubbed to return an empty
  * list, so no supplier's execute() ever runs and the test stays fully offline.
  */
@@ -30,10 +30,8 @@ async function captureInstantiatedSuppliers(factory: SupplierFactory<Product>): 
     return [];
   });
 
-  // Empty permitted list makes the generator complete immediately without network.
-  for await (const _product of factory.executeAllStream(1)) {
-    // no-op — nothing is yielded
-  }
+  // Empty permitted list makes the search complete immediately without network.
+  await factory.execute(() => undefined, 1);
 
   return captured.map((instance) => instance.constructor.name);
 }

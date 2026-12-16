@@ -40,9 +40,9 @@ import { SupplierBase } from './SupplierBase';
  * }
  *
  * const supplier = new MyChemicalSupplier();
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product);
- * }
+ * });
  * ```
  *
  * @see https://github.com/woocommerce/woocommerce/blob/trunk/docs/apis/store-api/resources-endpoints/products.md

@@ -42,8 +42,9 @@ vi.mock('@/suppliers/SupplierFactory', () => ({
     constructor(query: string, options: Record<string, unknown>) {
       factory.calls.push({ query, options });
     }
-    async executeAllStream() {
-      return factory.stream?.() ?? (async function* () {})();
+    async execute(onProduct: (product: unknown) => void) {
+      if (!factory.stream) return;
+      for await (const item of factory.stream()) onProduct(item);
     }
   },
 }));
@@ -106,7 +107,7 @@ function product(n: number, extra: Record<string, unknown> = {}): Product {
   } as unknown as Product;
 }
 
-/** Wraps items as the async stream the factory yields. */
+/** Wraps items as the async stream the factory mock reads. */
 function streamOf(items: Product[]) {
   return () =>
     (async function* () {

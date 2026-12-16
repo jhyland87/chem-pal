@@ -1020,7 +1020,7 @@ declare global {
   };
 
   /**
-   * Error captured during parallel supplier execution in `SupplierFactory.executeAll`.
+   * Error captured during parallel supplier execution in `SupplierFactory.execute`.
    * @typeParam P - The product type produced by the supplier
    */
   interface SupplierExecutionError<P> {

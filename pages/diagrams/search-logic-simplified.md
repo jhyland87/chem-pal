@@ -73,7 +73,7 @@ flowchart TB
 linkStyle default stroke-width:3px;
 
 START@{ shape: stadium, label: "🔍 You type a search query" }
-FANOUT@{ shape: st-rect, label: "Ask every selected supplier at once<br/><i>executeAllStream()</i> — 3 in parallel<br/>skip suppliers that can't ship to you<br/>or don't have permission" }
+FANOUT@{ shape: st-rect, label: "Ask every selected supplier at once<br/><i>SupplierFactory.execute()</i> — 8 in parallel<br/>skip suppliers that can't ship to you<br/>or don't have permission" }
 
 subgraph Setup["1 · Getting Ready"]
 direction LR

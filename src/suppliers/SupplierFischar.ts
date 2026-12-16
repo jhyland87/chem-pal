@@ -19,10 +19,10 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierFischar('natriumhydroxid', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Natriumhydroxid techn. 1 Kg" 10.16 "EUR" 1 "kg"
- * }
+ * });
  * ```
  * @source
  */

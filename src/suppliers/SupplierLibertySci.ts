@@ -15,9 +15,9 @@ const MOLE_WEIGHT_REGEX =
  * const supplier = new SupplierLibertySci();
  *
  * // Iterate over all products
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.name, product.cas, product.price);
- * }
+ * });
  *
  * // Search for specific products
  * const products = await supplier.search("acetone");

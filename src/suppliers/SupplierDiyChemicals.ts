@@ -11,9 +11,9 @@ import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
  * const supplier = new SupplierDiyChemicals();
  *
  * // Iterate over all products
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.name, product.cas, product.price);
- * }
+ * });
  *
  * // Search for specific products
  * const products = await supplier.search("acetone");

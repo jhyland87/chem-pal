@@ -35,7 +35,7 @@ import { clearDropBadge, isBadgeClaimed, showDropBadge } from '@/utils/priceDrop
 import { cstorage } from '@/utils/storage';
 import { isValidUserSettings } from '@/utils/typeGuards/common';
 import { isPriceAlert } from '@/utils/typeGuards/priceAlerts';
-import { Queue } from 'async-await-queue';
+import PQueue from 'p-queue';
 
 const logger = new Logger('priceAlerts');
 
@@ -155,17 +155,16 @@ async function checkDueProducts(): Promise<void> {
     await chrome.alarms.create(RESUME_ALARM, {
       periodInMinutes: priceAlertsConfig.resumeDelayMinutes,
     });
-    const queue = new Queue(priceAlertsConfig.supplierConcurrency);
+    const queue = new PQueue({ concurrency: priceAlertsConfig.supplierConcurrency });
     const suppliers = new Set(due.map(({ supplier }) => supplier));
-    await Promise.all(
-      [...suppliers].map((supplier) =>
-        queue.run(() =>
+    await queue.addAll(
+      [...suppliers].map(
+        (supplier) => () =>
           checkSupplier(
             supplier,
             due.filter((alert) => alert.supplier === supplier),
             settings,
           ),
-        ),
       ),
     );
   } finally {

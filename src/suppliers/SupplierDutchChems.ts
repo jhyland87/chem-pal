@@ -14,10 +14,10 @@ import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
  * @example
  * ```typescript
  * const supplier = new SupplierDutchChems('sodium bicarbonate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium bicarbonate (1.0 kg)" 9.95 "EUR" 1 "kg"
- * }
+ * });
  * ```
  *
  * @see https://www.dutchchems.com/

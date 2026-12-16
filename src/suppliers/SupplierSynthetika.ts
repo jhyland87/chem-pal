@@ -245,9 +245,9 @@ function getMemberIds(ref: ProductRef): string[] | undefined {
  * @example
  * ```typescript
  * const supplier = new SupplierSynthetika();
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product);
- * }
+ * });
  * ```
  * @source
  */

@@ -15,9 +15,9 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierLoudwolf("sodium chloride", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */

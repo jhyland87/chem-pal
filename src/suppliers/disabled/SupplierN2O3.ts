@@ -13,9 +13,9 @@ import { SupplierBase } from '../SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierN2O3("sodium chloride", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @remarks
  * This supplier seems to be offline. The last valid result in InternetArchive is

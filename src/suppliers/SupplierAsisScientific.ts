@@ -15,10 +15,10 @@ import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
  * @example
  * ```typescript
  * const supplier = new SupplierAsisScientific('sodium metabisulfite', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium Metabisulfite 500 g" "AUD" 500 "g"
- * }
+ * });
  * ```
  *
  * @see https://asisscientific.com.au/

@@ -41,14 +41,14 @@ flowchart TD
     M -->|Yes| O["finishProduct()"]
     M -->|No| N["getProductDataWithCache()\ncache write skipped if fetch hit a\nnoCacheStatusCode (429) or was aborted"]
     N --> O
-    O -->|Valid| P["yield Product"]
+    O -->|Valid| P["onProduct(product)"]
     O -->|Invalid| Q["Skip product"]
-    K -.->|"supplierSearchTimeBudgetSec elapsed"| TO["Abort outstanding fetches;\nyield remaining products with\nbasic data (uncached)"]
+    K -.->|"supplierSearchTimeBudgetSec elapsed"| TO["Abort outstanding fetches;\nhand over remaining products with\nbasic data (uncached)"]
     TO --> P
     N -.->|"request or parse fails"| ERR["SupplierError\ntyped, counted once\n(see Supplier Exceptions)"]
     ERR -->|"this product only"| Q
     ERR -->|"blocked, down, or\nthrottled past its limit"| HALT["Halt this supplier\nfor the rest of the search"]
-    HALT -.->|"remaining requests fail\nwithout being sent"| K
+    HALT -.->|"queue cleared: waiting\nproducts keep basic data"| P
     E -.->|"search request fails"| FAIL["execute() throws the SupplierError;\nthe factory logs it and records\nthe supplier's outcome"]
 
     style A fill:#4a9eff,color:#fff
@@ -62,7 +62,7 @@ flowchart TD
 
     %% ── Descriptor notes: plain-English descriptions pinned next to key nodes ──
     classDef descriptor fill:#FFF8E1,stroke:#FBC02D,stroke-width:1.5px,color:#5D4037,stroke-dasharray:5 4,font-style:italic
-    D_A("The factory calls this to stream one supplier's products")
+    D_A("The factory calls this to receive one supplier's products as they're ready")
     D_C("Checks the query cache first — a repeat search can skip the network")
     D_F("Ranks results and keeps only the ones that match the query well")
     D_X("Products the user chose to ignore are removed here")
@@ -96,7 +96,8 @@ classDiagram
         +shipping: ShippingRange
         +country: CountryCode
         +paymentMethods: PaymentMethod[]
-        +execute() AsyncGenerator~T~
+        +execute(onProduct) Promise~void~
+        #runLimited(items, task)
         #setup()
         #queryProducts(query, limit)*
         #titleSelector(data)*
@@ -324,41 +325,41 @@ How `SupplierFactory` manages parallel supplier execution.
 sequenceDiagram
     participant Caller
     participant SF as SupplierFactory
-    participant Q as Queue (concurrency: 3)
+    participant Q as p-queue (concurrency: 8)
     participant S1 as Supplier A
     participant S2 as Supplier B
     participant S3 as Supplier C
     participant SN as Supplier N...
 
     Caller->>SF: new SupplierFactory(query, limit, controller, filter?)
-    Caller->>SF: for await (product of factory)
+    Caller->>SF: execute(onProduct, concurrency)
 
     SF->>SF: Resolve supplier list (all or filtered subset)
 
-    par Concurrent execution (max 3)
+    par Concurrent execution (max 8)
         SF->>Q: Enqueue Supplier A
         Q->>S1: execute()
-        S1-->>SF: yield Product 1a
+        S1-->>SF: onProduct(product 1a)
 
         SF->>Q: Enqueue Supplier B
         Q->>S2: execute()
-        S2-->>SF: yield Product 2a
+        S2-->>SF: onProduct(product 2a)
 
         SF->>Q: Enqueue Supplier C
         Q->>S3: execute()
-        S3-->>SF: yield Product 3a
+        S3-->>SF: onProduct(product 3a)
     end
 
-    SF-->>Caller: yield Product 1a
-    SF-->>Caller: yield Product 2a
-    SF-->>Caller: yield Product 3a
+    SF-->>Caller: onProduct(product 1a)
+    SF-->>Caller: onProduct(product 2a)
+    SF-->>Caller: onProduct(product 3a)
 
     Note over Q,S3: As slots free up, next suppliers start
 
     SF->>Q: Enqueue Supplier N
     Q->>SN: execute()
-    SN-->>SF: yield Product Na
-    SF-->>Caller: yield Product Na
+    SN-->>SF: onProduct(product Na)
+    SF-->>Caller: onProduct(product Na)
 
     Note over SN,SF: A supplier whose execute() throws a SupplierError is logged at the<br/>error's level and recorded as failed, rate limited or stopped.<br/>The other suppliers carry on.
     Note over Caller,SF: AbortController.abort() cancels all in-flight requests

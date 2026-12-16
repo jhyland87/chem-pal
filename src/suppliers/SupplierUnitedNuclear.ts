@@ -20,10 +20,10 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierUnitedNuclear('sodium acetate', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Acetate" 5.5 56.7 "g"
- * }
+ * });
  * ```
  * @source
  */

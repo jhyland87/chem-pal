@@ -324,9 +324,9 @@ interface ScienceLabItem {
  * @example
  * ```typescript
  * const supplier = new SupplierScienceLab("sodium hexametaphosphate", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @category Suppliers
  * @source
