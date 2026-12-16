@@ -2558,8 +2558,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       for (const product of this.products) {
         if (settled.has(product)) continue;
         // Once halted this only reads the detail cache, since no request is sent.
-        const detailed = timedOut ? undefined : await this.getProductData(product);
-        settle(product, await this.finishProduct(detailed ?? product));
+        const detailed = timedOut ? undefined : await this.fetchFinishedProduct(product);
+        settle(product, detailed ?? (await this.finishProduct(product)));
       }
     } catch (error: unknown) {
       // Whatever a supplier class threw leaves here as a SupplierError with this search's context.

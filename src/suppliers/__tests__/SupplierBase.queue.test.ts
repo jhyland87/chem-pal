@@ -187,6 +187,26 @@ describe('SupplierBase.execute', () => {
     expect(net.fetchDecorator).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps every product when halted by a supplier whose getProductData throws', async () => {
+    // As SupplierAmbeed does: its override requests directly and catches nothing.
+    class ThrowingSupplier extends TestSupplier {
+      protected override async getProductData(
+        product: ProductBuilder<Product>,
+      ): Promise<ProductBuilder<Product>> {
+        await this.fetch(`https://example.invalid/${product.get('title')}`);
+        return product.setDescription('detailed');
+      }
+    }
+    const supplier = new ThrowingSupplier('acetone', 10, new AbortController());
+    supplier.initCache();
+    supplier.count = 3;
+    net.fetchDecorator.mockResolvedValueOnce(OK).mockRejectedValue(new HttpError(522, ''));
+
+    expect(await search(supplier)).toEqual(['P0:detailed', 'P1:basic', 'P2:basic']);
+    expect(net.fetchDecorator).toHaveBeenCalledTimes(2);
+    expect(supplier.searchTally.exceptions).toEqual({ unavailable: 1 });
+  });
+
   it('halts only the supplier that failed', async () => {
     const blocked = makeSupplier();
     const healthy = makeSupplier();
