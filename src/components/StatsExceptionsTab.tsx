@@ -8,41 +8,38 @@ import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 import { useMemo, useState } from 'react';
 import styles from './StatsPanel.module.scss';
 
-/** Series colours for the light and dark chart surfaces, one pair per palette slot. */
-const SERIES_COLORS: ReadonlyArray<{ light: string; dark: string }> = [
-  { light: '#257de0', dark: '#338ced' },
-  { light: '#f47230', dark: '#e76624' },
-  { light: '#00b894', dark: '#00a888' },
-  { light: '#f2a600', dark: '#d28e05' },
-  { light: '#ee7fac', dark: '#e24d8b' },
-  { light: '#008a17', dark: '#0aac23' },
-  { light: '#6a4ce2', dark: '#9887ef' },
-  { light: '#ec4647', dark: '#eb6263' },
-];
-
-/** Neutral colour shared by every exception type that has no palette slot of its own. */
-const OTHER_COLOR = { light: '#8a8a8a', dark: '#9c9c9c' };
+/** One chart series' colours on the light and dark chart surfaces. */
+interface SeriesColor {
+  readonly light: string;
+  readonly dark: string;
+}
 
 /**
- * The exception types that get their own colour, in palette order. The order is fixed so a
- * type keeps its colour whichever others are shown; eight is as many hues as stay tellable
- * apart, so the remaining types share one neutral "Other" series in the chart.
+ * The exception types that get their own colour, in the order they are drawn. A type keeps its
+ * colour whichever others are shown. Eight is as many hues as stay tellable apart, so any type
+ * not listed here shares one neutral "Other" series in the chart.
  */
-const COLORED_CODES: readonly SupplierErrorCode[] = [
-  SUPPLIER_ERROR_CODE.NETWORK,
-  SUPPLIER_ERROR_CODE.RATE_LIMITED,
-  SUPPLIER_ERROR_CODE.HTTP,
-  SUPPLIER_ERROR_CODE.CHALLENGE,
-  SUPPLIER_ERROR_CODE.UNEXPECTED_FORMAT,
-  SUPPLIER_ERROR_CODE.PARSE,
-  SUPPLIER_ERROR_CODE.TIMEOUT,
-  SUPPLIER_ERROR_CODE.EMPTY_RESPONSE,
-];
+const CODE_COLORS: ReadonlyMap<SupplierErrorCode, SeriesColor> = new Map<
+  SupplierErrorCode,
+  SeriesColor
+>([
+  [SUPPLIER_ERROR_CODE.NETWORK, { light: '#257de0', dark: '#338ced' }],
+  [SUPPLIER_ERROR_CODE.RATE_LIMITED, { light: '#f47230', dark: '#e76624' }],
+  [SUPPLIER_ERROR_CODE.HTTP, { light: '#00b894', dark: '#00a888' }],
+  [SUPPLIER_ERROR_CODE.CHALLENGE, { light: '#f2a600', dark: '#d28e05' }],
+  [SUPPLIER_ERROR_CODE.UNEXPECTED_FORMAT, { light: '#ee7fac', dark: '#e24d8b' }],
+  [SUPPLIER_ERROR_CODE.PARSE, { light: '#008a17', dark: '#0aac23' }],
+  [SUPPLIER_ERROR_CODE.TIMEOUT, { light: '#6a4ce2', dark: '#9887ef' }],
+  [SUPPLIER_ERROR_CODE.EMPTY_RESPONSE, { light: '#ec4647', dark: '#eb6263' }],
+]);
+
+/** Neutral colour shared by every exception type without an entry in {@link CODE_COLORS}. */
+const OTHER_COLOR: SeriesColor = { light: '#8a8a8a', dark: '#9c9c9c' };
 
 /** Every exception type, coloured ones first, in the order the chips and columns appear. */
 const ALL_CODES: readonly SupplierErrorCode[] = [
-  ...COLORED_CODES,
-  ...Object.values(SUPPLIER_ERROR_CODE).filter((code) => !COLORED_CODES.includes(code)),
+  ...CODE_COLORS.keys(),
+  ...Object.values(SUPPLIER_ERROR_CODE).filter((code) => !CODE_COLORS.has(code)),
 ];
 
 /** Pixels of chart height per supplier bar, and the room the axis needs. */
@@ -143,15 +140,12 @@ export function StatsExceptionsTab({ stats }: StatsExceptionsTabProps) {
 
   /**
    * The series colour for an error code in the current theme mode; codes without their own
-   * slot share the neutral "Other" colour.
+   * entry share the neutral "Other" colour.
    * @param code - The error code to colour.
    * @returns A CSS colour.
    * @source
    */
-  const colorOf = (code: SupplierErrorCode): string => {
-    const slot = COLORED_CODES.indexOf(code);
-    return (slot === -1 ? OTHER_COLOR : SERIES_COLORS[slot])[mode];
-  };
+  const colorOf = (code: SupplierErrorCode): string => (CODE_COLORS.get(code) ?? OTHER_COLOR)[mode];
 
   const supplierNames = rows.map((row) => row.supplier);
   const shownSuppliers = supplierNames.filter((name) => !hiddenSuppliers.has(name));
@@ -161,8 +155,8 @@ export function StatsExceptionsTab({ stats }: StatsExceptionsTabProps) {
     .filter((row) => !hiddenSuppliers.has(row.supplier))
     .filter((row) => sumCounts(row, shownCodes) > 0);
 
-  const coloredShown = shownCodes.filter((code) => COLORED_CODES.includes(code));
-  const otherShown = shownCodes.filter((code) => !COLORED_CODES.includes(code));
+  const coloredShown = shownCodes.filter((code) => CODE_COLORS.has(code));
+  const otherShown = shownCodes.filter((code) => !CODE_COLORS.has(code));
   const series = coloredShown.map((code) => ({
     id: String(code),
     label: exceptionLabel(code),
