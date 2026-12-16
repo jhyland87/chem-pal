@@ -340,7 +340,7 @@ export abstract class SupplierBaseWoocommerce
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

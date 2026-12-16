@@ -195,9 +195,9 @@ export class SupplierHomeScienceTools
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder with current price and stock state, or undefined when it has no price
-   * @throws HttpError when the request fails, or with `NOT_FOUND` when the store no longer
-   * lists the SKU
-   * @throws Error when the response is not a search response
+   * @throws SupplierHttpError when the request fails
+   * @throws ProductUnavailableError when the store no longer lists the SKU
+   * @throws SupplierResponseFormatError when the response is not a search response
    * @example
    * ```typescript
    * const refreshed = await this.refetchItem(builder, ref);

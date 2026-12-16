@@ -1164,8 +1164,8 @@ export class SupplierAmbeed
    *
    * @param builder - A builder seeded from a product ref
    * @returns The same builder, priced
-   * @throws HttpError `NOT_FOUND` when Ambeed no longer lists the product
-   * @throws Error when the response is invalid or has no priced size
+   * @throws ProductUnavailableError when Ambeed no longer lists the product
+   * @throws SupplierResponseFormatError when the response is invalid or has no priced size
    * @example
    * ```typescript
    * await this.refreshPrices(seed); // seed.get('price') === 10
@@ -1447,7 +1447,7 @@ export class SupplierAmbeed
    * products for that CAS.
    * @param cas - The CAS number to look up
    * @returns The validated CAS search response
-   * @throws Error if the response does not match the expected structure
+   * @throws SupplierResponseFormatError if the response does not match the expected structure
    * @example
    * ```js
    * const response = await this.getSearchProductAndRecommendedProductsByCAS("108-24-7");

@@ -483,8 +483,8 @@ export class SupplierLabChem
    * the headline price.
    * @param builder - A builder seeded from the ref
    * @returns The builder, with a price
-   * @throws HttpError with `NOT_FOUND` when LabChem no longer sells the product
-   * @throws Error when a request fails, a response is invalid or there is no price
+   * @throws ProductUnavailableError when LabChem no longer sells the product
+   * @throws SupplierError when a request fails, a response is invalid or there is no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder);
@@ -622,8 +622,8 @@ export class SupplierLabChem
    * GET a JSON resource, letting failures propagate. A 404 arrives as an `HttpError`.
    * @param url - The absolute resource URL
    * @returns The parsed JSON value
-   * @throws HttpError when the request fails with a bad status
-   * @throws Error when the request doesn't return JSON
+   * @throws SupplierHttpError when the request fails with a bad status
+   * @throws SupplierParseError when the request doesn't return JSON
    * @example
    * ```typescript
    * const json = await this.fetchJsonStrict(`${this.apiUrl}products/${id}/variations`);

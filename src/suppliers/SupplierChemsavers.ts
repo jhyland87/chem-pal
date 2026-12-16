@@ -273,7 +273,7 @@ export class SupplierChemsavers
    * @param refs - The products to refetch
    * @returns The builders found; a head that is gone or out of stock is left out, a missing size
    * is just dropped, and a head that no longer parses is `failed`
-   * @throws Error when a request fails or returns an invalid response
+   * @throws SupplierError when a request fails or returns an invalid response
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);
@@ -373,7 +373,7 @@ export class SupplierChemsavers
    * Performs a single Typesense `/multi_search` request with the current API key.
    * @param body - The Typesense multi-search request body from {@link makeRequestBody}.
    * @returns Promise resolving to the raw (unvalidated) search response.
-   * @throws HttpError with `status` 401 when the API key is rejected.
+   * @throws SupplierAuthError when the API key is rejected.
    * @example
    * ```typescript
    * const raw = await this.searchTypesense(this.makeRequestBody("acid"));

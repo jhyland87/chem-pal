@@ -1,4 +1,4 @@
-import { SupplierHttpError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -220,8 +220,8 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price and pack sizes
-   * @throws HttpError when the request fails
-   * @throws Error when the response isn't a product page
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response isn't a product page
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);
@@ -252,7 +252,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @param path - A path on the store, or an absolute product URL
    * @param params - Query parameters to append
    * @returns The page's HTML
-   * @throws SupplierHttpError when the store answers with an error status
+   * @throws SupplierError when the request fails or the store answers with an error status
    * @example
    * ```typescript
    * const html = await this.fetchPage('/index.php', { main_page: 'product_info', products_id: 191 });
@@ -260,16 +260,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @source
    */
   private async fetchPage(path: string, params?: RequestParams): Promise<string> {
-    const url = this.href(path, params);
-    const response = await this.backgroundFetch(url);
-    if (!response.ok) {
-      throw new SupplierHttpError(`HTTP Error: ${response.status} ${response.statusText}`, {
-        url,
-        method: 'GET',
-        status: response.status,
-        statusText: response.statusText,
-      });
-    }
+    const response = await this.backgroundFetchOk(this.href(path, params));
     return response.text();
   }
 

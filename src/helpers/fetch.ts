@@ -123,6 +123,30 @@ export async function generateRequestHash(
 }
 
 /**
+ * Builds the {@link HttpError} for a response with an error status, keeping its headers and the
+ * start of its body so the cause (a bot check, a rate limit) can be told from it later. Reads the
+ * response's body, so pass a clone if it is needed afterwards.
+ * @category Helpers
+ * @param response - The failed response
+ * @returns The error describing it
+ * @example
+ * ```typescript
+ * const response = new Response('Slow down', { status: 429, headers: { 'retry-after': '30' } });
+ * const error = await httpErrorFromResponse(response);
+ * error.status;                 // 429
+ * error.headers['retry-after']; // '30'
+ * ```
+ * @source
+ */
+export async function httpErrorFromResponse(response: Response): Promise<HttpError> {
+  const { body, bodySize } = await readErrorBody(response);
+  return new HttpError(response.status, response.statusText, body, {
+    headers: Object.fromEntries(response.headers.entries()),
+    bodySize,
+  });
+}
+
+/**
  * A decorator function that wraps the native fetch API with additional features:
  * - Automatic response parsing based on content type
  * - Request hash generation for tracking
@@ -205,11 +229,7 @@ export async function fetchDecorator(
     if (aggregateRequestClone && aggregateResponseClone) {
       await addCapturedResponse(aggregateRequestClone, aggregateResponseClone);
     }
-    const { body, bodySize } = await readErrorBody(clonedResponse);
-    throw new HttpError(clonedResponse.status, clonedResponse.statusText, body, {
-      headers: Object.fromEntries(clonedResponse.headers.entries()),
-      bodySize,
-    });
+    throw await httpErrorFromResponse(clonedResponse);
   }
 
   const contentType = clonedResponse.headers.get('content-type') || '';

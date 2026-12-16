@@ -467,8 +467,8 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    *
    * @param builder - A builder seeded from a product ref
    * @returns The same builder, priced
-   * @throws HttpError `NOT_FOUND` when no size is in stock, as a search drops such a product
-   * @throws Error when the response is invalid
+   * @throws ProductUnavailableError when no size is in stock, as a search drops such a product
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```ts
    * await this.refreshPrices(seed); // seed.get('price') === 30

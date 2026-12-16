@@ -95,6 +95,7 @@ describe('SupplierUnitedNuclear search', () => {
       [
         'https://unitednuclear.com/index.php?main_page=search_result&keyword=sodium' +
           '&search_in_description=0&categories_id=69&inc_subcat=1',
+        undefined,
       ],
     ]);
   });
@@ -288,7 +289,7 @@ describe('SupplierUnitedNuclear product page', () => {
     const { supplier, backgroundFetch } = makeSupplier(ACETATE);
     const url = 'chemicals-metals-c-69/sodium-acetate-p-191.html';
     const builder = await supplier.getProductData(seed('Sodium Acetate', url));
-    expect(backgroundFetch.mock.calls).toEqual([[`https://unitednuclear.com/${url}`]]);
+    expect(backgroundFetch.mock.calls).toEqual([[`https://unitednuclear.com/${url}`, undefined]]);
     expect(builder?.get('variants')).toHaveLength(3);
   });
 
@@ -338,7 +339,7 @@ describe('SupplierUnitedNuclear refreshProducts', () => {
   it('refetches a product by id with its current price and pack sizes', async () => {
     const { results, calls } = await refresh([ref('191', 'Sodium Acetate')]);
     expect(calls).toEqual([
-      ['https://unitednuclear.com/index.php?main_page=product_info&products_id=191'],
+      ['https://unitednuclear.com/index.php?main_page=product_info&products_id=191', undefined],
     ]);
     expect(results).toMatchObject([
       {

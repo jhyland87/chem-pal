@@ -505,8 +505,8 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
    * Fills a seeded builder from the ordertable (sizes, prices, availability).
    * @param builder - A builder seeded from the ref
    * @returns The builder, with a price
-   * @throws HttpError with `NOT_FOUND` when VWR doesn't know the product
-   * @throws Error when the response is invalid or carries no price
+   * @throws ProductUnavailableError when VWR doesn't know the product
+   * @throws SupplierResponseFormatError when the response is invalid or carries no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder);
@@ -535,7 +535,7 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
    * product with a 400 `UnknownIdentifierError`, which is reported as a 404.
    * @param baseProduct - The base product id
    * @returns The parsed response body
-   * @throws HttpError with `NOT_FOUND` when VWR doesn't know the product
+   * @throws ProductUnavailableError when VWR doesn't know the product
    * @example
    * ```typescript
    * const ordertable = await this.fetchOrdertable('4560994');

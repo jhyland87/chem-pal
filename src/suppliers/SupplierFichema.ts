@@ -220,8 +220,8 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price and the pack size from its title
-   * @throws HttpError when the request fails
-   * @throws Error when the response carries no price
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response carries no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);

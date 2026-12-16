@@ -211,8 +211,8 @@ export class SupplierChemiekontor extends SupplierBase<Element, Product> impleme
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price, stock state and container size
-   * @throws HttpError when the request fails
-   * @throws Error when the response has no price
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response has no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);

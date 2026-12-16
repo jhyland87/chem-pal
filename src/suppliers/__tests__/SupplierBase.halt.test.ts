@@ -14,12 +14,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { SupplierBase } from '../SupplierBase';
 
-const net = vi.hoisted(() => ({ fetchDecorator: vi.fn() }));
+const net = vi.hoisted(() => ({ fetchDecorator: vi.fn(), backgroundFetch: vi.fn() }));
 
 vi.mock('@/helpers/fetch', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/helpers/fetch')>()),
   fetchDecorator: (...args: unknown[]) => net.fetchDecorator(...args),
 }));
+
+vi.mock('@/helpers/backgroundFetch', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/helpers/backgroundFetch')>()),
+  backgroundFetch: (...args: unknown[]) => net.backgroundFetch(...args),
+}));
+
 class TestSupplier extends SupplierBase<unknown, Product> {
   public static readonly supplierName = 'HaltTestSupplier';
   public static readonly baseURL = 'https://example.invalid';
@@ -41,6 +47,8 @@ class TestSupplier extends SupplierBase<unknown, Product> {
 /** The members these tests drive. */
 type Internals = {
   fetch: (url: string) => Promise<unknown>;
+  backgroundFetch: (url: string) => Promise<Response>;
+  backgroundFetchOk: (url: string) => Promise<Response>;
   handleProductError: (error: unknown, message: string) => void;
   searchTally: { requestsFailed: number; parseErrors: number; exceptions?: object };
   requestCount: number;
@@ -66,6 +74,7 @@ describe('SupplierBase halting a supplier for the rest of a search', () => {
 
   beforeEach(() => {
     net.fetchDecorator.mockReset();
+    net.backgroundFetch.mockReset();
     warn = vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
     vi.spyOn(Logger.prototype, 'debug').mockImplementation(() => undefined);
     vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
@@ -244,5 +253,57 @@ describe('SupplierBase halting a supplier for the rest of a search', () => {
 
     expect(warn).toHaveBeenCalledTimes(1);
     expect(supplier.searchTally.parseErrors).toBe(1);
+  });
+
+  describe('background requests', () => {
+    const URL = 'https://example.invalid/p';
+
+    it.each([
+      ['a bot check', 403, { 'cf-mitigated': 'challenge' }, SupplierChallengeError, 'challenge'],
+      ['a site that is down', 522, {}, SupplierUnavailableError, 'unavailable'],
+    ])('stops after a background request hits %s', async (_name, status, headers, type, code) => {
+      const supplier = makeSupplier();
+      net.backgroundFetch.mockImplementation(async () => new Response('', { status, headers }));
+
+      await expect(supplier.backgroundFetchOk(URL)).rejects.toThrow(type);
+      await expect(supplier.backgroundFetchOk(URL)).rejects.toThrow(type);
+
+      expect(net.backgroundFetch).toHaveBeenCalledTimes(1);
+      expect(supplier.searchTally.exceptions).toEqual({ [code]: 1 });
+    });
+
+    it('classifies a 429 and stops on the third', async () => {
+      const supplier = makeSupplier();
+      net.backgroundFetch.mockImplementation(async () => new Response('', { status: 429 }));
+
+      for (let i = 0; i < 5; i += 1) {
+        await expect(supplier.backgroundFetchOk(URL)).rejects.toThrow(SupplierRateLimitError);
+      }
+      expect(net.backgroundFetch).toHaveBeenCalledTimes(3);
+    });
+
+    it('hands back an error status from a plain backgroundFetch without counting it', async () => {
+      const supplier = makeSupplier();
+      net.backgroundFetch.mockImplementation(async () => new Response('', { status: 404 }));
+
+      expect((await supplier.backgroundFetch(URL)).status).toBe(404);
+      expect(supplier.searchTally.exceptions).toBeUndefined();
+    });
+
+    it('clears the run of network failures when the supplier answers', async () => {
+      const supplier = makeSupplier();
+      const offline = () => new TypeError('Failed to fetch');
+      net.backgroundFetch
+        .mockRejectedValueOnce(offline())
+        .mockRejectedValueOnce(offline())
+        .mockResolvedValueOnce(new Response('ok'))
+        .mockRejectedValueOnce(offline())
+        .mockResolvedValueOnce(new Response('ok'));
+
+      for (let i = 0; i < 5; i += 1) {
+        await supplier.backgroundFetch(URL).catch(() => undefined);
+      }
+      expect(net.backgroundFetch).toHaveBeenCalledTimes(5);
+    });
   });
 });

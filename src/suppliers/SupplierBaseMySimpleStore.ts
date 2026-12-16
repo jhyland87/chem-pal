@@ -292,7 +292,7 @@ export abstract class SupplierBaseMySimpleStore
    * 404 reaches the caller as an `HttpError`.
    * @param slug - The product slug (last segment of its page URL)
    * @returns The validated detail record
-   * @throws Error when the request fails or the response isn't a product detail
+   * @throws SupplierError when the request fails or the response isn't a product detail
    * @example
    * ```typescript
    * const detail = await this.fetchProductDetail('geraniol-60');

@@ -277,7 +277,7 @@ export abstract class SupplierBaseShopify
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found; one the store no longer sells comes back as `null`
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

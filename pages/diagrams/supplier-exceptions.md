@@ -164,6 +164,14 @@ message: a failed type guard throws `SupplierResponseFormatError`, an unparseabl
 same `toSupplierError()` + `refineError()` + `countError()` steps, so they leave with the
 supplier's context and are counted exactly once.
 
+A request made through the service worker (`backgroundFetchOk()`) takes the same path as
+`fetch()`, without the cookie-handshake retry. Plain `backgroundFetch()` hands back any status
+for the caller to check.
+
+When an advanced query is split into one search per term, a term that fails is logged and
+counted, and the other terms' products are still shown. The results are then not cached. The
+supplier only fails if no term found anything.
+
 ## Who handles it
 
 There are three places that catch a `SupplierError`, and each branches on its type.

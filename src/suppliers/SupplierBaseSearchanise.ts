@@ -248,7 +248,7 @@ export abstract class SupplierBaseSearchanise
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found, and the refs whose request failed
-   * @throws Error when the batched request fails
+   * @throws SupplierError when the batched request fails
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

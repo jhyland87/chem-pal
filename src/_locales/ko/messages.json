@@ -1234,7 +1234,7 @@
     "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
   },
   "stats_exception_rate_limited": {
-    "message": "요청 제한",
+    "message": "속도 제한",
     "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
   },
   "stats_exception_challenge": {

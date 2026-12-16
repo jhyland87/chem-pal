@@ -234,7 +234,7 @@ export abstract class SupplierBaseMagento2
    * @param document - The parsed query
    * @param variables - Its variables
    * @returns The product items in the response
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * await this.fetchItems(searchProductsQuery, { search: 'sodium', pageSize: 20 });
@@ -273,7 +273,7 @@ export abstract class SupplierBaseMagento2
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found; a ref with no SKU is reported as failed
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

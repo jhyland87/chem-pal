@@ -173,8 +173,8 @@ export class SupplierFischar extends SupplierBase<FischarItem, Product> implemen
    * longer sells, or that cannot be ordered, is left out and so reported as unavailable.
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws HttpError when the request fails
-   * @throws Error when the response is invalid
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

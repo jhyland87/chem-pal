@@ -506,7 +506,7 @@ export class SupplierLaboratoriumDiscounter
    * (404) is told apart from a failed request, and it has no HTML fallback.
    * @param builder - A builder seeded from the product's ref
    * @returns Promise resolving to the populated builder, or void when the response is unusable
-   * @throws HttpError when the request fails, e.g. 404 for a removed product
+   * @throws SupplierHttpError when the request fails, e.g. 404 for a removed product
    * @example
    * ```typescript
    * const populated = await this.refetchProductJSON(builder);

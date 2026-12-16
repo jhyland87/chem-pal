@@ -150,7 +150,7 @@ export abstract class SupplierBaseWix
    *
    * @param graphQLVariables - The query's variables, including its filter
    * @returns The matching products
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * await this.fetchProducts(this.getGraphQLVariables('acetone')); // [{ id: 'd1e2…', … }]
@@ -185,7 +185,7 @@ export abstract class SupplierBaseWix
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

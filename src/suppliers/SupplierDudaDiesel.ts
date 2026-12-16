@@ -197,8 +197,8 @@ export class SupplierDudaDiesel extends SupplierBase<Element, Product> implement
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price and stock state
-   * @throws HttpError when the request fails
-   * @throws Error when the response has no orderable item
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response has no orderable item
    * @example
    * ```typescript
    * const refreshed = await this.refetchItem(builder, ref);
