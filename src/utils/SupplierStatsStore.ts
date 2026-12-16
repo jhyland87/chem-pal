@@ -7,8 +7,8 @@
  * Uses an in-memory buffer to avoid race conditions from concurrent
  * fire-and-forget writes. Flushes to IndexedDB on a debounced timer.
  *
- * Suppliers don't call this module. They emit supplier events, and {@link startStatsRecording}
- * subscribes the counters below to them.
+ * Suppliers don't call this module. They emit supplier events, and {@link "./statsRecorder"}
+ * turns those into the increments below.
  *
  * All stat calls use `supplierName` from SupplierBase (e.g. "Carolina"),
  * NOT the class name (e.g. "SupplierCarolina"), to keep keys consistent.
@@ -25,7 +25,6 @@
 
 import type { SupplierErrorCode } from '@/constants/common';
 import { SearchAbortedError, type SupplierError } from '@/helpers/supplierErrors';
-import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { RECENT_WINDOW_MS, toDateKey } from '@/helpers/supplierStats';
 import {
   getSupplierStatsEntry,
@@ -44,8 +43,12 @@ const logger = new Logger('SupplierStatsStore');
 const RETENTION_DAYS = 30;
 const FLUSH_DELAY_MS = 500;
 
-/** The plain counters of a supplier's day, i.e. everything but the per-exception breakdown. */
-type CounterField = Exclude<keyof SupplierDayStats, 'exceptionCounts'>;
+/**
+ * The plain counters of a supplier's day, i.e. everything but the per-exception breakdown.
+ * @category Utils
+ * @source
+ */
+export type SupplierCounter = Exclude<keyof SupplierDayStats, 'exceptionCounts'>;
 
 /** One buffered increment: either to a counter (`field`) or to an exception's count (`code`). */
 interface PendingIncrement {
@@ -53,7 +56,7 @@ interface PendingIncrement {
   /** Start time of the search run the increment belongs to. */
   readonly run: number;
   readonly supplier: string;
-  readonly field?: CounterField;
+  readonly field?: SupplierCounter;
   readonly code?: SupplierErrorCode;
   delta: number;
 }
@@ -92,50 +95,6 @@ const EMPTY_STATS: SupplierDayStats = {
   parseErrorCount: 0,
 };
 
-/** Removes the stats listeners, while recording is on; see {@link startStatsRecording}. */
-let stopRecording: (() => void) | undefined;
-
-/**
- * Starts recording supplier stats in this context, by listening for the supplier events
- * ({@link "../events/supplierEvents"}). Call it once at startup, before the first search. A
- * context that never calls it records nothing: the service worker doesn't, so scheduled price
- * checks stay out of stats that describe the user's own searches.
- * @category Utils
- * @returns A function that stops recording again
- * @example
- * ```ts
- * const stop = startStatsRecording(); // in the app's entry point
- * stop(); // supplier events are no longer counted
- * ```
- * @source
- */
-export function startStatsRecording(): () => void {
-  if (stopRecording !== undefined) {
-    return stopRecording;
-  }
-  const unsubscribers = [
-    onSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, ({ supplier }) =>
-      incrementSearchQueryCount(supplier),
-    ),
-    onSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, ({ supplier }) => incrementSuccess(supplier)),
-    onSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, ({ supplier }) => incrementFailure(supplier)),
-    onSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, ({ supplier }) =>
-      incrementProductCount(supplier),
-    ),
-    onSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, ({ supplier }) => incrementParseError(supplier)),
-    onSupplierEvent(SUPPLIER_EVENT.ERROR, ({ supplier, error }) =>
-      incrementException(supplier, error),
-    ),
-  ];
-  stopRecording = () => {
-    for (const unsubscribe of unsubscribers) {
-      unsubscribe();
-    }
-    stopRecording = undefined;
-  };
-  return stopRecording;
-}
-
 /**
  * Starts a new search run: increments made from now on are recorded against it. Call it when a
  * search starts, so the stats panel's "last search" range covers exactly that search.
@@ -143,7 +102,7 @@ export function startStatsRecording(): () => void {
  * @example
  * ```ts
  * beginStatsRun();
- * incrementSuccess('Ambeed'); // counted in today's stats and in the new run
+ * incrementCounter('Ambeed', 'successCount'); // counted in today's stats and in the new run
  * ```
  * @source
  */
@@ -162,10 +121,19 @@ function currentRun(): number {
 }
 
 /**
- * Buffer an increment in memory and schedule a debounced flush to storage.
+ * Adds one to a supplier's counter for today and for the current search run. Buffered in memory
+ * and flushed to storage on a debounce.
+ * @category Utils
+ * @param supplier - The supplier's name (`supplierName`, not the class name)
+ * @param field - The counter to increment
+ * @example
+ * ```ts
+ * incrementCounter('Ambeed', 'successCount');
+ * incrementCounter('Ambeed', 'parseErrorCount');
+ * ```
  * @source
  */
-function bufferIncrement(supplier: string, field: CounterField): void {
+export function incrementCounter(supplier: string, field: SupplierCounter): void {
   addPending({ date: todayDateKey(), run: currentRun(), supplier, field, delta: 1 });
   scheduleFlush();
 }
@@ -313,46 +281,6 @@ async function pruneOldEntries(): Promise<void> {
   } catch (error) {
     logger.warn(`Failed to prune old supplier stats: ${getErrorMessage(error)}`, { error });
   }
-}
-
-/**
- * Increment search query count (called once per supplier at start of execute())
- * @category Utils
- */
-export function incrementSearchQueryCount(supplier: string): void {
-  bufferIncrement(supplier, 'searchQueryCount');
-}
-
-/**
- * Increment successful HTTP connection count (HTTP 2xx, non-cached)
- * @category Utils
- */
-export function incrementSuccess(supplier: string): void {
-  bufferIncrement(supplier, 'successCount');
-}
-
-/**
- * Increment failed HTTP connection count (HTTP 4xx/5xx, network errors, non-cached)
- * @category Utils
- */
-export function incrementFailure(supplier: string): void {
-  bufferIncrement(supplier, 'failureCount');
-}
-
-/**
- * Increment unique product count (called when a non-cached product detail is fetched)
- * @category Utils
- */
-export function incrementProductCount(supplier: string): void {
-  bufferIncrement(supplier, 'uniqueProductCount');
-}
-
-/**
- * Increment parse/processing error count (called when product processing throws)
- * @category Utils
- */
-export function incrementParseError(supplier: string): void {
-  bufferIncrement(supplier, 'parseErrorCount');
 }
 
 /**

@@ -268,7 +268,8 @@ Sources: [Cloudflare 5xx errors](https://developers.cloudflare.com/support/troub
 flowchart LR
     COUNT["countError(error)<br/>once per error, aborts skipped"]
     COUNT -->|"emitSupplierEvent(ERROR)"| BUS{{"supplierEvents<br/>typed in-process emitter"}}
-    BUS -->|"only after<br/>startStatsRecording()"| STORE["SupplierStatsStore<br/>incrementException()"]
+    BUS -->|"only after<br/>startStatsRecording()"| REC["statsRecorder<br/>maps events to counters"]
+    REC --> STORE["SupplierStatsStore<br/>incrementException()"]
     STORE --> DAY[("supplier_stats<br/>per day and supplier:<br/>exceptionCounts by code")]
     STORE --> RUN[("supplier_stats 'recent' row<br/>per search run, kept<br/>stats.recentWindowMinutes")]
     COUNT --> TALLY["This search's tally<br/>searchTally.exceptions"]
@@ -280,8 +281,9 @@ flowchart LR
 
 Supplier classes never call the stats store. They emit typed events from
 `src/events/supplierEvents.ts` (`search_started`, `request_succeeded`, `request_failed`,
-`product_fetched`, `parse_failed`, `error`), and the store subscribes to them when
-`startStatsRecording()` is called, which `src/main.tsx` does at startup. The service worker never
+`product_fetched`, `parse_failed`, `error`). `src/utils/statsRecorder.ts` is the one file that
+connects those events to the store's counters, and it subscribes when `startStatsRecording()` is
+called, which `src/main.tsx` does at startup. The service worker never
 calls it, so scheduled price checks are not counted. Removing or disabling stats is that one
 call; anything else that wants these signals can subscribe with `onSupplierEvent`.
 

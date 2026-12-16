@@ -2,8 +2,8 @@
  * Typed events for what a supplier does while it is being searched: a request that worked, a
  * request that failed, a product fetched, an error thrown.
  *
- * Supplier classes only announce these; they don't know who is listening. The stats store
- * ({@link "../utils/SupplierStatsStore"}) is the listener today, and it only listens once
+ * Supplier classes only announce these; they don't know who is listening. The stats recorder
+ * ({@link "../utils/statsRecorder"}) is the listener today, and it only listens once
  * `startStatsRecording()` has been called, so a context that never calls it (the service
  * worker) records nothing, and removing stats means removing that one call.
  *

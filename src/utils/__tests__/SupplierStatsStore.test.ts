@@ -8,7 +8,6 @@ import {
   SupplierParseError,
   SupplierRateLimitError,
 } from '@/helpers/supplierErrors';
-import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { toDateKey } from '@/helpers/supplierStats';
 import {
   clearSupplierStats,
@@ -22,13 +21,8 @@ import {
   flushPendingStats,
   getRecentRuns,
   getStats,
+  incrementCounter,
   incrementException,
-  incrementFailure,
-  incrementParseError,
-  incrementProductCount,
-  incrementSearchQueryCount,
-  incrementSuccess,
-  startStatsRecording,
 } from '../SupplierStatsStore';
 
 describe('SupplierStatsStore', () => {
@@ -64,7 +58,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments searchQueryCount for a supplier', async () => {
-    incrementSearchQueryCount('Carolina');
+    incrementCounter('Carolina', 'searchQueryCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -79,9 +73,9 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments successCount for a supplier', async () => {
-    incrementSuccess('Ambeed');
-    incrementSuccess('Ambeed');
-    incrementSuccess('Ambeed');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -93,66 +87,9 @@ describe('SupplierStatsStore', () => {
     expect(stats[today]['Ambeed'].successCount).toBe(3);
   });
 
-  describe('recording from supplier events', () => {
-    const emitAll = () => {
-      emitSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, { supplier: 'Ambeed' });
-      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: 'Ambeed' });
-      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: 'Ambeed' });
-      emitSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, { supplier: 'Ambeed' });
-      emitSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, { supplier: 'Ambeed' });
-      emitSupplierEvent(SUPPLIER_EVENT.ERROR, {
-        supplier: 'Ambeed',
-        error: new SupplierParseError('Bad JSON'),
-      });
-    };
-
-    it('records nothing until recording is started', async () => {
-      emitAll();
-      vi.useRealTimers();
-
-      expect(await getStats()).toEqual({});
-    });
-
-    it('counts each event once recording is started', async () => {
-      const stop = startStatsRecording();
-      emitAll();
-      stop();
-      vi.useRealTimers();
-
-      const stats = await getStats();
-      expect(stats[toDateKey(new Date())].Ambeed).toEqual({
-        searchQueryCount: 1,
-        successCount: 1,
-        failureCount: 1,
-        uniqueProductCount: 1,
-        parseErrorCount: 1,
-        exceptionCounts: { parse: 1 },
-      });
-    });
-
-    it('stops counting when recording is stopped', async () => {
-      startStatsRecording()();
-      emitAll();
-      vi.useRealTimers();
-
-      expect(await getStats()).toEqual({});
-    });
-
-    it('subscribes only once however often it is started', async () => {
-      const stop = startStatsRecording();
-      expect(startStatsRecording()).toBe(stop);
-      emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: 'Ambeed' });
-      stop();
-      vi.useRealTimers();
-
-      const stats = await getStats();
-      expect(stats[toDateKey(new Date())].Ambeed.successCount).toBe(1);
-    });
-  });
-
   it('increments failureCount for a supplier', async () => {
-    incrementFailure('LibertySci');
-    incrementFailure('LibertySci');
+    incrementCounter('LibertySci', 'failureCount');
+    incrementCounter('LibertySci', 'failureCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -165,11 +102,11 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments uniqueProductCount for a supplier', async () => {
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -182,7 +119,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments parseErrorCount for a supplier', async () => {
-    incrementParseError('Himedia');
+    incrementCounter('Himedia', 'parseErrorCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -204,7 +141,7 @@ describe('SupplierStatsStore', () => {
     };
 
     it('counts errors under their code, alongside the plain counters', async () => {
-      incrementFailure('Ambeed');
+      incrementCounter('Ambeed', 'failureCount');
       incrementException('Ambeed', new SupplierRateLimitError('429'));
       incrementException('Ambeed', new SupplierRateLimitError('429'));
       incrementException('Ambeed', new SupplierParseError('bad json'));
@@ -256,11 +193,11 @@ describe('SupplierStatsStore', () => {
       const now = Date.now();
       vi.setSystemTime(now - 10 * 60_000);
       beginStatsRun();
-      incrementSuccess('Ambeed');
-      incrementSuccess('Ambeed');
+      incrementCounter('Ambeed', 'successCount');
+      incrementCounter('Ambeed', 'successCount');
       vi.setSystemTime(now);
       beginStatsRun();
-      incrementSuccess('Ambeed');
+      incrementCounter('Ambeed', 'successCount');
       incrementException('Ambeed', new SupplierParseError('Bad JSON'));
       vi.useRealTimers();
 
@@ -279,7 +216,7 @@ describe('SupplierStatsStore', () => {
 
     it('keeps the recent-runs row out of the day stats', async () => {
       beginStatsRun();
-      incrementSuccess('Ambeed');
+      incrementCounter('Ambeed', 'successCount');
       vi.useRealTimers();
 
       expect(Object.keys(await getStats())).toEqual([toDateKey(new Date())]);
@@ -293,7 +230,7 @@ describe('SupplierStatsStore', () => {
         { startedAt: now - 2 * 3_600_000, suppliers: {} },
       ]);
       beginStatsRun();
-      incrementSuccess('Ambeed');
+      incrementCounter('Ambeed', 'successCount');
       const afterNewRun = await getRecentRuns();
       expect(afterNewRun).toHaveLength(1);
       expect(afterNewRun[0].suppliers.Ambeed.successCount).toBe(1);
@@ -301,7 +238,7 @@ describe('SupplierStatsStore', () => {
 
     it('clearStats removes the recent runs', async () => {
       beginStatsRun();
-      incrementSuccess('Ambeed');
+      incrementCounter('Ambeed', 'successCount');
       vi.useRealTimers();
       await flushPendingStats();
 
@@ -312,11 +249,11 @@ describe('SupplierStatsStore', () => {
   });
 
   it('tracks multiple suppliers independently', async () => {
-    incrementSuccess('Carolina');
-    incrementSuccess('Carolina');
-    incrementSuccess('Ambeed');
-    incrementFailure('Ambeed');
-    incrementParseError('LibertySci');
+    incrementCounter('Carolina', 'successCount');
+    incrementCounter('Carolina', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'failureCount');
+    incrementCounter('LibertySci', 'parseErrorCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -333,7 +270,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('initializes all fields to zero for new supplier entries', async () => {
-    incrementSuccess('NewSupplier');
+    incrementCounter('NewSupplier', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -351,7 +288,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('clearStats removes all data', async () => {
-    incrementSuccess('Carolina');
+    incrementCounter('Carolina', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -365,7 +302,7 @@ describe('SupplierStatsStore', () => {
     // Simulate many rapid increments that would cause race conditions
     // with a naive read-modify-write approach
     for (let i = 0; i < 20; i++) {
-      incrementSuccess('RapidTest');
+      incrementCounter('RapidTest', 'successCount');
     }
     await flushStore();
 
@@ -379,7 +316,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('stores data keyed by date in IndexedDB', async () => {
-    incrementSuccess('TestSupplier');
+    incrementCounter('TestSupplier', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -395,7 +332,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('flushPendingStats writes buffered increments without waiting for the debounce timer', async () => {
-    incrementSuccess('EagerFlush');
+    incrementCounter('EagerFlush', 'successCount');
     // Real timers so fake-indexeddb's internal scheduling can actually run;
     // the point under test is that flushPendingStats doesn't need the 500ms
     // FLUSH_DELAY_MS timer advanced to take effect.
@@ -409,7 +346,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('flushes buffered increments when the document becomes hidden', async () => {
-    incrementSuccess('HiddenFlush');
+    incrementCounter('HiddenFlush', 'successCount');
     vi.useRealTimers();
     // No debounce wait — this simulates the popup closing before the timer fires.
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });

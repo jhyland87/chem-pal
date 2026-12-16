@@ -67,7 +67,8 @@ diff is real.
 - `src/background/` — service worker jobs (price alerts).
 - `src/events/` — typed event buses: `searchEvents.ts` (search lifecycle, on `window`) and
   `supplierEvents.ts` (what a supplier did: requests, products, errors). Suppliers emit these and
-  never call the stats store; `startStatsRecording()` in `src/main.tsx` subscribes it.
+  never call the stats store; `src/utils/statsRecorder.ts` maps events to its counters, started
+  from `src/main.tsx`.
 - `src/utils/` — `ProductBuilder`, `Logger`, `search-query/` (AST parsing), `typeGuards/`.
 - `src/helpers/` — domain parsing: currency, quantity, CAS, SMILES, purity/grade; plus the typed
   supplier errors (`supplierErrors.ts`) and the normalizer (`toSupplierError.ts`).

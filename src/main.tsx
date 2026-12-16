@@ -32,7 +32,7 @@ import './main.scss';
 import { isTabView } from './utils/displayContext';
 import { IS_DEV_BUILD } from './utils/isDevBuild';
 import { initThemeAwareToolbarIcon } from './utils/themeIcon';
-import { startStatsRecording } from './utils/SupplierStatsStore';
+import { startStatsRecording } from './utils/statsRecorder';
 import { Logger } from '@/utils/Logger';
 import { getErrorMessage } from '@/helpers/exceptions';
 
