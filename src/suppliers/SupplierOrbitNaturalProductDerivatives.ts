@@ -7,9 +7,9 @@ import { SupplierBaseMySimpleStore } from './SupplierBaseMySimpleStore';
  * @example
  * ```typescript
  * const supplier = new SupplierOrbitNaturalProductDerivatives("geraniol", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */

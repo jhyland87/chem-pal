@@ -31,10 +31,10 @@ const UNIT_TAG_PREFIX = '.unit-';
  * @example
  * ```typescript
  * const supplier = new SupplierSkylighter('sodium oxalate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Oxalate" 17.04 453.59 "g"
- * }
+ * });
  * ```
  * @source
  */

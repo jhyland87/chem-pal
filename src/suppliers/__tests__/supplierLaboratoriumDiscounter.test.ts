@@ -23,9 +23,7 @@ vi.mock('@/helpers/currency', async () => {
 
 const collectExecuteResults = async (supplier: SupplierModule): Promise<Product[]> => {
   const results: Product[] = [];
-  for await (const product of supplier.execute()) {
-    results.push(product);
-  }
+  await supplier.execute((product) => results.push(product));
   return results;
 };
 

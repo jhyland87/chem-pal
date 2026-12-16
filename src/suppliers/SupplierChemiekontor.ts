@@ -25,10 +25,10 @@ const MULTIPACK_PATTERN = /(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*([a-z]+)/i;
  * @example
  * ```typescript
  * const supplier = new SupplierChemiekontor('ethanol', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Ethanol 96.6 % - high purity (fully denatured) (200 litres)" 550.91 "EUR" 200 "l"
- * }
+ * });
  * ```
  * @source
  */

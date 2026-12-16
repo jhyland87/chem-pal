@@ -215,12 +215,10 @@ describe('SupplierBase.execute when the search-time budget elapses', () => {
         }) as unknown as Product,
     );
 
-    const yielded: Product[] = [];
-    for await (const product of supplier.execute()) {
-      yielded.push(product);
-    }
+    const received: Product[] = [];
+    await supplier.execute((product) => received.push(product));
 
-    expect(yielded).toHaveLength(3);
+    expect(received).toHaveLength(3);
     expect(warn).toHaveBeenCalledWith(
       expect.stringContaining('returning 3 collected results'),
       expect.objectContaining({ resultsFound: 3, resultsCompleted: 1, resultsBasicOnly: 2 }),

@@ -18,10 +18,10 @@ const PER_GRAM_PATTERN = /\bper gram\b/i;
  * @example
  * ```typescript
  * const supplier = new SupplierArtcraftChemicals('sodium sulfite', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Sulfite, anhy" 21.92 2.27 "kg"
- * }
+ * });
  * ```
  * @source
  */

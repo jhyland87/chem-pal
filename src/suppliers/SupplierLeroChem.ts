@@ -26,9 +26,9 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierLeroChem("sulfuric acid", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */

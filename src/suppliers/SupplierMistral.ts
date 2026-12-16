@@ -14,10 +14,10 @@ import { SupplierBaseShopify } from './SupplierBaseShopify';
  * @example
  * ```typescript
  * const supplier = new SupplierMistral('sodium benzoate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium Benzoate" 9.99 "GBP" 500 "g"
- * }
+ * });
  * ```
  * @source
  */

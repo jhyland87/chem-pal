@@ -33,9 +33,9 @@ import { getErrorMessage } from '@/helpers/exceptions';
  * @example
  * ```typescript
  * const supplier = new SupplierLiMac("sulfamic acid", 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log("Found product:", product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */

@@ -18,10 +18,10 @@ const GRADE_ROW_PATTERN = /<td>\s*Grade\s*<\/td>\s*<td>\s*([^<]+?)\s*<\/td>/i;
  * @example
  * ```typescript
  * const supplier = new SupplierAusChemSource('sodium molybdate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Sodium Molybdate" 21.99 "AUD" 100 "g"
- * }
+ * });
  * ```
  *
  * @see https://auschemsource.com.au/

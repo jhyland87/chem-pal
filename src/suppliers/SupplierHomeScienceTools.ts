@@ -20,10 +20,10 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierHomeScienceTools('sodium chloride', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Chloride, 30 g" 4.5 30 "g"
- * }
+ * });
  * ```
  * @source
  */

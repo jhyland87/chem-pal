@@ -16,10 +16,10 @@ const PURITY_GRADE_PATTERN = /Purity Grade:\s*([^<\n]+)/i;
  * @example
  * ```typescript
  * const supplier = new SupplierChemicalShop('sodium citrate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode);
  *   // "Sodium Citrate" 10 "AUD"
- * }
+ * });
  * ```
  * @source
  */

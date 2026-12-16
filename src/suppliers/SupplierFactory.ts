@@ -21,14 +21,14 @@ import {
   resolveSmiles,
   type ResolvedStructure,
 } from '@/helpers/smiles';
-import { mapDefined, sleep } from '@/helpers/utils';
+import { mapDefined } from '@/helpers/utils';
 import { Logger } from '@/utils/Logger';
 import { detectTermType } from '@/utils/search-query/detectTermType';
 import { extractAllPositiveTerms } from '@/utils/search-query/extractPositiveTerms';
 import { parseSearchQuery } from '@/utils/search-query/parseSearchQuery';
 import type { ParsedSearchQuery } from '@/utils/search-query/types';
 import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
-import { Queue } from 'async-await-queue';
+import PQueue from 'p-queue';
 import * as suppliers from '.';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage, isExpectedAbort, isRateLimited } from '@/helpers/exceptions';
@@ -95,10 +95,10 @@ export interface SupplierFactoryOptions {
  *   suppliers: ["SupplierCarolina", "SupplierLaballey"],
  * });
  *
- * // Iterate over results from all selected suppliers
- * for await (const product of factory) {
+ * // Receive results from all selected suppliers as they arrive
+ * await factory.execute((product) => {
  *   console.log(product.supplier, product.title, product.price);
- * }
+ * });
  * ```
  * @source
  */
@@ -184,7 +184,7 @@ export class SupplierFactory<P extends Product> {
   // Logger instance
   private logger: Logger;
 
-  // Set true by executeAll/executeAllStream when there were candidate suppliers
+  // Set true by execute when there were candidate suppliers
   // but shipping filtering removed every one of them (i.e. no selected supplier
   // ships to the user's location). Lets the UI explain an empty result set.
   public shippingExcludedAll: boolean = false;
@@ -195,12 +195,12 @@ export class SupplierFactory<P extends Product> {
 
   // Number of suppliers the most recent run actually queried, i.e. what survived
   // the disabled/include lists, shipping filtering, and host-permission checks.
-  // Set by executeAll/executeAllStream once that set is known.
+  // Set by execute once that set is known.
   public suppliersQueried: number = 0;
 
   // How many of those suppliers have finished (successfully, with an error, or
-  // aborted). Mirrors the stream's internal done counter so a caller can read a
-  // partial value the moment an aborted search stops draining.
+  // aborted). Counted as each one finishes, so a caller can read a partial value
+  // while the search is still running.
   public suppliersCompleted: number = 0;
 
   // How each queried supplier's search ended in the most recent streamed run.
@@ -519,104 +519,23 @@ export class SupplierFactory<P extends Product> {
   }
 
   /**
-   * Executes the execute() method on all selected suppliers in parallel using async-await-queue.
-   * Results are collected and flattened into a single array.
+   * Searches all selected suppliers, handing over each product as soon as its supplier has it.
+   * Suppliers run side by side, each limiting its own requests. One that fails is logged and
+   * recorded in {@link supplierOutcomes} without affecting the others.
    *
+   * @param onProduct - Called with each product, in the order they arrive. If it throws, no more
+   * products are handed over and the error is rethrown once the suppliers finish.
    * @param concurrency - Maximum number of suppliers to process in parallel (default: 3)
-   * @returns Promise resolving to an array of all products from all suppliers
+   * @returns Resolves once every supplier has finished
+   * @throws Whatever `onProduct` threw
    * @example
    * ```typescript
-   * const factory = new SupplierFactory("acetone", { limit: 5, controller: new AbortController() });
-   * const allProducts = await factory.executeAll(3); // 3 suppliers in parallel
-   * console.log(allProducts);
+   * const factory = new SupplierFactory('acetone', { limit: 5, controller: new AbortController() });
+   * await factory.execute((product) => console.log(product.supplier, product.title), 3);
    * ```
    * @source
    */
-  public async executeAll(concurrency: number = 3): Promise<P[]> {
-    // Resolve any SMILES/structure terms once up front so every instance shares them.
-    await this.resolveStructuresOnce();
-
-    // 1. Instantiate supplier classes
-    const supplierInstances: SupplierBase<unknown, P>[] = mapDefined(
-      Object.entries(suppliers),
-      ([supplierClassName, supplierClass]) => {
-        if (this.disabledSuppliers.includes(supplierClassName)) return;
-        if (!(this.suppliers.length === 0 || this.suppliers.includes(supplierClassName))) return;
-
-        this.logger.debug('Initializing supplier class', { supplierClassName });
-        // Trusted static supplier classes; the union of concrete constructors
-        // isn't structurally assignable to the generic SupplierConstructor<P>.
-        const ConcreteSupplierClass = supplierClass as unknown as SupplierConstructor<P>;
-        const instance = new ConcreteSupplierClass(this.query, this.limit, this.controller);
-        instance.initCache(
-          this.caching,
-          this.doNotCacheEmptyResults,
-          this.cacheTtlMinutes,
-          this.noCacheStatusCodes,
-        );
-        instance.setFuzzScorerOverride(this.fuzzScorerOverride);
-        instance.setSupplierSearchTimeBudgetSec(this.supplierSearchTimeBudgetSec);
-        instance.setParsedQuery(this.parsedQuery);
-        instance.setFuzzyFilteringDisabled(this.fuzzyFilteringDisabled);
-        instance.setResolvedStructures(this.resolvedStructures);
-        return instance;
-      },
-    );
-
-    // 2. Drop suppliers that don't ship to the user's location, then keep only
-    // those with granted host permissions.
-    const shippableInstances = this.filterByShipping(supplierInstances);
-    this.shippingExcludedAll = supplierInstances.length > 0 && shippableInstances.length === 0;
-    const permittedInstances = await this.filterByPermissions(shippableInstances);
-    this.suppliersQueried = permittedInstances.length;
-    this.suppliersCompleted = 0;
-
-    // 3. Use async-await-queue for parallel execution
-    const queue = new Queue(concurrency, 100);
-    const allResults: P[] = [];
-    const errors: SupplierExecutionError<P>[] = [];
-
-    const tasks = permittedInstances.map((supplier) =>
-      queue.run(async () => {
-        this.logger.trace('Starting supplier', { supplier: supplier.supplierName });
-        try {
-          for await (const product of supplier.execute()) {
-            const filtered = this.applyRestrictionFilter(product);
-            if (filtered !== undefined) {
-              allResults.push(filtered);
-            }
-          }
-        } catch (e) {
-          this.recordSupplierFailure(e, supplier);
-          if (!isExpectedAbort(e)) errors.push({ error: e, supplier });
-        } finally {
-          this.suppliersCompleted++;
-        }
-      }),
-    );
-
-    await Promise.all(tasks);
-
-    // Aggregate any per-supplier failures into the shared error buffer.
-    this.reportExecutionErrors(errors);
-    return allResults;
-  }
-
-  /**
-   * Streams products from all selected suppliers as soon as each supplier's execute() resolves.
-   * Uses async-await-queue for concurrency control and yields products as they are available.
-   *
-   * @param concurrency - Maximum number of suppliers to process in parallel (default: 3)
-   * @returns AsyncGenerator yielding products from all suppliers as soon as they are ready
-   * @example
-   * ```typescript
-   * for await (const product of factory.executeAllStream(3)) {
-   *   console.log(product);
-   * }
-   * ```
-   * @source
-   */
-  public async *executeAllStream(concurrency: number = 3): AsyncGenerator<P, void, undefined> {
+  public async execute(onProduct: (product: P) => void, concurrency: number = 3): Promise<void> {
     // Resolve any SMILES/structure terms once up front so every instance shares them.
     await this.resolveStructuresOnce();
 
@@ -653,58 +572,56 @@ export class SupplierFactory<P extends Product> {
     const permittedInstances = await this.filterByPermissions(shippableInstances);
     this.suppliersQueried = permittedInstances.length;
     this.suppliersCompleted = 0;
-    const queue = new Queue(concurrency, 100);
+    const queue = new PQueue({
+      concurrency,
+      interval: search.supplierStartIntervalMs,
+      intervalCap: 1,
+    });
 
-    const channel: P[] = [];
     const errors: SupplierExecutionError<P>[] = [];
     const outcomes: SupplierOutcome[] = [];
     this.supplierOutcomes = outcomes;
-    let doneCount = 0;
+    // Kept apart from the suppliers' errors: a fault in the caller isn't the supplier's.
+    const callerErrors: unknown[] = [];
 
-    permittedInstances.forEach((supplier) => {
-      queue.run(async () => {
-        this.logger.trace('Starting supplier', { supplier: supplier.supplierName });
-        let resultCount = 0;
-        let status: SupplierOutcomeStatus | undefined;
-        try {
-          const iterator = supplier.execute();
-          for await (const product of iterator) {
-            const filtered = this.applyRestrictionFilter(product);
-            if (filtered !== undefined) {
-              channel.push(filtered);
-              resultCount++;
-            }
+    const runSupplier = async (supplier: SupplierBase<unknown, P>): Promise<void> => {
+      this.logger.trace('Starting supplier', { supplier: supplier.supplierName });
+      let resultCount = 0;
+      let status: SupplierOutcomeStatus | undefined;
+      try {
+        await supplier.execute((product) => {
+          const filtered = this.applyRestrictionFilter(product);
+          if (filtered === undefined || callerErrors.length > 0) return;
+          resultCount++;
+          try {
+            onProduct(filtered);
+          } catch (error) {
+            callerErrors.push(error);
           }
-        } catch (e) {
-          status = this.classifyFailure(e);
-          this.recordSupplierFailure(e, supplier);
-          if (!isExpectedAbort(e)) errors.push({ error: e, supplier });
-        } finally {
-          status ??= this.classifyCompletion(resultCount, supplier.stoppedEarly);
-          outcomes.push({
-            supplier: supplier.supplierName,
-            status,
-            resultCount,
-            tally: supplier.searchTally,
-          });
-          doneCount++;
-          this.suppliersCompleted = doneCount;
-        }
-      });
-    });
-
-    // Yield results as they come in, until all suppliers are done and the channel is empty
-    while (doneCount < permittedInstances.length || channel.length > 0) {
-      if (channel.length > 0) {
-        yield channel.shift()!;
-      } else {
-        await sleep(25);
+        });
+      } catch (error) {
+        status = this.classifyFailure(error);
+        this.recordSupplierFailure(error, supplier);
+        if (!isExpectedAbort(error)) errors.push({ error, supplier });
+      } finally {
+        status ??= this.classifyCompletion(resultCount, supplier.stoppedEarly);
+        outcomes.push({
+          supplier: supplier.supplierName,
+          status,
+          resultCount,
+          tally: supplier.searchTally,
+        });
+        this.suppliersCompleted++;
       }
-    }
+    };
+    await queue.addAll(permittedInstances.map((supplier) => () => runSupplier(supplier)));
 
-    // All suppliers have settled; partial results were already streamed, so record
-    // (rather than throw) any failures as one AggregateError for bug reports.
+    // Partial results were already handed over, so record (rather than throw) the suppliers'
+    // failures as one AggregateError for bug reports.
     this.reportExecutionErrors(errors);
+    if (callerErrors.length > 0) {
+      throw callerErrors[0];
+    }
   }
 
   /**

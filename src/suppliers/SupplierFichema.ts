@@ -33,10 +33,10 @@ const PICKUP_ONLY_URL_PATTERN = /nezasilame/i;
  * @example
  * ```typescript
  * const supplier = new SupplierFichema('kyselina vinná', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.currencyCode, product.quantity, product.uom);
  *   // "Kyselina vinná 0,1 kg (hroznová, E334)" "CZK" 100 "g"
- * }
+ * });
  * ```
  * @source
  */

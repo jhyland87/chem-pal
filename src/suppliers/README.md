@@ -19,7 +19,7 @@ bases) and is exported from [`index.ts`](index.ts). `SupplierBase` owns the whol
 search lifecycle — caching, fuzzy matching, query fallback, rate-limit handling, the abort
 budget, currency conversion — and calls down into a few methods your subclass provides.
 
-The lifecycle, all driven by the base class's `execute()` async generator:
+The lifecycle, all driven by the base class's `execute()`:
 
 ```
 new Supplier(query, limit, controller)
@@ -37,25 +37,31 @@ new Supplier(query, limit, controller)
   finishProduct(builder)        ← base validates, converts currency, computes base quantity
         │
         ▼
-  yield Product                 ← consumed via `for await (const p of supplier)`
+  onProduct(product)            ← the callback given to `execute(onProduct)`
 ```
 
-You never call these yourself. Consumers iterate the supplier:
+You never call these yourself. Consumers pass `execute()` a callback:
 
 ```typescript
 const supplier = new SupplierOnyxmet('sodium chloride', 10, new AbortController());
-for await (const product of supplier) {
+await supplier.execute((product) => {
   console.log(product.title, product.price, product.quantity, product.uom);
-}
+});
 ```
+
+Detail requests run in the supplier's own queue ([p-queue](https://github.com/sindresorhus/p-queue)):
+at most `maxConcurrentRequests` products at once, started at least `minConcurrentCycle` ms
+apart. To run a batch of requests of your own, use `this.runLimited(items, task)`, which applies
+the same limits and drops whatever is still waiting when the supplier is halted or the search is
+stopped (those items come back as `undefined`).
 
 ## SupplierFactory — the search orchestrator
 
 In the running app nothing constructs a single supplier directly.
 [`SupplierFactory`](SupplierFactory.ts) is the one entry point the UI (via the service
 worker) uses to search: you hand it a query plus options, and it fans the search out across
-every selected supplier, then either streams each supplier's products as they arrive
-(`executeAllStream()`) or collects them all into one array (`executeAll()`). It doesn't sort,
+every selected supplier, then hands each product to your callback as it arrives
+(`execute(onProduct)`). It doesn't sort,
 combine, or dedupe across suppliers — products come out per-supplier in arrival order.
 
 ```typescript
@@ -65,10 +71,10 @@ const factory = new SupplierFactory('sodium chloride', {
   suppliers: ['SupplierCarolina', 'SupplierOnyxmet'], // omit/[] = all live suppliers
 });
 
-// Stream products from every supplier as they arrive:
-for await (const product of factory.executeAllStream()) {
+// Receive products from every supplier as they arrive:
+await factory.execute((product) => {
   console.log(product.supplier, product.title, product.price);
-}
+});
 ```
 
 What the factory owns that an individual supplier doesn't:
@@ -83,11 +89,10 @@ What the factory owns that an individual supplier doesn't:
   names **once** and shares the result with every supplier, so no supplier re-hits the
   network (this is what feeds each supplier's `effectiveQuery`).
 - **Concurrency & output** — runs suppliers in parallel through a bounded queue and emits
-  each supplier's `execute()` products (streamed or collected), applying the per-product
+  each supplier's `execute()` products as they arrive, applying the per-product
   purchase-restriction filter. No cross-supplier sorting or dedupe.
 
-Two consumption methods: `executeAll()` collects everything into one array; `executeAllStream()`
-yields products as each supplier produces them (what the UI uses). The upshot for supplier
+The upshot for supplier
 authors: **your class just implements the lifecycle methods** — the factory decides whether
 you run, with what query, and how your results are combined. It also exposes `static` metadata
 helpers (`supplierList`, `supplierDisplayNames`, `supplierShipsTo`, `supplierRequiredHosts`)

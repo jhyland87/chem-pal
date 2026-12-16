@@ -12,10 +12,10 @@ import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
  * @example
  * ```typescript
  * const supplier = new SupplierCqConcepts('trisodium phosphate', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Trisodium Phosphate- 1 lb" 5.36 453.59 "g"
- * }
+ * });
  * ```
  *
  * @see https://cqconcepts.com/

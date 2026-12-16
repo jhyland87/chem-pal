@@ -38,9 +38,6 @@ importers:
       '@tanstack/react-table':
         specifier: ^8.21.3
         version: 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      async-await-queue:
-        specifier: ^2.1.4
-        version: 2.1.4
       content-type:
         specifier: ^2.1.0
         version: 2.1.0
@@ -83,6 +80,9 @@ importers:
       lz-string:
         specifier: ^1.5.0
         version: 1.5.0
+      p-queue:
+        specifier: ^10.0.0
+        version: 10.0.0
       posthog-js:
         specifier: ^1.458.9
         version: 1.458.9(@types/react@19.3.3)(react@19.3.1)
@@ -2710,9 +2710,6 @@ packages:
   ast-v8-to-istanbul@1.1.1:
     resolution: {integrity: sha512-QmzOa8xpnVjk2botMMjRTxzL7EpsIvZ7sViopWNNJRDrBD5M+ayjPn7zkqwlY5YF7Wrn1nBHZIhZh2AaeEPeXg==}
 
-  async-await-queue@2.1.4:
-    resolution: {integrity: sha512-3DpDtxkKO0O/FPlWbk/CrbexjuSxWm1CH1bXlVNVyMBIkKHhT5D85gzHmGJokG3ibNGWQ7pHBmStxUW/z/0LYQ==}
-
   async@3.2.6:
     resolution: {integrity: sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA==}
 
@@ -4238,6 +4235,10 @@ packages:
   p-map@7.1.2:
     resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
     engines: {node: '>=18'}
+
+  p-queue@10.0.0:
+    resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
+    engines: {node: '>=22'}
 
   package-json@10.0.1:
     resolution: {integrity: sha512-ua1L4OgXSBdsu1FPb7F3tYH0F48a6kxvod4pLUlGY9COeJAJQNX/sNH2IiEmsxw7lqYiAwrdHMjz1FctOsyDQg==}
@@ -8125,8 +8126,6 @@ snapshots:
       estree-walker: 3.0.3
       js-tokens: 10.0.2
 
-  async-await-queue@2.1.4: {}
-
   async@3.2.6: {}
 
   atob@2.1.2: {}
@@ -9675,6 +9674,8 @@ snapshots:
       p-limit: 3.1.0
 
   p-map@7.1.2: {}
+
+  p-queue@10.0.0: {}
 
   package-json@10.0.1:
     dependencies:

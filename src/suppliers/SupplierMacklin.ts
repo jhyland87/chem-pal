@@ -25,7 +25,6 @@ import {
   isMacklinSearchResult,
   isTimestampStorage,
 } from '@/utils/typeGuards/macklin';
-import { Queue } from 'async-await-queue';
 import { md5 } from 'js-md5';
 import { getErrorMessage } from '@/helpers/exceptions';
 import { SupplierBase } from './SupplierBase';
@@ -571,18 +570,13 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
         const codes = this.products
           .map((product) => product.get('uuid'))
           .filter((uuid): uuid is string => typeof uuid === 'string');
-        const queue = new Queue(this.maxConcurrentRequests, this.minConcurrentCycle);
         const variantsByCode = new Map<string, MacklinProductDetails[]>();
-        await Promise.all(
-          codes.map((code) =>
-            queue.run(async () => {
-              const listVariants = await this.fetchProductList(code);
-              if (listVariants && listVariants.length > 0) {
-                variantsByCode.set(code, listVariants);
-              }
-            }),
-          ),
-        );
+        await this.runLimited(codes, async (code) => {
+          const listVariants = await this.fetchProductList(code);
+          if (listVariants && listVariants.length > 0) {
+            variantsByCode.set(code, listVariants);
+          }
+        });
         return variantsByCode;
       })();
     }
@@ -642,18 +636,13 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
         const codes = this.products
           .map((product) => product.get('uuid'))
           .filter((uuid): uuid is string => typeof uuid === 'string');
-        const queue = new Queue(this.maxConcurrentRequests, this.minConcurrentCycle);
         const infoByCode = new Map<string, MacklinProductInfo>();
-        await Promise.all(
-          codes.map((code) =>
-            queue.run(async () => {
-              const info = await this.getProductInfo(code);
-              if (info) {
-                infoByCode.set(code, info);
-              }
-            }),
-          ),
-        );
+        await this.runLimited(codes, async (code) => {
+          const info = await this.getProductInfo(code);
+          if (info) {
+            infoByCode.set(code, info);
+          }
+        });
         return infoByCode;
       })();
     }

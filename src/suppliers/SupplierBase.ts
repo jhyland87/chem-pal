@@ -63,7 +63,7 @@ import {
   isPopulatedObject,
 } from '@/utils/typeGuards/common';
 import { isCachedProductData } from '@/utils/typeGuards/productbuilder';
-import { Queue } from 'async-await-queue';
+import PQueue from 'p-queue';
 import chunk from 'lodash/chunk';
 import {
   distance,
@@ -488,9 +488,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @example
    * ```typescript
    * const supplier = new MySupplier("acetone", 5); // Limit to 5 results
-   * for await (const product of supplier) {
-   *   // Will yield at most 5 products
-   * }
+   * await supplier.execute((product) => {
+   *   // Called for at most 5 products
+   * });
    * ```
    * @source
    */
@@ -740,6 +740,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * still shown, but not cached, so the next search asks for the missing ones again.
    */
   private fallbackIncomplete = false;
+
+  /**
+   * The queues of {@link runLimited} calls still running, so halting or stopping this supplier
+   * drops what they have waiting. Other suppliers' queues are unaffected.
+   */
+  private readonly activeQueues = new Set<PQueue>();
 
   /** Whether the per-product handler has already reported {@link haltError} once. */
   private haltReported = false;
@@ -2453,16 +2459,25 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }
 
   /**
-   * Executes the supplier's search query and returns the results.
-   * This method will execute all results concurrently (to the limits set in the supplier
-   * class), and resolve to an array of product objects.
+   * Runs the supplier's search, handing over each product as soon as it is ready. Detail data is
+   * fetched for several products at once, within {@link maxConcurrentRequests}, so products
+   * arrive in the order they finish.
    *
-   * @remarks
-   * This method is used to execute the supplier's search query and return the results.
-   * @returns Promise resolving to an array of products
+   * When the time budget runs out, or the supplier is halted, the products still waiting are
+   * handed over with the data the search itself returned. When the user stops the search they
+   * are dropped.
+   *
+   * @param onProduct - Called with each finished product. Should not throw.
+   * @returns Resolves once every product has been handed over
+   * @throws SupplierError when the search itself fails
+   * @example
+   * ```typescript
+   * const supplier = new SupplierCarolina('acetone', 5, new AbortController());
+   * await supplier.execute((product) => console.log(product.title, product.price));
+   * ```
    * @source
    */
-  public async *execute(): AsyncGenerator<T, void, undefined> {
+  public async execute(onProduct: (product: T) => void): Promise<void> {
     // setup() is not called eagerly here — it's run lazily from the
     // phase-boundary gates inside `queryProductsWithCache` and
     // `getProductData` / `getProductDataWithCache`. A fully cached search
@@ -2515,61 +2530,36 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       }
       this.products = survivors;
       progress.found = survivors.length;
-      const queue = new Queue(this.maxConcurrentRequests, this.minConcurrentCycle);
 
-      // Each task fetches a product's detail data and finishes it, tagged with its index so the
-      // yield loop can track which products are still outstanding when the budget elapses.
-      const pending = new Map<number, Promise<{ index: number; finished: Maybe<T> }>>();
-      this.products.forEach((product, index) => {
-        pending.set(
-          index,
-          queue.run(async () => {
-            // If the budget already elapsed, skip the (now-aborted) detail fetch — the timeout
-            // handler below emits this product's basic data directly.
-            if (this.controller.signal.aborted) {
-              return { index, finished: undefined };
-            }
-            try {
-              const builder = await this.getProductData(product);
-              const finished = builder ? await this.finishProduct(builder) : undefined;
-              return { index, finished };
-            } catch (error: unknown) {
-              this.handleProductError(error, 'Error processing product', { product });
-              return { index, finished: undefined };
-            }
-          }),
-        );
+      // Products dealt with: handed over, or finished with nothing to show.
+      const settled = new Set<ProductBuilder<T>>();
+      const settle = (product: ProductBuilder<T>, finished: Maybe<T>): void => {
+        // A fetch can still land after the fallback below already handed its product over.
+        if (settled.has(product)) return;
+        settled.add(product);
+        progress.completed = settled.size;
+        if (finished) onProduct(finished);
+      };
+
+      const details = this.runLimited(this.products, async (product) => {
+        const finished = await this.fetchFinishedProduct(product);
+        // Nothing came back because the supplier was cut short; see the fallback below.
+        if (!finished && (this.controller.signal.aborted || this.haltError)) return;
+        settle(product, finished);
       });
+      await Promise.race(timeoutPromise ? [details, timeoutPromise] : [details]);
 
-      // As each task resolves, yield the product. Race against the optional search-time budget;
-      // when it elapses, emit every not-yet-yielded product with its basic (query-phase) data so
-      // the rows still show — the enrichment for those simply wasn't cached, so a later search
-      // (served from the query cache) re-fetches their detail data.
-      const yielded = new Set<number>();
-      while (pending.size > 0) {
-        const result = await Promise.race(
-          timeoutPromise ? [...pending.values(), timeoutPromise] : [...pending.values()],
-        );
-
-        if (result === SEARCH_TIMEOUT) {
-          for (let index = 0; index < this.products.length; index++) {
-            if (yielded.has(index)) continue;
-            // The builder is enriched in place, so this carries whatever detail data was set
-            // before the abort, falling back to the basic query-phase fields otherwise.
-            const finished = await this.finishProduct(this.products[index]);
-            if (finished) {
-              yield finished;
-            }
-          }
-          break;
-        }
-
-        pending.delete(result.index);
-        yielded.add(result.index);
-        progress.completed = yielded.size;
-        if (result.finished) {
-          yield result.finished;
-        }
+      const timedOut = this.controller.signal.reason === SEARCH_ABORT_REASON.TIME_BUDGET;
+      if (!timedOut && (this.haltError === undefined || this.controller.signal.aborted)) {
+        return;
+      }
+      // The rest still show, with whatever data they have. That isn't cached, so a later search
+      // fetches their details again.
+      for (const product of this.products) {
+        if (settled.has(product)) continue;
+        // Once halted this only reads the detail cache, since no request is sent.
+        const detailed = timedOut ? undefined : await this.fetchFinishedProduct(product);
+        settle(product, detailed ?? (await this.finishProduct(product)));
       }
     } catch (error: unknown) {
       // Whatever a supplier class threw leaves here as a SupplierError with this search's context.
@@ -2584,6 +2574,98 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           rateLimitedRequests: this.rateLimitedRequests,
         });
       }
+    }
+  }
+
+  /**
+   * Fetches one product's detail data and finalizes it.
+   * @param product - The product as the search returned it
+   * @returns The finished product, or undefined when it failed or has nothing to show
+   * @example
+   * ```typescript
+   * const product = await this.fetchFinishedProduct(builder);
+   * product?.title; // 'Acetone'
+   * ```
+   * @source
+   */
+  private async fetchFinishedProduct(product: ProductBuilder<T>): Promise<Maybe<T>> {
+    try {
+      const builder = await this.getProductData(product);
+      return builder ? await this.finishProduct(builder) : undefined;
+    } catch (error: unknown) {
+      this.handleProductError(error, 'Error processing product', { product });
+      return undefined;
+    }
+  }
+
+  /**
+   * Runs a task for every item, at most {@link maxConcurrentRequests} at once and starting at
+   * least {@link minConcurrentCycle} ms apart. Items still waiting when this supplier is halted
+   * or its search is stopped are never run. Every call has its own queue, so a task can safely
+   * call this again.
+   * @param items - What to process
+   * @param task - The work for one item
+   * @returns Each task's result, in the items' order; undefined for an item that was never run
+   * @throws Whatever the first failing task threw
+   * @example
+   * ```typescript
+   * const pages = await this.runLimited(['/a', '/b'], (path) => this.httpGetHtml({ path }));
+   * // ['<html>…', undefined] when the supplier was halted before '/b' started
+   * ```
+   * @source
+   */
+  protected async runLimited<I, R>(
+    items: readonly I[],
+    task: (item: I) => Promise<R>,
+  ): Promise<Array<R | undefined>> {
+    // Captured because a later refresh batch gets its own controller.
+    const { signal } = this.controller;
+    const queue = new PQueue({
+      concurrency: this.maxConcurrentRequests,
+      interval: this.minConcurrentCycle,
+      intervalCap: 1,
+      // Measures the gap from the last start, so two can't land either side of a window's edge.
+      strict: this.minConcurrentCycle > 0,
+    });
+    const runOne = async (item: I): Promise<R | undefined> => {
+      // Checked per item because the first task starts before the rest are queued.
+      if (signal.aborted || this.haltError !== undefined) return undefined;
+      let started = false;
+      try {
+        return await queue.add(() => {
+          started = true;
+          return task(item);
+        });
+      } catch (error: unknown) {
+        // Clearing the queue rejects what was still waiting in it.
+        if (!started) return undefined;
+        throw error;
+      }
+    };
+    const clear = (): void => queue.clear();
+
+    this.activeQueues.add(queue);
+    signal.addEventListener('abort', clear, { once: true });
+    try {
+      return await Promise.all(items.map(runOne));
+    } finally {
+      signal.removeEventListener('abort', clear);
+      this.activeQueues.delete(queue);
+    }
+  }
+
+  /**
+   * Drops everything this supplier has waiting to run. Requests already sent are unaffected.
+   * @example
+   * ```typescript
+   * this.haltError = error;
+   * this.clearQueues(); // products not started yet are never fetched
+   * ```
+   * @source
+   */
+  private clearQueues(): void {
+    for (const queue of this.activeQueues) {
+      queue.clear();
     }
   }
 
@@ -2730,6 +2812,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       return;
     }
     this.haltError = error;
+    this.clearQueues();
     this.logger.warn(`Stopping further requests for this search: ${error.message}`, {
       error,
       code: error.code,
@@ -3131,39 +3214,33 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       ref: ProductRef,
     ) => Promise<ProductBuilder<T> | void> = (builder) => this.getProductData(builder),
   ): Promise<ProductLookup<T>> {
-    const queue = new Queue(this.maxConcurrentRequests, this.minConcurrentCycle);
-    const failed = new Set<string>();
-    // Captured because a later batch gets its own controller, which mustn't revive this one.
-    const { signal } = this.controller;
-    const found = await Promise.all(
-      refs.map((ref) =>
-        queue.run(async () => {
-          if (signal.aborted) {
-            failed.add(ref.cacheKey);
-            return undefined;
-          }
-          const [seed] = ProductBuilder.createFromCache<T>(this.baseURL, [
-            { ...omit(ref, 'variants'), supplier: this.supplierName },
-          ]);
-          try {
-            const builder = await fetchDetail(seed, ref);
-            if (builder) return builder;
-          } catch (error) {
-            const supplierError = this.toSupplierError(error);
-            // The supplier answered that it doesn't have the product, so it's unavailable.
-            if (this.isProductGone(supplierError)) {
-              return undefined;
-            }
-            this.logger.warn(`Failed to refresh a product: ${supplierError.message}`, {
-              error: supplierError,
-              ref,
-            });
-          }
-          failed.add(ref.cacheKey);
+    // Every ref counts as failed until the supplier has answered for it, which covers the ones
+    // never asked about because the batch was stopped or the supplier halted.
+    const failed = new Set(refs.map((ref) => ref.cacheKey));
+    const found = await this.runLimited(refs, async (ref) => {
+      const [seed] = ProductBuilder.createFromCache<T>(this.baseURL, [
+        { ...omit(ref, 'variants'), supplier: this.supplierName },
+      ]);
+      try {
+        const builder = await fetchDetail(seed, ref);
+        if (builder) {
+          failed.delete(ref.cacheKey);
+          return builder;
+        }
+      } catch (error) {
+        const supplierError = this.toSupplierError(error);
+        // The supplier answered that it doesn't have the product, so it's unavailable.
+        if (this.isProductGone(supplierError)) {
+          failed.delete(ref.cacheKey);
           return undefined;
-        }),
-      ),
-    );
+        }
+        this.logger.warn(`Failed to refresh a product: ${supplierError.message}`, {
+          error: supplierError,
+          ref,
+        });
+      }
+      return undefined;
+    });
     return { builders: found.filter((builder) => builder !== undefined), failed };
   }
 

@@ -39,6 +39,7 @@
     "defaultResultsLimitPerSupplier": 5,
     "supplierSearchTimeBudgetSec": 60,
     "supplierConcurrency": 8,
+    "supplierStartIntervalMs": 100,
     "streamFlushIntervalMs": 100,
     "streamPersistIntervalMs": 1000
   },

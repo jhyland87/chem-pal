@@ -91,9 +91,9 @@ function isCatalogCacheEntry(value: unknown): value is CatalogCacheEntry {
  * @example
  * ```typescript
  * const supplier = new SupplierLabChem("aceton", 5, new AbortController());
- * for await (const product of supplier.execute()) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode);
- * }
+ * });
  * ```
  * @source
  */

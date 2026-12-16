@@ -126,9 +126,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
       vi.spyOn(supplier, 'queryProductsWithCache').mockResolvedValue([]);
       await throttle(supplier, 3);
 
-      for await (const _product of supplier.execute()) {
-        // no products: execute() just runs to its end
-      }
+      await supplier.execute(() => undefined);
 
       expect(warn).toHaveBeenCalledWith('Supplier rate limited 3 requests', {
         supplier: 'RateLimitTestSupplier',
@@ -141,9 +139,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
       vi.spyOn(supplier, 'queryProductsWithCache').mockResolvedValue([]);
       await throttle(supplier, 1);
 
-      for await (const _product of supplier.execute()) {
-        // no products
-      }
+      await supplier.execute(() => undefined);
 
       expect(warn.mock.calls.map(([message]: unknown[]) => String(message))).not.toContainEqual(
         expect.stringContaining('Supplier rate limited'),
@@ -211,9 +207,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
         'queryProducts',
       ).mockRejectedValue(thrown);
       try {
-        for await (const _product of supplier.execute()) {
-          // no products
-        }
+        await supplier.execute(() => undefined);
       } catch (caught) {
         return caught;
       }
@@ -229,11 +223,7 @@ describe('SupplierBase rate-limit logging and failure counting', () => {
         'queryProducts',
       ).mockRejectedValue(thrown);
 
-      await expect(async () => {
-        for await (const _product of supplier.execute()) {
-          // no products
-        }
-      }).rejects.toBe(thrown);
+      await expect(supplier.execute(() => undefined)).rejects.toBe(thrown);
 
       expect(supplier.searchTally.exceptions).toEqual({ unexpected_format: 1 });
     });

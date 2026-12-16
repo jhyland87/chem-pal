@@ -14,10 +14,10 @@ import { SupplierBaseShopify } from './SupplierBaseShopify';
  * @example
  * ```typescript
  * const supplier = new SupplierChemMarkt('natriumnitrat', 10, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.currencyCode, product.quantity, product.uom);
  *   // "Natriumnitrat 1kg BIOLABORATORIUM" 7.99 "EUR" 1 "kg"
- * }
+ * });
  * ```
  * @source
  */

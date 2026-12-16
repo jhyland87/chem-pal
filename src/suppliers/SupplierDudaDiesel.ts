@@ -20,10 +20,10 @@ import { SupplierBase } from './SupplierBase';
  * @example
  * ```typescript
  * const supplier = new SupplierDudaDiesel('sodium nitrate', 5, new AbortController());
- * for await (const product of supplier) {
+ * await supplier.execute((product) => {
  *   console.log(product.title, product.price, product.quantity, product.uom);
  *   // "Sodium Nitrate, 1 lb Bag" 5.25 453.59 "g"
- * }
+ * });
  * ```
  * @source
  */

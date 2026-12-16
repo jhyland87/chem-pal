@@ -5,7 +5,7 @@ This diagram details the end-to-end search flow from user input through to rende
 ## Key Concepts
 
 - **Two entry points**: `SearchPage` (web app) and `SearchPanelHome` (Chrome extension) both feed into the same execution pipeline
-- **Streaming results**: `SupplierFactory.executeAllStream()` yields products as they arrive from any supplier, enabling incremental UI updates
+- **Streaming results**: `SupplierFactory.execute(onProduct)` hands over products as they arrive from any supplier, enabling incremental UI updates
 - **Session persistence**: The Chrome extension persists query state to `chrome.storage.session` (via `cstorage`) and search results to IndexedDB for restore-on-mount
 - **Advanced (boolean) search**: queries support `AND`/`OR`/`NOT` and quoted phrases, parsed into an AST by `parseSearchQuery`. `queryProductsResolved()` resolves each supplier's search against that AST — a plain query, or a supplier that can translate the query server-side (`supportsNativeAdvancedSearch`: the Wix, Shopify, and Magento 2 bases, plus Chemsavers, LabChem, and LiMac), runs a single `queryProducts()`; a keyword-only backend fans out one search per positive OR-group term (`deriveFallbackTerms`, capped at `maxFallbackQueries`) and unions/dedupes the results. The full boolean predicate is always enforced client-side by `fuzzyFilterAst()`
 - **Fuzzy matching**: each candidate's `titleSelector()` title is scored with `fuzzball` (default scorer `ratio`, user-selectable via `userSettings.fuzzScorerOverride`). By default `fuzzyFilterAst()` ranks candidates by score rather than hard-cutting at `minMatchPercentage`, and the pipeline keeps the top `limit`; `userSettings.fuzzyFilteringDisabled` turns scoring off entirely
@@ -14,9 +14,9 @@ This diagram details the end-to-end search flow from user input through to rende
   - **JSON Only** (e.g. Wix) — GraphQL/REST API provides all product data in the search response; no detail page fetch needed
   - **HTML Only** (e.g. Loudwolf) — Both search results and product details are scraped from HTML pages via `DOMParser`
   - **Hybrid** (AladdinSci, AsesChem, Laboratorium Discounter) — Search results come from a JSON/GraphQL endpoint, but product details require scraping the HTML product page. AladdinSci (Magento 2) fetches each product's page in `getProductData()` to scrape SDS / spec-sheet links, SMILES, IUPAC name, InChIKey, INChI, PubChem CID, molecular weight, and purity
-- **Search-time budget**: a supplier may set `supplierSearchTimeBudgetSec` (overridable via settings; `SupplierBaseMagento2` defaults to 20s). When it elapses, the `AbortController` cancels outstanding detail fetches and the search yields only the products collected so far — un-enriched products still appear with their basic search-response data, and their incomplete enrichment is not cached so a later search retries it
+- **Search-time budget**: a supplier may set `supplierSearchTimeBudgetSec` (overridable via settings; `SupplierBaseMagento2` defaults to 20s). When it elapses, the `AbortController` cancels outstanding detail fetches and the search hands over only the products collected so far — un-enriched products still appear with their basic search-response data, and their incomplete enrichment is not cached so a later search retries it
 - **Typed supplier errors**: anything that goes wrong inside a supplier is thrown as a `SupplierError` subclass that says what failed (network, timeout, HTTP status, rate limit, bot check, site down, bad credentials, parse, unexpected format, …) and carries the supplier, the query actually sent, the URL, the status and the response size. One product failing only skips that product; an error from the search request itself ends that supplier's part of the search. See [Supplier Exceptions](./supplier-exceptions.md)
-- **Halting a supplier**: a bot check or block, a site that is down, rejected credentials, or repeated throttling or network failures stop that supplier's remaining requests for the rest of the search (limits in `supplierErrors.haltAfter`, config.json). Other suppliers are unaffected, and the next search starts fresh
+- **Halting a supplier**: a bot check or block, a site that is down, rejected credentials, or repeated throttling or network failures stop that supplier's remaining requests for the rest of the search (limits in `supplierErrors.haltAfter`, config.json). Other suppliers are unaffected, and the next search starts fresh. Products it had already found still show, with the data the search returned
 - **End-of-search analytics**: when a search finishes, is stopped or fails, the `search_results` / `search_terminated` event carries the search term, the result count and the supplier errors thrown during it (`exception_count`, `exceptions_by_type`, `exceptions_by_supplier`)
 - **Rate-limit backoff**: when a product-detail fetch hits HTTP 429, Magento/AladdinSci pauses all further detail requests, waits an escalating interval (n, 2n, 3n …), then probes one request before resuming. AladdinSci also throttles detail fetches to 2 concurrent, ≥350 ms apart
 
@@ -63,8 +63,8 @@ subgraph Execution["Search Execution Layer"]
 ES["executeSearch(query)\nuseSearch hook"]
 ES -->|"startTransition"| PS["performSearch()"]
 PS -->|"1. Instantiate"| SFACT["SupplierFactory\nnew SupplierFactory(query, limit, controller, suppliers?)"]
-SFACT -->|"2. Stream results"| STREAM["executeAllStream(concurrency=3)\nAsyncGenerator - yields products\nas they arrive from any supplier"]
-STREAM -->|"for await (product)"| PROCESS["Process Each Result\nupdate resultCount\nappend to searchResults\nsave to IndexedDB"]
+SFACT -->|"2. Stream results"| STREAM["execute(onProduct, concurrency)\ncalls back with each product\nas it arrives from any supplier"]
+STREAM -->|"onProduct(product)"| PROCESS["Process Each Result\nupdate resultCount\nappend to searchResults\nsave to IndexedDB"]
 end
 
 IDB[("IndexedDB\nsearchResults store\ncurrent result set")]
@@ -77,15 +77,15 @@ IDB -.->|"load on mount\nrestore results"| ES
 subgraph Factory["SupplierFactory"]
 direction TB
 SFACT2["Instantiate selected suppliers\nfrom supplier index module"]
-QUEUE["async-await-queue\nparallel execution with\nconcurrency limit"]
-CHAN["Channel array\ncollect yielded products\nfrom all suppliers"]
-SFACT2 --> QUEUE --> CHAN
+QUEUE["p-queue\nparallel execution with\nconcurrency limit"]
+RESTRICT["applyRestrictionFilter()\ndrop what the user can't buy,\nthen call onProduct"]
+SFACT2 --> QUEUE
 end
 STREAM -.-> Factory
 
-CHAN -->|"per supplier"| EXEC
+QUEUE -->|"per supplier"| EXEC
 
-subgraph SupplierPipeline["SupplierBase.execute - AsyncGenerator Pipeline"]
+subgraph SupplierPipeline["SupplierBase.execute Pipeline"]
 direction TB
 EXEC["execute()\nload excluded-product list;\nover-fetch by excluded count"]
 SETUP["setup()\nsupplier-specific init\nauth tokens, headers, etc."]
@@ -99,7 +99,7 @@ EXEC --> SETUP --> QPC
 QPC -->|"cache miss"| QPR
 QPR --> QP
 QP --> FUZZ --> IPB --> EXCL
-subgraph DetailFetch["Product Detail Fetching - concurrent via async-await-queue"]
+subgraph DetailFetch["Product Detail Fetching - concurrent via the supplier's own p-queue"]
 direction TB
 GPDC["getProductDataWithCache()\nper product"]
 GPD["getProductData()\nfetch individual product page\nsupplier-specific"]
@@ -107,13 +107,13 @@ FP["finishProduct()\nvalidate, set country/shipping,\ncall product.build()"]
 GPDC -->|"cache miss"| GPD --> FP
 end
 EXCL -->|"for each product builder"| DetailFetch
-FP -->|"yield product"| YIELD(("yield"))
+FP -->|"onProduct(product)"| YIELD(("product"))
 SERR["SupplierError\ntyped by toSupplierError(),\nrefined per platform, counted once"]
 HALT["halt this supplier\nblocked / down / throttled past\nsupplierErrors.haltAfter"]
 QP -.->|"search request fails:\nexecute() throws"| SERR
 GPD -.->|"detail fetch fails:\nproduct skipped"| SERR
 SERR -.-> HALT
-HALT -.->|"remaining requests fail\nwithout being sent"| GPDC
+HALT -.->|"queue cleared: waiting products\nshow with basic data"| YIELD
 end
 
 subgraph Strategies["Supplier Data Strategies"]
@@ -148,7 +148,8 @@ QP -.->|"JSON path"| JSONOnly
 QP -.->|"HTML path"| HTMLOnly
 QP -.->|"Hybrid path"| Hybrid
 
-YIELD -->|"streamed back through\nexecuteAllStream"| PROCESS
+YIELD --> RESTRICT
+RESTRICT -->|"as each one is ready"| PROCESS
 PROCESS --> RT["ResultsTable\nSearchPanel renders table\nwith column filters"]
 SERR -.->|"per-supplier outcome\nand error counts"| DONE["Search ends\nfinished / stopped / failed:\nstats recorded, PostHog event with\nterm, result count, error counts"]
 PROCESS --> DONE
@@ -172,7 +173,7 @@ classDef failure fill:#C0392B,stroke:#7B241C,color:#fff
 class SP,SPH entry
 class SF,SI,USI input
 class ES,PS,SFACT,STREAM,PROCESS exec
-class SFACT2,QUEUE,CHAN factory
+class SFACT2,QUEUE,RESTRICT factory
 class EXEC,SETUP,QPC,QPR,QP,FUZZ,IPB,EXCL,GPDC,GPD,FP pipeline
 class WS,WQ,WI,WG json
 class LQ,LF,LI,LG html
