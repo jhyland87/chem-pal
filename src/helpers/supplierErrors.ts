@@ -174,7 +174,7 @@ export interface SupplierErrorJson extends SupplierErrorContext {
  * @example
  * ```typescript
  * try {
- *   await supplier.execute();
+ *   await supplier.execute((product) => console.log(product.title));
  * } catch (error) {
  *   if (error instanceof SupplierRateLimitError) {
  *     // back off

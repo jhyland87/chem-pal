@@ -489,7 +489,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * ```typescript
    * const supplier = new MySupplier("acetone", 5); // Limit to 5 results
    * await supplier.execute((product) => {
-   *   // Will yield at most 5 products
+   *   // Called for at most 5 products
    * });
    * ```
    * @source

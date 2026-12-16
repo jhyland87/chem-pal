@@ -137,7 +137,7 @@ direction TB
     FETCH@{ shape: lean-r, label: "Fetch the product page / API<br/><i>getProductData()</i><br/>price, sizes, CAS #, grade, stock" }
     FINISH["Finalize the product<br/><i>finishProduct() → build()</i>"]
     SAVED@{ shape: cyl, label: "💾 Cache the details<br/>by product ID" }
-    YIELD@{ shape: f-circ, label: "yield" }
+    YIELD@{ shape: f-circ, label: "product" }
 
     PROBLEM@{ shape: diam, label: "Did the fetch fail?<br/>label what went wrong<br/><i>SupplierError</i>" }
     STOPASK["Skip this product. If the supplier is<br/>blocking us or offline, stop asking it<br/>for the rest of this search"]
