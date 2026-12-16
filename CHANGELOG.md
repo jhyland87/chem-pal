@@ -18,6 +18,11 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 - Nine new interface languages: Chinese (Simplified), Czech, French, Italian, Japanese,
   Korean, Latvian, Lithuanian, and Portuguese (Brazil). Pick one under Settings → Language.
 
+### Changed
+
+- When a supplier blocks ChemPal, is down, or keeps failing during a search, ChemPal now stops
+  sending it requests for the rest of that search. Other suppliers carry on as normal.
+
 ## [1.21.0] - 2026-12-12
 
 ### Added

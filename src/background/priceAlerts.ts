@@ -33,7 +33,6 @@ import * as priceAlertSuppliers from '@/suppliers/priceAlertSuppliers';
 import { Logger } from '@/utils/Logger';
 import { clearDropBadge, isBadgeClaimed, showDropBadge } from '@/utils/priceDropBadge';
 import { cstorage } from '@/utils/storage';
-import { disableStatsRecording } from '@/utils/SupplierStatsStore';
 import { isValidUserSettings } from '@/utils/typeGuards/common';
 import { isPriceAlert } from '@/utils/typeGuards/priceAlerts';
 import { Queue } from 'async-await-queue';
@@ -480,7 +479,6 @@ async function logFailure(action: string, task: () => Promise<void>): Promise<vo
  */
 export function registerPriceAlerts(openApp: () => Promise<void>): void {
   runInBackgroundContext();
-  disableStatsRecording();
 
   const schedule = (): void => void logFailure('schedule price checks', scheduleChecks);
   const refreshBadge = (): void => void logFailure('update the badge', () => updateBadge(false));

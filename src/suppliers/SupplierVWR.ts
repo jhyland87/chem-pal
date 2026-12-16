@@ -1,5 +1,12 @@
+import {
+  ProductUnavailableError,
+  SearchAbortedError,
+  SupplierAuthError,
+  SupplierHttpError,
+  SupplierResponseFormatError,
+  SupplierUnexpectedError,
+} from '@/helpers/supplierErrors';
 import { AVAILABILITY } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { ProductBuilder } from '@/utils/ProductBuilder';
@@ -14,7 +21,7 @@ import {
   isVWRTokenResponse,
 } from '@/utils/typeGuards/vwr';
 import { SupplierBase } from './SupplierBase';
-import { HttpError, getErrorMessage } from '@/helpers/exceptions';
+import { getErrorMessage } from '@/helpers/exceptions';
 
 /**
  * SupplierVWR - supplier implementation for VWR (Avantor Sciences).
@@ -141,7 +148,7 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
     const tokenData = response ? await response.json() : undefined;
     if (!isVWRTokenResponse(tokenData)) {
       this.logger.error('Invalid VWR token response', { tokenData });
-      throw new TypeError('SupplierVWR| Failed to obtain access token');
+      throw new SupplierAuthError('SupplierVWR| Failed to obtain access token');
     }
 
     this.accessToken = tokenData.access_token;
@@ -197,7 +204,22 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
       const pageIndexes = Array.from({ length: count }, (_, i) => nextPage + i);
       nextPage += count;
 
-      const responses = await Promise.all(pageIndexes.map((page) => this.searchPage(query, page)));
+      const responses = await Promise.all(
+        pageIndexes.map(async (page) => {
+          try {
+            return await this.searchPage(query, page);
+          } catch (error) {
+            if (page === 0 || error instanceof SearchAbortedError) {
+              throw error;
+            }
+            this.logger.warn(`Failed to fetch page ${page}: ${getErrorMessage(error)}`, {
+              error,
+              page,
+            });
+            return undefined;
+          }
+        }),
+      );
 
       let batchSurvivors = 0;
       for (const response of responses) {
@@ -404,17 +426,17 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
         host: this.apiURL,
         params: { ...commonParams, productId: baseProduct, impressions: '', user: 'anonymous' },
       }),
-      this.httpGetJson({
+      this.httpGetJsonOptional({
         path: this.paths.assetReferences(baseProduct),
         host: this.apiURL,
         params: { ...commonParams, fields: 'DEFAULT' },
       }),
-      this.httpGetJson({
+      this.httpGetJsonOptional({
         path: this.paths.substance,
         host: this.apiURL,
         params: { ...commonParams, productId: baseProduct, user: 'anonymous' },
       }),
-      this.httpGetJson({
+      this.httpGetJsonOptional({
         path: this.paths.specification,
         host: this.apiURL,
         params: { ...commonParams, productId: baseProduct, user: 'anonymous' },
@@ -431,6 +453,34 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
     this.applyAssetReferences(builder, ordertable, assets);
 
     return builder;
+  }
+
+  /**
+   * Fetches optional enrichment JSON, resolving to `undefined` when the request fails. An aborted
+   * search is rethrown.
+   * @param options - The request options passed to `httpGetJson`
+   * @returns The parsed JSON, or `undefined` when the request failed
+   * @example
+   * ```typescript
+   * const substance = await this.httpGetJsonOptional({ path: this.paths.substance });
+   * ```
+   * @source
+   */
+  private async httpGetJsonOptional(
+    options: Parameters<SupplierVWR['httpGetJson']>[0],
+  ): Promise<unknown> {
+    try {
+      return await this.httpGetJson(options);
+    } catch (error) {
+      if (error instanceof SearchAbortedError) {
+        throw error;
+      }
+      this.logger.warn(`Optional VWR request failed: ${getErrorMessage(error)}`, {
+        error,
+        path: options.path,
+      });
+      return undefined;
+    }
   }
 
   /**
@@ -455,8 +505,8 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
    * Fills a seeded builder from the ordertable (sizes, prices, availability).
    * @param builder - A builder seeded from the ref
    * @returns The builder, with a price
-   * @throws HttpError with `NOT_FOUND` when VWR doesn't know the product
-   * @throws Error when the response is invalid or carries no price
+   * @throws ProductUnavailableError when VWR doesn't know the product
+   * @throws SupplierResponseFormatError when the response is invalid or carries no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder);
@@ -466,16 +516,16 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
   private async refetchProduct(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const baseProduct = this.baseProductFromUrl(builder.get('url'));
     if (!baseProduct) {
-      throw new Error('VWR product url has no base product');
+      throw new SupplierUnexpectedError('VWR product url has no base product');
     }
 
     const ordertable = await this.fetchOrdertable(baseProduct);
     if (!isVWROrdertableResponse(ordertable) || ordertable.productRows.length === 0) {
-      throw new Error(`Invalid VWR ordertable for ${baseProduct}`);
+      throw new SupplierResponseFormatError(`Invalid VWR ordertable for ${baseProduct}`);
     }
     await this.applyOrdertable(builder, ordertable);
     if (typeof builder.get('price') !== 'number') {
-      throw new Error(`VWR product ${baseProduct} has no price`);
+      throw new SupplierResponseFormatError(`VWR product ${baseProduct} has no price`);
     }
     return builder;
   }
@@ -485,7 +535,7 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
    * product with a 400 `UnknownIdentifierError`, which is reported as a 404.
    * @param baseProduct - The base product id
    * @returns The parsed response body
-   * @throws HttpError with `NOT_FOUND` when VWR doesn't know the product
+   * @throws ProductUnavailableError when VWR doesn't know the product
    * @example
    * ```typescript
    * const ordertable = await this.fetchOrdertable('4560994');
@@ -504,12 +554,11 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
           user: 'anonymous',
         },
         headers: { accept: 'application/json' },
-        rethrowErrors: true,
       });
       return await response?.json();
     } catch (error) {
-      if (error instanceof HttpError && error.body?.includes('UnknownIdentifierError')) {
-        throw new HttpError(HttpStatus.NOT_FOUND, 'Unknown VWR product', error.body);
+      if (error instanceof SupplierHttpError && error.body?.includes('UnknownIdentifierError')) {
+        throw new ProductUnavailableError('Unknown VWR product', { cause: error });
       }
       throw error;
     }

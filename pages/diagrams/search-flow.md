@@ -15,6 +15,9 @@ This diagram details the end-to-end search flow from user input through to rende
   - **HTML Only** (e.g. Loudwolf) — Both search results and product details are scraped from HTML pages via `DOMParser`
   - **Hybrid** (AladdinSci, AsesChem, Laboratorium Discounter) — Search results come from a JSON/GraphQL endpoint, but product details require scraping the HTML product page. AladdinSci (Magento 2) fetches each product's page in `getProductData()` to scrape SDS / spec-sheet links, SMILES, IUPAC name, InChIKey, INChI, PubChem CID, molecular weight, and purity
 - **Search-time budget**: a supplier may set `supplierSearchTimeBudgetSec` (overridable via settings; `SupplierBaseMagento2` defaults to 20s). When it elapses, the `AbortController` cancels outstanding detail fetches and the search yields only the products collected so far — un-enriched products still appear with their basic search-response data, and their incomplete enrichment is not cached so a later search retries it
+- **Typed supplier errors**: anything that goes wrong inside a supplier is thrown as a `SupplierError` subclass that says what failed (network, timeout, HTTP status, rate limit, bot check, site down, bad credentials, parse, unexpected format, …) and carries the supplier, the query actually sent, the URL, the status and the response size. One product failing only skips that product; an error from the search request itself ends that supplier's part of the search. See [Supplier Exceptions](./supplier-exceptions.md)
+- **Halting a supplier**: a bot check or block, a site that is down, rejected credentials, or repeated throttling or network failures stop that supplier's remaining requests for the rest of the search (limits in `supplierErrors.haltAfter`, config.json). Other suppliers are unaffected, and the next search starts fresh
+- **End-of-search analytics**: when a search finishes, is stopped or fails, the `search_results` / `search_terminated` event carries the search term, the result count and the supplier errors thrown during it (`exception_count`, `exceptions_by_type`, `exceptions_by_supplier`)
 - **Rate-limit backoff**: when a product-detail fetch hits HTTP 429, Magento/AladdinSci pauses all further detail requests, waits an escalating interval (n, 2n, 3n …), then probes one request before resuming. AladdinSci also throttles detail fetches to 2 concurrent, ≥350 ms apart
 
 ## Diagram
@@ -105,6 +108,12 @@ GPDC -->|"cache miss"| GPD --> FP
 end
 EXCL -->|"for each product builder"| DetailFetch
 FP -->|"yield product"| YIELD(("yield"))
+SERR["SupplierError\ntyped by toSupplierError(),\nrefined per platform, counted once"]
+HALT["halt this supplier\nblocked / down / throttled past\nsupplierErrors.haltAfter"]
+QP -.->|"search request fails:\nexecute() throws"| SERR
+GPD -.->|"detail fetch fails:\nproduct skipped"| SERR
+SERR -.-> HALT
+HALT -.->|"remaining requests fail\nwithout being sent"| GPDC
 end
 
 subgraph Strategies["Supplier Data Strategies"]
@@ -141,6 +150,8 @@ QP -.->|"Hybrid path"| Hybrid
 
 YIELD -->|"streamed back through\nexecuteAllStream"| PROCESS
 PROCESS --> RT["ResultsTable\nSearchPanel renders table\nwith column filters"]
+SERR -.->|"per-supplier outcome\nand error counts"| DONE["Search ends\nfinished / stopped / failed:\nstats recorded, PostHog event with\nterm, result count, error counts"]
+PROCESS --> DONE
 
 PROCESS -->|"if no results"| PUBCHEM["PubChem API\nsuggest alternative\nsearch terms"]
 
@@ -156,6 +167,7 @@ classDef storage fill:#E8A838,stroke:#B8841F,color:#fff
 classDef output fill:#3498DB,stroke:#2176AC,color:#fff
 classDef fallback fill:#95A5A6,stroke:#6E7B7C,color:#fff
 classDef yieldNode fill:#27AE60,stroke:#1E8449,color:#fff
+classDef failure fill:#C0392B,stroke:#7B241C,color:#fff
 
 class SP,SPH entry
 class SF,SI,USI input
@@ -169,4 +181,6 @@ class IDB,CHROME storage
 class RT output
 class PUBCHEM fallback
 class YIELD yieldNode
+class SERR,HALT failure
+class DONE output
 ```

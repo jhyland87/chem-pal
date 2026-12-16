@@ -3,7 +3,7 @@ import {
   restoreChromeStorageMock,
   setupChromeStorageMock,
 } from '@/__fixtures__/helpers/chrome/storageMock';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock the context
@@ -54,14 +54,16 @@ vi.mock('@mui/x-data-grid', () => ({
 // Mock the stats store
 vi.mock('@/utils/SupplierStatsStore', () => ({
   getStats: vi.fn(),
+  getRecentRuns: vi.fn(),
   clearStats: vi.fn(),
 }));
 
-import { clearStats, getStats } from '@/utils/SupplierStatsStore';
+import { clearStats, getRecentRuns, getStats } from '@/utils/SupplierStatsStore';
 import StatsPanel from '../StatsPanel';
 
 const mockGetStats = getStats as ReturnType<typeof vi.fn>;
 const mockClearStats = clearStats as ReturnType<typeof vi.fn>;
+const mockGetRecentRuns = getRecentRuns as ReturnType<typeof vi.fn>;
 
 describe('StatsPanel', () => {
   beforeAll(() => {
@@ -72,6 +74,7 @@ describe('StatsPanel', () => {
     resetChromeStorageMock();
     mockSetPanel.mockClear();
     mockClearStats.mockResolvedValue(undefined);
+    mockGetRecentRuns.mockResolvedValue([]);
   });
 
   afterAll(() => {
@@ -145,6 +148,35 @@ describe('StatsPanel', () => {
     await waitFor(() => {
       expect(screen.getByText('15 calls')).toBeInTheDocument();
     });
+  });
+
+  it.each([
+    { label: 'Last search', calls: '2 calls' },
+    { label: 'Last hour', calls: '5 calls' },
+  ])('narrows to the recent runs for "$label"', async ({ label, calls }) => {
+    const supplierStats = (successCount: number) => ({
+      Carolina: {
+        searchQueryCount: 1,
+        successCount,
+        failureCount: 0,
+        uniqueProductCount: 0,
+        parseErrorCount: 0,
+      },
+    });
+    const dayKey = `${new Date().getFullYear()}-01-01`;
+    mockGetStats.mockResolvedValue({ [dayKey]: supplierStats(40) });
+    mockGetRecentRuns.mockResolvedValue([
+      { startedAt: Date.now() - 20 * 60_000, suppliers: supplierStats(3) },
+      { startedAt: Date.now() - 60_000, suppliers: supplierStats(2) },
+    ]);
+
+    render(<StatsPanel />);
+    await waitFor(() => expect(screen.getByText('40 calls')).toBeInTheDocument());
+
+    fireEvent.mouseDown(screen.getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: label }));
+
+    await waitFor(() => expect(screen.getByText(calls)).toBeInTheDocument());
   });
 
   it('renders pie chart on By Supplier tab by default', async () => {

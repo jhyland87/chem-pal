@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { CAS_REGEX, SPIN_SPEED, UOM, type Uom } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { SUPPLIER_CLASS_NAMES } from '@/constants/suppliers';
@@ -143,7 +144,9 @@ export function isJsonResponse(response: unknown): response is Response {
  */
 export function assertJsonResponse(response: unknown): asserts response is Response {
   if (!isJsonResponse(response)) {
-    throw new TypeError('assertJsonResponse| Invalid JSON response', { cause: response });
+    throw new SupplierResponseFormatError('assertJsonResponse| Invalid JSON response', {
+      cause: response,
+    });
   }
 }
 
@@ -205,7 +208,9 @@ export function isHtmlResponse(response: unknown): response is Response {
  */
 export function assertHtmlResponse(response: unknown): asserts response is Response {
   if (!isHtmlResponse(response)) {
-    throw new TypeError('assertHtmlResponse| Invalid HTML response', { cause: response });
+    throw new SupplierResponseFormatError('assertHtmlResponse| Invalid HTML response', {
+      cause: response,
+    });
   }
 }
 

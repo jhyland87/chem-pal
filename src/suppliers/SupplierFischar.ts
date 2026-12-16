@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { round2 } from '@/helpers/priceHistory';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -172,8 +173,8 @@ export class SupplierFischar extends SupplierBase<FischarItem, Product> implemen
    * longer sells, or that cannot be ordered, is left out and so reported as unavailable.
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws HttpError when the request fails
-   * @throws Error when the response is invalid
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);
@@ -188,11 +189,12 @@ export class SupplierFischar extends SupplierBase<FischarItem, Product> implemen
       // The API only reads ids sent as variationIds[0], variationIds[1], …
       params: { variationIds: Object.fromEntries(refs.map((ref, index) => [index, ref.cacheKey])) },
       headers: { accept: 'application/json' },
-      rethrowErrors: true,
     });
     const body = await this.readJson(response);
     if (!isFischarVariationsResponse(body)) {
-      throw new Error('Invalid Fischar variations response', { cause: { body } });
+      throw new SupplierResponseFormatError('Invalid Fischar variations response', {
+        cause: { body },
+      });
     }
     return { builders: this.initProductBuilders(body.data.documents.map((doc) => doc.data)) };
   }

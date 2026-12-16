@@ -1529,6 +1529,102 @@
     "message": "Итого",
     "description": "Stats tab label."
   },
+  "stats_tab_exceptions": {
+    "message": "Исключения",
+    "description": "Stats tab label."
+  },
+  "stats_exception_network": {
+    "message": "Сеть",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_timeout": {
+    "message": "Тайм-аут",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_http": {
+    "message": "Ошибка HTTP",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_rate_limited": {
+    "message": "Лимит частоты",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_challenge": {
+    "message": "Проверка на бота",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_auth": {
+    "message": "Авторизация",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unavailable": {
+    "message": "Сайт не работает",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_bad_response": {
+    "message": "Некорректный ответ",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_empty_response": {
+    "message": "Пустой ответ",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_parse": {
+    "message": "Разбор",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected_format": {
+    "message": "Неожиданный формат",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_request_limit": {
+    "message": "Лимит запросов",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_product_unavailable": {
+    "message": "Товар недоступен",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_aborted": {
+    "message": "Прервано",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected": {
+    "message": "Непредвиденная ошибка",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_other": {
+    "message": "Прочие",
+    "description": "Chart series label combining the less common kinds of supplier error."
+  },
+  "stats_col_total": {
+    "message": "Всего",
+    "description": "Stats table column header."
+  },
+  "stats_exceptions_filter_types": {
+    "message": "Типы исключений",
+    "description": "Accessible label for the group of chips that show or hide exception types."
+  },
+  "stats_exceptions_filter_suppliers": {
+    "message": "Поставщики",
+    "description": "Label of the supplier picker on the stats Exceptions tab."
+  },
+  "stats_exceptions_select_all": {
+    "message": "Все",
+    "description": "Button that selects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_clear": {
+    "message": "Ничего",
+    "description": "Button that deselects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_empty": {
+    "message": "За этот период исключений не зафиксировано.",
+    "description": "Shown on the stats Exceptions tab when no supplier threw an error."
+  },
+  "stats_exceptions_none_selected": {
+    "message": "Для этого выбора нечего показывать.",
+    "description": "Shown on the stats Exceptions tab when the chosen suppliers and exception types have no data."
+  },
   "stats_toggle_http": {
     "message": "Вызовы HTTP",
     "description": "Stats pie view toggle."
@@ -1628,6 +1724,14 @@
   },
   "stats_range_today": {
     "message": "Сегодня",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_hour": {
+    "message": "Последний час",
+    "description": "Supplier stats panel."
+  },
+  "stats_range_last_search": {
+    "message": "Последний поиск",
     "description": "Supplier stats panel."
   },
   "stats_empty_range": {

@@ -1,5 +1,5 @@
+import { SupplierHttpError } from '@/helpers/supplierErrors';
 import { findCAS } from '@/helpers/cas';
-import { HttpError } from '@/helpers/exceptions';
 import { sleep } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isHtmlResponse } from '@/utils/typeGuards/common';
@@ -244,14 +244,13 @@ export class SupplierAladdinSci extends SupplierBaseMagento2 implements ISupplie
    */
   private async attemptPageFetch(url: string): Promise<PageFetchResult> {
     try {
-      // rethrowErrors surfaces the HttpError (e.g. 429) instead of swallowing it.
-      const response = await this.httpGet({ path: url, rethrowErrors: true });
+      const response = await this.httpGet({ path: url });
       if (!response || !isHtmlResponse(response)) {
         return { status: 'error' };
       }
       return { status: 'ok', html: await response.text() };
     } catch (error: unknown) {
-      if (error instanceof HttpError) {
+      if (error instanceof SupplierHttpError) {
         return { status: 'error', httpStatus: error.status };
       }
       return { status: 'error' };

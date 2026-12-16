@@ -1,6 +1,5 @@
+import { ProductUnavailableError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
-import { HttpError } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import { decodeHTMLEntities, mapDefined } from '@/helpers/utils';
@@ -196,9 +195,9 @@ export class SupplierHomeScienceTools
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder with current price and stock state, or undefined when it has no price
-   * @throws HttpError when the request fails, or with `NOT_FOUND` when the store no longer
-   * lists the SKU
-   * @throws Error when the response is not a search response
+   * @throws SupplierHttpError when the request fails
+   * @throws ProductUnavailableError when the store no longer lists the SKU
+   * @throws SupplierResponseFormatError when the response is not a search response
    * @example
    * ```typescript
    * const refreshed = await this.refetchItem(builder, ref);
@@ -213,15 +212,16 @@ export class SupplierHomeScienceTools
       path: SupplierHomeScienceTools.SEARCH_PATH,
       host: this.apiURL,
       params: { siteId: SupplierHomeScienceTools.SITE_ID, 'bgfilter.sku': ref.cacheKey },
-      rethrowErrors: true,
     });
     const body: unknown = await response?.json();
     if (!isHomeScienceToolsSearchResponse(body)) {
-      throw new Error(`Home Science Tools returned no product list for ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `Home Science Tools returned no product list for ${ref.cacheKey}`,
+      );
     }
     const item = body.results.find((result) => result.sku === ref.cacheKey);
     if (!item) {
-      throw new HttpError(HttpStatus.NOT_FOUND, 'Not Found');
+      throw new ProductUnavailableError('Product is no longer listed');
     }
     return this.applyItem(builder, item);
   }

@@ -1,8 +1,10 @@
-import { search } from '@/../config.json';
+import { search, supplierErrors as errorConfig } from '@/../config.json';
 import {
   PRODUCT_REFRESH_STATUS,
   SEARCH_ABORT_REASON,
   UOM,
+  SUPPLIER_ERROR_CODE,
+  type SupplierErrorCode,
   type SupplierSearchTally,
 } from '@/constants/common';
 import { FUZZ_SCORERS, isFuzzScorerName, type FuzzScorerFn } from '@/constants/fuzzScorers';
@@ -11,20 +13,32 @@ import { supplierClassNameFor } from '@/constants/supplierMeta';
 import { backgroundFetch, type BackgroundFetchInit } from '@/helpers/backgroundFetch';
 import { omit } from '@/helpers/collectionUtils';
 import { setCookie } from '@/helpers/cookies';
-import {
-  EmptyResponseError,
-  HttpError,
-  getErrorMessage,
-  isExpectedAbort,
-  isRateLimited,
-} from '@/helpers/exceptions';
+import { getErrorMessage } from '@/helpers/exceptions';
 import {
   countExcludedProductsForSupplier,
   loadExcludedProductKeys,
 } from '@/helpers/excludedProducts';
-import { fetchDecorator, type FetchDecoratorResponse } from '@/helpers/fetch';
+import {
+  fetchDecorator,
+  httpErrorFromResponse,
+  type FetchDecoratorResponse,
+} from '@/helpers/fetch';
 import type { ProductLookup, ProductRef, ProductRefreshResult } from '@/helpers/productRef';
 import { stripQuantityFromString } from '@/helpers/quantity';
+import {
+  ProductUnavailableError,
+  SearchAbortedError,
+  SupplierEmptyResponseError,
+  SupplierHttpError,
+  SupplierParseError,
+  SupplierRateLimitError,
+  SupplierRequestLimitError,
+  SupplierResponseError,
+  SupplierUnexpectedError,
+  type SupplierError,
+  type SupplierErrorContext,
+} from '@/helpers/supplierErrors';
+import { logSupplierError, toSupplierError } from '@/helpers/toSupplierError';
 import { pickBroadestName } from '@/helpers/science';
 import { shipsToCountry } from '@/helpers/shipping';
 import type { ResolvedStructure } from '@/helpers/smiles';
@@ -40,13 +54,7 @@ import { extractOrGroups } from '@/utils/search-query/extractPositiveTerms';
 import { parseSearchQuery } from '@/utils/search-query/parseSearchQuery';
 import type { ParsedSearchQuery } from '@/utils/search-query/types';
 import { SupplierCache } from '@/utils/SupplierCache';
-import {
-  incrementFailure,
-  incrementParseError,
-  incrementProductCount,
-  incrementSearchQueryCount,
-  incrementSuccess,
-} from '@/utils/SupplierStatsStore';
+import { emitSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import {
   isHtmlResponse,
   isHttpResponse,
@@ -706,6 +714,43 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   private readonly tally = { requestsSucceeded: 0, requestsFailed: 0, parseErrors: 0 };
 
   /**
+   * Supplier errors thrown during this search, by code, reported through {@link searchTally}.
+   * A stopped search is not an error of the supplier's, so it is left out.
+   */
+  private readonly exceptionTally: Partial<Record<SupplierErrorCode, number>> = {};
+
+  /** Errors already in {@link exceptionTally}, so one caught at several levels counts once. */
+  private readonly talliedErrors = new WeakSet<SupplierError>();
+
+  /**
+   * How many errors of each kind in `supplierErrors.haltAfter` (config.json) this search has
+   * seen, by code; see {@link noteHaltStrike}.
+   */
+  private readonly haltStrikes: Partial<Record<SupplierErrorCode, number>> = {};
+
+  /**
+   * Set once this supplier is blocked, down or throttled badly enough that more requests are
+   * pointless or harmful. Every later request in this search fails with it, without being sent.
+   * Per supplier and per search: each search builds a fresh instance of each supplier.
+   */
+  private haltError?: SupplierError;
+
+  /**
+   * Set when a fallback term failed, so the results are missing that term's products. They are
+   * still shown, but not cached, so the next search asks for the missing ones again.
+   */
+  private fallbackIncomplete = false;
+
+  /** Whether the per-product handler has already reported {@link haltError} once. */
+  private haltReported = false;
+
+  /**
+   * The term most recently sent to the supplier's search, which differs from {@link query} when
+   * an advanced query is split into terms. Attached to errors as `sentQuery`.
+   */
+  private activeQuery?: string;
+
+  /**
    * Maps a product's fetch key (permalink, falling back to its processing URL) to the HTTP
    * status of its last failed detail fetch. Populated by subclasses via {@link recordFetchFailure}
    * and consulted by {@link shouldCacheProductData}. Per-search, since the factory builds a fresh
@@ -833,12 +878,20 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @example
    * ```typescript
    * supplier.searchTally;
-   * // => { requestsSucceeded: 0, requestsFailed: 4, parseErrors: 0, rateLimitedRequests: 0 }
+   * // => { requestsSucceeded: 0, requestsFailed: 4, parseErrors: 0, rateLimitedRequests: 0,
+   * //      exceptions: { network: 4 } }
    * ```
    * @source
    */
   public get searchTally(): SupplierSearchTally {
-    return { ...this.tally, rateLimitedRequests: this.rateLimitedRequests };
+    const tally: SupplierSearchTally = {
+      ...this.tally,
+      rateLimitedRequests: this.rateLimitedRequests,
+    };
+    if (Object.keys(this.exceptionTally).length > 0) {
+      tally.exceptions = { ...this.exceptionTally };
+    }
+    return tally;
   }
 
   /**
@@ -1180,7 +1233,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Useful for checking content types, caching headers, and other metadata without downloading the full response.
    *
    * @param url - The URL to fetch headers from
-   * @returns Promise resolving to the response headers or void if request fails
+   * @returns Promise resolving to the response headers
    *
    * @example
    * ```typescript
@@ -1199,8 +1252,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *   if (headers) {
    *     console.log('Headers:', headers);
    *   }
-   * } catch (err) {
-   *   console.error('Failed to fetch headers:', err);
+   * } catch (error) {
+   *   if (error instanceof SupplierHttpError) console.error('Failed to fetch headers:', error.status);
    * }
    * ```
    * @source
@@ -1221,15 +1274,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       const httpResponse = await this.fetch(requestObj);
       return Object.fromEntries(httpResponse.headers.entries()) satisfies HeadersInit;
     } catch (error: unknown) {
-      if (isExpectedAbort(error)) {
-        this.logger.debug('Request was aborted', { reason: this.controller.signal.reason });
-        this.controller.abort('Abort signal detected');
-      } else if (isRateLimited(error)) {
-        this.noteRateLimited(error);
-      } else {
-        this.logger.error(`Error received during fetch: ${getErrorMessage(error)}`, { error });
-      }
-      return;
+      throw this.noteRequestError(error, requestObj);
     }
   }
 
@@ -1238,7 +1283,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Handles request setup, error handling, and response caching.
    *
    * @param options - The request configuration options
-   * @returns Promise resolving to the Response object or void if request fails
+   * @returns Promise resolving to the Response object
    *
    * @example
    * ```typescript
@@ -1282,8 +1327,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *     const data = await response.json();
    *     console.log('Created:', data);
    *   }
-   * } catch (err) {
-   *   console.error('POST failed:', err);
+   * } catch (error) {
+   *   if (error instanceof SupplierRateLimitError) await sleep(error.retryAfterMs ?? 1000);
    * }
    * ```
    * @source
@@ -1338,9 +1383,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     const httpResponse = await this.fetch(requestObj);
 
     if (!isHttpResponse(httpResponse) || !httpResponse.ok) {
-      const badResponse = await httpResponse.text();
-      this.logger.error('Invalid POST response', { badResponse });
-      throw new TypeError(`Invalid POST response: ${String(httpResponse)}`);
+      throw new SupplierResponseError('Invalid POST response', this.errorContext(requestObj));
     }
 
     return httpResponse;
@@ -1351,8 +1394,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Converts the given object into a `FormData` instance (one field per
    * key/value pair) before delegating to `httpPost`.
    * @param options - The request configuration options. `body` must be a non-null object.
-   * @returns Promise resolving to the Response object or void if the request fails
-   * @throws TypeError - If `body` is not an object, or the response is not a valid HTTP response
+   * @returns Promise resolving to the Response object
+   * @throws TypeError - If `body` is not an object
+   * @throws SupplierError - If the request fails or the response is not a valid HTTP response
    * @example
    * ```typescript
    * const response = await this.httpPostFormData({
@@ -1370,7 +1414,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     headers,
   }: RequestOptions): Promise<Maybe<Response>> {
     if (typeof body !== 'object' || body === null) {
-      throw new TypeError('httpPostFormData| Body must be an object');
+      throw new SupplierUnexpectedError('httpPostFormData body must be an object', {
+        ...this.errorContext(),
+      });
     }
 
     headers = {
@@ -1383,9 +1429,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     }
     const httpResponse = await this.httpPost({ path, host, body: formData, params, headers });
     if (!isHttpResponse(httpResponse) || !httpResponse.ok) {
-      const badResponse = await httpResponse?.text();
-      this.logger.error('Invalid POST response', { badResponse });
-      throw new TypeError(`Invalid POST response: ${String(httpResponse)}`);
+      throw new SupplierResponseError('Invalid POST response', {
+        ...this.errorContext(),
+        url: this.href(path, params, host),
+        method: 'POST',
+      });
     }
     this.logger.debug('httpPostFormData| Successfully sent POST request', { path });
     return httpResponse;
@@ -1417,8 +1465,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *   if (data) {
    *     console.log('Created:', data);
    *   }
-   * } catch (err) {
-   *   console.error('POST JSON failed:', err);
+   * } catch (error) {
+   *   if (error instanceof SupplierParseError) console.error('Not JSON:', error.toString());
    * }
    * ```
    * @source
@@ -1432,15 +1480,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }: RequestOptions): Promise<Maybe<JsonValue>> {
     const httpResponse = await this.httpPost({ path, host, body, params, headers });
     if (!isJsonResponse(httpResponse) || !httpResponse.ok) {
-      this.logger.error('httpPostJson| Invalid POST response', {
-        httpResponse,
-        path,
-        host,
-        body,
-        params,
-        headers,
+      throw new SupplierParseError('POST response is not JSON', {
+        ...this.errorContext(),
+        ...this.describeResponse(httpResponse),
+        url: this.href(path, params, host),
+        method: 'POST',
       });
-      throw new TypeError(`httpPostJson| Invalid POST response: ${httpResponse}`);
     }
     return await httpResponse.json();
   }
@@ -1449,8 +1494,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Sends a POST request and returns the response as a HTML string.
    *
    * @param options - The request configuration options
-   * @returns Promise resolving to the HTML response as a string or void if request fails
-   * @throws TypeError - If the response is not valid HTML content
+   * @returns Promise resolving to the HTML response as a string
+   * @throws SupplierParseError - If the response is not HTML
+   * @throws SupplierError - If the request fails
    *
    * @example
    * ```typescript
@@ -1471,7 +1517,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }: RequestOptions): Promise<Maybe<string>> {
     const httpResponse = await this.httpPost({ path, host, body, params, headers });
     if (!isHtmlResponse(httpResponse)) {
-      throw new TypeError(`httpPostHtml| Invalid POST response: ${httpResponse}`);
+      throw new SupplierParseError('POST response is not HTML', {
+        ...this.errorContext(),
+        ...this.describeResponse(httpResponse),
+        url: this.href(path, params, host),
+        method: 'POST',
+      });
     }
     return await httpResponse.text();
   }
@@ -1481,7 +1532,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Handles request setup, error handling, and response caching.
    *
    * @param options - The request configuration options
-   * @returns Promise resolving to the Response object or void if request fails
+   * @returns Promise resolving to the Response object
    *
    * @example
    * ```typescript
@@ -1520,8 +1571,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *     const data = await response.json();
    *     console.log('Products:', data);
    *   }
-   * } catch (err) {
-   *   console.error('GET failed:', err);
+   * } catch (error) {
+   *   // error is always a SupplierError: branch on its class or `code`
+   *   if (error instanceof SupplierChallengeError) console.warn('Blocked by a bot check');
    * }
    * ```
    * @source
@@ -1531,14 +1583,10 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     params,
     headers,
     host,
-    rethrowErrors,
   }: RequestOptions): Promise<Maybe<Response>> {
-    // Check if the request has been aborted before proceeding
+    // Don't start a request for a search that was already stopped.
     if (this.controller.signal.aborted) {
-      this.logger.debug('Request was aborted before fetch', {
-        reason: this.controller.signal.reason,
-      });
-      return;
+      throw this.abortedError(this.href(path, params, host), 'GET');
     }
 
     const headersRaw = { ...this.headers };
@@ -1584,22 +1632,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
 
       return httpResponse;
     } catch (error: unknown) {
-      if (isExpectedAbort(error)) {
-        this.logger.debug('Request was aborted', { reason: this.controller.signal.reason });
-        this.controller.abort('Abort signal detected');
-        return;
-      }
-      if (isRateLimited(error)) {
-        this.noteRateLimited(error);
-      } else {
-        this.logger.error(`Error received during fetch: ${getErrorMessage(error)}`, { error });
-      }
-      // Opt-in: surface the failure (e.g. an HttpError 429) so the caller can apply
-      // status-aware retry/backoff. Default behavior remains swallow-and-return-undefined.
-      if (rethrowErrors) {
-        throw error;
-      }
-      return;
+      throw this.noteRequestError(error, requestObj);
     }
   }
 
@@ -2063,8 +2096,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Handles request configuration, error handling, and HTML parsing.
    *
    * @param options - The request configuration options
-   * @returns Promise resolving to the HTML response as a string or void if request fails
-   * @throws TypeError - If the response is not valid HTML content
+   * @returns Promise resolving to the HTML response as a string
+   * @throws SupplierParseError - If the response is not HTML
+   * @throws SupplierError - If the request fails
    *
    * @example
    * ```typescript
@@ -2100,15 +2134,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }: RequestOptions): Promise<Maybe<string>> {
     const httpResponse = await this.httpGet({ path, params, headers, host });
     if (!isHtmlResponse(httpResponse)) {
-      // A request cancelled by the search being stopped or timing out yields no response; report
-      // that as the abort it is, not as a malformed response.
-      if (this.controller.signal.aborted) {
-        throw new DOMException(
-          `httpGetHtml| Search aborted: ${String(this.controller.signal.reason)}`,
-          'AbortError',
-        );
-      }
-      throw new TypeError(`httpGetHtml| Invalid GET response: ${httpResponse}`);
+      throw new SupplierParseError('GET response is not HTML', {
+        ...this.errorContext(),
+        ...this.describeResponse(httpResponse),
+        url: this.href(path, params, host),
+        method: 'GET',
+      });
     }
     return await httpResponse.text();
   }
@@ -2118,8 +2149,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Handles request configuration, error handling, and JSON parsing.
    *
    * @param options - The request configuration options
-   * @returns Promise resolving to the parsed JSON response or void if request fails
-   * @throws TypeError - If the response is not valid JSON content
+   * @returns Promise resolving to the parsed JSON response
+   * @throws SupplierParseError - If the response is not JSON
+   * @throws SupplierError - If the request fails
    *
    * @example
    * ```typescript
@@ -2179,28 +2211,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     const httpRequest = await this.httpGet({ path, params, headers, host });
 
     if (!isJsonResponse(httpRequest)) {
-      if (this.controller.signal.aborted) {
-        this.logger.debug('No JSON response because the search was aborted', { path, host });
-        return;
-      }
-      // httpGet already logged why (a failed fetch), so don't report the same failure again. Tested
-      // on a widened copy: isJsonResponse's predicate over-narrows, and testing httpRequest itself
-      // would make the rest of this block look unreachable to the compiler.
-      const rawResponse: unknown = httpRequest;
-      if (rawResponse === undefined) {
-        this.logger.debug('No JSON response because the request failed', { path, host });
-        return;
-      }
-      const badResponse = isHttpResponse(httpRequest) ? await httpRequest.text() : undefined;
-      this.logger.error('Invalid HTTP GET JSON response', {
-        badResponse,
-        httpRequest,
-        path,
-        params,
-        headers,
-        host,
+      throw new SupplierParseError('GET response is not JSON', {
+        ...this.errorContext(),
+        ...this.describeResponse(httpRequest),
+        url: this.href(path, params, host),
+        method: 'GET',
       });
-      return;
     }
 
     return await httpRequest.json();
@@ -2272,7 +2288,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     // on repeat calls within the same supplier instance.
     await this.ensureSetup();
     const results = await this.queryProductsResolved(query, limit);
-    if (results) {
+    if (results && !this.fallbackIncomplete) {
       // Store processed results in cache (dumped/serialized form) and the limit used
       await this.cache.cacheQueryResults(
         query,
@@ -2296,9 +2312,13 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * `httpRequestHardLimit`; the fetches run inside `execute()`'s existing
    * `supplierSearchTimeBudgetSec` race so an aborted controller cancels them.
    *
+   * A term that fails doesn't lose the other terms' products: its error is logged and the rest
+   * still run, unless the search was stopped or this supplier is halted.
+   *
    * @param query - The raw search query.
    * @param limit - The per-supplier result limit.
    * @returns The (possibly unioned) product builders, or void.
+   * @throws SupplierError - The first term's failure, when a term failed and none found a product
    * @source
    */
   protected async queryProductsResolved(
@@ -2307,6 +2327,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   ): Promise<ProductBuilder<T>[] | void> {
     const parsed = this.getAst();
     if (!parsed.isAdvanced || this.supportsNativeAdvancedSearch) {
+      this.activeQuery = query;
       return this.queryProducts(query, limit);
     }
 
@@ -2314,11 +2335,13 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     if (terms.length <= 1) {
       // Nothing to union (single positive term, or a purely negative query):
       // run the raw query once and let fuzzyFilterAst enforce the predicate.
-      return this.queryProducts(terms[0] ?? query, limit);
+      this.activeQuery = terms[0] ?? query;
+      return this.queryProducts(this.activeQuery, limit);
     }
 
     const seen = new Set<string>();
     const union: ProductBuilder<T>[] = [];
+    let firstFailure: SupplierError | undefined;
     for (const term of terms) {
       if (this.requestCount >= this.httpRequestHardLimit) {
         this.logger.warn('queryProductsResolved: httpRequestHardLimit reached, stopping fallback', {
@@ -2327,7 +2350,20 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         });
         break;
       }
-      const batch = await this.queryProducts(term, limit);
+      this.activeQuery = term;
+      let batch: ProductBuilder<T>[] | void;
+      try {
+        batch = await this.queryProducts(term, limit);
+      } catch (error: unknown) {
+        const supplierError = this.toSupplierError(error);
+        firstFailure ??= supplierError;
+        this.fallbackIncomplete = true;
+        logSupplierError(this.logger, 'Fallback term failed', supplierError, { term });
+        if (supplierError instanceof SearchAbortedError || this.haltError !== undefined) {
+          break;
+        }
+        continue;
+      }
       if (!batch) {
         continue;
       }
@@ -2340,7 +2376,13 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         union.push(builder);
       }
     }
-    return union.length > 0 ? union : undefined;
+    if (union.length > 0) {
+      return union;
+    }
+    if (firstFailure !== undefined) {
+      throw firstFailure;
+    }
+    return undefined;
   }
 
   /**
@@ -2438,7 +2480,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     // limit, so this is safe.
     const excludedForSupplier = await countExcludedProductsForSupplier(this.supplierName);
     const fetchLimit = this.limit + excludedForSupplier;
-    incrementSearchQueryCount(this.supplierName);
+    emitSupplierEvent(SUPPLIER_EVENT.SEARCH_STARTED, { supplier: this.supplierName });
 
     // Optional per-supplier search-time budget; see armSearchTimeout. When it elapses the
     // race below wins via SEARCH_TIMEOUT and flushes any not-yet-yielded products.
@@ -2492,28 +2534,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
               const finished = builder ? await this.finishProduct(builder) : undefined;
               return { index, finished };
             } catch (error: unknown) {
-              if (isExpectedAbort(error)) {
-                // A stopped search isn't a failure of this supplier, so it isn't counted as one.
-                this.logger.debug(`Product processing aborted: ${getErrorMessage(error)}`, {
-                  error,
-                });
-                return { index, finished: undefined };
-              }
-              if (isRateLimited(error)) {
-                // The supplier is throttling us, so this product just lacks its details. The throttling
-                // itself is reported once per search (see noteRateLimited and the summary in execute).
-                this.logger.debug(
-                  `Product skipped, supplier is rate limiting: ${getErrorMessage(error)}`,
-                  { error },
-                );
-              } else {
-                this.logger.error(`Error processing product: ${getErrorMessage(error)}`, {
-                  error,
-                  product,
-                });
-              }
-              incrementParseError(this.supplierName);
-              this.tally.parseErrors++;
+              this.handleProductError(error, 'Error processing product', { product });
               return { index, finished: undefined };
             }
           }),
@@ -2550,6 +2571,9 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           yield result.finished;
         }
       }
+    } catch (error: unknown) {
+      // Whatever a supplier class threw leaves here as a SupplierError with this search's context.
+      throw this.toSupplierError(error);
     } finally {
       if (timeoutHandle !== undefined) {
         clearTimeout(timeoutHandle);
@@ -2564,14 +2588,291 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   }
 
   /**
+   * Whether an error means the supplier no longer has the product, as opposed to the refetch
+   * having failed: a {@link ProductUnavailableError}, or a `404` / `410` answer.
+   * @param error - The error from refetching one product
+   * @returns `true` when the product should be reported as unavailable
+   * @example
+   * ```typescript
+   * this.isProductGone(new ProductUnavailableError('Delisted'));      // true
+   * this.isProductGone(new SupplierHttpError('x', { status: 404 })); // true
+   * this.isProductGone(new SupplierHttpError('x', { status: 500 })); // false
+   * ```
+   * @source
+   */
+  private isProductGone(error: SupplierError): boolean {
+    if (error instanceof ProductUnavailableError) {
+      return true;
+    }
+    return (
+      error instanceof SupplierHttpError &&
+      (error.status === HttpStatus.NOT_FOUND || error.status === HttpStatus.GONE)
+    );
+  }
+
+  /**
+   * The context this supplier attaches to every error it throws: who it is, what was searched,
+   * and (when given) which request failed.
+   * @param request - The request that failed, if the error belongs to one
+   * @returns The supplier name, the user's query, the term last sent, and the request's URL and method
+   * @example
+   * ```typescript
+   * this.errorContext(new Request('https://shop.example/search?q=acetone'));
+   * // { supplier: 'Example', query: 'acetone', sentQuery: 'acetone',
+   * //   url: 'https://shop.example/search?q=acetone', method: 'GET' }
+   * ```
+   * @source
+   */
+  private errorContext(request?: Request): SupplierErrorContext {
+    return {
+      supplier: this.supplierName,
+      query: this.query,
+      sentQuery: this.activeQuery,
+      url: request?.url,
+      method: request?.method,
+    };
+  }
+
+  /**
+   * Reads the status and size of a response that turned out to be unusable, for the error
+   * thrown about it. The size comes from `Content-Length`, so it is absent for chunked replies.
+   * @param response - The response, or whatever was returned in its place
+   * @returns The status and body size when `response` is a real response, else nothing
+   * @example
+   * ```typescript
+   * this.describeResponse(new Response('<html>', { headers: { 'content-length': '6' } }));
+   * // { status: 200, responseSize: 6 }
+   * this.describeResponse(undefined); // {}
+   * ```
+   * @source
+   */
+  private describeResponse(response: unknown): SupplierErrorContext {
+    if (!isHttpResponse(response)) {
+      return {};
+    }
+    const length = response.headers.get('content-length');
+    const size = length === null || length === '' ? Number.NaN : Number(length);
+    return {
+      status: response.status,
+      responseSize: Number.isFinite(size) ? size : undefined,
+    };
+  }
+
+  /**
+   * Converts anything thrown during this supplier's search into a `SupplierError` carrying this
+   * search's context. Safe to call on an error that already is one.
+   * @param error - Whatever was thrown or rejected with
+   * @param request - The request that failed, when the error came from one
+   * @returns The error with this supplier's context
+   * @example
+   * ```typescript
+   * try {
+   *   return await this.queryProducts(query, limit);
+   * } catch (error) {
+   *   throw this.toSupplierError(error);
+   * }
+   * ```
+   * @source
+   */
+  private toSupplierError(error: unknown, request?: Request): SupplierError {
+    return this.countError(
+      this.refineError(
+        toSupplierError(error, this.errorContext(request), request ? 'request' : 'processing'),
+      ),
+    );
+  }
+
+  /**
+   * A hook for platform bases to narrow an error using what only they know, such as a status
+   * code their platform invented. Runs on every error before it is counted or thrown; return
+   * the error unchanged when there is nothing to add.
+   * @param error - The error as the shared normalizer classified it
+   * @returns The same error, or a more specific one built from it
+   * @example
+   * ```typescript
+   * protected override refineError(error: SupplierError): SupplierError {
+   *   if (error instanceof SupplierHttpError && error.status === 540) {
+   *     return new SupplierUnavailableError('Temporarily disabled', httpErrorOptions(error));
+   *   }
+   *   return error;
+   * }
+   * ```
+   * @source
+   */
+  protected refineError(error: SupplierError): SupplierError {
+    return error;
+  }
+
+  /**
+   * Counts a failed request toward stopping this supplier for the rest of the search. Some
+   * errors mean every further request will fail the same way, or make things worse: a bot check
+   * or block, a site that is down, rejected credentials, repeated throttling or network
+   * failures. Once an error's code reaches its limit in `supplierErrors.haltAfter`
+   * (config.json), {@link fetch} stops sending requests and rethrows that error instead.
+   * @param error - The error a request just failed with
+   * @example
+   * ```typescript
+   * this.noteHaltStrike(new SupplierChallengeError('Shopify 430: …')); // limit 1: halted
+   * this.noteHaltStrike(new SupplierRateLimitError('HTTP Error: 429')); // 1 of 3: carries on
+   * this.noteHaltStrike(new SupplierParseError('Bad JSON'));            // never halts
+   * ```
+   * @source
+   */
+  private noteHaltStrike(error: SupplierError): void {
+    const limits: Partial<Record<SupplierErrorCode, number>> = errorConfig.haltAfter;
+    const limit = limits[error.code];
+    if (this.haltError !== undefined || limit === undefined) {
+      return;
+    }
+    const strikes = (this.haltStrikes[error.code] ?? 0) + 1;
+    this.haltStrikes[error.code] = strikes;
+    if (strikes < limit) {
+      return;
+    }
+    this.haltError = error;
+    this.logger.warn(`Stopping further requests for this search: ${error.message}`, {
+      error,
+      code: error.code,
+      strikes,
+      requestCount: this.requestCount,
+    });
+  }
+
+  /**
+   * Counts an error toward this search's tally and announces it as a `SUPPLIER_EVENT.ERROR`
+   * (which the stats store listens for). An error is counted and announced once, and a stopped
+   * search not at all, so this is safe at every level an error passes through.
+   * @param error - The error being thrown or handled
+   * @returns The same error, so the call can wrap a `throw`
+   * @example
+   * ```typescript
+   * throw this.countError(new SupplierRequestLimitError('Too many requests'));
+   * ```
+   * @source
+   */
+  private countError<E extends SupplierError>(error: E): E {
+    if (error instanceof SearchAbortedError || this.talliedErrors.has(error)) {
+      return error;
+    }
+    this.talliedErrors.add(error);
+    emitSupplierEvent(SUPPLIER_EVENT.ERROR, { supplier: this.supplierName, error });
+    this.exceptionTally[error.code] = (this.exceptionTally[error.code] ?? 0) + 1;
+    return error;
+  }
+
+  /**
+   * Builds the error for a request that was not made, or was cut off, because the search stopped.
+   * @param url - The URL that was going to be requested
+   * @param method - The HTTP method of that request
+   * @returns A `SearchAbortedError` carrying the abort reason
+   * @example
+   * ```typescript
+   * if (this.controller.signal.aborted) {
+   *   throw this.abortedError('https://shop.example/search', 'GET');
+   * }
+   * ```
+   * @source
+   */
+  private abortedError(url: string, method: string): SearchAbortedError {
+    const reason = String(this.controller.signal.reason);
+    return new SearchAbortedError(`Search aborted: ${reason}`, {
+      ...this.errorContext(),
+      url,
+      method,
+      reason,
+    });
+  }
+
+  /**
+   * Prepares a failed request's error for rethrowing: converts it, counts a `429` toward the
+   * per-search throttling summary, and stops this supplier's other requests on an abort.
+   * Logging is left to whoever finally handles the error.
+   * @param error - What the request threw
+   * @param request - The request that failed
+   * @returns The `SupplierError` to throw
+   * @example
+   * ```typescript
+   * try {
+   *   return await this.fetch(request);
+   * } catch (error) {
+   *   throw this.noteRequestError(error, request);
+   * }
+   * ```
+   * @source
+   */
+  private noteRequestError(error: unknown, request: Request): SupplierError {
+    const supplierError = this.toSupplierError(error, request);
+    if (supplierError instanceof SearchAbortedError) {
+      this.controller.abort('Abort signal detected');
+    } else if (supplierError instanceof SupplierRateLimitError) {
+      this.noteRateLimited(supplierError);
+    }
+    return supplierError;
+  }
+
+  /**
+   * Handles an error from fetching or finishing one product. One product failing must not fail
+   * the search, so nothing is rethrown: a stopped search or a delisted product is only logged,
+   * and anything else is logged at the error's level and counted as a parse error.
+   * @param error - What the product's fetch or parse threw
+   * @param message - What was being done, as a short phrase
+   * @param details - Anything else worth logging with it
+   * @example
+   * ```typescript
+   * try {
+   *   return await this.getProductData(product);
+   * } catch (error) {
+   *   this.handleProductError(error, 'Error processing product', { product });
+   *   return undefined;
+   * }
+   * ```
+   * @source
+   */
+  private handleProductError(
+    error: unknown,
+    message: string,
+    details: Readonly<Record<string, unknown>> = {},
+  ): void {
+    const supplierError = this.toSupplierError(error);
+    if (supplierError === this.haltError) {
+      // Reported once; every product after the halt fails with the same error.
+      if (this.haltReported) {
+        this.logger.debug(`Product skipped, requests are stopped: ${supplierError.message}`, {
+          ...details,
+        });
+        return;
+      }
+      this.haltReported = true;
+    }
+    if (
+      supplierError instanceof SearchAbortedError ||
+      supplierError instanceof ProductUnavailableError
+    ) {
+      logSupplierError(this.logger, message, supplierError);
+      return;
+    }
+    if (supplierError instanceof SupplierRateLimitError) {
+      // The throttling itself is reported once per search (see noteRateLimited); this product
+      // just lacks its details.
+      this.logger.debug(`Product skipped, supplier is rate limiting: ${supplierError.message}`, {
+        error: supplierError,
+      });
+    } else {
+      logSupplierError(this.logger, message, supplierError, details);
+    }
+    emitSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, { supplier: this.supplierName });
+    this.tally.parseErrors++;
+  }
+
+  /**
    * Counts a request the supplier answered with `429 Too Many Requests`. The first one in a search
    * is logged as a warning so the throttling is visible; the rest are logged at `debug`, and
    * {@link execute} reports the total once the supplier finishes.
-   * @param error - The `HttpError` thrown for the 429 response
+   * @param error - The error thrown for the 429 response
    * @example
    * ```typescript
-   * this.noteRateLimited(new HttpError(429, 'Too Many Requests')); // first: warn
-   * this.noteRateLimited(new HttpError(429, 'Too Many Requests')); // later: debug
+   * this.noteRateLimited(new SupplierRateLimitError('HTTP Error: 429')); // first: warn
+   * this.noteRateLimited(new SupplierRateLimitError('HTTP Error: 429')); // later: debug
    * ```
    * @source
    */
@@ -2740,11 +3041,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       }
       return await Promise.all(refs.map((ref) => this.toRefreshResult(ref, lookup)));
     } catch (error) {
-      this.logger.warn(`Failed to refresh products: ${getErrorMessage(error)}`, {
-        error,
+      const supplierError = this.toSupplierError(error);
+      this.logger.warn(`Failed to refresh products: ${supplierError.message}`, {
+        error: supplierError,
         supplier: this.supplierName,
       });
-      return failAll(getErrorMessage(error));
+      return failAll(supplierError.message);
     } finally {
       if (handle !== undefined) clearTimeout(handle);
     }
@@ -2791,7 +3093,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @param refs - Up to {@link refreshBatchSize} products
    * @returns The builders found. Throw when the whole request fails; list individual failures in
    * `failed`.
-   * @throws Error when the supplier doesn't support it
+   * @throws SupplierUnexpectedError when the supplier doesn't support it
    * @example
    * ```typescript
    * protected override async queryProductsById(refs: readonly ProductRef[]) {
@@ -2802,7 +3104,10 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @source
    */
   protected async queryProductsById(refs: readonly ProductRef[]): Promise<ProductLookup<T>> {
-    throw new Error(`${this.supplierName} cannot refetch specific products`, { cause: { refs } });
+    throw new SupplierUnexpectedError(`${this.supplierName} cannot refetch specific products`, {
+      ...this.errorContext(),
+      cause: { refs },
+    });
   }
 
   /**
@@ -2811,7 +3116,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *
    * @param refs - The products to refetch
    * @param fetchDetail - Fills a seeded builder from the supplier's detail endpoint. Throw an
-   * `HttpError` with `NOT_FOUND` when the supplier no longer has the product.
+   * {@link ProductUnavailableError} when the supplier no longer has the product.
    * @returns The builders found, and the `cacheKey`s whose request failed
    * @example
    * ```typescript
@@ -2844,15 +3149,13 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
             const builder = await fetchDetail(seed, ref);
             if (builder) return builder;
           } catch (error) {
+            const supplierError = this.toSupplierError(error);
             // The supplier answered that it doesn't have the product, so it's unavailable.
-            if (
-              error instanceof HttpError &&
-              (error.status === HttpStatus.NOT_FOUND || error.status === HttpStatus.GONE)
-            ) {
+            if (this.isProductGone(supplierError)) {
               return undefined;
             }
-            this.logger.warn(`Failed to refresh a product: ${getErrorMessage(error)}`, {
-              error,
+            this.logger.warn(`Failed to refresh a product: ${supplierError.message}`, {
+              error: supplierError,
               ref,
             });
           }
@@ -3225,19 +3528,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       try {
         resultBuilder = await this.getProductDataWithCache(product, this.getProductData);
       } catch (error: unknown) {
-        if (isExpectedAbort(error)) {
-          this.logger.debug(
-            `[SupplierBase > getProductData] Product detail fetch aborted: ${getErrorMessage(error)}`,
-            { error },
-          );
-        } else {
-          this.logger.error(
-            `[SupplierBase > getProductData] Error in product detail fetcher: ${getErrorMessage(error)}`,
-            { error },
-          );
-          incrementParseError(this.supplierName);
-          this.tally.parseErrors++;
-        }
+        this.handleProductError(error, 'Error in product detail fetcher');
         return undefined;
       }
       // Don't cache data gathered after the search was aborted (e.g. supplierSearchTimeBudgetSec): the
@@ -3253,12 +3544,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       }
       return resultBuilder;
     } catch (error: unknown) {
-      this.logger.error(
-        `[SupplierBase > getProductData] Error in getProductDataWithCache: ${getErrorMessage(error)}`,
-        { error },
-      );
-      incrementParseError(this.supplierName);
-      this.tally.parseErrors++;
+      this.handleProductError(error, 'Error reading product data');
       return undefined;
     }
   }
@@ -3329,23 +3615,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       try {
         resultBuilder = await fetcher(product);
       } catch (error: unknown) {
-        if (isExpectedAbort(error)) {
-          this.logger.debug(
-            `[SupplierBase > getProductDataWithCache] Product detail fetch aborted: ${getErrorMessage(error)}`,
-            { error },
-          );
-        } else {
-          this.logger.error(
-            `[SupplierBase > getProductDataWithCache] Error in product detail fetcher: ${getErrorMessage(error)}`,
-            { error },
-          );
-          incrementParseError(this.supplierName);
-          this.tally.parseErrors++;
-        }
+        this.handleProductError(error, 'Error in product detail fetcher');
         return undefined;
       }
       if (resultBuilder) {
-        incrementProductCount(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.PRODUCT_FETCHED, { supplier: this.supplierName });
         // Skip caching when the search was aborted (e.g. supplierSearchTimeBudgetSec) — the enrichment
         // fetch was cancelled, so the data is incomplete and a later search should retry it.
         if (
@@ -3359,12 +3633,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       }
       return resultBuilder;
     } catch (error: unknown) {
-      this.logger.error(
-        `[SupplierBase > getProductDataWithCache] Error in getProductDataWithCache: ${getErrorMessage(error)}`,
-        { error },
-      );
-      incrementParseError(this.supplierName);
-      this.tally.parseErrors++;
+      this.handleProductError(error, 'Error reading product data');
       return undefined;
     }
   }
@@ -3392,7 +3661,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * can skip caching it. Non-HTTP failures (no status) are not recorded.
    *
    * @param key - The product fetch key (see {@link productFetchKey})
-   * @param httpStatus - The HTTP status of the failure, if it was an HttpError
+   * @param httpStatus - The HTTP status of the failure, if it was a `SupplierHttpError`
    * @returns void
    * @example
    * ```typescript
@@ -3480,7 +3749,8 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * (page) context, sidestepping the CORS restrictions that apply to extension pages.
    * The target host must be granted in the manifest `host_permissions`. Returns a real
    * {@link Response} (text/JSON bodies only). Independent of {@link fetch} — it does not
-   * share the request counter, hard limit, or WAF retry logic.
+   * share the request counter, hard limit, or WAF retry logic. Resolves for any HTTP status, so
+   * check `response.ok`, or use {@link backgroundFetchOk} when an error status is a failure.
    *
    * @param url - The absolute URL to request.
    * @param init - Optional serializable request options (method, headers, body, etc.).
@@ -3501,8 +3771,86 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * @source
    */
   protected async backgroundFetch(url: string, init?: BackgroundFetchInit): Promise<Response> {
+    if (this.haltError !== undefined) {
+      throw this.haltError;
+    }
     this.logger.debug(`Background fetching: ${url}`);
-    return backgroundFetch(url, init);
+    try {
+      const response = await backgroundFetch(url, init);
+      this.clearNetworkStrikes();
+      return response;
+    } catch (error: unknown) {
+      throw this.noteBackgroundError(error, url, init);
+    }
+  }
+
+  /**
+   * Like {@link backgroundFetch}, but an error status is thrown as the matching `SupplierError`
+   * and counts toward halting this supplier, as it does for {@link fetch}. Use it when anything
+   * but a 2xx means the request failed; use {@link backgroundFetch} to probe for a resource.
+   * @param url - The absolute URL to request.
+   * @param init - Optional serializable request options (method, headers, body, etc.).
+   * @returns The successful response
+   * @throws SupplierError when the request fails or is answered with an error status
+   * @example
+   * ```typescript
+   * const response = await this.backgroundFetchOk('https://unitednuclear.com/index.php');
+   * const html = await response.text();
+   * // A 429 throws SupplierRateLimitError, a Cloudflare bot check SupplierChallengeError
+   * ```
+   * @source
+   */
+  protected async backgroundFetchOk(url: string, init?: BackgroundFetchInit): Promise<Response> {
+    const response = await this.backgroundFetch(url, init);
+    if (!response.ok) {
+      throw this.noteBackgroundError(await httpErrorFromResponse(response), url, init);
+    }
+    return response;
+  }
+
+  /**
+   * Prepares a failed background request's error for throwing: converts and refines it, then
+   * counts it toward this search's tally, the throttling summary and halting the supplier.
+   * @param error - What the request threw, or the error built from its response
+   * @param url - The URL that was requested
+   * @param init - The options it was requested with
+   * @returns The `SupplierError` to throw
+   * @example
+   * ```typescript
+   * throw this.noteBackgroundError(new HttpError(522, ''), 'https://shop.example/');
+   * // SupplierUnavailableError, and no more requests are sent this search
+   * ```
+   * @source
+   */
+  private noteBackgroundError(
+    error: unknown,
+    url: string,
+    init?: BackgroundFetchInit,
+  ): SupplierError {
+    const context = { ...this.errorContext(), url, method: init?.method ?? 'GET' };
+    const supplierError = this.countError(
+      this.refineError(toSupplierError(error, context, 'request')),
+    );
+    if (supplierError instanceof SupplierRateLimitError) {
+      this.noteRateLimited(supplierError);
+    }
+    this.noteHaltStrike(supplierError);
+    return supplierError;
+  }
+
+  /**
+   * Forgets earlier network failures and timeouts once the supplier answers, since those only
+   * halt it when they are unbroken.
+   * @example
+   * ```typescript
+   * const response = await backgroundFetch(url);
+   * this.clearNetworkStrikes();
+   * ```
+   * @source
+   */
+  private clearNetworkStrikes(): void {
+    this.haltStrikes[SUPPLIER_ERROR_CODE.NETWORK] = 0;
+    this.haltStrikes[SUPPLIER_ERROR_CODE.TIMEOUT] = 0;
   }
 
   /**
@@ -3511,7 +3859,10 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *
    * @param args - Arguments to pass to fetchDecorator (usually a Request or URL and options)
    * @returns The response from the fetchDecorator
-   * @throws Error if request count exceeds hard limit
+   * @throws SupplierRequestLimitError if request count exceeds hard limit
+   * @throws SupplierError for any failed request, with this supplier's context attached. Once
+   * requests are stopped for this search (see `noteHaltStrike`), the error that stopped
+   * them, without a request being made
    *
    * @example
    * ```typescript
@@ -3537,8 +3888,17 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
   protected async fetch(
     ...args: Parameters<typeof fetchDecorator>
   ): Promise<FetchDecoratorResponse> {
-    const [input] = args;
+    const [input, init] = args;
+    // Stopped for this search (see noteHaltStrike): fail the same way without a request.
+    if (this.haltError !== undefined) {
+      throw this.haltError;
+    }
     this.logger.debug(`Fetching: ${input}`);
+    const context: SupplierErrorContext = {
+      ...this.errorContext(),
+      url: input instanceof Request ? input.url : String(input),
+      method: init?.method ?? (input instanceof Request ? input.method : 'GET'),
+    };
 
     // One initial attempt plus up to `challengeRetryLimit` retries. A 403 from
     // a WAF cookie handshake plants a cookie on the first hit (stored because
@@ -3551,10 +3911,14 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       // identical to the previous single increment.
       this.requestCount++;
       if (this.requestCount > this.httpRequestHardLimit) {
-        this.logger.warn('Request count exceeded hard limit', { requestCount: this.requestCount });
-        incrementFailure(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: this.supplierName });
         this.tally.requestsFailed++;
-        throw new Error('Request count exceeded hard limit');
+        throw this.countError(
+          new SupplierRequestLimitError(
+            `Request count exceeded hard limit of ${this.httpRequestHardLimit}`,
+            context,
+          ),
+        );
       }
 
       try {
@@ -3562,12 +3926,17 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
         this.logger.debug(`Response Status: ${response.status}`);
         this.logger.debug('Computed response request hash', { requestHash: response.requestHash });
         if (typeof response.data === 'string' && response.data?.length === 0) {
-          throw new EmptyResponseError(`Invalid response: ${response.data}`);
+          throw new SupplierEmptyResponseError('Response body is empty', {
+            status: response.status,
+            responseSize: 0,
+          });
         }
-        incrementSuccess(this.supplierName);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_SUCCEEDED, { supplier: this.supplierName });
         this.tally.requestsSucceeded++;
+        this.clearNetworkStrikes();
         return response;
-      } catch (error: unknown) {
+      } catch (thrown: unknown) {
+        const error = this.refineError(toSupplierError(thrown, context, 'request'));
         if (this.shouldRetryChallenge(error) && attempt < maxAttempts) {
           this.logger.warn('Retrying after 403 (WAF cookie handshake)', {
             attempt,
@@ -3577,15 +3946,18 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
           await sleep(this.challengeRetryDelayMs);
           continue;
         }
-        incrementFailure(this.supplierName);
+        // Only the attempt that ends the request counts; a retried 403 is a normal handshake.
+        this.countError(error);
+        emitSupplierEvent(SUPPLIER_EVENT.REQUEST_FAILED, { supplier: this.supplierName });
         this.tally.requestsFailed++;
+        this.noteHaltStrike(error);
         throw error;
       }
     }
 
     // Unreachable: the loop always returns on success or throws on the final
     // failed attempt. Present only to satisfy the return-type checker.
-    throw new Error('fetch: exhausted retries without resolving');
+    throw new SupplierUnexpectedError('fetch: exhausted retries without resolving', context);
   }
 
   /**
@@ -3593,14 +3965,14 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    * Gated by `challengeRetryLimit` so only opted-in suppliers retry; we can't
    * inspect the `Set-Cookie` header (fetch-forbidden), so any `403` qualifies
    * once a supplier has opted in.
-   * @param error - The error thrown by `fetchDecorator`
+   * @param error - The error from the failed request
    * @returns `true` when the request should be retried
    * @source
    */
-  private shouldRetryChallenge(error: unknown): boolean {
+  private shouldRetryChallenge(error: SupplierError): boolean {
     return (
       this.challengeRetryLimit > 0 &&
-      error instanceof HttpError &&
+      error instanceof SupplierHttpError &&
       error.status === HttpStatus.FORBIDDEN
     );
   }

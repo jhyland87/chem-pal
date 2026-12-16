@@ -53,7 +53,10 @@ vi.mock('@/helpers/priceHistory', () => ({
   flushPendingPriceHistory: vi.fn(),
 }));
 vi.mock('@/utils/reviewStats', () => ({ recordSearch: vi.fn() }));
-vi.mock('@/utils/SupplierStatsStore', () => ({ flushPendingStats: vi.fn() }));
+vi.mock('@/utils/SupplierStatsStore', () => ({
+  beginStatsRun: vi.fn(),
+  flushPendingStats: vi.fn(),
+}));
 vi.mock('@/helpers/excludedProducts', () => ({ addExcludedProduct: vi.fn() }));
 vi.mock('@/helpers/pubchem', () => ({
   suggestAlternativeSearch: vi.fn().mockResolvedValue({}),

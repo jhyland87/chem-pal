@@ -66,6 +66,14 @@ unless you copy it onto the builder — `matchScoreOf` reads it back cast-free, 
 `setMatchPercentage` no-ops if the item wasn't scored. Forgetting this leaves
 `product.matchPercentage` undefined.
 
+**Throw typed errors.** Failures in supplier code are `SupplierError` subclasses from
+`@/helpers/supplierErrors`, never a bare `Error`/`HttpError`: `SupplierResponseFormatError` when
+a type guard rejects the shape, `SupplierEmptyResponseError` for no body or no expected content,
+`SupplierParseError` for invalid JSON/HTML, `ProductUnavailableError` when a refetched product is
+gone, `SupplierAuthError` for a rejected key. Message only; the base class adds supplier, query
+and request. The `httpGet*` helpers throw on network/HTTP/429/bot-check/abort failures, so
+there is nothing to check for `undefined`.
+
 Give the class a TSDoc block with `@category Suppliers`, an `@example`, and `@source` — see
 the `typedoc-comments` skill. Copy-pasting from a sibling supplier is fine, but fix the
 class name and store description in the doc comment; several files already carry a

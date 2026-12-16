@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -210,8 +211,8 @@ export class SupplierChemiekontor extends SupplierBase<Element, Product> impleme
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price, stock state and container size
-   * @throws HttpError when the request fails
-   * @throws Error when the response has no price
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response has no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);
@@ -224,12 +225,13 @@ export class SupplierChemiekontor extends SupplierBase<Element, Product> impleme
   ): Promise<ProductBuilder<Product>> {
     const response = await this.httpGet({
       path: this.detailPath(ref.cacheKey),
-      rethrowErrors: true,
     });
     const html = (await response?.text()) ?? '';
     const refreshed = this.applyProductPage(builder, html);
     if (!refreshed) {
-      throw new Error(`Chemiekontor returned no price for product ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `Chemiekontor returned no price for product ${ref.cacheKey}`,
+      );
     }
     const size = this.packSize(ref.title);
     return refreshed.setQuantity(size?.quantity ?? 1, size?.uom ?? UOM.EA);

@@ -1231,6 +1231,102 @@
   "stats_tab_by_supplier": { "message": "Toimittajittain", "description": "Stats tab label." },
   "stats_tab_daily": { "message": "Päivittäin", "description": "Stats tab label." },
   "stats_tab_totals": { "message": "Yhteensä", "description": "Stats tab label." },
+  "stats_tab_exceptions": {
+    "message": "Poikkeukset",
+    "description": "Stats tab label."
+  },
+  "stats_exception_network": {
+    "message": "Verkko",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_timeout": {
+    "message": "Aikakatkaisu",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_http": {
+    "message": "HTTP-virhe",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_rate_limited": {
+    "message": "Nopeusrajoitettu",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_challenge": {
+    "message": "Bottitarkistus",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_auth": {
+    "message": "Todennus",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unavailable": {
+    "message": "Sivusto alhaalla",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_bad_response": {
+    "message": "Virheellinen vastaus",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_empty_response": {
+    "message": "Tyhjä vastaus",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_parse": {
+    "message": "Jäsennys",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected_format": {
+    "message": "Odottamaton muoto",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_request_limit": {
+    "message": "Pyyntöraja",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_product_unavailable": {
+    "message": "Tuote ei saatavilla",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_aborted": {
+    "message": "Keskeytetty",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_unexpected": {
+    "message": "Odottamaton",
+    "description": "Short label for a kind of supplier error, shown as a chip and a table column header in the stats panel."
+  },
+  "stats_exception_other": {
+    "message": "Muut",
+    "description": "Chart series label combining the less common kinds of supplier error."
+  },
+  "stats_col_total": {
+    "message": "Yhteensä",
+    "description": "Stats table column header."
+  },
+  "stats_exceptions_filter_types": {
+    "message": "Poikkeustyypit",
+    "description": "Accessible label for the group of chips that show or hide exception types."
+  },
+  "stats_exceptions_filter_suppliers": {
+    "message": "Toimittajat",
+    "description": "Label of the supplier picker on the stats Exceptions tab."
+  },
+  "stats_exceptions_select_all": {
+    "message": "Kaikki",
+    "description": "Button that selects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_clear": {
+    "message": "Ei yhtään",
+    "description": "Button that deselects every supplier on the stats Exceptions tab."
+  },
+  "stats_exceptions_empty": {
+    "message": "Tällä aikavälillä ei ole kirjattu poikkeuksia.",
+    "description": "Shown on the stats Exceptions tab when no supplier threw an error."
+  },
+  "stats_exceptions_none_selected": {
+    "message": "Tälle valinnalle ei ole näytettävää.",
+    "description": "Shown on the stats Exceptions tab when the chosen suppliers and exception types have no data."
+  },
   "stats_toggle_http": { "message": "HTTP-kutsut", "description": "Stats pie view toggle." },
   "stats_toggle_parsed": { "message": "Jäsennetty data", "description": "Stats pie view toggle." },
   "stats_center_http": { "message": "HTTP", "description": "Stats pie center label." },
@@ -1268,6 +1364,8 @@
   "stats_range_month": { "message": "Tässä kuussa", "description": "Supplier stats panel." },
   "stats_range_week": { "message": "Tällä viikolla", "description": "Supplier stats panel." },
   "stats_range_today": { "message": "Tänään", "description": "Supplier stats panel." },
+  "stats_range_last_hour": { "message": "Viimeinen tunti", "description": "Supplier stats panel." },
+  "stats_range_last_search": { "message": "Viimeisin haku", "description": "Supplier stats panel." },
   "stats_empty_range": {
     "message": "Tällä aikavälillä ei ole kirjattua toimintaa.",
     "description": "Supplier stats panel."

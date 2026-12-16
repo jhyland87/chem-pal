@@ -3,7 +3,8 @@
 A friendly, non-developer overview of what actually happens when someone runs a search.
 It names the key classes and methods so a developer can find the code, but the boxes are
 written in everyday language. For the deep technical version, see
-[search-flow.md](./search-flow.md) and [search-cache-flow.md](./search-cache-flow.md).
+[search-flow.md](./search-flow.md) and [search-cache-flow.md](./search-cache-flow.md); for
+what happens when a supplier misbehaves, see [supplier-exceptions.md](./supplier-exceptions.md).
 
 ## The story in one paragraph
 
@@ -34,6 +35,14 @@ they arrive — you don't wait for the slowest supplier to finish.
 - **Results are ranked by relevance.** Each product title is scored against your query and
   the list is **sorted best-match-first**, keeping the top results — so the closest matches
   surface first no matter what order the supplier returned them in.
+
+- **Problems are labelled, not just logged.** When a supplier fails, the app records *what
+  kind* of failure it was — couldn't connect, timed out, blocked by a bot check, site is
+  down, told us to slow down, sent something unreadable — instead of a generic "error".
+- **One bad product doesn't spoil the search; one blocked supplier doesn't keep knocking.**
+  If a single product page fails, that product is skipped. If the supplier is blocking us or
+  is offline, the app stops asking *that supplier* for the rest of the search. Every other
+  supplier carries on as normal.
 
 ## Diagram
 
@@ -130,7 +139,12 @@ direction TB
     SAVED@{ shape: cyl, label: "💾 Cache the details<br/>by product ID" }
     YIELD@{ shape: f-circ, label: "yield" }
 
-    DCACHE -->|"Miss"| FETCH --> FINISH --> SAVED
+    PROBLEM@{ shape: diam, label: "Did the fetch fail?<br/>label what went wrong<br/><i>SupplierError</i>" }
+    STOPASK["Skip this product. If the supplier is<br/>blocking us or offline, stop asking it<br/>for the rest of this search"]
+
+    DCACHE -->|"Miss"| FETCH --> PROBLEM
+    PROBLEM -->|"No"| FINISH --> SAVED
+    PROBLEM -->|"Yes"| STOPASK
     DCACHE -->|"Hit — reuse saved details"| FINISH
     FINISH --> YIELD
   end
@@ -163,13 +177,13 @@ classDef junction fill:#27AE60,stroke:#1E8449,color:#fff
 
 class START start
 class FACTORY,LOOKUP,FANOUT setup
-class STRUCT,QCACHE,DCACHE,FORMAT decision
+class STRUCT,QCACHE,DCACHE,FORMAT,PROBLEM decision
 class IGNORE,SCORE,BUILD,DROP,FINISH,PLAIN,BOOLNATIVE,BOOLFAN,STRUCTQ work
 class NATIVE,FETCH native
 class SAVEQ,SAVED storage
 class YIELD junction
 class RESULTS output
-class SUGGEST fallback
+class SUGGEST,STOPASK fallback
 ```
 
 ## How to read it
@@ -180,5 +194,8 @@ class SUGGEST fallback
 3. **Ranking** scores every result title against your query and sorts best-match-first,
    keeping the top ones.
 4. **The two 💾 cylinders** are the caches — the reason a repeated search feels instant.
-5. **Results** stream onto the screen (the display-shaped box) one product at a time; if a
+5. **When a fetch fails**, the problem is labelled and that product is skipped. If the label
+   says the supplier is blocking us or is offline, the app stops asking that one supplier
+   until the next search.
+6. **Results** stream onto the screen (the display-shaped box) one product at a time; if a
    supplier finds nothing, the card at the end suggests alternative terms.

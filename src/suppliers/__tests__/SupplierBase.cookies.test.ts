@@ -223,6 +223,8 @@ describe('SupplierBase 403 challenge retry', () => {
 
     expect(response.status).toBe(200);
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(supplier.searchTally.exceptions).toBeUndefined();
+    expect(supplier.searchTally.requestsFailed).toBe(0);
   });
 
   it('gives up after exhausting challengeRetryLimit and throws', async () => {
@@ -235,6 +237,9 @@ describe('SupplierBase 403 challenge retry', () => {
     await expect(supplier.callFetch()).rejects.toThrow('403');
     // 1 initial attempt + 2 retries.
     expect(fetchMock).toHaveBeenCalledTimes(3);
+    // One failed request, however many attempts it took.
+    expect(supplier.searchTally.exceptions).toEqual({ http: 1 });
+    expect(supplier.searchTally.requestsFailed).toBe(1);
   });
 
   it('does not retry when challengeRetryLimit is 0', async () => {

@@ -1,6 +1,13 @@
 // ProductBuilder must be imported before SupplierBase/SupplierLabStuff (module-init cycle).
 import '@/utils/ProductBuilder';
 import { HttpError, isExpectedAbort } from '@/helpers/exceptions';
+import {
+  SearchAbortedError,
+  SupplierHttpError,
+  SupplierNetworkError,
+  SupplierParseError,
+  SupplierRateLimitError,
+} from '@/helpers/supplierErrors';
 import { Logger } from '@/utils/Logger';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SupplierLabStuff } from '../SupplierLabStuff';
@@ -51,26 +58,33 @@ describe('SupplierBase abort handling', () => {
       ['the time budget elapsing', 'time_budget_exceeded'],
       ['the user stopping the search', 'user_aborted'],
       ['an AbortError', new DOMException('stop', 'AbortError')],
-    ])('logs %s at debug and not as an error', async (_label, thrown) => {
-      const { internals } = makeSupplier();
+    ])('rethrows %s as a SearchAbortedError without logging an error', async (_label, thrown) => {
+      const { controller, internals } = makeSupplier();
       vi.spyOn(internals, 'fetch').mockRejectedValue(thrown);
 
-      await expect(internals.httpGet({ path: '/x' })).resolves.toBeUndefined();
+      const failure = await internals.httpGet({ path: '/x' }).catch((caught: unknown) => caught);
 
-      expect(debug).toHaveBeenCalledWith('Request was aborted', expect.any(Object));
+      expect(failure).toBeInstanceOf(SearchAbortedError);
+      expect(isExpectedAbort(failure)).toBe(true);
+      expect(controller.signal.aborted).toBe(false);
       expect(error).not.toHaveBeenCalled();
     });
 
-    it('still logs a real failure as an error, with the cause in the message and no signal', async () => {
+    it('rethrows a failed request as a network error carrying the supplier, query and URL', async () => {
       const { internals } = makeSupplier();
-      vi.spyOn(internals, 'fetch').mockRejectedValue(new TypeError('socket closed'));
+      const cause = new TypeError('socket closed');
+      vi.spyOn(internals, 'fetch').mockRejectedValue(cause);
 
-      await internals.httpGet({ path: '/x' });
+      const failure = await internals.httpGet({ path: '/x' }).catch((caught: unknown) => caught);
 
-      expect(error).toHaveBeenCalledOnce();
-      const [message, details] = error.mock.calls[0];
-      expect(message).toBe('Error received during fetch: socket closed');
-      expect(details).toEqual({ error: expect.any(TypeError) });
+      expect(failure).toBeInstanceOf(SupplierNetworkError);
+      expect(failure).toMatchObject({
+        message: 'socket closed',
+        supplier: 'LabStuff',
+        query: 'acetone',
+        cause,
+      });
+      expect((failure as SupplierNetworkError).url).toContain('/x');
     });
 
     it('skips the request entirely once the search has been aborted', async () => {
@@ -78,107 +92,91 @@ describe('SupplierBase abort handling', () => {
       const fetchSpy = vi.spyOn(internals, 'fetch');
       controller.abort('user_aborted');
 
-      await expect(internals.httpGet({ path: '/x' })).resolves.toBeUndefined();
+      const failure = await internals.httpGet({ path: '/x' }).catch((caught: unknown) => caught);
 
       expect(fetchSpy).not.toHaveBeenCalled();
-      expect(debug).toHaveBeenCalledWith(
-        'Request was aborted before fetch',
-        expect.objectContaining({ reason: 'user_aborted' }),
-      );
+      expect(failure).toBeInstanceOf(SearchAbortedError);
+      expect(failure).toMatchObject({ reason: 'user_aborted', method: 'GET' });
     });
   });
 
   describe('rate limiting', () => {
-    it('logs a 429 from a supplier as a warning, not an error', async () => {
+    it('warns once about a 429 and rethrows it as a SupplierRateLimitError', async () => {
       const { internals } = makeSupplier();
       vi.spyOn(internals, 'fetch').mockRejectedValue(new HttpError(429, 'Too Many Requests'));
 
-      await expect(internals.httpGet({ path: '/x' })).resolves.toBeUndefined();
+      await expect(internals.httpGet({ path: '/x' })).rejects.toBeInstanceOf(
+        SupplierRateLimitError,
+      );
 
       expect(warn).toHaveBeenCalledWith(
         'Rate limited during fetch: HTTP Error: 429 Too Many Requests',
-        { error: expect.any(HttpError) },
+        { error: expect.any(SupplierRateLimitError) },
       );
       expect(error).not.toHaveBeenCalled();
     });
 
-    it('still logs other HTTP failures, such as a 403, as errors', async () => {
+    it('rethrows other HTTP failures, such as a 403, with their status', async () => {
       const { internals } = makeSupplier();
       vi.spyOn(internals, 'fetch').mockRejectedValue(new HttpError(403, 'Forbidden'));
 
-      await internals.httpGet({ path: '/x' });
+      const failure = await internals.httpGet({ path: '/x' }).catch((caught: unknown) => caught);
 
-      expect(error).toHaveBeenCalledWith(
-        'Error received during fetch: HTTP Error: 403 Forbidden',
-        expect.any(Object),
-      );
+      expect(failure).toBeInstanceOf(SupplierHttpError);
+      expect(failure).toMatchObject({ status: 403, statusText: 'Forbidden', code: 'http' });
       expect(warn).not.toHaveBeenCalled();
     });
   });
 
   describe('httpGetHtml', () => {
-    it('reports an aborted search as an AbortError, not a malformed response', async () => {
-      const { controller, internals } = makeSupplier();
-      vi.spyOn(internals, 'httpGet').mockResolvedValue(undefined);
-      controller.abort('time_budget_exceeded');
+    it('throws a SupplierParseError when the response is not HTML', async () => {
+      const { internals } = makeSupplier();
+      vi.spyOn(internals, 'httpGet').mockResolvedValue(
+        new Response('{}', { headers: { 'Content-Type': 'application/json' } }),
+      );
 
       const failure = await internals
         .httpGetHtml({ path: '/x' })
         .catch((caught: unknown) => caught);
 
-      expect(failure).toBeInstanceOf(Error);
-      expect((failure as Error).name).toBe('AbortError');
-      expect((failure as Error).message).toContain('time_budget_exceeded');
-      expect(isExpectedAbort(failure)).toBe(true);
-    });
-
-    it('still reports a missing response as a TypeError when nothing was aborted', async () => {
-      const { internals } = makeSupplier();
-      vi.spyOn(internals, 'httpGet').mockResolvedValue(undefined);
-
-      await expect(internals.httpGetHtml({ path: '/x' })).rejects.toThrow(
-        new TypeError('httpGetHtml| Invalid GET response: undefined'),
-      );
+      expect(failure).toBeInstanceOf(SupplierParseError);
+      expect(failure).toMatchObject({
+        message: 'GET response is not HTML',
+        supplier: 'LabStuff',
+        method: 'GET',
+        status: 200,
+      });
     });
   });
 
   describe('httpGetJson', () => {
-    it('logs a missing response at debug when the search was aborted', async () => {
-      const { controller, internals } = makeSupplier();
-      vi.spyOn(internals, 'httpGet').mockResolvedValue(undefined);
-      controller.abort('user_aborted');
-
-      await expect(internals.httpGetJson({ path: '/x' })).resolves.toBeUndefined();
-
-      expect(debug).toHaveBeenCalledWith(
-        'No JSON response because the search was aborted',
-        expect.any(Object),
-      );
-      expect(error).not.toHaveBeenCalled();
-    });
-
-    it('logs a missing response at debug when the request failed, since httpGet already reported it', async () => {
-      const { internals } = makeSupplier();
-      vi.spyOn(internals, 'httpGet').mockResolvedValue(undefined);
-
-      await expect(internals.httpGetJson({ path: '/x' })).resolves.toBeUndefined();
-
-      expect(debug).toHaveBeenCalledWith(
-        'No JSON response because the request failed',
-        expect.any(Object),
-      );
-      expect(error).not.toHaveBeenCalled();
-    });
-
-    it('still logs a response that is not JSON as an error', async () => {
+    it('throws a SupplierParseError when the response is not JSON', async () => {
       const { internals } = makeSupplier();
       vi.spyOn(internals, 'httpGet').mockResolvedValue(
-        new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } }),
+        new Response('<html></html>', {
+          headers: { 'Content-Type': 'text/html', 'Content-Length': '13' },
+        }),
       );
 
-      await expect(internals.httpGetJson({ path: '/x' })).resolves.toBeUndefined();
+      const failure = await internals
+        .httpGetJson({ path: '/x' })
+        .catch((caught: unknown) => caught);
 
-      expect(error).toHaveBeenCalledWith('Invalid HTTP GET JSON response', expect.any(Object));
+      expect(failure).toBeInstanceOf(SupplierParseError);
+      expect(failure).toMatchObject({
+        message: 'GET response is not JSON',
+        status: 200,
+        responseSize: 13,
+      });
+      expect(error).not.toHaveBeenCalled();
+    });
+
+    it('lets an abort from httpGet through unchanged', async () => {
+      const { internals } = makeSupplier();
+      const aborted = new SearchAbortedError('Search aborted: user_aborted');
+      vi.spyOn(internals, 'httpGet').mockRejectedValue(aborted);
+
+      await expect(internals.httpGetJson({ path: '/x' })).rejects.toBe(aborted);
     });
   });
 });

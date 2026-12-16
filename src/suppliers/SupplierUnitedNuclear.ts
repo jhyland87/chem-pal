@@ -1,6 +1,6 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
-import { HttpError } from '@/helpers/exceptions';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import { firstMap, mapDefined } from '@/helpers/utils';
@@ -220,8 +220,8 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price and pack sizes
-   * @throws HttpError when the request fails
-   * @throws Error when the response isn't a product page
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response isn't a product page
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);
@@ -238,7 +238,9 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
     });
     const refreshed = html ? this.applyProductPage(builder, html) : undefined;
     if (!refreshed) {
-      throw new Error(`United Nuclear returned no product page for ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `United Nuclear returned no product page for ${ref.cacheKey}`,
+      );
     }
     return refreshed;
   }
@@ -250,7 +252,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @param path - A path on the store, or an absolute product URL
    * @param params - Query parameters to append
    * @returns The page's HTML
-   * @throws HttpError when the store answers with an error status
+   * @throws SupplierError when the request fails or the store answers with an error status
    * @example
    * ```typescript
    * const html = await this.fetchPage('/index.php', { main_page: 'product_info', products_id: 191 });
@@ -258,10 +260,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
    * @source
    */
   private async fetchPage(path: string, params?: RequestParams): Promise<string> {
-    const response = await this.backgroundFetch(this.href(path, params));
-    if (!response.ok) {
-      throw new HttpError(response.status, response.statusText);
-    }
+    const response = await this.backgroundFetchOk(this.href(path, params));
     return response.text();
   }
 

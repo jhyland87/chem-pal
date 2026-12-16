@@ -1,3 +1,5 @@
+import { getErrorMessage } from '@/helpers/exceptions';
+import { SearchAbortedError, SupplierEmptyResponseError } from '@/helpers/supplierErrors';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { FUZZ_SCORERS, type FuzzScorerFn } from '@/constants/fuzzScorers';
 import { findCAS } from '@/helpers/cas';
@@ -160,10 +162,22 @@ export class SupplierLeroChem extends SupplierBase<Partial<Product>, Product> im
     this.logger.debug('Search pagination', { query, totalPages });
 
     for (let page = 2; page <= totalPages && this.fuzzyFilterAst(cards).length < limit; page++) {
-      const pageResponse = await this.httpGetHtml({
-        path: '/en/search',
-        params: { controller: 'search', s: query, page },
-      });
+      let pageResponse: Maybe<string>;
+      try {
+        pageResponse = await this.httpGetHtml({
+          path: '/en/search',
+          params: { controller: 'search', s: query, page },
+        });
+      } catch (error) {
+        if (error instanceof SearchAbortedError) {
+          throw error;
+        }
+        this.logger.warn(`Failed to fetch page ${page}: ${getErrorMessage(error)}`, {
+          error,
+          page,
+        });
+        break;
+      }
       if (!pageResponse) {
         this.logger.warn('No search response for page', { query, page });
         break;
@@ -233,7 +247,7 @@ export class SupplierLeroChem extends SupplierBase<Partial<Product>, Product> im
   protected parseSearchCards(html: string): Element[] {
     const dom = createDOM(html);
     if (!dom) {
-      throw new Error('No data found when loading search HTML');
+      throw new SupplierEmptyResponseError('No data found when loading search HTML');
     }
     return Array.from(dom.querySelectorAll('article.product-miniature'));
   }

@@ -65,8 +65,13 @@ diff is real.
   already do), and is exported from `priceAlertSuppliers.ts` (bundled into the service worker;
   guarded by `supplierMeta.test.ts`). Then run `pnpm run generate`.
 - `src/background/` — service worker jobs (price alerts).
+- `src/events/` — typed event buses: `searchEvents.ts` (search lifecycle, on `window`) and
+  `supplierEvents.ts` (what a supplier did: requests, products, errors). Suppliers emit these and
+  never call the stats store; `src/utils/statsRecorder.ts` maps events to its counters, started
+  from `src/main.tsx`.
 - `src/utils/` — `ProductBuilder`, `Logger`, `search-query/` (AST parsing), `typeGuards/`.
-- `src/helpers/` — domain parsing: currency, quantity, CAS, SMILES, purity/grade.
+- `src/helpers/` — domain parsing: currency, quantity, CAS, SMILES, purity/grade; plus the typed
+  supplier errors (`supplierErrors.ts`) and the normalizer (`toSupplierError.ts`).
 - `src/components/SearchPanel/` — the results table and search UI (the bulk of the app).
 - `src/_locales/<lang>/messages.json` — 17 locales, Chrome i18n format.
 - `configs/` — vitest, playwright, and typedoc configs. Tests need the config flags.
@@ -110,6 +115,14 @@ Project invariants beyond style, all of which have bitten before:
   setters stay strictly typed.
 - Named imports from `react` (`import { useState } from "react"`), not the default
   namespace import.
+- **Suppliers throw typed errors.** Anything a supplier search throws is a `SupplierError`
+  subclass from `@/helpers/supplierErrors` — never a bare `Error`, `TypeError` or `HttpError`.
+  Throw the most specific one with just a message (the base class adds supplier, query and
+  request): a type guard rejected the shape → `SupplierResponseFormatError`; nothing usable in
+  the body → `SupplierEmptyResponseError`; bad JSON/HTML → `SupplierParseError`; a refetched
+  product is gone → `ProductUnavailableError`. Network, HTTP, 429, bot-check and abort errors
+  come from `SupplierBase.fetch`; don't construct them. The `httpGet*` helpers always throw
+  on failure; they never return `undefined`.
 - **Logger calls are `(message, { details })`**: a message plus at most one details object, never
   a bare value as the second argument (ESLint `no-restricted-syntax` enforces it). For a caught
   error, put its text in the message and the error itself under `error`, and name the catch

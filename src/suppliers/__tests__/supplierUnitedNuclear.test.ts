@@ -5,7 +5,7 @@ import {
   setupChromeStorageMock,
 } from '@/__fixtures__/helpers/chrome/storageMock';
 import { PRODUCT_REFRESH_STATUS } from '@/constants/common';
-import { HttpError } from '@/helpers/exceptions';
+import { SupplierHttpError } from '@/helpers/supplierErrors';
 import type { ProductRef } from '@/helpers/productRef';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -95,6 +95,7 @@ describe('SupplierUnitedNuclear search', () => {
       [
         'https://unitednuclear.com/index.php?main_page=search_result&keyword=sodium' +
           '&search_in_description=0&categories_id=69&inc_subcat=1',
+        undefined,
       ],
     ]);
   });
@@ -102,7 +103,7 @@ describe('SupplierUnitedNuclear search', () => {
   it('fails the search when the store answers with an error status', async () => {
     const { supplier, backgroundFetch } = makeSupplier();
     backgroundFetch.mockResolvedValue(new Response('', { status: 403, statusText: 'Forbidden' }));
-    await expect(supplier.queryProducts('sodium', 10)).rejects.toThrow(HttpError);
+    await expect(supplier.queryProducts('sodium', 10)).rejects.toThrow(SupplierHttpError);
   });
 
   it.for([
@@ -288,7 +289,7 @@ describe('SupplierUnitedNuclear product page', () => {
     const { supplier, backgroundFetch } = makeSupplier(ACETATE);
     const url = 'chemicals-metals-c-69/sodium-acetate-p-191.html';
     const builder = await supplier.getProductData(seed('Sodium Acetate', url));
-    expect(backgroundFetch.mock.calls).toEqual([[`https://unitednuclear.com/${url}`]]);
+    expect(backgroundFetch.mock.calls).toEqual([[`https://unitednuclear.com/${url}`, undefined]]);
     expect(builder?.get('variants')).toHaveLength(3);
   });
 
@@ -338,7 +339,7 @@ describe('SupplierUnitedNuclear refreshProducts', () => {
   it('refetches a product by id with its current price and pack sizes', async () => {
     const { results, calls } = await refresh([ref('191', 'Sodium Acetate')]);
     expect(calls).toEqual([
-      ['https://unitednuclear.com/index.php?main_page=product_info&products_id=191'],
+      ['https://unitednuclear.com/index.php?main_page=product_info&products_id=191', undefined],
     ]);
     expect(results).toMatchObject([
       {

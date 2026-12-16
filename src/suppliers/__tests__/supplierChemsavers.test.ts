@@ -1,6 +1,7 @@
 // ProductBuilder must be imported before SupplierBase/SupplierChemsavers (module-init cycle).
 import { PRODUCT_REFRESH_STATUS } from '@/constants/common';
 import { HttpError } from '@/helpers/exceptions';
+import { toSupplierError } from '@/helpers/toSupplierError';
 import { collectNativePrices } from '@/helpers/priceAlerts';
 import { productSeriesKey, variantSeriesKey } from '@/helpers/priceHistory';
 import { toProductRef, type ProductRef } from '@/helpers/productRef';
@@ -185,7 +186,7 @@ describe('SupplierChemsavers.refreshProducts', () => {
   it('fails the batch instead of reporting unavailable when the request fails', async () => {
     const refs = refsOf(await searchProducts());
     const post = vi.fn(async () => {
-      throw new HttpError(500, 'Server Error');
+      throw toSupplierError(new HttpError(500, 'Server Error'), {});
     });
     const { supplier } = makeSupplier(post);
 
@@ -223,7 +224,7 @@ describe('SupplierChemsavers.refreshProducts', () => {
     const refs = refsOf(await searchProducts());
     const post = vi
       .fn()
-      .mockRejectedValueOnce(new HttpError(401, 'Unauthorized'))
+      .mockRejectedValueOnce(toSupplierError(new HttpError(401, 'Unauthorized'), {}))
       .mockResolvedValueOnce(byIdResponse);
     const { supplier, rehydrate } = makeSupplier(post);
 
@@ -241,7 +242,7 @@ describe('SupplierChemsavers.refreshProducts', () => {
   it('fails when the retry after a 401 is rejected too', async () => {
     const refs = refsOf(await searchProducts());
     const post = vi.fn(async () => {
-      throw new HttpError(401, 'Unauthorized');
+      throw toSupplierError(new HttpError(401, 'Unauthorized'), {});
     });
     const { supplier, rehydrate } = makeSupplier(post);
 
@@ -272,7 +273,7 @@ describe('SupplierChemsavers.refreshProducts', () => {
 
   it('leaves the search path unchanged: a non-401 search error yields no products', async () => {
     const post = vi.fn(async () => {
-      throw new HttpError(500, 'Server Error');
+      throw toSupplierError(new HttpError(500, 'Server Error'), {});
     });
     const { supplier } = makeSupplier(post);
 

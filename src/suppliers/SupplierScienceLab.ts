@@ -10,6 +10,7 @@ import { isHttpResponse } from '@/utils/typeGuards/common';
 import { isScienceLabAttributeResponse } from '@/utils/typeGuards/sciencelab';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import { SearchAbortedError } from '@/helpers/supplierErrors';
 
 // --- Slug → name recovery -------------------------------------------------
 // ScienceLab has no usable search API, so the catalog is pulled from the XML
@@ -493,7 +494,19 @@ export class SupplierScienceLab extends SupplierBase<ScienceLabItem, Product> im
     const seen = new Set<string>();
 
     for (let page = 1; page <= this.maxSitemapPages; page++) {
-      const xml = await this.fetchSitemapPage(page);
+      let xml: Maybe<string>;
+      try {
+        xml = await this.fetchSitemapPage(page);
+      } catch (error) {
+        if (page === 1 || error instanceof SearchAbortedError) {
+          throw error;
+        }
+        this.logger.warn(`Failed to fetch sitemap page ${page}: ${getErrorMessage(error)}`, {
+          error,
+          page,
+        });
+        break;
+      }
       if (!xml) {
         break;
       }

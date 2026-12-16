@@ -287,6 +287,11 @@ declare global {
     uniqueProductCount: number;
     /** Number of exceptions thrown while parsing/processing results */
     parseErrorCount: number;
+    /**
+     * How many times each kind of supplier error was thrown, keyed by its code. Absent on days
+     * recorded before errors were counted, and on days with none.
+     */
+    exceptionCounts?: Partial<Record<import('@/constants/common').SupplierErrorCode, number>>;
   }
 
   /**
@@ -302,6 +307,17 @@ declare global {
    */
   interface SupplierStatsData {
     [dateKey: string]: { [supplierName: string]: SupplierDayStats };
+  }
+
+  /**
+   * The stats of one search run, kept for a short while so the stats panel can show the last
+   * search and the last hour, which the day buckets of {@link SupplierStatsData} can't.
+   */
+  interface SupplierStatsRun {
+    /** Epoch ms the run started; also what identifies it. */
+    startedAt: number;
+    /** What each supplier did during the run. */
+    suppliers: { [supplierName: string]: SupplierDayStats };
   }
 
   /**

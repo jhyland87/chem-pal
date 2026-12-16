@@ -3,18 +3,26 @@ import {
   restoreChromeStorageMock,
   setupChromeStorageMock,
 } from '@/__fixtures__/helpers/chrome/storageMock';
+import {
+  SearchAbortedError,
+  SupplierParseError,
+  SupplierRateLimitError,
+} from '@/helpers/supplierErrors';
 import { toDateKey } from '@/helpers/supplierStats';
-import { clearSupplierStats } from '@/utils/idbCache';
+import {
+  clearSupplierStats,
+  putRecentSupplierStatsRuns,
+  putSupplierStatsEntry,
+} from '@/utils/idbCache';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  beginStatsRun,
   clearStats,
   flushPendingStats,
+  getRecentRuns,
   getStats,
-  incrementFailure,
-  incrementParseError,
-  incrementProductCount,
-  incrementSearchQueryCount,
-  incrementSuccess,
+  incrementCounter,
+  incrementException,
 } from '../SupplierStatsStore';
 
 describe('SupplierStatsStore', () => {
@@ -50,7 +58,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments searchQueryCount for a supplier', async () => {
-    incrementSearchQueryCount('Carolina');
+    incrementCounter('Carolina', 'searchQueryCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -65,9 +73,9 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments successCount for a supplier', async () => {
-    incrementSuccess('Ambeed');
-    incrementSuccess('Ambeed');
-    incrementSuccess('Ambeed');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -79,20 +87,9 @@ describe('SupplierStatsStore', () => {
     expect(stats[today]['Ambeed'].successCount).toBe(3);
   });
 
-  it('records nothing once recording is disabled', async () => {
-    vi.resetModules();
-    const fresh = await import('../SupplierStatsStore');
-    fresh.disableStatsRecording();
-    fresh.incrementSuccess('Ambeed');
-    vi.useRealTimers();
-    await fresh.flushPendingStats();
-
-    expect(await fresh.getStats()).toEqual({});
-  });
-
   it('increments failureCount for a supplier', async () => {
-    incrementFailure('LibertySci');
-    incrementFailure('LibertySci');
+    incrementCounter('LibertySci', 'failureCount');
+    incrementCounter('LibertySci', 'failureCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -105,11 +102,11 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments uniqueProductCount for a supplier', async () => {
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
-    incrementProductCount('Macklin');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
+    incrementCounter('Macklin', 'uniqueProductCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -122,7 +119,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('increments parseErrorCount for a supplier', async () => {
-    incrementParseError('Himedia');
+    incrementCounter('Himedia', 'parseErrorCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -134,12 +131,129 @@ describe('SupplierStatsStore', () => {
     expect(stats[today]['Himedia'].parseErrorCount).toBe(1);
   });
 
+  describe('incrementException', () => {
+    /** Flushes and reads back one supplier's stats for today. */
+    const readToday = async (supplier: string) => {
+      await flushStore();
+      vi.useRealTimers();
+      const stats = await getStats();
+      return stats[toDateKey(new Date())]?.[supplier];
+    };
+
+    it('counts errors under their code, alongside the plain counters', async () => {
+      incrementCounter('Ambeed', 'failureCount');
+      incrementException('Ambeed', new SupplierRateLimitError('429'));
+      incrementException('Ambeed', new SupplierRateLimitError('429'));
+      incrementException('Ambeed', new SupplierParseError('bad json'));
+
+      const day = await readToday('Ambeed');
+      expect(day?.failureCount).toBe(1);
+      expect(day?.exceptionCounts).toEqual({ rate_limited: 2, parse: 1 });
+    });
+
+    it('counts the same error instance only once', async () => {
+      const error = new SupplierParseError('bad json');
+      incrementException('Ambeed', error);
+      incrementException('Ambeed', error);
+      incrementException('Ambeed', error);
+
+      expect((await readToday('Ambeed'))?.exceptionCounts).toEqual({ parse: 1 });
+    });
+
+    it('does not count a stopped search', async () => {
+      incrementException('Ambeed', new SearchAbortedError('stopped'));
+
+      expect(await readToday('Ambeed')).toBeUndefined();
+    });
+
+    it('adds to a day that was stored before exceptions were counted', async () => {
+      const today = toDateKey(new Date());
+      // The IndexedDB mock resolves on real timers.
+      vi.useRealTimers();
+      await putSupplierStatsEntry(today, {
+        Ambeed: {
+          searchQueryCount: 4,
+          successCount: 3,
+          failureCount: 1,
+          uniqueProductCount: 2,
+          parseErrorCount: 0,
+        },
+      });
+      vi.useFakeTimers();
+      incrementException('Ambeed', new SupplierParseError('bad json'));
+
+      const day = await readToday('Ambeed');
+      expect(day?.searchQueryCount).toBe(4);
+      expect(day?.exceptionCounts).toEqual({ parse: 1 });
+    });
+  });
+
+  describe('recent runs', () => {
+    it('records each search run separately, alongside the day totals', async () => {
+      const now = Date.now();
+      vi.setSystemTime(now - 10 * 60_000);
+      beginStatsRun();
+      incrementCounter('Ambeed', 'successCount');
+      incrementCounter('Ambeed', 'successCount');
+      vi.setSystemTime(now);
+      beginStatsRun();
+      incrementCounter('Ambeed', 'successCount');
+      incrementException('Ambeed', new SupplierParseError('Bad JSON'));
+      vi.useRealTimers();
+
+      const runs = await getRecentRuns();
+      const stats = await getStats();
+
+      expect(runs.map((run) => run.suppliers.Ambeed.successCount)).toEqual([2, 1]);
+      expect(runs[1].suppliers.Ambeed.exceptionCounts).toEqual({ parse: 1 });
+      expect(runs[0].startedAt).toBeLessThan(runs[1].startedAt);
+      const total = Object.values(stats).reduce(
+        (sum, dayStats) => sum + (dayStats.Ambeed?.successCount ?? 0),
+        0,
+      );
+      expect(total).toBe(3);
+    });
+
+    it('keeps the recent-runs row out of the day stats', async () => {
+      beginStatsRun();
+      incrementCounter('Ambeed', 'successCount');
+      vi.useRealTimers();
+
+      expect(Object.keys(await getStats())).toEqual([toDateKey(new Date())]);
+    });
+
+    it('drops runs older than the window but always keeps the newest', async () => {
+      vi.useRealTimers();
+      const now = Date.now();
+      await putRecentSupplierStatsRuns([
+        { startedAt: now - 3 * 3_600_000, suppliers: {} },
+        { startedAt: now - 2 * 3_600_000, suppliers: {} },
+      ]);
+      beginStatsRun();
+      incrementCounter('Ambeed', 'successCount');
+      const afterNewRun = await getRecentRuns();
+      expect(afterNewRun).toHaveLength(1);
+      expect(afterNewRun[0].suppliers.Ambeed.successCount).toBe(1);
+    });
+
+    it('clearStats removes the recent runs', async () => {
+      beginStatsRun();
+      incrementCounter('Ambeed', 'successCount');
+      vi.useRealTimers();
+      await flushPendingStats();
+
+      await clearStats();
+
+      expect(await getRecentRuns()).toEqual([]);
+    });
+  });
+
   it('tracks multiple suppliers independently', async () => {
-    incrementSuccess('Carolina');
-    incrementSuccess('Carolina');
-    incrementSuccess('Ambeed');
-    incrementFailure('Ambeed');
-    incrementParseError('LibertySci');
+    incrementCounter('Carolina', 'successCount');
+    incrementCounter('Carolina', 'successCount');
+    incrementCounter('Ambeed', 'successCount');
+    incrementCounter('Ambeed', 'failureCount');
+    incrementCounter('LibertySci', 'parseErrorCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -156,7 +270,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('initializes all fields to zero for new supplier entries', async () => {
-    incrementSuccess('NewSupplier');
+    incrementCounter('NewSupplier', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -174,7 +288,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('clearStats removes all data', async () => {
-    incrementSuccess('Carolina');
+    incrementCounter('Carolina', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -188,7 +302,7 @@ describe('SupplierStatsStore', () => {
     // Simulate many rapid increments that would cause race conditions
     // with a naive read-modify-write approach
     for (let i = 0; i < 20; i++) {
-      incrementSuccess('RapidTest');
+      incrementCounter('RapidTest', 'successCount');
     }
     await flushStore();
 
@@ -202,7 +316,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('stores data keyed by date in IndexedDB', async () => {
-    incrementSuccess('TestSupplier');
+    incrementCounter('TestSupplier', 'successCount');
     await flushStore();
 
     vi.useRealTimers();
@@ -218,7 +332,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('flushPendingStats writes buffered increments without waiting for the debounce timer', async () => {
-    incrementSuccess('EagerFlush');
+    incrementCounter('EagerFlush', 'successCount');
     // Real timers so fake-indexeddb's internal scheduling can actually run;
     // the point under test is that flushPendingStats doesn't need the 500ms
     // FLUSH_DELAY_MS timer advanced to take effect.
@@ -232,7 +346,7 @@ describe('SupplierStatsStore', () => {
   });
 
   it('flushes buffered increments when the document becomes hidden', async () => {
-    incrementSuccess('HiddenFlush');
+    incrementCounter('HiddenFlush', 'successCount');
     vi.useRealTimers();
     // No debounce wait — this simulates the popup closing before the timer fires.
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });

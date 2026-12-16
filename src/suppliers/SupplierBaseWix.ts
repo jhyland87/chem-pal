@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -149,7 +150,7 @@ export abstract class SupplierBaseWix
    *
    * @param graphQLVariables - The query's variables, including its filter
    * @returns The matching products
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * await this.fetchProducts(this.getGraphQLVariables('acetone')); // [{ id: 'd1e2…', … }]
@@ -172,7 +173,7 @@ export abstract class SupplierBaseWix
     });
 
     if (!isValidSearchResponse(response)) {
-      throw new Error('Invalid or empty Wix query response', {
+      throw new SupplierResponseFormatError('Invalid or empty Wix query response', {
         cause: { response, graphQLQuery, graphQLVariables, supplier: this.supplierName },
       });
     }
@@ -184,7 +185,7 @@ export abstract class SupplierBaseWix
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);

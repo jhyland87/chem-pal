@@ -1,3 +1,4 @@
+import { SearchAbortedError, SupplierEmptyResponseError } from '@/helpers/supplierErrors';
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity } from '@/helpers/quantity';
 import { createDOM } from '@/helpers/request';
@@ -203,7 +204,7 @@ export class SupplierS3Chemicals
   protected fuzzHtmlResponse(query: string, response: string): Element[] {
     const parsedHTML = createDOM(response);
     if (!parsedHTML || parsedHTML === null) {
-      throw new Error('No data found when loading HTML');
+      throw new SupplierEmptyResponseError('No data found when loading HTML');
     }
 
     const productContainers = parsedHTML.querySelectorAll('div.product--box.box--basic');
@@ -620,10 +621,22 @@ export class SupplierS3Chemicals
         const others = group.options.filter((o) => o.value !== selectedOption?.value);
         const fetched = await Promise.all(
           others.map(async (opt) => {
-            const html = await this.httpGetHtml({
-              path: baseUrl,
-              params: { template: 'ajax', [group.selectName]: opt.value },
-            });
+            let html: Maybe<string>;
+            try {
+              html = await this.httpGetHtml({
+                path: baseUrl,
+                params: { template: 'ajax', [group.selectName]: opt.value },
+              });
+            } catch (error) {
+              if (error instanceof SearchAbortedError) {
+                throw error;
+              }
+              this.logger.warn(`Failed to fetch variant page: ${getErrorMessage(error)}`, {
+                error,
+                variant: opt.value,
+              });
+              return undefined;
+            }
             if (!html) return undefined;
             const dom = createDOM(html);
             const details = dom.querySelector('div.product--details') ?? dom;

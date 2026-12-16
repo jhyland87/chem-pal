@@ -293,6 +293,8 @@ export interface SupplierSearchTally {
   requestsFailed: number;
   /** Responses or products that could not be parsed. */
   parseErrors: number;
+  /** How many supplier errors of each kind were thrown; absent when there were none. */
+  exceptions?: Partial<Record<SupplierErrorCode, number>>;
   /** Requests answered `429 Too Many Requests`. */
   rateLimitedRequests: number;
 }
@@ -313,6 +315,47 @@ export const SUPPLIER_FAILURE_REASON = {
 
 export type SupplierFailureReason =
   (typeof SUPPLIER_FAILURE_REASON)[keyof typeof SUPPLIER_FAILURE_REASON];
+
+/**
+ * The kind of failure a supplier error represents. Each `SupplierError` subclass has
+ * exactly one code, so a `catch` (or a stats chart) can branch on it without `instanceof`.
+ * @category Constants
+ * @source
+ */
+export const SUPPLIER_ERROR_CODE = {
+  /** The request never got an answer: DNS, offline, connection refused. */
+  NETWORK: 'network',
+  /** The request took too long. */
+  TIMEOUT: 'timeout',
+  /** The supplier answered with a non-2xx status not covered by a narrower code. */
+  HTTP: 'http',
+  /** The supplier is throttling requests (`429`). */
+  RATE_LIMITED: 'rate_limited',
+  /** A bot check (Cloudflare, a WAF, a captcha) answered instead of the supplier. */
+  CHALLENGE: 'challenge',
+  /** The supplier refused the credentials: `401`, a rejected API key or token. */
+  AUTH: 'auth',
+  /** The response arrived but could not be used. */
+  BAD_RESPONSE: 'bad_response',
+  /** The supplier's site is down or switched off, as reported by its CDN or store platform. */
+  UNAVAILABLE: 'unavailable',
+  /** The response had no body. */
+  EMPTY_RESPONSE: 'empty_response',
+  /** The body was not valid JSON or HTML. */
+  PARSE: 'parse',
+  /** The body parsed, but did not have the shape the supplier class expects. */
+  UNEXPECTED_FORMAT: 'unexpected_format',
+  /** The supplier class made more requests than its hard limit allows. */
+  REQUEST_LIMIT: 'request_limit',
+  /** The supplier no longer lists the product. */
+  PRODUCT_UNAVAILABLE: 'product_unavailable',
+  /** The search was stopped by the user or by its time budget. */
+  ABORTED: 'aborted',
+  /** Something else was thrown while handling the supplier, usually a bug in its class. */
+  UNEXPECTED: 'unexpected',
+} as const;
+
+export type SupplierErrorCode = (typeof SUPPLIER_ERROR_CODE)[keyof typeof SUPPLIER_ERROR_CODE];
 
 /**
  * Represents the availability of a product

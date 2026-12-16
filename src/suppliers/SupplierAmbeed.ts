@@ -1,5 +1,10 @@
+import {
+  ProductUnavailableError,
+  SearchAbortedError,
+  SupplierResponseFormatError,
+  SupplierUnexpectedError,
+} from '@/helpers/supplierErrors';
 import { AVAILABILITY, CACHE } from '@/constants/common';
-import { HttpStatus } from '@/constants/httpStatus';
 import { getCookie } from '@/helpers/cookies';
 import { getUserCountryName } from '@/helpers/country';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -30,7 +35,7 @@ import {
 } from '@/utils/typeGuards/ambeed';
 import type { JsonValue } from 'type-fest';
 import { SupplierBase } from './SupplierBase';
-import { getErrorMessage, HttpError } from '@/helpers/exceptions';
+import { getErrorMessage } from '@/helpers/exceptions';
 
 // Decoder for ambeed's am-new2.woff cmap-substitution font.
 // Source codepoint -> visible character. Verified: "łÇÊ¶ÊÊ" -> "$10.00".
@@ -639,7 +644,7 @@ export class SupplierAmbeed
   protected getSign(data: Record<string, unknown> | string, mode: 0 | 1): string {
     if (mode === 1) {
       if (typeof data === 'string') {
-        throw new Error('getSign mode 1 requires a plain object');
+        throw new SupplierUnexpectedError('getSign mode 1 requires a plain object');
       }
 
       let query = objectToQueryString(data);
@@ -797,7 +802,16 @@ export class SupplierAmbeed
     return (async () => {
       await this.setXsrfToken();
       await this.setCountryCookie(await getUserCountryName());
-      await this.getCountryCookie();
+      try {
+        await this.getCountryCookie();
+      } catch (error) {
+        if (error instanceof SearchAbortedError) {
+          throw error;
+        }
+        this.logger.warn(`Failed to read the country cookie: ${getErrorMessage(error)}`, {
+          error,
+        });
+      }
     })();
   }
 
@@ -1150,8 +1164,8 @@ export class SupplierAmbeed
    *
    * @param builder - A builder seeded from a product ref
    * @returns The same builder, priced
-   * @throws HttpError `NOT_FOUND` when Ambeed no longer lists the product
-   * @throws Error when the response is invalid or has no priced size
+   * @throws ProductUnavailableError when Ambeed no longer lists the product
+   * @throws SupplierResponseFormatError when the response is invalid or has no priced size
    * @example
    * ```typescript
    * await this.refreshPrices(seed); // seed.get('price') === 10
@@ -1164,15 +1178,15 @@ export class SupplierAmbeed
     const id = builder.get('id');
     const sku = builder.get('sku');
     if (id == null) {
-      throw new Error('Ambeed product ref has no product id');
+      throw new SupplierUnexpectedError('Ambeed product ref has no product id');
     }
 
     const response = await this.fetchProductPrice(String(id));
     if (!response) {
-      throw new Error('Invalid Ambeed product price response');
+      throw new SupplierResponseFormatError('Invalid Ambeed product price response');
     }
     if (response.value.proInfo.p_status === false) {
-      throw new HttpError(HttpStatus.NOT_FOUND, 'Ambeed no longer lists the product');
+      throw new ProductUnavailableError('Ambeed no longer lists the product');
     }
 
     const priceList = this.getPriceVariants(response.value).map((row) =>
@@ -1180,7 +1194,7 @@ export class SupplierAmbeed
     );
     const mainVariant = this.addPriceListVariants(builder, priceList, String(title));
     if (!mainVariant) {
-      throw new Error('Ambeed product price response has no priced size');
+      throw new SupplierResponseFormatError('Ambeed product price response has no priced size');
     }
 
     // The headline variant carries the size's own title, id and sku; restore the product's.
@@ -1433,7 +1447,7 @@ export class SupplierAmbeed
    * products for that CAS.
    * @param cas - The CAS number to look up
    * @returns The validated CAS search response
-   * @throws Error if the response does not match the expected structure
+   * @throws SupplierResponseFormatError if the response does not match the expected structure
    * @example
    * ```js
    * const response = await this.getSearchProductAndRecommendedProductsByCAS("108-24-7");

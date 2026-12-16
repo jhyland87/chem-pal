@@ -1,3 +1,5 @@
+import { getErrorMessage } from '@/helpers/exceptions';
+import { SearchAbortedError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { findCAS } from '@/helpers/cas';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -110,10 +112,22 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
   ): Promise<ProductBuilder<Product>[] | void> {
     const products: FichemaProduct[] = [];
     for (let page = 1; page <= this.httpRequestHardLimit; page++) {
-      const response = await this.httpGetJson({
-        path: SupplierFichema.SEARCH_PATH,
-        params: { controller: 'search', s: this.effectiveQuery, page },
-      });
+      let response: unknown;
+      try {
+        response = await this.httpGetJson({
+          path: SupplierFichema.SEARCH_PATH,
+          params: { controller: 'search', s: this.effectiveQuery, page },
+        });
+      } catch (error) {
+        if (page === 1 || error instanceof SearchAbortedError) {
+          throw error;
+        }
+        this.logger.warn(`Failed to fetch page ${page}: ${getErrorMessage(error)}`, {
+          error,
+          page,
+        });
+        break;
+      }
       if (!isFichemaSearchResponse(response)) {
         this.logger.warn('Invalid search response', { query, page, response });
         if (page === 1) return;
@@ -206,8 +220,8 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
    * @param builder - A builder seeded from the ref
    * @param ref - The product to refetch
    * @returns The builder, with current price and the pack size from its title
-   * @throws HttpError when the request fails
-   * @throws Error when the response carries no price
+   * @throws SupplierHttpError when the request fails
+   * @throws SupplierResponseFormatError when the response carries no price
    * @example
    * ```typescript
    * const refreshed = await this.refetchProduct(builder, ref);
@@ -228,7 +242,6 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
         qty: 1,
       },
       headers: { accept: 'application/json' },
-      rethrowErrors: true,
     });
     const body: unknown = await response?.json();
     const price = isFichemaProductRefresh(body)
@@ -239,7 +252,9 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
         )
       : Number.NaN;
     if (!(price > 0)) {
-      throw new Error(`Fichema returned no price for product ${ref.cacheKey}`);
+      throw new SupplierResponseFormatError(
+        `Fichema returned no price for product ${ref.cacheKey}`,
+      );
     }
 
     // The refresh response has no product name, so the pickup-only marker is read from its URL.

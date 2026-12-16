@@ -19,6 +19,16 @@ In a built extension, `window.chempal.backgroundFetch(url)` fetches through the 
 exactly as the supplier does, which is the quickest way to see what the extension sees
 (see `src/utils/debugConsole.ts`).
 
+Read the error before the markup. Every failure is a `SupplierError` with a `code`, and
+`status`, `url` and `sentQuery` (the term actually sent, which can differ from what the user
+typed) say what was requested; the stats panel's Exceptions tab counts them per supplier per
+day. A `SupplierResponseFormatError` or `SupplierEmptyResponseError` means the shape
+changed (fix the parser or its type guard); `SupplierParseError` means the body isn't the
+expected JSON/HTML; `SupplierChallengeError`, `SupplierAuthError` or a 403 point at a bot
+check or key, not markup. `ProductUnavailableError` is a delisted product, not a break. `SupplierUnavailableError`
+means the store itself is down (a Cloudflare `52x`/`530`, a disabled Shopify shop): wait, don't fix.
+Source of truth: `src/helpers/supplierErrors.ts`.
+
 ## 2. Update the fixture first
 
 Replace the stale fixture with a fresh captured response (trim it, keep one or two products,
@@ -31,6 +41,8 @@ pnpm test:run src/suppliers/__tests__/supplier<Name>.test.ts
 ## 3. Fix the parser
 
 Change the supplier class, not the shared base, unless several suppliers share the break.
+Keep throwing the most specific `SupplierError` subclass (never a bare `Error`); the `httpGet*`
+helpers throw on failure, so don't add `if (!response) return` guards.
 Read the invariants in `src/suppliers/AGENTS.md` before editing. If the host changed, update
 `baseURL`/`apiURL` and the `public/manifest.json` host permissions together
 (`requiredHosts.test.ts` checks they agree).

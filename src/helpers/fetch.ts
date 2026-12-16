@@ -23,19 +23,24 @@ const MAX_ERROR_BODY_LENGTH = 1000;
 /**
  * Reads the text of a failed response so callers can see why the server refused the request.
  * @param response - The non-OK response (a clone, so the original stays readable)
- * @returns The body truncated to `MAX_ERROR_BODY_LENGTH` characters, or `undefined` if unreadable
+ * @returns The body truncated to `MAX_ERROR_BODY_LENGTH` characters and its full size in bytes;
+ * both `undefined` if the body is unreadable
  * @example
  * ```typescript
- * await readErrorBody(new Response('INVALID_API_KEY', { status: 400 })); // 'INVALID_API_KEY'
+ * await readErrorBody(new Response('INVALID_API_KEY', { status: 400 }));
+ * // { body: 'INVALID_API_KEY', bodySize: 15 }
  * ```
  * @source
  */
-async function readErrorBody(response: Response): Promise<string | undefined> {
+async function readErrorBody(response: Response): Promise<{ body?: string; bodySize?: number }> {
   try {
     const text = await response.clone().text();
-    return text.slice(0, MAX_ERROR_BODY_LENGTH);
+    return {
+      body: text.slice(0, MAX_ERROR_BODY_LENGTH),
+      bodySize: new TextEncoder().encode(text).length,
+    };
   } catch {
-    return undefined;
+    return {};
   }
 }
 
@@ -115,6 +120,30 @@ export async function generateRequestHash(
 
   const dataString = JSON.stringify(data);
   return generateSimpleHash(dataString);
+}
+
+/**
+ * Builds the {@link HttpError} for a response with an error status, keeping its headers and the
+ * start of its body so the cause (a bot check, a rate limit) can be told from it later. Reads the
+ * response's body, so pass a clone if it is needed afterwards.
+ * @category Helpers
+ * @param response - The failed response
+ * @returns The error describing it
+ * @example
+ * ```typescript
+ * const response = new Response('Slow down', { status: 429, headers: { 'retry-after': '30' } });
+ * const error = await httpErrorFromResponse(response);
+ * error.status;                 // 429
+ * error.headers['retry-after']; // '30'
+ * ```
+ * @source
+ */
+export async function httpErrorFromResponse(response: Response): Promise<HttpError> {
+  const { body, bodySize } = await readErrorBody(response);
+  return new HttpError(response.status, response.statusText, body, {
+    headers: Object.fromEntries(response.headers.entries()),
+    bodySize,
+  });
 }
 
 /**
@@ -200,11 +229,7 @@ export async function fetchDecorator(
     if (aggregateRequestClone && aggregateResponseClone) {
       await addCapturedResponse(aggregateRequestClone, aggregateResponseClone);
     }
-    throw new HttpError(
-      clonedResponse.status,
-      clonedResponse.statusText,
-      await readErrorBody(clonedResponse),
-    );
+    throw await httpErrorFromResponse(clonedResponse);
   }
 
   const contentType = clonedResponse.headers.get('content-type') || '';

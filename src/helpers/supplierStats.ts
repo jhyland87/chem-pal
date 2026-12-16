@@ -9,13 +9,35 @@
  * @source
  */
 
+import { stats as statsConfig } from '@/../config.json';
+import {
+  SUPPLIER_ERROR_CODE,
+  type SupplierErrorCode,
+  type SupplierOutcome,
+} from '@/constants/common';
+
 /**
  * Selectable window for the stats views.
  * @category Helpers
  * @group Types
  * @source
  */
-export type StatsRange = 'all' | 'today' | 'week' | 'month' | 'last7' | 'last30';
+export type StatsRange =
+  | 'all'
+  | 'today'
+  | 'week'
+  | 'month'
+  | 'last7'
+  | 'last30'
+  | 'lastHour'
+  | 'lastSearch';
+
+/**
+ * How far back the recent search runs reach, and so the width of the `lastHour` range.
+ * @category Helpers
+ * @source
+ */
+export const RECENT_WINDOW_MS = statsConfig.recentWindowMinutes * 60_000;
 
 /**
  * Ordered range options for the dropdown, each with its i18n label key. Ordered
@@ -31,6 +53,8 @@ export const STATS_RANGES: ReadonlyArray<{ value: StatsRange; labelKey: string }
   { value: 'month', labelKey: 'stats_range_month' },
   { value: 'week', labelKey: 'stats_range_week' },
   { value: 'today', labelKey: 'stats_range_today' },
+  { value: 'lastHour', labelKey: 'stats_range_last_hour' },
+  { value: 'lastSearch', labelKey: 'stats_range_last_search' },
 ];
 
 /**
@@ -121,6 +145,111 @@ export function filterStatsByRange(
     }
   }
   return filtered;
+}
+
+/**
+ * Adds one supplier's counters, including its per-exception counts, onto another's.
+ * @param into - The stats to add to, changed in place.
+ * @param from - The stats to add.
+ * @example
+ * ```ts
+ * addSupplierStats(total, { ...zeros, successCount: 2, exceptionCounts: { parse: 1 } });
+ * // total.successCount is up by 2 and total.exceptionCounts.parse by 1
+ * ```
+ * @source
+ */
+function addSupplierStats(into: SupplierDayStats, from: SupplierDayStats): void {
+  into.searchQueryCount += from.searchQueryCount;
+  into.successCount += from.successCount;
+  into.failureCount += from.failureCount;
+  into.uniqueProductCount += from.uniqueProductCount;
+  into.parseErrorCount += from.parseErrorCount;
+  for (const [code, count] of Object.entries(from.exceptionCounts ?? {})) {
+    if (!isSupplierErrorCode(code)) {
+      continue;
+    }
+    into.exceptionCounts ??= {};
+    into.exceptionCounts[code] = (into.exceptionCounts[code] ?? 0) + count;
+  }
+}
+
+/**
+ * Builds day-keyed stats from the recent search runs, for the two ranges the day buckets are too
+ * coarse for: `lastSearch` keeps only the newest run, `lastHour` the runs that started within
+ * {@link RECENT_WINDOW_MS} of `now`. Runs are grouped under the local day they started on.
+ * @param runs - The recent runs, in any order.
+ * @param range - `lastSearch` or `lastHour`.
+ * @param now - Reference time; defaults to the current time. Injectable for tests.
+ * @returns The selected runs' stats, in the same shape as the recorded days.
+ * @example
+ * ```ts
+ * const now = new Date('2026-07-18T10:00:00');
+ * const runs = [
+ *   { startedAt: now.getTime() - 2 * 3_600_000, suppliers: { Ambeed: { ...zeros, successCount: 4 } } },
+ *   { startedAt: now.getTime() - 600_000, suppliers: { Ambeed: { ...zeros, successCount: 1 } } },
+ *   { startedAt: now.getTime() - 60_000, suppliers: { VWR: { ...zeros, failureCount: 2 } } },
+ * ];
+ * recentRunsToStats(runs, 'lastSearch', now);
+ * // => { '2026-07-18': { VWR: { …, failureCount: 2 } } }
+ * recentRunsToStats(runs, 'lastHour', now);
+ * // => { '2026-07-18': { Ambeed: { …, successCount: 1 }, VWR: { …, failureCount: 2 } } }
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function recentRunsToStats(
+  runs: readonly SupplierStatsRun[],
+  range: 'lastHour' | 'lastSearch',
+  now: Date = new Date(),
+): SupplierStatsData {
+  const newest = Math.max(...runs.map((run) => run.startedAt));
+  const earliest = range === 'lastSearch' ? newest : now.getTime() - RECENT_WINDOW_MS;
+  const result: SupplierStatsData = {};
+  for (const run of runs) {
+    if (run.startedAt < earliest) {
+      continue;
+    }
+    const day = (result[toDateKey(new Date(run.startedAt))] ??= {});
+    for (const [supplier, supplierStats] of Object.entries(run.suppliers)) {
+      day[supplier] ??= {
+        searchQueryCount: 0,
+        successCount: 0,
+        failureCount: 0,
+        uniqueProductCount: 0,
+        parseErrorCount: 0,
+      };
+      addSupplierStats(day[supplier], supplierStats);
+    }
+  }
+  return result;
+}
+
+/**
+ * Picks the stats a range shows: the recent runs for `lastSearch` and `lastHour`, and the
+ * recorded days (see {@link filterStatsByRange}) for every other range.
+ * @param stats - All recorded stats, keyed by date then supplier.
+ * @param runs - The recent search runs.
+ * @param range - The selected range.
+ * @param now - Reference time; defaults to the current time. Injectable for tests.
+ * @returns The stats inside the range, keyed by date then supplier.
+ * @example
+ * ```ts
+ * selectStatsForRange(stats, runs, 'last7'); // => the last seven recorded days
+ * selectStatsForRange(stats, runs, 'lastSearch'); // => only the newest search's stats
+ * ```
+ * @category Helpers
+ * @source
+ */
+export function selectStatsForRange(
+  stats: SupplierStatsData,
+  runs: readonly SupplierStatsRun[],
+  range: StatsRange,
+  now: Date = new Date(),
+): SupplierStatsData {
+  if (range === 'lastHour' || range === 'lastSearch') {
+    return recentRunsToStats(runs, range, now);
+  }
+  return filterStatsByRange(stats, range, now);
 }
 
 /**
@@ -272,4 +401,129 @@ export function classifySupplierHealth(
 
   const status = SEVERITY_ORDER.find((candidate) => reasons.includes(candidate)) ?? 'ok';
   return { status, reasons };
+}
+
+/**
+ * One supplier's exceptions over the selected range, for the Exceptions tab.
+ * @category Helpers
+ * @group Types
+ * @source
+ */
+export interface SupplierExceptionRow {
+  /** The supplier's name. */
+  supplier: string;
+  /** Every exception the supplier threw in the range. */
+  total: number;
+  /** How many of each kind it threw, keyed by error code. Kinds it never threw are absent. */
+  counts: Partial<Record<SupplierErrorCode, number>>;
+}
+
+/**
+ * Narrows a stored exception key to a known error code. Stored data outlives the code that
+ * wrote it, so a code removed in a later version must not reach the chart.
+ * @param value - A key read from a day's `exceptionCounts`
+ * @returns `true` for one of the `SUPPLIER_ERROR_CODE` values
+ * @example
+ * ```ts
+ * isSupplierErrorCode('rate_limited'); // true
+ * isSupplierErrorCode('gremlins');     // false
+ * ```
+ * @source
+ */
+function isSupplierErrorCode(value: string): value is SupplierErrorCode {
+  return Object.values<string>(SUPPLIER_ERROR_CODE).includes(value);
+}
+
+/**
+ * Adds up how many times each supplier threw each kind of exception across the given days.
+ * Pass it the output of {@link filterStatsByRange} to respect the selected range. Suppliers
+ * that threw nothing are left out; the rest come back with the most exceptions first.
+ * @param stats - Recorded stats, keyed by date then supplier.
+ * @returns One row per supplier that threw at least one exception.
+ * @example
+ * ```ts
+ * aggregateExceptionCounts({
+ *   '2026-07-17': { Ambeed: { ...counters, exceptionCounts: { rate_limited: 2 } } },
+ *   '2026-07-18': {
+ *     Ambeed: { ...counters, exceptionCounts: { rate_limited: 1, parse: 1 } },
+ *     Loudwolf: { ...counters },
+ *   },
+ * });
+ * // => [{ supplier: 'Ambeed', total: 4, counts: { rate_limited: 3, parse: 1 } }]
+ * ```
+ * @category Helpers
+ * @group Stats
+ * @source
+ */
+export function aggregateExceptionCounts(stats: SupplierStatsData): SupplierExceptionRow[] {
+  const bySupplier = new Map<string, SupplierExceptionRow>();
+  for (const day of Object.values(stats)) {
+    for (const [supplier, dayStats] of Object.entries(day)) {
+      for (const [code, count] of Object.entries(dayStats.exceptionCounts ?? {})) {
+        if (!isSupplierErrorCode(code) || !(count > 0)) {
+          continue;
+        }
+        const row = bySupplier.get(supplier) ?? { supplier, total: 0, counts: {} };
+        row.counts[code] = (row.counts[code] ?? 0) + count;
+        row.total += count;
+        bySupplier.set(supplier, row);
+      }
+    }
+  }
+  return [...bySupplier.values()].sort(
+    (a, b) => b.total - a.total || a.supplier.localeCompare(b.supplier),
+  );
+}
+
+/**
+ * The supplier errors thrown during one search, for the end-of-search analytics event.
+ * @category Helpers
+ * @group Types
+ * @source
+ */
+export interface SearchExceptionSummary {
+  /** Every supplier error thrown during the search. */
+  total: number;
+  /** How many of each kind were thrown, keyed by error code. */
+  byType: Partial<Record<SupplierErrorCode, number>>;
+  /** The same counts per supplier. Suppliers that threw nothing are absent. */
+  bySupplier: Record<string, Partial<Record<SupplierErrorCode, number>>>;
+}
+
+/**
+ * Adds up the supplier errors thrown during one search from each supplier's outcome.
+ * @param outcomes - How each supplier's part of the search ended.
+ * @returns The total, the counts by error code, and the counts by supplier.
+ * @example
+ * ```ts
+ * summarizeSearchExceptions([
+ *   { supplier: 'Ambeed', status: 'rate_limited', resultCount: 0,
+ *     tally: { ...counts, exceptions: { rate_limited: 3 } } },
+ *   { supplier: 'VWR', status: 'ok', resultCount: 4,
+ *     tally: { ...counts, exceptions: { parse: 1, rate_limited: 1 } } },
+ *   { supplier: 'Loudwolf', status: 'ok', resultCount: 2 },
+ * ]);
+ * // => { total: 5, byType: { rate_limited: 4, parse: 1 },
+ * //      bySupplier: { Ambeed: { rate_limited: 3 }, VWR: { parse: 1, rate_limited: 1 } } }
+ * ```
+ * @category Helpers
+ * @group Stats
+ * @source
+ */
+export function summarizeSearchExceptions(
+  outcomes: readonly SupplierOutcome[],
+): SearchExceptionSummary {
+  const summary: SearchExceptionSummary = { total: 0, byType: {}, bySupplier: {} };
+  for (const { supplier, tally } of outcomes) {
+    for (const [code, count] of Object.entries(tally?.exceptions ?? {})) {
+      if (!isSupplierErrorCode(code) || !(count > 0)) {
+        continue;
+      }
+      summary.total += count;
+      summary.byType[code] = (summary.byType[code] ?? 0) + count;
+      summary.bySupplier[supplier] ??= {};
+      summary.bySupplier[supplier][code] = (summary.bySupplier[supplier][code] ?? 0) + count;
+    }
+  }
+  return summary;
 }

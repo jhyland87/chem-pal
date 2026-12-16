@@ -7,21 +7,31 @@
  * Uses an in-memory buffer to avoid race conditions from concurrent
  * fire-and-forget writes. Flushes to IndexedDB on a debounced timer.
  *
+ * Suppliers don't call this module. They emit supplier events, and {@link "./statsRecorder"}
+ * turns those into the increments below.
+ *
  * All stat calls use `supplierName` from SupplierBase (e.g. "Carolina"),
  * NOT the class name (e.g. "SupplierCarolina"), to keep keys consistent.
  *
  * Cached responses do NOT increment HTTP or product counts.
  * Auto-prunes entries older than 30 days on each flush.
  *
+ * Every increment is also recorded against the search run it belongs to, kept for
+ * `stats.recentWindowMinutes`, so the panel can show the last search and the last hour.
+ *
  * @category Utils
  * @source
  */
 
-import { toDateKey } from '@/helpers/supplierStats';
+import type { SupplierErrorCode } from '@/constants/common';
+import { SearchAbortedError, type SupplierError } from '@/helpers/supplierErrors';
+import { RECENT_WINDOW_MS, toDateKey } from '@/helpers/supplierStats';
 import {
   getSupplierStatsEntry,
   putSupplierStatsEntry,
   getAllSupplierStats,
+  getRecentSupplierStatsRuns,
+  putRecentSupplierStatsRuns,
   deleteSupplierStatsEntries,
   clearSupplierStats as idbClearSupplierStats,
 } from '@/utils/idbCache';
@@ -33,9 +43,33 @@ const logger = new Logger('SupplierStatsStore');
 const RETENTION_DAYS = 30;
 const FLUSH_DELAY_MS = 500;
 
-/** In-memory pending increments, keyed by date:supplier:field */
-const pendingIncrements: Map<string, number> = new Map();
+/**
+ * The plain counters of a supplier's day, i.e. everything but the per-exception breakdown.
+ * @category Utils
+ * @source
+ */
+export type SupplierCounter = Exclude<keyof SupplierDayStats, 'exceptionCounts'>;
+
+/** One buffered increment: either to a counter (`field`) or to an exception's count (`code`). */
+interface PendingIncrement {
+  readonly date: string;
+  /** Start time of the search run the increment belongs to. */
+  readonly run: number;
+  readonly supplier: string;
+  readonly field?: SupplierCounter;
+  readonly code?: SupplierErrorCode;
+  delta: number;
+}
+
+/** In-memory pending increments, keyed by date, run, supplier and counter. */
+const pendingIncrements: Map<string, PendingIncrement> = new Map();
+
+/** Errors already counted, so one that is caught and rethrown at several levels counts once. */
+const countedErrors = new WeakSet<SupplierError>();
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Start time of the search run increments are currently recorded against. */
+let currentRunStartedAt: number | undefined;
 
 /**
  * Returns today's date as YYYY-MM-DD for data grouping, in local time. These
@@ -61,32 +95,92 @@ const EMPTY_STATS: SupplierDayStats = {
   parseErrorCount: 0,
 };
 
-/** Whether increments are recorded; see {@link disableStatsRecording}. */
-let recordingEnabled = true;
-
 /**
- * Stops recording supplier stats in this context. The service worker calls this so scheduled
- * price checks don't inflate stats that describe the user's own searches.
+ * Starts a new search run: increments made from now on are recorded against it. Call it when a
+ * search starts, so the stats panel's "last search" range covers exactly that search.
  * @category Utils
  * @example
  * ```ts
- * disableStatsRecording();
+ * beginStatsRun();
+ * incrementCounter('Ambeed', 'successCount'); // counted in today's stats and in the new run
  * ```
  * @source
  */
-export function disableStatsRecording(): void {
-  recordingEnabled = false;
+export function beginStatsRun(): void {
+  currentRunStartedAt = Date.now();
 }
 
 /**
- * Buffer an increment in memory and schedule a debounced flush to storage.
+ * The run increments belong to right now, starting one if no search has begun in this context.
+ * @returns The run's start time in epoch ms.
  * @source
  */
-function bufferIncrement(supplier: string, field: keyof SupplierDayStats): void {
-  if (!recordingEnabled) return;
-  const key = `${todayDateKey()}:${supplier}:${field}`;
-  pendingIncrements.set(key, (pendingIncrements.get(key) ?? 0) + 1);
+function currentRun(): number {
+  currentRunStartedAt ??= Date.now();
+  return currentRunStartedAt;
+}
+
+/**
+ * Adds one to a supplier's counter for today and for the current search run. Buffered in memory
+ * and flushed to storage on a debounce.
+ * @category Utils
+ * @param supplier - The supplier's name (`supplierName`, not the class name)
+ * @param field - The counter to increment
+ * @example
+ * ```ts
+ * incrementCounter('Ambeed', 'successCount');
+ * incrementCounter('Ambeed', 'parseErrorCount');
+ * ```
+ * @source
+ */
+export function incrementCounter(supplier: string, field: SupplierCounter): void {
+  addPending({ date: todayDateKey(), run: currentRun(), supplier, field, delta: 1 });
   scheduleFlush();
+}
+
+/**
+ * Adds an increment to the buffer, merging it into a pending one for the same counter.
+ * @param increment - The increment to buffer
+ * @example
+ * ```ts
+ * addPending({ date: '2026-07-18', run, supplier: 'Ambeed', field: 'successCount', delta: 1 });
+ * addPending({ date: '2026-07-18', run, supplier: 'Ambeed', code: 'rate_limited', delta: 1 });
+ * ```
+ * @source
+ */
+function addPending(increment: PendingIncrement): void {
+  const counter = increment.field ?? `exception:${increment.code}`;
+  const key = [increment.date, increment.run, increment.supplier, counter].join('\u0000');
+  const existing = pendingIncrements.get(key);
+  if (existing) {
+    existing.delta += increment.delta;
+    return;
+  }
+  pendingIncrements.set(key, { ...increment });
+}
+
+/**
+ * Applies one buffered increment to a supplier's stats for the day.
+ * @param stats - The supplier's stats, changed in place
+ * @param increment - The increment to apply
+ * @example
+ * ```ts
+ * applyIncrement(stats, { date, run, supplier, code: 'parse', delta: 2 });
+ * // stats.exceptionCounts.parse goes up by 2
+ * ```
+ * @source
+ */
+function applyIncrement(stats: SupplierDayStats, increment: PendingIncrement): void {
+  if (increment.field !== undefined) {
+    stats[increment.field] += increment.delta;
+    return;
+  }
+  if (increment.code === undefined) {
+    return;
+  }
+  stats.exceptionCounts ??= {};
+  stats.exceptionCounts[increment.code] =
+    (stats.exceptionCounts[increment.code] ?? 0) + increment.delta;
 }
 
 /** Schedule a flush if one isn't already pending */
@@ -110,36 +204,69 @@ async function flushToStorage(): Promise<void> {
   pendingIncrements.clear();
 
   // Group increments by date
-  const byDate: Record<string, Array<[string, string, keyof SupplierDayStats, number]>> = {};
-  for (const [key, delta] of batch) {
-    // Keys are built internally by bufferIncrement as `date:supplier:field`, so the
-    // tuple shape is guaranteed; split() only ever returns the wider string[] type.
-    const [date, supplier, field] = key.split(':') as [string, string, keyof SupplierDayStats];
-    if (!byDate[date]) byDate[date] = [];
-    byDate[date].push([date, supplier, field, delta]);
+  const byDate = new Map<string, PendingIncrement[]>();
+  for (const increment of batch.values()) {
+    const group = byDate.get(increment.date) ?? [];
+    group.push(increment);
+    byDate.set(increment.date, group);
   }
 
   try {
-    for (const dateKey of Object.keys(byDate)) {
+    for (const [dateKey, increments] of byDate) {
       const existing = (await getSupplierStatsEntry(dateKey)) ?? {};
 
-      for (const [, supplier, field, delta] of byDate[dateKey]) {
-        if (!existing[supplier]) existing[supplier] = { ...EMPTY_STATS };
-        existing[supplier][field] += delta;
+      for (const increment of increments) {
+        existing[increment.supplier] ??= { ...EMPTY_STATS };
+        applyIncrement(existing[increment.supplier], increment);
       }
 
       await putSupplierStatsEntry(dateKey, existing);
     }
 
+    await putRecentSupplierStatsRuns(
+      applyToRecentRuns(await getRecentSupplierStatsRuns(), batch.values(), Date.now()),
+    );
+
     // Prune old entries
     await pruneOldEntries();
   } catch (error) {
     logger.warn(`Failed to flush supplier stats: ${getErrorMessage(error)}`, { error });
-    for (const [key, delta] of batch) {
-      pendingIncrements.set(key, (pendingIncrements.get(key) ?? 0) + delta);
+    for (const increment of batch.values()) {
+      addPending(increment);
     }
     scheduleFlush();
   }
+}
+
+/**
+ * Applies increments to the recent runs they belong to and drops runs that have aged out. The
+ * newest run is always kept, however old, so "last search" has something to show.
+ * @param runs - The runs currently stored
+ * @param increments - The increments to apply
+ * @param now - The current time in epoch ms
+ * @returns The runs to store, oldest first
+ * @example
+ * ```ts
+ * applyToRecentRuns([], [{ date, run: 1000, supplier: 'Ambeed', field: 'successCount', delta: 2 }], 2000);
+ * // => [{ startedAt: 1000, suppliers: { Ambeed: { …, successCount: 2 } } }]
+ * ```
+ * @source
+ */
+function applyToRecentRuns(
+  runs: SupplierStatsRun[],
+  increments: Iterable<PendingIncrement>,
+  now: number,
+): SupplierStatsRun[] {
+  const byStart = new Map(runs.map((run) => [run.startedAt, run]));
+  for (const increment of increments) {
+    const run = byStart.get(increment.run) ?? { startedAt: increment.run, suppliers: {} };
+    byStart.set(increment.run, run);
+    run.suppliers[increment.supplier] ??= { ...EMPTY_STATS };
+    applyIncrement(run.suppliers[increment.supplier], increment);
+  }
+  const sorted = [...byStart.values()].sort((a, b) => a.startedAt - b.startedAt);
+  const newest = sorted.at(-1);
+  return sorted.filter((run) => run === newest || run.startedAt >= now - RECENT_WINDOW_MS);
 }
 
 /** Remove records older than RETENTION_DAYS */
@@ -157,43 +284,28 @@ async function pruneOldEntries(): Promise<void> {
 }
 
 /**
- * Increment search query count (called once per supplier at start of execute())
+ * Counts a supplier error under its code, for the per-exception breakdown in the stats panel.
+ * An error is counted once however many times it is passed in, and a deliberately stopped
+ * search is not counted at all, since that says nothing about the supplier.
  * @category Utils
+ * @param supplier - The supplier's name (`supplierName`, not the class name)
+ * @param error - The error the supplier threw
+ * @example
+ * ```ts
+ * const error = new SupplierRateLimitError('HTTP Error: 429');
+ * incrementException('Ambeed', error); // Ambeed's `rate_limited` count goes up by one
+ * incrementException('Ambeed', error); // same error again: ignored
+ * incrementException('Ambeed', new SearchAbortedError('Stopped')); // ignored
+ * ```
+ * @source
  */
-export function incrementSearchQueryCount(supplier: string): void {
-  bufferIncrement(supplier, 'searchQueryCount');
-}
-
-/**
- * Increment successful HTTP connection count (HTTP 2xx, non-cached)
- * @category Utils
- */
-export function incrementSuccess(supplier: string): void {
-  bufferIncrement(supplier, 'successCount');
-}
-
-/**
- * Increment failed HTTP connection count (HTTP 4xx/5xx, network errors, non-cached)
- * @category Utils
- */
-export function incrementFailure(supplier: string): void {
-  bufferIncrement(supplier, 'failureCount');
-}
-
-/**
- * Increment unique product count (called when a non-cached product detail is fetched)
- * @category Utils
- */
-export function incrementProductCount(supplier: string): void {
-  bufferIncrement(supplier, 'uniqueProductCount');
-}
-
-/**
- * Increment parse/processing error count (called when product processing throws)
- * @category Utils
- */
-export function incrementParseError(supplier: string): void {
-  bufferIncrement(supplier, 'parseErrorCount');
+export function incrementException(supplier: string, error: SupplierError): void {
+  if (error instanceof SearchAbortedError || countedErrors.has(error)) {
+    return;
+  }
+  countedErrors.add(error);
+  addPending({ date: todayDateKey(), run: currentRun(), supplier, code: error.code, delta: 1 });
+  scheduleFlush();
 }
 
 /**
@@ -212,6 +324,23 @@ export async function getStats(): Promise<SupplierStatsData> {
     logger.warn(`Failed to read supplier stats: ${getErrorMessage(error)}`, { error });
     return {};
   }
+}
+
+/**
+ * Reads the recent search runs, oldest first, for the panel's "last search" and "last hour"
+ * ranges.
+ * @category Utils
+ * @returns The recent runs, or `[]` when there are none.
+ * @example
+ * ```ts
+ * const runs = await getRecentRuns();
+ * runs.at(-1)?.suppliers.Ambeed.successCount; // => 4, from the latest search
+ * ```
+ * @source
+ */
+export async function getRecentRuns(): Promise<SupplierStatsRun[]> {
+  await flushToStorage();
+  return getRecentSupplierStatsRuns();
 }
 
 /**

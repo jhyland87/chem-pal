@@ -680,7 +680,7 @@ export class SupplierSynthetika
    * Ids the store doesn't have are absent from the answer.
    * @param ids - The product ids
    * @returns The products that passed validation by id, and the ids that didn't
-   * @throws Error when a response isn't a product list, or pages were dropped
+   * @throws SupplierResponseFormatError when a response isn't a product list, or pages were dropped
    * @example
    * ```typescript
    * const { items } = await this.fetchListedProducts(['824', '825']);

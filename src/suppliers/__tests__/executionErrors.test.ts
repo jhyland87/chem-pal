@@ -1,5 +1,6 @@
 // ProductBuilder must load before SupplierBase/SupplierFactory to avoid the module-init cycle.
 import '@/utils/ProductBuilder';
+import { onSupplierEvent, SUPPLIER_EVENT } from '@/events/supplierEvents';
 import { HttpError } from '@/helpers/exceptions';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,10 +11,7 @@ vi.mock('@/helpers/errorBuffer', async (importOriginal) => {
 });
 
 const incrementParseError = vi.fn();
-vi.mock('@/utils/SupplierStatsStore', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/utils/SupplierStatsStore')>();
-  return { ...actual, incrementParseError: (...args: unknown[]) => incrementParseError(...args) };
-});
+onSupplierEvent(SUPPLIER_EVENT.PARSE_FAILED, ({ supplier }) => incrementParseError(supplier));
 
 const { SupplierFactory } = await import('../SupplierFactory');
 

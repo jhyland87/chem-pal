@@ -1,3 +1,4 @@
+import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
 import { findCAS } from '@/helpers/cas';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
@@ -339,7 +340,7 @@ export abstract class SupplierBaseWoocommerce
    *
    * @param refs - The products to fetch
    * @returns Builders for the products found
-   * @throws Error when the response is invalid
+   * @throws SupplierResponseFormatError when the response is invalid
    * @example
    * ```typescript
    * const { builders } = await this.queryProductsById(refs);
@@ -351,7 +352,7 @@ export abstract class SupplierBaseWoocommerce
   ): Promise<ProductLookup<Product>> {
     const items = await this.fetchItemBatch(refs.map((ref) => Number(ref.cacheKey)));
     if (!items) {
-      throw new Error('Invalid WooCommerce products response');
+      throw new SupplierResponseFormatError('Invalid WooCommerce products response');
     }
     const builders = this.initProductBuilders(this.stripInvalidResults(items));
     await this.enrichVariants(builders);

@@ -18,7 +18,6 @@ type Call = {
   path: string;
   host?: string;
   params?: Record<string, unknown>;
-  rethrowErrors?: boolean;
 };
 
 /** The supplier's protected surface, exposed for the tests. */
@@ -136,7 +135,6 @@ describe('SupplierHomeScienceTools refreshProducts', () => {
       path: '/api/search/search.json',
       host: 'atjhlx.a.athoscommerce.net',
       params: { siteId: 'atjhlx', 'bgfilter.sku': 'CH-NACL' },
-      rethrowErrors: true,
     });
     expect(results).toMatchObject([
       {

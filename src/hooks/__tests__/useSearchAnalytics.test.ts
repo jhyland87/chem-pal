@@ -17,6 +17,23 @@ const OUTCOME_PARAMS = {
   duration_ms: 1240,
   suppliers_queried: 8,
   suppliers_completed: 2,
+  exception_count: 0,
+  exceptions_by_type: {},
+  exceptions_by_supplier: {},
+};
+
+/** What the suppliers threw during the search, as a terminal event carries it. */
+const EXCEPTIONS = {
+  total: 3,
+  byType: { rate_limited: 2, parse: 1 },
+  bySupplier: { Ambeed: { rate_limited: 2 }, VWR: { parse: 1 } },
+};
+
+/** The PostHog properties {@link EXCEPTIONS} maps to. */
+const EXCEPTION_PARAMS = {
+  exception_count: 3,
+  exceptions_by_type: { rate_limited: 2, parse: 1 },
+  exceptions_by_supplier: { Ambeed: { rate_limited: 2 }, VWR: { parse: 1 } },
 };
 
 describe('useSearchAnalytics', () => {
@@ -79,6 +96,45 @@ describe('useSearchAnalytics', () => {
 
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith('search_terminated', expected);
+  });
+
+  it.each([
+    {
+      name: 'a finished search',
+      emit: () => emitSearchEvent(SearchEvent.COMPLETED, { ...OUTCOME, exceptions: EXCEPTIONS }),
+      event: 'search_results',
+      extra: {},
+    },
+    {
+      name: 'a stopped search',
+      emit: () =>
+        emitSearchEvent(SearchEvent.ABORTED, {
+          ...OUTCOME,
+          exceptions: EXCEPTIONS,
+          reason: 'user_aborted',
+        }),
+      event: 'search_terminated',
+      extra: { reason: 'user_aborted' },
+    },
+    {
+      name: 'a failed search',
+      emit: () =>
+        emitSearchEvent(SearchEvent.FAILED, { ...OUTCOME, exceptions: EXCEPTIONS, error: 'boom' }),
+      event: 'search_terminated',
+      extra: { reason: 'error', error_message: 'boom' },
+    },
+  ])('sends the exception counts with $name', ({ emit, event, extra }) => {
+    renderHook(() => useSearchAnalytics());
+    emitSearchEvent(SearchEvent.STARTED, { query: 'acetone' });
+    trackEvent.mockReset();
+
+    emit();
+
+    expect(trackEvent).toHaveBeenCalledWith(event, {
+      ...OUTCOME_PARAMS,
+      ...EXCEPTION_PARAMS,
+      ...extra,
+    });
   });
 
   it('does not report search_results for a terminated search', () => {
