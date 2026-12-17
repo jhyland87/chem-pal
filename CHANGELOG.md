@@ -13,6 +13,8 @@ one line per change, grouped under **Added** / **Changed** / **Fixed** /
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-17
+
 ### Added
 
 - Nine new interface languages: Chinese (Simplified), Czech, French, Italian, Japanese,
