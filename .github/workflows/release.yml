@@ -233,17 +233,19 @@ jobs:
           # catch: the rollup plugin finding zero JS chunks and bailing out as
           # a soft, zero-exit no-op ("No chunks found, skipping sourcemap
           # processing") — silently shipping a release with nothing uploaded.
-          # Check both build logs for that bail-out message and for proof the
-          # uploader actually found chunks to process.
+          # Check both build logs for that bail-out message and for the upload
+          # summary, "Uploaded 3 symbol sets, 26 already present". Chunk ids are
+          # stable, so a set that is already present counts as uploaded.
           fail=0
           for log in posthog-build-chrome.log posthog-build-firefox.log; do
             if grep -q 'No chunks found, skipping sourcemap processing' "$log"; then
               echo "::error::$log: posthog-cli reported no chunks found — no source maps were uploaded for this build"
               fail=1
             fi
-            pairs=$(grep -oE 'found [0-9]+ pairs' "$log" | grep -oE '[0-9]+' | head -1 || true)
-            if [ -z "$pairs" ] || [ "$pairs" -eq 0 ]; then
-              echo "::error::$log: no evidence of posthog-cli finding sourcemap/chunk pairs to upload"
+            sets=$(grep -oE 'Uploaded [0-9]+ symbol sets?(, [0-9]+ already present)?' "$log" \
+              | grep -oE '[0-9]+' | awk '{ n += $1 } END { print n + 0 }' || true)
+            if [ "${sets:-0}" -eq 0 ]; then
+              echo "::error::$log: no upload summary showing source maps in PostHog"
               fail=1
             fi
           done
