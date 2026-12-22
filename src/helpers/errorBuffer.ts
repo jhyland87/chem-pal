@@ -180,6 +180,27 @@ export async function getRecentErrors(): Promise<CapturedError[]> {
 }
 
 /**
+ * Writes one entry to the ring buffer after the previous write has settled.
+ * @param previous - The write queued before this one
+ * @param entry - The exception to record, minus its timestamp.
+ * @returns Resolves once the write settles; never rejects
+ * @source
+ */
+async function appendAfter(
+  previous: Promise<void>,
+  entry: Omit<CapturedError, 'ts'>,
+): Promise<void> {
+  await previous;
+  try {
+    const current = await getRecentErrors();
+    const next = [...current, { ...entry, ts: Date.now() }].slice(-MAX_ERRORS);
+    await cstorage.session.set({ [STORAGE_KEY]: next });
+  } catch {
+    // Best-effort: a diagnostic buffer must never surface its own failures.
+  }
+}
+
+/**
  * Appends one exception to the ring buffer, trimming to the most recent
  * `MAX_ERRORS`. Never throws — a failure to record must not cascade into
  * the code path that raised the original error. Writes are serialized so
@@ -193,15 +214,7 @@ export async function getRecentErrors(): Promise<CapturedError[]> {
  * @source
  */
 export async function recordError(entry: Omit<CapturedError, 'ts'>): Promise<void> {
-  writeChain = writeChain.then(async () => {
-    try {
-      const current = await getRecentErrors();
-      const next = [...current, { ...entry, ts: Date.now() }].slice(-MAX_ERRORS);
-      await cstorage.session.set({ [STORAGE_KEY]: next });
-    } catch {
-      // Best-effort: a diagnostic buffer must never surface its own failures.
-    }
-  });
+  writeChain = appendAfter(writeChain, entry);
   return writeChain;
 }
 

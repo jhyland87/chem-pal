@@ -95,6 +95,22 @@ export interface UseHotkeysOptions {
  * @source
  */
 /**
+ * Waits for an async hotkey handler and logs its rejection, so a failed action is recorded
+ * instead of becoming an unhandled rejection.
+ * @param result - The promise the handler returned
+ * @param id - The id of the hotkey that ran
+ * @returns Resolves once the handler settles; never rejects
+ * @source
+ */
+async function logHandlerRejection(result: Promise<unknown>, id: string): Promise<void> {
+  try {
+    await result;
+  } catch (error) {
+    logger.error(`Hotkey handler "${id}" failed: ${getErrorMessage(error)}`, { error });
+  }
+}
+
+/**
  * Invokes a matched hotkey's handler (when one is registered) and notifies
  * `onTriggered`. A hotkey with only a `flash` and no handler still notifies,
  * so a flash-only shortcut shows its status message. `onTriggered` is skipped
@@ -116,11 +132,7 @@ function invokeHandler(
     try {
       const result = handler();
       if (result instanceof Promise) {
-        result.catch((error) => {
-          logger.error(`Hotkey handler "${config.id}" failed: ${getErrorMessage(error)}`, {
-            error,
-          });
-        });
+        void logHandlerRejection(result, config.id);
       }
     } catch (error) {
       logger.error(`Hotkey handler "${config.id}" threw: ${getErrorMessage(error)}`, { error });
