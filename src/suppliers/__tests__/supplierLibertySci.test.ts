@@ -1,6 +1,7 @@
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import { SupplierLibertySci } from '../SupplierLibertySci';
+import type { WooCommerceSearchResponseItem } from '@/suppliers/SupplierBaseWoocommerce';
 
 type LibertySciInternals = {
   initProductBuilders: (results: WooCommerceSearchResponseItem[]) => ProductBuilder<Product>[];

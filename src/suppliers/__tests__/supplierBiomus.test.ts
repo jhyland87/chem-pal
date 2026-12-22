@@ -1,9 +1,10 @@
 // ProductBuilder must load before SupplierBase to avoid the module-init cycle.
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isSearchResponse } from '@/utils/typeGuards/woocommerce';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import searchResponse from '../__fixtures__/biomus/search.json';
+import { isSearchResponse } from '../SupplierBaseWoocommerce';
 import { SupplierBiomus } from '../SupplierBiomus';
+import type { WooCommerceSearchResponseItem } from '@/suppliers/SupplierBaseWoocommerce';
 
 const items = searchResponse as unknown as WooCommerceSearchResponseItem[];
 

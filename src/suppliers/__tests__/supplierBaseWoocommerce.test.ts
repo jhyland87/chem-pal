@@ -35,19 +35,32 @@ vi.mock('@/utils/SupplierCache', () => ({
   },
 }));
 
-// Bypass the search-response schema check unless a test turns it on; we feed builders directly.
-const schema = vi.hoisted(() => ({ bypass: true }));
-vi.mock('@/utils/typeGuards/woocommerce', async () => {
-  const actual = await vi.importActual<typeof import('@/utils/typeGuards/woocommerce')>(
-    '@/utils/typeGuards/woocommerce',
-  );
-  return {
-    ...actual,
-    isSearchResponse: (response: unknown) => schema.bypass || actual.isSearchResponse(response),
-  };
-});
-
 const { SupplierBaseWoocommerce } = await import('@/suppliers/SupplierBaseWoocommerce');
+
+/** A search item with just enough fields to pass the search-response schema. */
+const dummyItem = (id: number) => ({
+  id,
+  name: `Item ${id}`,
+  type: 'simple',
+  description: '',
+  short_description: '',
+  permalink: `https://woo.example/product/${id}`,
+  is_in_stock: true,
+  sold_individually: false,
+  sku: `SKU-${id}`,
+  prices: {
+    price: '100',
+    regular_price: '100',
+    sale_price: '100',
+    currency_code: 'USD',
+    currency_symbol: '$',
+    currency_minor_unit: 2,
+    currency_decimal_separator: '.',
+    currency_thousand_separator: ',',
+    currency_prefix: '$',
+    currency_suffix: '',
+  },
+});
 
 /**
  * Concrete WooCommerce supplier that stubs the network + parse boundaries so we
@@ -66,8 +79,8 @@ class TestWoo extends SupplierBaseWoocommerce {
   public requestedVariantIds: number[] = [];
 
   protected override async httpGetJson(): Promise<Maybe<JsonValue>> {
-    // Two dummy items; isSearchResponse is mocked to accept them.
-    return [{ id: 1 }, { id: 2 }] as unknown as Maybe<JsonValue>;
+    // Two minimal items that pass the search-response schema; the builders are stubbed below.
+    return [dummyItem(1), dummyItem(2)] as unknown as Maybe<JsonValue>;
   }
 
   protected override stripInvalidResults(results: unknown[]): never[] {
@@ -151,10 +164,8 @@ describe('SupplierBaseWoocommerce cross-query hydration', () => {
 describe('SupplierBaseWoocommerce queryProductsById', () => {
   beforeEach(() => {
     cacheState.productDataByKey = {};
-    schema.bypass = false;
   });
   afterEach(() => {
-    schema.bypass = true;
     vi.restoreAllMocks();
   });
 

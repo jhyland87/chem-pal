@@ -1,4 +1,4 @@
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -218,11 +218,7 @@ export class SupplierDudaDiesel extends SupplierBase<Element, Product> implement
       .parseFromString(html, 'text/html')
       .querySelector(SupplierDudaDiesel.ITEM_SELECTOR);
     const refreshed = item ? this.applyItem(builder, item) : undefined;
-    if (!refreshed) {
-      throw new SupplierResponseFormatError(
-        `Duda Diesel returned no orderable item for ${ref.cacheKey}`,
-      );
-    }
+    assertResponseFormat(refreshed, `Duda Diesel returned no orderable item for ${ref.cacheKey}`);
     return refreshed;
   }
 

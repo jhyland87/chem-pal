@@ -1,8 +1,8 @@
 import {
-  ProductUnavailableError,
+  assertExpected,
+  assertProductAvailable,
+  assertResponseFormat,
   SearchAbortedError,
-  SupplierResponseFormatError,
-  SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
 import { AVAILABILITY, CACHE } from '@/constants/common';
 import { getCookie } from '@/helpers/cookies';
@@ -26,16 +26,972 @@ import { scoreAstMatch } from '@/utils/search-query/evaluateAst';
 import { extractAllPositiveTerms } from '@/utils/search-query/extractPositiveTerms';
 import type { SearchAst } from '@/utils/search-query/types';
 import { cstorage } from '@/utils/storage';
-import {
-  assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse,
-  assertIsAmbeedProductListResponse,
-  isAmbeedGetPmsSdsByAmsResponse,
-  isAmbeedProductPriceResponse,
-  isAmbeedProductStockResponse,
-} from '@/utils/typeGuards/ambeed';
 import type { JsonValue } from 'type-fest';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import * as v from 'valibot';
+
+/** Base interface for all Ambeed API responses */
+export interface AmbeedResponseBase {
+  /** The timestamp of the response */
+  time: string;
+  /** The language of the response */
+  lang: string;
+  /** The source of the response */
+  source: number;
+  /** The response code */
+  code: number;
+}
+
+/**
+ * SEARCH QUERY RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/searchquery
+ */
+
+/**
+ * Represents a product object from the Ambeed API
+ */
+export interface AmbeedProductObject {
+  /** The type of the product */
+  type: string;
+  /** The URL to the product page */
+  url: string;
+  /** The menu category ID */
+  s_menucat: number;
+  /** The purity level of the product */
+  purity_item: string;
+  /** The display name of the product */
+  show_name: string;
+  /** The English name of the product */
+  nameEn: string;
+  /** The MDL number of the product, if available */
+  mdl: string | null;
+  /** The raw display name of the product */
+  show_name_raw: string;
+  /** The proper name of the product */
+  p_proper_name3: string;
+  /** The CAS number of the product */
+  cas: string;
+}
+
+/**
+ * Represents a search response from the Ambeed API
+ */
+export interface AmbeedSearchResponseProduct extends AmbeedResponseBase {
+  /** The value containing product results */
+  value: {
+    /** Array of product objects */
+    product_res: AmbeedProductObject[];
+  };
+}
+
+/**
+ * Parameters for searching products in the Ambeed API
+ */
+export interface AmbeedSearchParams {
+  /** The search keyword */
+  keyword: string;
+  /** Optional country filter */
+  country?: string;
+  /** Optional menu ID filter */
+  one_menu_id?: number;
+  /** Optional life science menu ID filter */
+  one_menu_life_id?: number;
+  /** Optional menu ID filter */
+  menu_id?: number;
+}
+
+/** Represents encoded search parameters */
+export type EncodedSearchParams = Base64String;
+
+/**
+ * Response from the Ambeed product list API
+ */
+export interface AmbeedProductListResponse extends AmbeedResponseBase {
+  /** The response value containing product list data */
+  value: AmbeedProductListResponseValue;
+}
+
+/**
+ * Value object containing product list data
+ */
+export interface AmbeedProductListResponseValue {
+  /** Total number of products */
+  total: number;
+  /** Current page number */
+  pagenum: number;
+  /** Current page index */
+  pageindex: number;
+  /** Number of items per page */
+  pagesize: number;
+  /** Array of product result items */
+  result: AmbeedProductListResponseResultItem[];
+  /** Optional array of all purity levels */
+  all_purity?: unknown[];
+  /** Optional array of all sizes */
+  all_size?: unknown[];
+  /** Optional repeat number */
+  repeat_num?: number;
+  /** Optional member rate */
+  mem_rate?: null;
+  /** Menu response data */
+  menu_res: AmbeedProductListMenuRes;
+}
+
+/**
+ * Menu response data structure
+ */
+export interface AmbeedProductListMenuRes {
+  /** Number of menus */
+  menu_count: number;
+  /** Array of menu items */
+  menu_list: unknown[];
+  /** Array of one menu items */
+  one_menu_list: unknown[];
+  /** Array of submenu items */
+  submenu_list: unknown[];
+}
+
+/**
+ * Individual product result item from the product list
+ */
+export interface AmbeedProductListResponseResultItem {
+  /** Optional product image URL */
+  p_proimg?: string;
+  /** Product ID */
+  p_id: string;
+  /** Array of price lists for the product */
+  priceList: AmbeedProductListResponsePriceList[];
+  /** Optional molecular weight */
+  p_moleweight?: string;
+  /** Proper name of the product */
+  p_proper_name3: string;
+  /** Optional maximum quantity */
+  p_wm_max_quantity?: string;
+  /** Product AM identifier */
+  p_am: string;
+  /** Product URL */
+  s_url: string;
+  /** Optional sort order */
+  sort?: number;
+  /** Product name in English */
+  p_name_en: string;
+  /** Optional boiling point */
+  p_boilingpoint?: string;
+  /** Optional purity level */
+  p_purity?: string;
+  /** Whether the product is for life science */
+  p_is_life_science?: boolean;
+  /** Optional InChIKey2 */
+  p_inchikey2?: string;
+  /** CAS number */
+  p_cas: string;
+  /** Optional BD value */
+  p_bd?: string;
+  /** Optional InChIKey */
+  p_inchikey?: string;
+  /** Optional molecular formula */
+  p_moleform?: string;
+  /** Optional storage conditions */
+  p_storage?: string;
+  /** Optional MDL number */
+  p_mdl?: string;
+}
+/**
+ * Price list item for a product
+ */
+export interface AmbeedProductListResponsePriceList {
+  /** Price in AM currency */
+  pr_am: string;
+  /** Price in USD */
+  pr_usd: string;
+  /** Price ID */
+  pr_id: number;
+  /** Discounted price in USD */
+  discount_usd: string;
+  /** Product size/quantity */
+  pr_size: QuantityString;
+  /** VIP price in USD */
+  vip_usd: string;
+  /** Price rate */
+  pr_rate: number;
+}
+
+/**
+ * PRODUCT PRICE RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/product_price
+ */
+
+/** Root of the product price response body returned by `webapi/v1/product_price`. */
+export interface AmbeedProductPriceResponse extends AmbeedResponseBase {
+  /** The response value containing per-variant pricing and product info. */
+  value: AmbeedProductPriceResponseValue;
+}
+
+/**
+ * Value object of the product price response. Each `BD…_…` key maps a batch/size
+ * group to its list of priced variants, alongside the shared `proInfo` block.
+ */
+export interface AmbeedProductPriceResponseValue {
+  /** Variant lists keyed by batch identifier (e.g. `BD123_4`). */
+  [variantKey: `BD${string}_${string}`]: AmbeedProductPriceResponseVariantItem[];
+  /** Shared product information common to every variant. */
+  proInfo: AmbeedProductPriceProInfo;
+}
+
+/** Shared product information returned alongside the priced variants. */
+export interface AmbeedProductPriceProInfo {
+  /** Estimated lead time for the product. */
+  p_leadtime: string;
+  /** Whether the product is currently active/available. */
+  p_status: boolean;
+  /** Proper (canonical) name of the product. */
+  p_proper_name3: string;
+  /** Whether the product is held in supplier stock (`1`/`0`). */
+  p_issupplierstock: number;
+  /** Number of variants in the price list. */
+  listLength: number;
+  /** Product name in English. */
+  p_name_en: string;
+  /** Display unit for the product. */
+  unit: string;
+  /** Product AM identifier. */
+  p_am: string;
+  /** Whether the product can be split into smaller quantities. */
+  p_split: boolean;
+}
+
+/** A single priced variant within the product price response. */
+export interface AmbeedProductPriceResponseVariantItem {
+  /** Product ID this variant belongs to. */
+  pr_proid: string;
+  /** Product name in English. */
+  p_name_en: string;
+  /** Price in USD. */
+  pr_usd: string;
+  /** Human-readable shipping description. */
+  p_shipping_show: string;
+  /** Storage conditions for the variant. */
+  p_storage: string;
+  /** VIP price in USD. */
+  vip_usd: string;
+  /** Whether the variant is a spot good (`1`/`0`). */
+  p_is_spot_goods: number;
+  /** Price rate. */
+  pr_rate: number;
+  /** Price ID. */
+  pr_id: number;
+  /** Variant size/quantity. */
+  pr_size: QuantityString;
+  /** New/promotional price. */
+  newprice: string;
+  /** Free-text remark for the price entry. */
+  pr_remark: string;
+  /** Variant AM identifier. */
+  pr_am: string;
+  /** Variant batch (BD) identifier. */
+  pr_bd: string;
+  /** Whether this is a large size with no listed price (`1`/`0`). */
+  pr_is_large_size_no_price: number;
+  /** Purity level of the variant. */
+  p_purity: string;
+  /** Spot-brand remark. */
+  p_spot_brand_remark: string;
+  /** Discounted price in USD. */
+  discount_usd: string;
+  /** Whether the variant is sold as a package. */
+  pr_ispackage: boolean;
+}
+
+/**
+ * PRODUCT STOCK RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/product_stock
+ */
+/** Root of the product stock response body returned by `webapi/v1/product_stock`. */
+export interface AmbeedProductStockResponse extends AmbeedResponseBase {
+  /** Per-size stock rows, or an empty array when no stock data is available. */
+  value:
+    | {
+        /** Whether the China warehouse has stock (`1`/`0`). */
+        has_stock_quantitychina: number;
+        /** Whether the AM789 warehouse has stock (`1`/`0`). */
+        has_stock_quantityam789: number;
+        /** Size/quantity this stock row applies to. */
+        size: string;
+        /** Quantity available in the AM789 warehouse. */
+        quantityam789: number;
+        /** Quantity available in the China warehouse. */
+        quantitychina: number;
+        /** Quantity available in the AM warehouse. */
+        quantityam: number;
+        /** Whether the USA warehouse has stock (`1`/`0`). */
+        has_stock_quantityusa: number;
+        /** Whether the AM warehouse has stock (`1`/`0`). */
+        has_stock_quantityam: number;
+        /** Aggregate stock flag; \> 0 means in stock (absent when out of stock). */
+        has_stock?: number;
+        /** Whether the requesting user is logged in (`1`/`0`). */
+        is_login: number;
+        /** Quantity available for sale. */
+        quantity_sale: number;
+        /** Quantity available in the USA warehouse. */
+        quantityusa: number;
+        /** Additional per-batch stock rows. */
+        rows: unknown[];
+      }[]
+    | [];
+}
+
+/**
+ * GET SEARCH PRODUCT AND RECOMMENDED PRODUCTS BY CAS RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/get_search_product_and_recommended_products_by_cas
+ */
+
+/**
+ * Root of the response body returned by
+ * `webapi/v1/get_search_product_and_recommended_products_by_cas`.
+ */
+export interface AmbeedGetSearchProductAndRecommendedProductsByCASResponse
+  extends AmbeedResponseBase {
+  /** The response value containing the matched product and recommendations. */
+  value: {
+    /** The product matched directly by the queried CAS number. */
+    search_pro_dict: AmbeedGetSearchProductAndRecommendedProductsByCASResponseSearchProDict;
+    /** Recommended/related products for the queried CAS number. */
+    r_pro_list: AmbeedGetSearchProductAndRecommendedProductsByCASResponseRProList[];
+  };
+}
+
+/**
+ * A recommended product entry. The Ambeed API returns these as loosely-typed
+ * dictionaries, so keys are open-ended scalar/array values.
+ */
+export interface AmbeedGetSearchProductAndRecommendedProductsByCASResponseRProList {
+  /** Arbitrary product fields keyed by name. */
+  [key: string]: string | number | boolean | unknown[];
+}
+
+/** A single priced size entry within the CAS-matched product. */
+export interface AmbeedGetSearchProductAndRecommendedProductsByCASResponsePriceList {
+  /** Variant size/quantity. */
+  pr_size: QuantityString;
+  /** Discounted price in USD. */
+  discount_usd: string;
+  /** Free-text remark for the price entry. */
+  pr_remark: string;
+  /** Price rate. */
+  pr_rate: number;
+  /** Whether this is a large size with no listed price. */
+  pr_is_large_size_no_price: boolean;
+  /** Price ID. */
+  pr_id: number;
+  /** VIP price in USD. */
+  vip_usd: string;
+  /** Variant batch (BD) identifier. */
+  pr_bd: string;
+  /** Price in USD. */
+  pr_usd: string;
+}
+
+/** The product matched by the queried CAS number. */
+export interface AmbeedGetSearchProductAndRecommendedProductsByCASResponseSearchProDict {
+  /** Whether the product currently has stock. */
+  p_ishasstock: boolean;
+  /** Whether the product can be split into smaller quantities. */
+  p_split: boolean;
+  /** Product ID. */
+  p_id: string;
+  /** List of priced sizes for the product. */
+  price_list: AmbeedGetSearchProductAndRecommendedProductsByCASResponsePriceList[];
+  /** Product name in English. */
+  p_name_en: string;
+  /** Product name in Chinese. */
+  p_name_cn: string;
+  /** Storage conditions for the product. */
+  p_storage: string;
+  /** Isotope molecular formula. */
+  p_isotopemolformula: string;
+  /** Purity level of the product. */
+  p_purity: string;
+  /** Product AM identifier. */
+  p_am: string;
+  /** Proper (canonical) name of the product. */
+  p_proper_name3: string;
+  /** Search keywords associated with the product. */
+  s_keywords: string;
+  /** InChIKey of the product. */
+  p_inchikey: string;
+  /** CAS number of the product. */
+  p_cas: string;
+  /** Whether the product is a spot good (`1`/`0`). */
+  p_is_spot_goods: number;
+  /** Molecular formula. */
+  p_moleform: string;
+  /** SEO page title. */
+  s_title: string;
+  /** Product batch (BD) identifier. */
+  p_bd: string;
+  /** Spot-brand name. */
+  p_spot_brand: string;
+  /** Spot-brand remark. */
+  p_spot_brand_remark: string;
+  /** SEO page description. */
+  s_description: string;
+  /** MDL number of the product. */
+  p_mdl: string;
+  /** Molecular weight of the product. */
+  p_moleweight: string;
+}
+
+/**
+ * GET PMS/SDS BY AMS RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/getPmsSdsByAms
+ */
+
+/** Root of the PMS/SDS-by-AMS response body returned by `webapi/v1/getPmsSdsByAms`. */
+export interface AmbeedGetPmsSdsByAmsResponse extends AmbeedResponseBase {
+  /** The response value containing SDS document links and chemical info. */
+  value: {
+    /** Whether the lookup succeeded. */
+    isokk: boolean;
+    /** Error message when the lookup failed (empty on success). */
+    errmsg: string;
+    /** SDS documents keyed by AM identifier, then by language/region. */
+    sds_list: {
+      [key: string]: {
+        [key: string]: {
+          /** Whether the SDS document is available. */
+          status: boolean;
+          /** URL to the SDS document. */
+          url: string;
+        };
+      };
+    };
+    /** Reserved field, always `null` in observed responses. */
+    data: null;
+    /** Chemical metadata keyed by AM identifier, then by field name. */
+    chemical_info: {
+      [key: string]: {
+        [key: string]: string;
+      };
+    };
+    /** Reserved field, always `null` in observed responses. */
+    api_data: null;
+  };
+}
+
+/**
+ * GET 3D MOLECULE BY SMILES RESPONSE INTERFACES
+ * Endpoint: POST webapi/get_3dmol_by_smile
+ */
+
+/** Root of the 3D-molecule-by-SMILES response body returned by `webapi/get_3dmol_by_smile`. */
+export interface AmbeedGet3DmoleculeBySmilesResponse extends AmbeedResponseBase {
+  /** The response value containing the generated molecule data. */
+  value: {
+    /** MOL-format string describing the 3D molecule. */
+    mol: string;
+    /** Numeric status code for the generation. */
+    status: number;
+    /** Whether the molecule was generated successfully. */
+    isok: boolean;
+  };
+}
+
+/**
+ *
+ * GET PRODUCT BATCH BY PROID RESPONSE INTERFACES
+ * Endpoint: GET webapi/v1/product/probatch/PROID
+ */
+
+/**
+ * Root of the product-batch-by-proid response body returned by
+ * `webapi/v1/product/probatch/PROID`.
+ */
+export interface AmbeedGetProductBatchByProidResponse extends AmbeedResponseBase {
+  /** Per-batch records, or an empty array when no batch data is available. */
+  value?:
+    | {
+        /** Purity of the batch. */
+        pb_purity: string;
+        /** Timestamp of the next scheduled report. */
+        pb_nextreporttime: string;
+        /** Batch number. */
+        pb_batch: string;
+        /** Whether a certificate of analysis is available. */
+        pb_iscoa: boolean;
+        /** Appearance description in English. */
+        pb_appearanceen: string;
+        /** Batch ID. */
+        pb_bid: number;
+        /** Numeric batch status. */
+        pb_status: number;
+        /** Catalog serial number. */
+        pb_csn: string;
+        /** Batch AM identifier. */
+        pb_am: string;
+        /** Batch BD identifier. */
+        pb_bd: string;
+        /** AM batch identifier. */
+        pb_ambatch: string;
+        /** Batch timestamp. */
+        pb_time: string;
+        /** Melting point of the batch. */
+        pb_meltingpoint: string;
+        /** Additional batch fields. */
+        [key: string]: string | number | boolean;
+      }[]
+    | [];
+}
+
+/**
+ * GET PRODUCT STOCK BY BDS RESPONSE INTERFACES
+ * Endpoint: POST webapi/v1/getproductstockbybds
+ */
+
+/**
+ * Root of the product-stock-by-BDS response body returned by
+ * `webapi/v1/getproductstockbybds`.
+ */
+export interface AmbeedGetProductStockByBdsResponse extends AmbeedResponseBase {
+  /** The response value containing per-BD stock lists. */
+  value: {
+    /** Stock lists grouped by batch (BD) identifier. */
+    stock_list: AmbeedGetProductStockByBdsResponseValueStockList[];
+    /** Whether the requesting user is logged in (`1`/`0`). */
+    is_login: number;
+  };
+}
+
+/** Stock entries for a single batch (BD) identifier. */
+export interface AmbeedGetProductStockByBdsResponseValueStockList {
+  /** Batch (BD) identifier. */
+  bd: string;
+  /** Per-size stock entries for this batch. */
+  stock: AmbeedGetProductStockByBdsResponseValueStock[];
+}
+
+/** Per-warehouse stock quantities for a single size. */
+export interface AmbeedGetProductStockByBdsResponseValueStock {
+  /** Quantity available in the AM789 warehouse. */
+  quantityam789: number;
+  /** Quantity available in the AM warehouse. */
+  quantityam: number;
+  /** Quantity available for sale. */
+  quantity_sale: number;
+  /** Quantity available in the Germany warehouse. */
+  quantityde: number;
+  /** Quantity available in the USA warehouse. */
+  quantityusa: number;
+  /** Size/quantity this stock entry applies to. */
+  size: string;
+  /** Quantity available in the China warehouse. */
+  quantitychina: number;
+  /** Additional per-batch stock rows. */
+  rows: unknown[];
+}
+
+const ambeedProductListResponseSchema = v.object({
+  source: v.number(),
+  code: v.number(),
+  lang: v.string(),
+  value: v.record(v.string(), v.unknown()),
+  time: v.string(),
+});
+
+/**
+ * Type guard to validate if a response matches the Ambeed product list API response structure.
+ * Checks for the presence and correct types of source, code, lang, value, and time fields.
+ *
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductListResponse
+ * @example
+ * ```typescript
+ * const response = await fetch("https://www.ambeed.com/api/search");
+ * const data = await response.json();
+ * if (isAmbeedProductListResponse(data)) {
+ *   console.log("Valid response, language:", data.lang);
+ *   console.log("Response code:", data.code);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductListResponse(data: unknown): data is AmbeedProductListResponse {
+  return v.safeParse(ambeedProductListResponseSchema, data).success;
+}
+
+/**
+ * Type assertion to ensure the given data is a valid AmbeedProductListResponse.
+ * Throws an error if the data does not match the expected structure.
+ *
+ * @category Typeguards
+ * @param data - The response data to assert
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductListResponse
+ * @example
+ * ```typescript
+ * try {
+ *   assertIsAmbeedProductListResponse(data);
+ *   // data is now typed as AmbeedProductListResponse
+ *   console.log(data.value);
+ * } catch (error) {
+ *   console.error("Invalid Ambeed response:", error.message);
+ * }
+ * ```
+ * @source
+ */
+export function assertIsAmbeedProductListResponse(
+  data: unknown,
+): asserts data is AmbeedProductListResponse {
+  assertResponseFormat(
+    isAmbeedProductListResponse(data),
+    'assertIsAmbeedProductListResponse failed',
+  );
+}
+
+const ambeedProductListResponseValueSchema = v.object({
+  total: v.number(),
+  pagenum: v.number(),
+  pageindex: v.number(),
+  pagesize: v.number(),
+  result: v.custom<object>((val) => typeof val === 'object' && val !== null),
+  menu_res: v.custom<object>((val) => typeof val === 'object' && val !== null),
+});
+
+/**
+ * Type guard to validate if data matches the Ambeed product list response value structure.
+ * Checks for pagination fields (total, pagenum, pageindex, pagesize) and result/menu data.
+ *
+ * @category Typeguards
+ * @param data - The value object to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductListResponseValue
+ * @example
+ * ```typescript
+ * if (isAmbeedProductListResponseValue(response.value)) {
+ *   console.log("Total results:", response.value.total);
+ *   console.log("Page:", response.value.pageindex, "of", response.value.pagenum);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductListResponseValue(
+  data: unknown,
+): data is AmbeedProductListResponseValue {
+  return v.safeParse(ambeedProductListResponseValueSchema, data).success;
+}
+
+const ambeedProductListResponseResultItemSchema = v.object({
+  p_id: v.string(),
+  priceList: v.custom<object>((val) => typeof val === 'object' && val !== null),
+  p_proper_name3: v.string(),
+  p_am: v.string(),
+  s_url: v.string(),
+  p_name_en: v.string(),
+  p_cas: v.string(),
+});
+
+/**
+ * Type guard to validate if data matches the Ambeed product result item structure.
+ * Checks for required product fields including product ID, price list, name, molecular formula,
+ * URL, English name, and CAS number.
+ *
+ * @category Typeguards
+ * @param data - The result item to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductListResponseResultItem
+ * @example
+ * ```typescript
+ * const item = resultList[0];
+ * if (isAmbeedProductListResponseResultItem(item)) {
+ *   console.log("Product:", item.p_name_en);
+ *   console.log("CAS:", item.p_cas);
+ *   console.log("URL:", item.s_url);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductListResponseResultItem(
+  data: unknown,
+): data is AmbeedProductListResponseResultItem {
+  return v.safeParse(ambeedProductListResponseResultItemSchema, data).success;
+}
+
+const ambeedProductListResponsePriceListSchema = v.object({
+  pr_am: v.string(),
+  pr_usd: v.string(),
+  pr_id: v.number(),
+  discount_usd: v.string(),
+  pr_size: v.string(),
+  vip_usd: v.string(),
+  pr_rate: v.number(),
+});
+
+/**
+ * Type guard to validate if data matches the Ambeed price list item structure.
+ * Checks for required pricing fields including amount, USD price, discount, size,
+ * VIP price, and rate.
+ *
+ * @category Typeguards
+ * @param data - The price list item to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductListResponsePriceList
+ * @example
+ * ```typescript
+ * const priceItem = product.priceList[0];
+ * if (isAmbeedProductListResponsePriceList(priceItem)) {
+ *   console.log("Price (USD):", priceItem.pr_usd);
+ *   console.log("Size:", priceItem.pr_size);
+ *   console.log("Discount:", priceItem.discount_usd);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductListResponsePriceList(
+  data: unknown,
+): data is AmbeedProductListResponsePriceList {
+  return v.safeParse(ambeedProductListResponsePriceListSchema, data).success;
+}
+
+/**
+ * Type guard to validate if data matches the Ambeed search response product structure.
+ * Uses the same schema as the product list response for validation.
+ *
+ * @category Typeguards
+ * @param data - The search response product to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedSearchResponseProduct
+ * @example
+ * ```typescript
+ * const product = searchResults[0];
+ * if (isAmbeedSearchResponseProduct(product)) {
+ *   console.log("Source:", product.source);
+ *   console.log("Code:", product.code);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedSearchResponseProduct(data: unknown): data is AmbeedSearchResponseProduct {
+  return v.safeParse(ambeedProductListResponseSchema, data).success;
+}
+
+const ambeedProductPriceResponseSchema = v.object({
+  source: v.number(),
+  code: v.number(),
+  lang: v.string(),
+  time: v.string(),
+  value: v.object({
+    proInfo: v.custom<object>((val) => typeof val === 'object' && val !== null),
+  }),
+});
+
+/**
+ * Type guard to validate if data matches the Ambeed product price API response structure.
+ * Checks the `AmbeedResponseBase` fields plus a `value.proInfo` object, which carries the
+ * shared product info every priced variant in the response is keyed against.
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductPriceResponse
+ * @example
+ * ```typescript
+ * const response = await this.httpPostJson({ path: "/webapi/v1/product_price" });
+ * if (isAmbeedProductPriceResponse(response)) {
+ *   console.log("Product:", response.value.proInfo.p_name_en);
+ *   console.log("Lead time:", response.value.proInfo.p_leadtime);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductPriceResponse(data: unknown): data is AmbeedProductPriceResponse {
+  return v.safeParse(ambeedProductPriceResponseSchema, data).success;
+}
+
+/**
+ * Type assertion to ensure the given data is a valid AmbeedProductPriceResponse.
+ * Throws an error if the data does not match the expected structure.
+ * @category Typeguards
+ * @param data - The response data to assert
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductPriceResponse
+ * @example
+ * ```typescript
+ * assertIsAmbeedProductPriceResponse(response);
+ * // response is now typed as AmbeedProductPriceResponse
+ * console.log(response.value.proInfo.p_am);
+ * ```
+ * @source
+ */
+export function assertIsAmbeedProductPriceResponse(
+  data: unknown,
+): asserts data is AmbeedProductPriceResponse {
+  assertResponseFormat(
+    isAmbeedProductPriceResponse(data),
+    'assertIsAmbeedProductPriceResponse failed',
+  );
+}
+
+const ambeedGetSearchProductAndRecommendedProductsByCASResponseSchema = v.object({
+  source: v.number(),
+  code: v.number(),
+  lang: v.string(),
+  time: v.string(),
+  value: v.object({
+    search_pro_dict: v.custom<object>((val) => typeof val === 'object' && val !== null),
+    r_pro_list: v.array(v.unknown()),
+  }),
+});
+
+/**
+ * Type guard to validate if data matches the Ambeed "get search product and recommended
+ * products by CAS" API response structure. Checks the `AmbeedResponseBase` fields plus a
+ * `value` object containing the CAS-matched `search_pro_dict` and the `r_pro_list` array
+ * of recommendations.
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid
+ *   AmbeedGetSearchProductAndRecommendedProductsByCASResponse
+ * @example
+ * ```typescript
+ * if (isAmbeedGetSearchProductAndRecommendedProductsByCASResponse(response)) {
+ *   console.log("Matched product:", response.value.search_pro_dict.p_name_en);
+ *   console.log("Recommendations:", response.value.r_pro_list.length);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedGetSearchProductAndRecommendedProductsByCASResponse(
+  data: unknown,
+): data is AmbeedGetSearchProductAndRecommendedProductsByCASResponse {
+  return v.safeParse(ambeedGetSearchProductAndRecommendedProductsByCASResponseSchema, data).success;
+}
+
+/**
+ * Type assertion to ensure the given data is a valid
+ * AmbeedGetSearchProductAndRecommendedProductsByCASResponse. Throws an error if the data
+ * does not match the expected structure.
+ * @category Typeguards
+ * @param data - The response data to assert
+ * @throws SupplierResponseFormatError if the data is not a valid
+ *   AmbeedGetSearchProductAndRecommendedProductsByCASResponse
+ * @example
+ * ```typescript
+ * assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse(response);
+ * // response is now typed as AmbeedGetSearchProductAndRecommendedProductsByCASResponse
+ * console.log(response.value.search_pro_dict.p_cas);
+ * ```
+ * @source
+ */
+export function assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse(
+  data: unknown,
+): asserts data is AmbeedGetSearchProductAndRecommendedProductsByCASResponse {
+  assertResponseFormat(
+    isAmbeedGetSearchProductAndRecommendedProductsByCASResponse(data),
+    'assertIsAmbeedGetSearchProductAndRecommendedProductsByCASResponse failed',
+  );
+}
+
+const ambeedProductStockResponseSchema = v.object({
+  source: v.number(),
+  code: v.number(),
+  lang: v.string(),
+  time: v.string(),
+  value: v.array(v.looseObject({ size: v.string() })),
+});
+
+/**
+ * Type guard to validate the `webapi/v1/product_stock` response shape — the
+ * `value` array of per-size stock rows (each with a `size`, plus per-warehouse
+ * quantities and an optional aggregate `has_stock` flag). An empty `value`
+ * array is valid (no stock data available).
+ *
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedProductStockResponse
+ * @example
+ * ```typescript
+ * if (isAmbeedProductStockResponse(data)) {
+ *   console.log(data.value[0].size, data.value[0].has_stock);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedProductStockResponse(data: unknown): data is AmbeedProductStockResponse {
+  return v.safeParse(ambeedProductStockResponseSchema, data).success;
+}
+
+/**
+ * Type assertion that the given data is a valid AmbeedProductStockResponse.
+ * Throws if the data does not match the expected structure.
+ *
+ * @category Typeguards
+ * @param data - The response data to assert
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedProductStockResponse
+ * @example
+ * ```typescript
+ * assertIsAmbeedProductStockResponse(response);
+ * console.log(response.value);
+ * ```
+ * @source
+ */
+export function assertIsAmbeedProductStockResponse(
+  data: unknown,
+): asserts data is AmbeedProductStockResponse {
+  assertResponseFormat(
+    isAmbeedProductStockResponse(data),
+    'assertIsAmbeedProductStockResponse failed',
+  );
+}
+
+const ambeedGetPmsSdsByAmsResponseSchema = v.object({
+  value: v.object({
+    isokk: v.boolean(),
+    errmsg: v.string(),
+    // sds_list[<p_am>][<sdsType>] = { status, url }
+    sds_list: v.record(
+      v.string(),
+      v.record(v.string(), v.object({ status: v.boolean(), url: v.string() })),
+    ),
+  }),
+});
+
+/**
+ * Type guard to validate the `webapi/v1/getPmsSdsByAms` response shape — the
+ * `value.sds_list` map of per-product (AM id) SDS documents keyed by SDS type.
+ *
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid AmbeedGetPmsSdsByAmsResponse
+ * @example
+ * ```typescript
+ * if (isAmbeedGetPmsSdsByAmsResponse(data)) {
+ *   console.log(data.value.sds_list["A491321"]["am"].url);
+ * }
+ * ```
+ * @source
+ */
+export function isAmbeedGetPmsSdsByAmsResponse(
+  data: unknown,
+): data is AmbeedGetPmsSdsByAmsResponse {
+  return v.safeParse(ambeedGetPmsSdsByAmsResponseSchema, data).success;
+}
+
+/**
+ * Type assertion that the given data is a valid AmbeedGetPmsSdsByAmsResponse.
+ * Throws if the data does not match the expected structure.
+ *
+ * @category Typeguards
+ * @param data - The response data to assert
+ * @throws SupplierResponseFormatError if the data is not a valid AmbeedGetPmsSdsByAmsResponse
+ * @example
+ * ```typescript
+ * assertIsAmbeedGetPmsSdsByAmsResponse(response);
+ * console.log(response.value.sds_list);
+ * ```
+ * @source
+ */
+export function assertIsAmbeedGetPmsSdsByAmsResponse(
+  data: unknown,
+): asserts data is AmbeedGetPmsSdsByAmsResponse {
+  assertResponseFormat(
+    isAmbeedGetPmsSdsByAmsResponse(data),
+    'assertIsAmbeedGetPmsSdsByAmsResponse failed',
+  );
+}
 
 // Decoder for ambeed's am-new2.woff cmap-substitution font.
 // Source codepoint -> visible character. Verified: "łÇÊ¶ÊÊ" -> "$10.00".
@@ -643,9 +1599,7 @@ export class SupplierAmbeed
    */
   protected getSign(data: Record<string, unknown> | string, mode: 0 | 1): string {
     if (mode === 1) {
-      if (typeof data === 'string') {
-        throw new SupplierUnexpectedError('getSign mode 1 requires a plain object');
-      }
+      assertExpected(typeof data !== 'string', 'getSign mode 1 requires a plain object');
 
       let query = objectToQueryString(data);
       query += (query ? '&sign=' : 'sign=') + this.signSecret;
@@ -1177,25 +2131,20 @@ export class SupplierAmbeed
     const url = builder.get('url');
     const id = builder.get('id');
     const sku = builder.get('sku');
-    if (id == null) {
-      throw new SupplierUnexpectedError('Ambeed product ref has no product id');
-    }
+    assertExpected(id != null, 'Ambeed product ref has no product id');
 
     const response = await this.fetchProductPrice(String(id));
-    if (!response) {
-      throw new SupplierResponseFormatError('Invalid Ambeed product price response');
-    }
-    if (response.value.proInfo.p_status === false) {
-      throw new ProductUnavailableError('Ambeed no longer lists the product');
-    }
+    assertResponseFormat(response, 'Invalid Ambeed product price response');
+    assertProductAvailable(
+      response.value.proInfo.p_status !== false,
+      'Ambeed no longer lists the product',
+    );
 
     const priceList = this.getPriceVariants(response.value).map((row) =>
       this.decodePriceObjectValues(row),
     );
     const mainVariant = this.addPriceListVariants(builder, priceList, String(title));
-    if (!mainVariant) {
-      throw new SupplierResponseFormatError('Ambeed product price response has no priced size');
-    }
+    assertResponseFormat(mainVariant, 'Ambeed product price response has no priced size');
 
     // The headline variant carries the size's own title, id and sku; restore the product's.
     return builder

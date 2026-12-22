@@ -1,5 +1,9 @@
 import { ProductCategory as ACSProductCategory } from '@/constants/amarischemicalsolutions';
-import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
+import {
+  SupplierBaseWoocommerce,
+  type WooCommerceProductSearchParams,
+  type WooCommerceSearchResponseItem,
+} from './SupplierBaseWoocommerce';
 
 /**
  * Supplier class for Amaris Chemical Solutions, a chemical supplier using the WooCommerce platform.

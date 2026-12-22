@@ -4,6 +4,7 @@ import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it, vi } from 'vitest';
 import searchResponse from '../__fixtures__/artcraftchemicals/search.json';
+import type { ShopifyProductNode, ShopifyQueryVariables } from '@/suppliers/SupplierBaseShopify';
 
 // initProductBuilders is pure parsing (no cache/network); a light SupplierCache
 // stub keeps the constructor happy.

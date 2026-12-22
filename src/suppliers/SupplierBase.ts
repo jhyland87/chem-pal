@@ -26,17 +26,18 @@ import {
 import type { ProductLookup, ProductRef, ProductRefreshResult } from '@/helpers/productRef';
 import { stripQuantityFromString } from '@/helpers/quantity';
 import {
+  assertExpected,
+  assertParsed,
+  assertResponse,
   ProductUnavailableError,
   SearchAbortedError,
   SupplierEmptyResponseError,
-  SupplierHttpError,
-  SupplierParseError,
-  SupplierRateLimitError,
-  SupplierRequestLimitError,
-  SupplierResponseError,
-  SupplierUnexpectedError,
   type SupplierError,
   type SupplierErrorContext,
+  SupplierHttpError,
+  SupplierRateLimitError,
+  SupplierRequestLimitError,
+  SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
 import { logSupplierError, toSupplierError } from '@/helpers/toSupplierError';
 import { pickBroadestName } from '@/helpers/science';
@@ -1388,9 +1389,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     // Fetch the goods
     const httpResponse = await this.fetch(requestObj);
 
-    if (!isHttpResponse(httpResponse) || !httpResponse.ok) {
-      throw new SupplierResponseError('Invalid POST response', this.errorContext(requestObj));
-    }
+    assertResponse(
+      isHttpResponse(httpResponse) && httpResponse.ok,
+      'Invalid POST response',
+      this.errorContext(requestObj),
+    );
 
     return httpResponse;
   }
@@ -1419,11 +1422,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     params,
     headers,
   }: RequestOptions): Promise<Maybe<Response>> {
-    if (typeof body !== 'object' || body === null) {
-      throw new SupplierUnexpectedError('httpPostFormData body must be an object', {
-        ...this.errorContext(),
-      });
-    }
+    assertExpected(
+      typeof body === 'object' && body !== null,
+      'httpPostFormData body must be an object',
+      this.errorContext(),
+    );
 
     headers = {
       ...headers,
@@ -1434,13 +1437,11 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
       formData.append(key, value);
     }
     const httpResponse = await this.httpPost({ path, host, body: formData, params, headers });
-    if (!isHttpResponse(httpResponse) || !httpResponse.ok) {
-      throw new SupplierResponseError('Invalid POST response', {
-        ...this.errorContext(),
-        url: this.href(path, params, host),
-        method: 'POST',
-      });
-    }
+    assertResponse(isHttpResponse(httpResponse) && httpResponse.ok, 'Invalid POST response', {
+      ...this.errorContext(),
+      url: this.href(path, params, host),
+      method: 'POST',
+    });
     this.logger.debug('httpPostFormData| Successfully sent POST request', { path });
     return httpResponse;
   }
@@ -1485,14 +1486,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     headers,
   }: RequestOptions): Promise<Maybe<JsonValue>> {
     const httpResponse = await this.httpPost({ path, host, body, params, headers });
-    if (!isJsonResponse(httpResponse) || !httpResponse.ok) {
-      throw new SupplierParseError('POST response is not JSON', {
-        ...this.errorContext(),
-        ...this.describeResponse(httpResponse),
-        url: this.href(path, params, host),
-        method: 'POST',
-      });
-    }
+    assertParsed(isJsonResponse(httpResponse) && httpResponse.ok, 'POST response is not JSON', {
+      ...this.errorContext(),
+      ...this.describeResponse(httpResponse),
+      url: this.href(path, params, host),
+      method: 'POST',
+    });
     return await httpResponse.json();
   }
 
@@ -1522,14 +1521,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     headers,
   }: RequestOptions): Promise<Maybe<string>> {
     const httpResponse = await this.httpPost({ path, host, body, params, headers });
-    if (!isHtmlResponse(httpResponse)) {
-      throw new SupplierParseError('POST response is not HTML', {
-        ...this.errorContext(),
-        ...this.describeResponse(httpResponse),
-        url: this.href(path, params, host),
-        method: 'POST',
-      });
-    }
+    assertParsed(isHtmlResponse(httpResponse), 'POST response is not HTML', {
+      ...this.errorContext(),
+      ...this.describeResponse(httpResponse),
+      url: this.href(path, params, host),
+      method: 'POST',
+    });
     return await httpResponse.text();
   }
 
@@ -2139,14 +2136,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     host,
   }: RequestOptions): Promise<Maybe<string>> {
     const httpResponse = await this.httpGet({ path, params, headers, host });
-    if (!isHtmlResponse(httpResponse)) {
-      throw new SupplierParseError('GET response is not HTML', {
-        ...this.errorContext(),
-        ...this.describeResponse(httpResponse),
-        url: this.href(path, params, host),
-        method: 'GET',
-      });
-    }
+    assertParsed(isHtmlResponse(httpResponse), 'GET response is not HTML', {
+      ...this.errorContext(),
+      ...this.describeResponse(httpResponse),
+      url: this.href(path, params, host),
+      method: 'GET',
+    });
     return await httpResponse.text();
   }
 
@@ -2216,14 +2211,12 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
     }
     const httpRequest = await this.httpGet({ path, params, headers, host });
 
-    if (!isJsonResponse(httpRequest)) {
-      throw new SupplierParseError('GET response is not JSON', {
-        ...this.errorContext(),
-        ...this.describeResponse(httpRequest),
-        url: this.href(path, params, host),
-        method: 'GET',
-      });
-    }
+    assertParsed(isJsonResponse(httpRequest), 'GET response is not JSON', {
+      ...this.errorContext(),
+      ...this.describeResponse(httpRequest),
+      url: this.href(path, params, host),
+      method: 'GET',
+    });
 
     return await httpRequest.json();
   }

@@ -1,5 +1,5 @@
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseWix } from './SupplierBaseWix';
+import { SupplierBaseWix, type ProductObject } from './SupplierBaseWix';
 
 /**
  * SupplierBonnymans class that extends SupplierBaseWix.

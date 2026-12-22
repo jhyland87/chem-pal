@@ -1,4 +1,7 @@
-import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
+import {
+  SupplierBaseWoocommerce,
+  type WooCommerceSearchResponseItem,
+} from './SupplierBaseWoocommerce';
 
 /**
  * Supplier class for ASIS Scientific, an Australian laboratory supplier using the WooCommerce

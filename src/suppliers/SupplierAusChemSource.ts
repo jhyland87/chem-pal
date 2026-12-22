@@ -1,5 +1,5 @@
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import { SupplierBaseShopify, type ShopifyProductNode } from './SupplierBaseShopify';
 
 /** Matches the `Grade` row of the spec table Aus Chem Source puts in its product descriptions. */
 const GRADE_ROW_PATTERN = /<td>\s*Grade\s*<\/td>\s*<td>\s*([^<]+?)\s*<\/td>/i;

@@ -1,5 +1,7 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
-import { ProductCategory } from '@/constants/laboratoriumdiscounter';
+import { ProductCategory } from '../SupplierLaboratoriumDiscounter';
 
 describe('ProductCategory', () => {
   it('maps every category to a distinct numeric id', () => {

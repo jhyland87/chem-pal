@@ -1,6 +1,9 @@
 import { CACHE } from '@/constants/common';
 import { base64EncodeUtf8, md5sum, objectToQueryString } from '@/helpers/utils';
-import { SupplierAmbeed } from '@/suppliers/SupplierAmbeed';
+import {
+  SupplierAmbeed,
+  type AmbeedProductListResponseResultItem,
+} from '@/suppliers/SupplierAmbeed';
 import { cstorage } from '@/utils/storage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import sdsFixture from '../__fixtures__/ambeed/sds-response.json';

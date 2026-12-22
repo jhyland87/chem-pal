@@ -1,11 +1,127 @@
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { round2 } from '@/helpers/priceHistory';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isFischarSearchResponse, isFischarVariationsResponse } from '@/utils/typeGuards/fischar';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+
+/** One sellable variation in a Fischar (plentymarkets) response. */
+export interface FischarItem {
+  item: {
+    /** The item id, part of the product page URL. */
+    id: number;
+  };
+  variation: {
+    /** The variation id, which the store can look a product up by. */
+    id: number;
+  };
+  texts: {
+    /** Product name with its pack size, e.g. "Natriumhydroxid techn. 1 Kg". */
+    name1: string;
+    /** Product page path without the id suffix. */
+    urlPath: string;
+  };
+  prices: {
+    default: {
+      /** Price including VAT, unrounded, e.g. 10.1626. */
+      price: { value: number };
+      /** ISO currency code, e.g. "EUR". */
+      currency: string;
+    };
+  };
+  filter?: {
+    /** False when the variation cannot be ordered. */
+    isSalable?: boolean;
+  };
+  images?: {
+    all?: Array<{ urlMiddle?: string }>;
+  };
+}
+
+/** A document wrapper around a {@link FischarItem}. */
+export interface FischarDocument {
+  data: FischarItem;
+}
+
+/** A Fischar search response. */
+export interface FischarSearchResponse {
+  data: {
+    itemList: {
+      documents: FischarDocument[];
+    };
+  };
+}
+
+/** A Fischar variations-by-id response. */
+export interface FischarVariationsResponse {
+  data: {
+    documents: FischarDocument[];
+  };
+}
+
+const documentSchema = v.object({
+  data: v.object({
+    item: v.object({ id: v.number() }),
+    variation: v.object({ id: v.number() }),
+    texts: v.object({ name1: v.string(), urlPath: v.string() }),
+    prices: v.object({
+      default: v.object({
+        price: v.object({ value: v.number() }),
+        currency: v.string(),
+      }),
+    }),
+    filter: v.optional(v.object({ isSalable: v.optional(v.boolean()) })),
+    images: v.optional(
+      v.object({ all: v.optional(v.array(v.object({ urlMiddle: v.optional(v.string()) }))) }),
+    ),
+  }),
+});
+
+const searchResponseSchema = v.object({
+  data: v.object({
+    itemList: v.object({ documents: v.array(documentSchema) }),
+  }),
+});
+
+const variationsResponseSchema = v.object({
+  data: v.object({ documents: v.array(documentSchema) }),
+});
+
+/**
+ * Type guard for a Fischar search response: documents nested under `data.itemList`.
+ * @category Typeguards
+ * @param response - The parsed search response to test
+ * @returns True when `response` is a usable search response
+ * @example
+ * ```typescript
+ * isFischarSearchResponse({ data: { itemList: { documents: [] } } }); // true
+ * isFischarSearchResponse({ data: { documents: [] } }); // false
+ * ```
+ * @source
+ */
+export function isFischarSearchResponse(response: unknown): response is FischarSearchResponse {
+  return v.safeParse(searchResponseSchema, response).success;
+}
+
+/**
+ * Type guard for a Fischar variations-by-id response: documents directly under `data`.
+ * @category Typeguards
+ * @param response - The parsed response to test
+ * @returns True when `response` is a usable variations response
+ * @example
+ * ```typescript
+ * isFischarVariationsResponse({ data: { documents: [] } }); // true
+ * isFischarVariationsResponse({ data: { itemList: { documents: [] } } }); // false
+ * ```
+ * @source
+ */
+export function isFischarVariationsResponse(
+  response: unknown,
+): response is FischarVariationsResponse {
+  return v.safeParse(variationsResponseSchema, response).success;
+}
 
 /**
  * Otto Fischar, a German seller of technical and pharmaceutical grade chemicals in small packs.
@@ -191,11 +307,9 @@ export class SupplierFischar extends SupplierBase<FischarItem, Product> implemen
       headers: { accept: 'application/json' },
     });
     const body = await this.readJson(response);
-    if (!isFischarVariationsResponse(body)) {
-      throw new SupplierResponseFormatError('Invalid Fischar variations response', {
-        cause: { body },
-      });
-    }
+    assertResponseFormat(isFischarVariationsResponse(body), 'Invalid Fischar variations response', {
+      cause: { body },
+    });
     return { builders: this.initProductBuilders(body.data.documents.map((doc) => doc.data)) };
   }
 

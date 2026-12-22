@@ -1,10 +1,12 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import {
   isProductVariant,
   isSearchResponse,
   isSearchResponseItem,
   isValidProductVariant,
-} from '../woocommerce';
+} from '../SupplierBaseWoocommerce';
 
 describe('WooCommerce TypeGuards', () => {
   describe('isSearchResponseItem', () => {

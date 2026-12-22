@@ -244,11 +244,10 @@ scrapes each product's HTML detail page.
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity } from '@/helpers/quantity';
 import { findCAS } from '@/helpers/cas';
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isPopulatedObject } from '@/utils/typeGuards/common';
-import { isSearchResultItem } from '@/utils/typeGuards/acme';
 import { SupplierBase } from './SupplierBase';
 
 /**
@@ -292,9 +291,10 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
       params: { q: this.effectiveQuery, limit: 100 },
     });
 
-    if (!isPopulatedObject(response) || !Array.isArray(response.items)) {
-      throw new SupplierResponseFormatError('Search response has no items array');
-    }
+    assertResponseFormat(
+      isPopulatedObject(response) && Array.isArray(response.items),
+      'Search response has no items array',
+    );
 
     // Rank/filter the raw items by title before building — the base scores each
     // via titleSelector, so pass the raw shape straight in.
@@ -351,9 +351,7 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
   ): Promise<ProductBuilder<Product> | void> {
     return this.getProductDataWithCache(product, async (builder) => {
       const detail = await this.httpGetJson({ path: `/api/product/${builder.get('id')}` });
-      if (!isPopulatedObject(detail)) {
-        throw new SupplierResponseFormatError('Product detail is not an object');
-      }
+      assertResponseFormat(isPopulatedObject(detail), 'Product detail is not an object');
 
       const quantity = parseQuantity(detail.pack_size);
       if (quantity) {
@@ -401,7 +399,8 @@ Key points:
 
 - **`httpGetJson`**, never `fetch`. `params` becomes the query string. It throws on failure.
 - **Validate with a type guard** (`isSearchResultItem`), don't cast — assertions are banned
-  outside tests. Guards live in [`src/utils/typeGuards/`](../utils/typeGuards/).
+  outside tests. A supplier's own response types and guards live in its module, above the
+  class; shared guards are in [`src/utils/typeGuards/`](../utils/typeGuards/).
 - **`fuzzyFilterAst`** does the ranking; you just feed it the raw items and it calls your
   `titleSelector` on each.
 - **`getProductDataWithCache`** wraps the detail fetch so a product page is pulled once per

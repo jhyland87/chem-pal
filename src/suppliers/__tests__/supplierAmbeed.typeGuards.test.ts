@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, it } from 'vitest';
 import sdsFixture from '@/suppliers/__fixtures__/ambeed/sds-response.json';
 import {
@@ -11,7 +13,7 @@ import {
   isAmbeedProductStockResponse,
   assertIsAmbeedProductStockResponse,
   isAmbeedSearchResponseProduct,
-} from '../ambeed';
+} from '../SupplierAmbeed';
 
 describe.concurrent('Ambeed Type Guards', () => {
   describe('isAmbeedProductListResponse', () => {

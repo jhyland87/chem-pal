@@ -10,6 +10,7 @@ import type { ProductRef } from '@/helpers/productRef';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ProductObject } from '../SupplierBaseWix';
 import byIdResponse from '../__fixtures__/dailybiousa/products-by-id.json';
 import { SupplierDailyBioUSA } from '../SupplierDailyBioUSA';
 

@@ -5,6 +5,13 @@ import type { ProductRef } from '@/helpers/productRef';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it, vi } from 'vitest';
 import bySku from '../__fixtures__/labproservices/products-by-sku.json';
+import type {
+  Magento2ProductItem,
+  Magento2UrlRewrite,
+  Magento2PriceRange,
+  Magento2GroupedItem,
+  Magento2ConfigurableVariant,
+} from '@/suppliers/SupplierBaseMagento2';
 
 const { SupplierBaseMagento2 } = await import('@/suppliers/SupplierBaseMagento2');
 
