@@ -3,6 +3,7 @@ import { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import searchResponse from '../__fixtures__/asisscientific/search.json';
 import { SupplierAsisScientific } from '../SupplierAsisScientific';
+import type { WooCommerceSearchResponseItem } from '@/suppliers/SupplierBaseWoocommerce';
 
 const items = searchResponse as unknown as WooCommerceSearchResponseItem[];
 

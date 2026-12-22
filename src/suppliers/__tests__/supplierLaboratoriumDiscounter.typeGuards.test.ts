@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, it } from 'vitest';
 import {
   isPriceObject,
@@ -5,7 +7,7 @@ import {
   isSearchResponseOk,
   isSearchResponseProduct,
   isValidSearchParams,
-} from '../laboratoriumdiscounter';
+} from '../SupplierLaboratoriumDiscounter';
 
 describe.concurrent('LaboratoriumDiscounter TypeGuards', () => {
   describe('isSearchResponseOk', () => {

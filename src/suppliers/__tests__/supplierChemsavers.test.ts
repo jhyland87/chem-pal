@@ -9,6 +9,7 @@ import { ProductBuilder } from '@/utils/ProductBuilder';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import byIdResponse from '../__fixtures__/chemsavers/by-id.json';
 import searchResponse from '../__fixtures__/chemsavers/search-sodium-acetate.json';
+import type { ChemsaversProductObject } from '@/suppliers/SupplierChemsavers';
 
 const storageState = { data: {} as Record<string, unknown> };
 

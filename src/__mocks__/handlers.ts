@@ -1,6 +1,7 @@
 import { getRequestHash } from '@/helpers/request';
 import { deserialize } from '@/helpers/utils';
 import { DefaultBodyType, delay, http, HttpResponse, HttpResponseResolver, PathParams } from 'msw';
+import type { AccessTokenResponse } from '@/suppliers/SupplierBaseWix';
 // src/__mocks__/handlers.js
 
 function withDelay<

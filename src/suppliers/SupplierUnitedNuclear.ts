@@ -1,4 +1,4 @@
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -237,11 +237,7 @@ export class SupplierUnitedNuclear extends SupplierBase<Element, Product> implem
       products_id: ref.cacheKey,
     });
     const refreshed = html ? this.applyProductPage(builder, html) : undefined;
-    if (!refreshed) {
-      throw new SupplierResponseFormatError(
-        `United Nuclear returned no product page for ${ref.cacheKey}`,
-      );
-    }
+    assertResponseFormat(refreshed, `United Nuclear returned no product page for ${ref.cacheKey}`);
     return refreshed;
   }
 

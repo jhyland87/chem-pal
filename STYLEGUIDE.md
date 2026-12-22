@@ -135,7 +135,8 @@ alphabetically. Semicolons always. Don't hand-tune whitespace — run the format
   genuine runtime maps. Index signatures need a meaningful key label
   (`{[fileName: string]: number}`), not `[key: string]`.
 - **No `any`.** `@typescript-eslint/no-explicit-any` is an error. Use a specific type, or
-  `unknown` narrowed by a type guard from `src/utils/typeGuards/`.
+  `unknown` narrowed by a type guard (shared ones in `src/utils/typeGuards/`, a supplier's
+  own in its supplier module).
 - **No wrapper types** — `string`/`number`/`boolean`, never `String`/`Number`/`Boolean`,
   and never as constructors. Avoid bare `Object` and `{}`; reach for `unknown`,
   `Record<string, T>`, or `object`.

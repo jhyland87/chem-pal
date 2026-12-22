@@ -9,12 +9,597 @@ import { firstMap, getUserLanguage, mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { cstorage } from '@/utils/storage';
 import { isFullURL, isPopulatedObject, isQuantityObject } from '@/utils/typeGuards/common';
-import {
-  isProductObject,
-  isSearchResponseOk,
-  isValidSearchParams,
-} from '@/utils/typeGuards/laboratoriumdiscounter';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+
+/**
+ * @group Constants
+ * @source
+ */
+export enum ProductCategory {
+  /** chemicals/a-z */
+  CHEMICALS_AZ = 9319959,
+  /** TCI chemicals (chemicals/tci-chemicals) */
+  TCI_CHEMICALS = 11521218,
+  /** own-brand-products/chemicals */
+  OWN_BRAND_PRODUCTS_CHEMICALS = 9781324,
+  /** chemicals/food-grade-pharma/fine-chemicals */
+  FOOD_GRADE_PHARMA_FINE_CHEMICALS = 11064117,
+  /** Elements (chemicals/elements) */
+  ELEMENTS = 9718743,
+  /** Food grade / Pharma (chemicals/food-grade-pharma) */
+  FOOD_GRADE_PHARMA = 11064112,
+  /** Ultra Pure Grade Chemicals (chemicals/ultra-pure-grade-chemicals) */
+  ULTRA_PURE_GRADE_CHEMICALS = 11720203,
+}
+
+/**
+ * Represents price information for a product, including both inclusive and exclusive prices
+ * as well as old prices for comparison.
+ */
+export interface PriceObject {
+  /** The current price of the product */
+  price: number;
+  /** The current price including taxes */
+  price_incl: number;
+  /** The current price excluding taxes */
+  price_excl: number;
+  /** The previous price of the product */
+  price_old: number;
+  /** The previous price including taxes */
+  price_old_incl: number;
+  /** The previous price excluding taxes */
+  price_old_excl: number;
+}
+
+/**
+ * Represents a product in the Laboratorium Discounter system.
+ * Contains all product details including pricing, availability, and metadata.
+ */
+export interface LaboratoriumDiscounterSearchResponseProduct {
+  variants?: Partial<LaboratoriumDiscounterSearchResponseProduct>[];
+
+  /** Unique identifier for the product */
+  id: number;
+  /** Variant identifier */
+  vid: number;
+  /** Image identifier */
+  image: number;
+  /** Whether the product has a brand */
+  brand: boolean;
+  /** Product code */
+  code: string;
+  /** European Article Number (EAN) */
+  ean: string;
+  /** Stock Keeping Unit */
+  sku: string;
+  /** Product score or rating */
+  score: number;
+  /** Price information for the product */
+  price: PriceObject;
+  /** Whether the product is currently available */
+  available: boolean;
+  /** Unit information */
+  unit: boolean;
+  /** URL to the product page */
+  url: string;
+  /** Short product title */
+  title: string;
+  /** Full product title including variant information */
+  fulltitle: string;
+  /** Product variant information */
+  variant: string;
+  /** Product description */
+  description: string;
+  /** Additional data field */
+  data_01: string;
+  /** Index signature for additional properties */
+  [key: string]: unknown;
+}
+
+export interface VariantObject {
+  /** Index signature for additional properties */
+  id: number;
+  position: number;
+  price: PriceObject;
+  sku: string;
+  ean: string;
+  code: string;
+  title: string;
+  active: boolean;
+  stock: {
+    available: boolean;
+    on_stock: boolean;
+    level: number;
+    minimum: number;
+    maximum: number;
+    delivery?: {
+      title: string;
+    };
+    allow_backorders: boolean;
+  };
+}
+
+/**
+ * Represents the complete response from the Laboratorium Discounter API.
+ * Contains page information, request details, and product collection.
+ */
+export interface SearchResponse {
+  /** Page-related information */
+  page: {
+    /** Search query string */
+    search: string;
+    /** Session identifier */
+    session_id: string;
+    /** API key */
+    key: string;
+    /** Page title */
+    title: string;
+    /** HTTP status code */
+    status: number;
+    /** Index signature for additional page properties */
+    [key: string]: unknown;
+  };
+  /** Request information */
+  request: {
+    /** Request URL */
+    url: string;
+    /** HTTP method used */
+    method: string;
+    /** GET parameters */
+    get: {
+      /** Response format */
+      format: string;
+      /** Result limit */
+      limit: string;
+    };
+    /** POST parameters */
+    post: Record<string, unknown>[];
+    /** Device information */
+    device: {
+      /** Platform information */
+      platform: string;
+      /** Device type */
+      type: string;
+      /** Whether the device is mobile */
+      mobile: boolean;
+    };
+    /** Country code */
+    country: string;
+    /** Index signature for additional request properties */
+    [key: string]: unknown;
+  };
+  /** Collection of products */
+  collection: {
+    count: number;
+    limit: number;
+    page: number;
+    pages: number;
+    total: string;
+    /** Map of products indexed by their identifiers */
+    products: {
+      [key: string]: SearchResponseProduct;
+    };
+    /** Index signature for additional collection properties */
+    [key: string]: unknown;
+  };
+  shop: {
+    /** Lightspeed/webshopapp shop id, used to build CDN image/file URLs */
+    id: number;
+    /** Base currency */
+    base_currency: string;
+    status: string;
+    currency: string;
+    language: string;
+    country: string;
+    /** Index signature for additional shop properties */
+    [key: string]: unknown;
+  };
+  /** Index signature for additional response properties */
+  [key: string]: unknown;
+}
+
+export interface LaboratoriumDiscounterProductObject
+  extends LaboratoriumDiscounterSearchResponseProduct {
+  product: LaboratoriumDiscounterSearchResponseProduct & {
+    variants?: boolean | { [key: string]: VariantObject };
+  };
+  shop: {
+    currencies: {
+      [key: string]: {
+        symbol: string;
+        code: string;
+      };
+    };
+    currency: string;
+    country: string;
+    language: string;
+    status: string;
+    base_currency: string;
+  };
+}
+
+/**
+ * Type for product index objects that can contain any string-keyed properties.
+ */
+export interface ProductIndexObject {
+  /** Index signature for any string-keyed properties */
+  [key: string]: unknown;
+}
+
+/**
+ * Search parameters for Laboratorium Discounter API
+ */
+export interface LaboratoriumDiscounterSearchParams {
+  limit: string;
+  format: string;
+  /** Index signature for additional properties */
+  [key: string]: string | number | boolean | undefined;
+}
+
+/**
+ * Type alias for SearchResponseProduct to maintain backward compatibility
+ */
+export type SearchResponseProduct = LaboratoriumDiscounterSearchResponseProduct;
+
+const searchResponseOkSchema = v.object({
+  page: v.object({
+    search: v.string(),
+    session_id: v.string(),
+    key: v.string(),
+    title: v.string(),
+    status: v.number(),
+  }),
+  request: v.object({
+    url: v.string(),
+    method: v.string(),
+    get: v.record(v.string(), v.unknown()),
+    device: v.record(v.string(), v.unknown()),
+  }),
+  collection: v.object({
+    products: v.record(v.string(), v.unknown()),
+  }),
+});
+
+/**
+ * Type guard to validate if a response from the Laboratorium Discounter search API is valid.
+ * Checks for the presence and correct types of all required properties including page info,
+ * request details, and a valid collection of products.
+ *
+ * @category Typeguards
+ * @param response - Response object to validate
+ * @returns Type predicate indicating if response is a valid SearchResponse
+ * @example
+ * ```typescript
+ * // Valid search response
+ * const validResponse = {
+ *   page: {
+ *     search: "sodium chloride",
+ *     session_id: "abc123",
+ *     key: "search_key",
+ *     title: "Search Results",
+ *     status: 200
+ *   },
+ *   request: {
+ *     url: "/en/search/sodium-chloride",
+ *     method: "GET",
+ *     get: { q: "sodium chloride" },
+ *     device: { platform: "osx", type: "webkit", mobile: false }
+ *   },
+ *   collection: {
+ *     products: {
+ *       "12345": {
+ *         id: 12345,
+ *         vid: 67890,
+ *         image: 1,
+ *         brand: false,
+ *         code: "CHEM-001",
+ *         ean: "1234567890123",
+ *         sku: "SKU-001",
+ *         score: 1.0,
+ *         available: true,
+ *         unit: true,
+ *         url: "/products/chemical-1",
+ *         title: "Sodium Chloride",
+ *         fulltitle: "Sodium Chloride 500g",
+ *         variant: "500g",
+ *         description: "High purity sodium chloride",
+ *         data_01: "Additional info",
+ *         price: {
+ *           price: 29.99,
+ *           price_incl: 29.99,
+ *           price_excl: 24.79,
+ *           price_old: 39.99,
+ *           price_old_incl: 39.99,
+ *           price_old_excl: 33.05
+ *         }
+ *       }
+ *     }
+ *   }
+ * };
+ *
+ * if (isSearchResponseOk(validResponse)) {
+ *   console.log("Valid search response");
+ *   console.log("Number of products:", Object.keys(validResponse.collection.products).length);
+ *   console.log("Search query:", validResponse.page.search);
+ * } else {
+ *   console.error("Invalid response structure");
+ * }
+ *
+ * // Invalid search response (missing required properties)
+ * const invalidResponse = {
+ *   page: { search: "sodium chloride" },
+ *   collection: { products: {} }
+ *   // Missing request object
+ * };
+ * if (!isSearchResponseOk(invalidResponse)) {
+ *   console.error("Invalid response - missing required properties");
+ * }
+ *
+ * // Invalid search response (wrong types)
+ * const wrongTypes = {
+ *   page: "not an object",
+ *   request: "not an object",
+ *   collection: "not an object"
+ * };
+ * if (!isSearchResponseOk(wrongTypes)) {
+ *   console.error("Invalid response - wrong property types");
+ * }
+ * ```
+ * @source
+ */
+export function isSearchResponseOk(response: unknown): response is SearchResponse {
+  const parsed = v.safeParse(searchResponseOkSchema, response);
+  if (!parsed.success) {
+    return false;
+  }
+  return Object.values(parsed.output.collection.products).every((product) =>
+    isSearchResponseProduct(product),
+  );
+}
+
+const priceObjectSchema = v.object({
+  price: v.number(),
+  price_incl: v.number(),
+  price_excl: v.number(),
+  price_old: v.number(),
+  price_old_incl: v.number(),
+  price_old_excl: v.number(),
+});
+
+/**
+ * Type guard to validate if an object has the correct structure for a Laboratorium Discounter price object.
+ * Checks for the presence and correct types of all required price properties including
+ * regular prices and old prices (for items on sale).
+ *
+ * @category Typeguards
+ * @param price - Object to validate as PriceObject
+ * @returns Type predicate indicating if price is a valid PriceObject
+ * @example
+ * ```typescript
+ * // Valid price object (regular price)
+ * const regularPrice = {
+ *   price: 29.99,
+ *   price_incl: 29.99,
+ *   price_excl: 24.79,
+ *   price_old: 29.99,
+ *   price_old_incl: 29.99,
+ *   price_old_excl: 24.79
+ * };
+ *
+ * if (isPriceObject(regularPrice)) {
+ *   console.log("Valid regular price:", regularPrice.price);
+ * }
+ *
+ * // Valid price object (sale price)
+ * const salePrice = {
+ *   price: 29.99,
+ *   price_incl: 29.99,
+ *   price_excl: 24.79,
+ *   price_old: 39.99,
+ *   price_old_incl: 39.99,
+ *   price_old_excl: 33.05
+ * };
+ *
+ * if (isPriceObject(salePrice)) {
+ *   console.log("Valid sale price:", salePrice.price);
+ *   console.log("Original price:", salePrice.price_old);
+ * }
+ *
+ * // Invalid price object (missing properties)
+ * const missingProps = {
+ *   price: 29.99,
+ *   price_incl: 29.99
+ *   // Missing other required properties
+ * };
+ * if (!isPriceObject(missingProps)) {
+ *   console.error("Invalid price - missing required properties");
+ * }
+ *
+ * // Invalid price object (wrong types)
+ * const wrongTypes = {
+ *   price: "29.99", // Should be number
+ *   price_incl: "29.99", // Should be number
+ *   price_excl: "24.79", // Should be number
+ *   price_old: "39.99", // Should be number
+ *   price_old_incl: "39.99", // Should be number
+ *   price_old_excl: "33.05" // Should be number
+ * };
+ * if (!isPriceObject(wrongTypes)) {
+ *   console.error("Invalid price - wrong property types");
+ * }
+ * ```
+ * @source
+ */
+export function isPriceObject(price: unknown): price is PriceObject {
+  return v.safeParse(priceObjectSchema, price).success;
+}
+
+const searchResponseProductSchema = v.object({
+  id: v.number(),
+  vid: v.number(),
+  image: v.number(),
+  brand: v.boolean(),
+  code: v.string(),
+  ean: v.string(),
+  sku: v.string(),
+  score: v.number(),
+  available: v.boolean(),
+  unit: v.boolean(),
+  url: v.string(),
+  title: v.string(),
+  fulltitle: v.string(),
+  variant: v.string(),
+  description: v.string(),
+  data_01: v.string(),
+  price: priceObjectSchema,
+});
+
+/**
+ * Type guard to validate if an object has the correct structure for a Laboratorium Discounter search response product.
+ * Checks for the presence and correct types of all required product properties including
+ * basic info, availability, and a valid price object.
+ *
+ * @category Typeguards
+ * @param product - Object to validate as SearchResponseProduct
+ * @returns Type predicate indicating if product is a valid SearchResponseProduct
+ * @example
+ * ```typescript
+ * // Valid search response product
+ * const validProduct = {
+ *   id: 12345,
+ *   vid: 67890,
+ *   image: 1,
+ *   brand: false,
+ *   code: "CHEM-001",
+ *   ean: "1234567890123",
+ *   sku: "SKU-001",
+ *   score: 1.0,
+ *   available: true,
+ *   unit: true,
+ *   url: "/products/chemical-1",
+ *   title: "Sodium Chloride",
+ *   fulltitle: "Sodium Chloride 500g",
+ *   variant: "500g",
+ *   description: "High purity sodium chloride",
+ *   data_01: "Additional info",
+ *   price: {
+ *     price: 29.99,
+ *     price_incl: 29.99,
+ *     price_excl: 24.79,
+ *     price_old: 39.99,
+ *     price_old_incl: 39.99,
+ *     price_old_excl: 33.05
+ *   }
+ * };
+ *
+ * if (isSearchResponseProduct(validProduct)) {
+ *   console.log("Valid product:", validProduct.title);
+ *   console.log("Price:", validProduct.price.price);
+ *   console.log("Available:", validProduct.available);
+ * }
+ * ```
+ * @source
+ */
+export function isSearchResponseProduct(product: unknown): product is SearchResponseProduct {
+  return v.safeParse(searchResponseProductSchema, product).success;
+}
+
+const productObjectSchema = v.object({
+  product: v.pipe(
+    v.record(v.string(), v.unknown()),
+    v.check(
+      (val) => 'variants' in val && (typeof val.variants === 'object' || val.variants === false),
+    ),
+  ),
+  shop: v.object({
+    currencies: v.record(v.string(), v.unknown()),
+    currency: v.string(),
+  }),
+});
+
+/**
+ * Type guard to validate if an object has the correct structure for a Laboratorium Discounter product object.
+ * Checks for the presence of a product object with a variants property that is either
+ * an object containing variant information or false.
+ *
+ * @category Typeguards
+ * @param data - Object to validate as ProductObject
+ * @returns Type predicate indicating if product is a valid ProductObject
+ * @example
+ * ```typescript
+ * // Valid product object with variants
+ * const validProduct = {
+ *   product: {
+ *     variants: {
+ *       "1": { id: 1, title: "500g", price: 29.99 },
+ *       "2": { id: 2, title: "1kg", price: 49.99 }
+ *     }
+ *   },
+ *   shop: { currencies: { EUR: {} }, currency: "EUR" }
+ * };
+ *
+ * if (isProductObject(validProduct)) {
+ *   console.log("Valid product object with variants");
+ *   console.log("Number of variants:", Object.keys(validProduct.product.variants).length);
+ * }
+ *
+ * // Valid product object without variants
+ * const noVariants = {
+ *   product: { variants: false },
+ *   shop: { currencies: { EUR: {} }, currency: "EUR" }
+ * };
+ *
+ * if (isProductObject(noVariants)) {
+ *   console.log("Valid product object without variants");
+ * }
+ * ```
+ * @source
+ */
+export function isProductObject(data: unknown): data is LaboratoriumDiscounterProductObject {
+  return v.safeParse(productObjectSchema, data).success;
+}
+
+const validSearchParamsSchema = v.object({
+  limit: v.string(),
+  format: v.string(),
+});
+
+/**
+ * Type guard to validate if an object has the correct structure for Laboratorium Discounter search parameters.
+ * Checks for the presence and correct types of required parameters including
+ * limit (must be a valid number string) and format (must be "json").
+ *
+ * @category Typeguards
+ * @param params - Parameters to validate
+ * @returns Type predicate indicating if params are valid SearchParams
+ * @example
+ * ```typescript
+ * // Valid search parameters
+ * const validParams = {
+ *   limit: "10",
+ *   format: "json"
+ * };
+ *
+ * if (isValidSearchParams(validParams)) {
+ *   console.log("Valid search parameters");
+ *   console.log("Limit:", validParams.limit);
+ * }
+ *
+ * // Invalid search parameters (wrong types)
+ * const wrongTypes = {
+ *   limit: 10, // Should be string
+ *   format: 123 // Should be "json"
+ * };
+ * if (!isValidSearchParams(wrongTypes)) {
+ *   console.error("Invalid parameters - wrong property types");
+ * }
+ * ```
+ * @source
+ */
+export function isValidSearchParams(params: unknown): params is LaboratoriumDiscounterSearchParams {
+  return v.safeParse(validSearchParamsSchema, params).success;
+}
 
 /**
  * Class for retrieving search results and iterating over Laboratorium Discounter online

@@ -695,3 +695,15 @@ describe('toFiniteNumber', () => {
     expect(toFiniteNumber('NaN')).toBeUndefined();
   });
 });
+
+describe('orUndefined', () => {
+  it('passes a resolved value through', async () => {
+    const { orUndefined } = await import('../utils');
+    await expect(orUndefined(Promise.resolve(42))).resolves.toBe(42);
+  });
+
+  it('gives undefined for a rejected promise', async () => {
+    const { orUndefined } = await import('../utils');
+    await expect(orUndefined(Promise.reject(new Error('nope')))).resolves.toBeUndefined();
+  });
+});

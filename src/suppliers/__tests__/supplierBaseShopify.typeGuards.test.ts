@@ -1,9 +1,11 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, it } from 'vitest';
 import {
   isShopifyProductNode,
   isShopifyVariantNode,
   isValidShopifySearchResponse,
-} from '../shopify';
+} from '../SupplierBaseShopify';
 
 const validVariant = {
   id: 'gid://shopify/ProductVariant/36127200805031',

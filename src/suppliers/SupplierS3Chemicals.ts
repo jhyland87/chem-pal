@@ -1,4 +1,4 @@
-import { SearchAbortedError, SupplierEmptyResponseError } from '@/helpers/supplierErrors';
+import { assertNotEmptyResponse, SearchAbortedError } from '@/helpers/supplierErrors';
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity } from '@/helpers/quantity';
 import { createDOM } from '@/helpers/request';
@@ -203,9 +203,7 @@ export class SupplierS3Chemicals
    */
   protected fuzzHtmlResponse(query: string, response: string): Element[] {
     const parsedHTML = createDOM(response);
-    if (!parsedHTML || parsedHTML === null) {
-      throw new SupplierEmptyResponseError('No data found when loading HTML');
-    }
+    assertNotEmptyResponse(parsedHTML, 'No data found when loading HTML');
 
     const productContainers = parsedHTML.querySelectorAll('div.product--box.box--basic');
     if (!productContainers || productContainers.length === 0) {

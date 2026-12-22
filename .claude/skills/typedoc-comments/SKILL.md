@@ -192,7 +192,7 @@ and turns on the category/group sections for that page:
  */
 ```
 
-Name it (`@module Suppliers`, `@module types/labchem`) when the inferred name would be
+Name it (`@module Suppliers`, `@module analytics`) when the inferred name would be
 unhelpful.
 
 ## Allowed tags

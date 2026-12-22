@@ -1,6 +1,6 @@
 import { UOM } from '@/constants/common';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import { SupplierBaseShopify, type ShopifyProductNode } from './SupplierBaseShopify';
 
 /** Matches the "priced per gram" note on ArtCraft's precious-metal salts. */
 const PER_GRAM_PATTERN = /\bper gram\b/i;

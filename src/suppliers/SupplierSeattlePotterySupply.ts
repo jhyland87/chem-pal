@@ -1,5 +1,10 @@
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import {
+  SupplierBaseShopify,
+  type ShopifyQueryVariables,
+  type ShopifyProductNode,
+  type ShopifyVariantNode,
+} from './SupplierBaseShopify';
 
 /**
  * The Shopify product types Seattle Pottery Supply files its raw chemicals under. Everything

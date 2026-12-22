@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SupplierOrbitNaturalProductDerivatives } from '../SupplierOrbitNaturalProductDerivatives';
+import type { MySimpleStoreListProduct } from '@/suppliers/SupplierBaseMySimpleStore';
 
 const searchResponse = JSON.parse(
   readFileSync(

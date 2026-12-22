@@ -12,7 +12,9 @@ Loaded when working in this directory. Overview: [README.md](README.md). Checkli
 - `ProductBuilder` optional setters take `unknown`; pass raw scraped values straight in.
 - Tests that import `SupplierBase` import `ProductBuilder` **first** (module-init cycle).
 - A supplier's hosts must be in `public/manifest.json` or every request fails.
-- Throw `SupplierError` subclasses (`@/helpers/supplierErrors`), never bare `Error`/`HttpError`.
+- Keep a supplier's response types, type guards and helpers in its own module, above the class.
+- Throw `SupplierError` subclasses (`@/helpers/supplierErrors`), never bare `Error`/`HttpError`,
+  through the assert functions where it fits (`assertResponseFormat(isFoo(body), '…')`).
   The `httpGet*` helpers throw on failure and never return `undefined`; no `if (!response)` guard.
 - Run batches of requests through `this.runLimited(items, task)`, not a queue of your own, so
   they are limited and dropped with the supplier. It gives `undefined` for items it never ran.

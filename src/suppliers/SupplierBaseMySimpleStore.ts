@@ -1,14 +1,233 @@
-import { SupplierResponseFormatError, SupplierUnexpectedError } from '@/helpers/supplierErrors';
+import { assertExpected, assertResponseFormat } from '@/helpers/supplierErrors';
 import { UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import { parseQuantity, toBaseQuantity } from '@/helpers/quantity';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { htmlToAscii, mapDefined, toFiniteNumber } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isValidSearchResponse, isProductDetail } from '@/utils/typeGuards/mysimplestore';
 import { isValidVariant } from '@/utils/typeGuards/productbuilder';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import * as v from 'valibot';
+
+/**
+ * A single product image as returned in a MySimpleStore search-list item's
+ * `image_list`. Only the URL is read while building products.
+ */
+export interface MySimpleStoreImage {
+  /** Absolute image URL */
+  url: string;
+}
+
+/**
+ * The pre-formatted price object attached to each MySimpleStore search-list
+ * item. `numeric` is the machine-readable value; `display` is the localized
+ * string ("$40.00").
+ */
+export interface MySimpleStorePrice {
+  /** Localized, symbol-prefixed price string (e.g. "$40.00") */
+  display: string;
+  /** Numeric price value (e.g. 40) */
+  numeric: number;
+  /** ISO 4217 currency code (e.g. "USD") */
+  currency: string;
+}
+
+/**
+ * One selected option value on a variant (e.g. the "Size" option set to
+ * "1 LITER"). MySimpleStore/Spree exposes these both as `options_text` and as
+ * this structured list.
+ */
+export interface MySimpleStoreOptionValue {
+  /** Option value id */
+  id: string;
+  /** Raw value (e.g. "1 LITER") */
+  name: string;
+  /** Display value (e.g. "1 LITER") */
+  presentation: string;
+  /** Option group name (e.g. "Size") */
+  option_type_name: string;
+}
+
+/**
+ * A purchasable variant of a MySimpleStore product, present only on the
+ * product-detail response (the search list omits it). Prices arrive as
+ * strings; `options_text` carries the human size label (e.g. "Size: 1 LITER").
+ */
+export interface MySimpleStoreVariant {
+  /** Variant id (uuid) */
+  id: string;
+  /** Stock keeping unit (e.g. "GRN-60-1-LTR") */
+  sku?: string;
+  /** Combined option label (e.g. "Size: 1 LITER") */
+  options_text?: string;
+  /** Structured option values for this variant */
+  option_values?: MySimpleStoreOptionValue[];
+  /** Numeric price as a string (e.g. "60.00") */
+  price?: string;
+  /** Localized price string (e.g. "$60.00") */
+  display_price?: string;
+  /** Units on hand */
+  total_on_hand?: number;
+  /** Whether the variant is purchasable */
+  in_stock?: boolean;
+  /** Ids of assets associated with this variant */
+  asset_ids?: string[];
+}
+
+/**
+ * A media asset on the product-detail response. The resized URLs are used for
+ * the product image.
+ */
+export interface MySimpleStoreAsset {
+  /** Asset id */
+  id: string;
+  /** Large (zoom) image URL */
+  large_url?: string;
+  /** Small (thumbnail) image URL */
+  small_url?: string;
+}
+
+/**
+ * A product as returned in a MySimpleStore search/list response
+ * (`GET /api/v2/products`). Variants are NOT included here — only
+ * `variant_count` — so the size/price breakdown requires the detail fetch.
+ */
+export interface MySimpleStoreListProduct {
+  /** Product id (uuid) — stable across the list→detail transition */
+  id: string;
+  /** URL slug (e.g. "geraniol-60") used to fetch the detail endpoint */
+  slug: string;
+  /** Product display name */
+  name: string;
+  /** Plain-text (or lightly formatted) description */
+  description_raw?: string;
+  /** Pre-formatted price object */
+  price?: MySimpleStorePrice;
+  /** Storefront-relative product path (e.g. "/ols/products/geraniol-60") */
+  relative_url: string;
+  /** List of product images */
+  image_list?: MySimpleStoreImage[];
+  /** Fallback single image URL */
+  default_asset_url?: string;
+  /** Number of variants the product has */
+  variant_count?: number;
+  /** Whether the product is available */
+  available?: boolean;
+  /** Whether the product is in stock */
+  in_stock?: boolean;
+}
+
+/**
+ * A product as returned by the MySimpleStore detail endpoint
+ * (`GET /api/v2/products/{slug}`). Adds the full `variants`, `assets`, and
+ * richer description fields not present in the list response.
+ */
+export interface MySimpleStoreProductDetail {
+  /** Product id (uuid) */
+  id: string;
+  /** URL slug */
+  slug: string;
+  /** Product display name */
+  name: string;
+  /** HTML description */
+  description?: string;
+  /** Plain-text description */
+  description_text?: string;
+  /** Numeric price as a string (e.g. "60.00") */
+  price?: string;
+  /** ISO 4217 currency code */
+  currency?: string;
+  /** Whether the product is available */
+  available?: boolean;
+  /** Whether the product is in stock */
+  in_stock?: boolean;
+  /** Purchasable variants */
+  variants?: MySimpleStoreVariant[];
+  /** Media assets */
+  assets?: MySimpleStoreAsset[];
+}
+
+/**
+ * The envelope returned by the MySimpleStore search/list endpoint.
+ */
+export interface MySimpleStoreSearchResponse {
+  /** Products on the current page */
+  products: MySimpleStoreListProduct[];
+  /** Total number of matching products */
+  total_count?: number;
+  /** Total number of pages */
+  pages?: number;
+  /** Current page number */
+  current_page?: number;
+}
+
+/**
+ * Minimal shape every MySimpleStore search-list product must satisfy for the
+ * supplier to consume it. Only the fields read while building a product are
+ * required; the response carries many more, all optional from our perspective.
+ * `image_list` is validated only as an array — its per-item shape is read
+ * tolerantly at the point of use — and stays optional since a product may
+ * legitimately carry no images.
+ */
+const mySimpleStoreListProductSchema = v.object({
+  id: v.string(),
+  slug: v.string(),
+  name: v.string(),
+  relative_url: v.string(),
+  image_list: v.optional(v.array(v.unknown())),
+});
+
+const mySimpleStoreSearchResponseSchema = v.object({
+  products: v.array(mySimpleStoreListProductSchema),
+});
+
+/**
+ * Type guard validating that a value matches the MySimpleStore search/list
+ * response envelope: an object with a `products` array whose items each carry
+ * the minimal id/slug/name/relative_url fields the supplier reads.
+ * @category Typeguards
+ * @param response - The value to validate (typically a parsed JSON response)
+ * @returns Type predicate indicating whether `response` is a valid search response
+ * @example
+ * ```typescript
+ * const data = await this.httpGetJson({ host: this.apiHost, path: "/api/v2/products" });
+ * if (isValidSearchResponse(data)) {
+ *   for (const product of data.products) console.log(product.name);
+ * }
+ * ```
+ * @source
+ */
+export function isValidSearchResponse(response: unknown): response is MySimpleStoreSearchResponse {
+  return v.safeParse(mySimpleStoreSearchResponseSchema, response).success;
+}
+
+const mySimpleStoreProductDetailSchema = v.object({
+  id: v.string(),
+  slug: v.string(),
+  name: v.string(),
+  variants: v.optional(v.array(v.unknown())),
+});
+
+/**
+ * Type guard validating that a value matches the MySimpleStore product-detail
+ * response: an object with id/slug/name and an optional `variants` array. The
+ * per-variant shape is guarded at the point of use so a stray entry can't
+ * reject the whole response.
+ * @category Typeguards
+ * @param product - The value to validate (typically a parsed JSON response)
+ * @returns Type predicate indicating whether `product` is a valid product detail
+ * @example
+ * ```typescript
+ * const data = await this.httpGetJson({ host: this.apiHost, path: "/api/v2/products/geraniol-60" });
+ * if (isProductDetail(data)) console.log(data.variants?.length);
+ * ```
+ * @source
+ */
+export function isProductDetail(product: unknown): product is MySimpleStoreProductDetail {
+  return v.safeParse(mySimpleStoreProductDetailSchema, product).success;
+}
+
 /**
  * Abstract base for suppliers running on the MySimpleStore / GoDaddy "Online Store"
  * platform (a Spree-based JSON storefront). The API lives at
@@ -308,9 +527,10 @@ export abstract class SupplierBaseMySimpleStore
       headers: { accept: 'application/json' },
     });
     const detail: unknown = await response?.json();
-    if (!isProductDetail(detail)) {
-      throw new SupplierResponseFormatError(`Invalid MySimpleStore product detail for ${slug}`);
-    }
+    assertResponseFormat(
+      isProductDetail(detail),
+      `Invalid MySimpleStore product detail for ${slug}`,
+    );
     return detail;
   }
 
@@ -345,13 +565,12 @@ export abstract class SupplierBaseMySimpleStore
     return this.refreshViaDetail(refs, async (builder) => {
       const url = builder.get('url');
       const slug = typeof url === 'string' ? this.slugFromUrl(url) : undefined;
-      if (!slug || typeof url !== 'string') {
-        throw new SupplierUnexpectedError('MySimpleStore product has no slug');
-      }
+      assertExpected(slug && typeof url === 'string', 'MySimpleStore product has no slug');
       this.applyDetail(builder, await this.fetchProductDetail(slug), url);
-      if (typeof builder.get('price') !== 'number') {
-        throw new SupplierResponseFormatError(`MySimpleStore product ${slug} has no price`);
-      }
+      assertResponseFormat(
+        typeof builder.get('price') === 'number',
+        `MySimpleStore product ${slug} has no price`,
+      );
       return builder;
     });
   }
