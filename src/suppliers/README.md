@@ -248,7 +248,44 @@ import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isPopulatedObject } from '@/utils/typeGuards/common';
+import * as v from 'valibot';
 import { SupplierBase } from './SupplierBase';
+
+// The supplier's own response types and guards go here, above the class.
+
+/** One item in Acme's search response. */
+export interface AcmeSearchItem {
+  /** The store's product id. */
+  id: number;
+  /** Product name, e.g. "Acetone 500 mL". */
+  name: string;
+  /** Product page URL. */
+  url: string;
+  /** Price as displayed, e.g. "$19.99". */
+  price: string;
+}
+
+const acmeSearchItemSchema = v.object({
+  id: v.number(),
+  name: v.string(),
+  url: v.string(),
+  price: v.string(),
+});
+
+/**
+ * Checks that a value is one Acme search result item.
+ * @param data - The value to check
+ * @returns Whether `data` is an `AcmeSearchItem`
+ * @example
+ * ```typescript
+ * isSearchResultItem({ id: 1, name: 'Acetone 500 mL', url: '/p/1', price: '$19.99' }); // true
+ * isSearchResultItem({ id: 1 });                                                       // false
+ * ```
+ * @source
+ */
+export function isSearchResultItem(data: unknown): data is AcmeSearchItem {
+  return v.safeParse(acmeSearchItemSchema, data).success;
+}
 
 /**
  * Supplier implementation for Acme Chemicals, which exposes a JSON search API
@@ -385,7 +422,7 @@ export class SupplierAcme extends SupplierBase<AcmeSearchItem, Product> implemen
    * @returns The product id as a string
    * @example
    * ```typescript
-   * this.getUniqueProductKey({ id: '1234' }); // "1234"
+   * this.getUniqueProductKey(item); // "1234" for an item whose id is 1234
    * ```
    * @source
    */
