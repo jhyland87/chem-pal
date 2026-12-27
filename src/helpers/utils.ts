@@ -988,3 +988,25 @@ export async function preloadImages(images: string[]): Promise<string[]> {
     .filter((result): result is PromiseFulfilledResult<string> => result.status === 'fulfilled')
     .map((result) => result.value);
 }
+
+/**
+ * Awaits a promise, giving `undefined` instead of throwing when it rejects. For optional
+ * lookups whose failure should not fail the work around them.
+ * @category Helpers
+ * @param promise - The promise to await
+ * @returns The resolved value, or `undefined` when the promise rejected
+ * @example
+ * ```typescript
+ * await orUndefined(Promise.resolve(42));               // 42
+ * await orUndefined(Promise.reject(new Error('nope'))); // undefined
+ * ```
+ * @source
+ */
+export async function orUndefined<T>(promise: Promise<T>): Promise<T | undefined> {
+  try {
+    return await promise;
+  } catch {
+    // The caller treats a failed lookup as a missing value.
+    return undefined;
+  }
+}

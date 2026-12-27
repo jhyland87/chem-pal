@@ -1,5 +1,8 @@
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
+import {
+  SupplierBaseWoocommerce,
+  type WooCommerceSearchResponseItem,
+} from './SupplierBaseWoocommerce';
 
 // Matches a molecular/formula weight label and its value in a description, e.g. "F.W. 122.55",
 // "M.W.: 98.1", "Molecular Weight 140.22". The numeric value is captured in group 1.

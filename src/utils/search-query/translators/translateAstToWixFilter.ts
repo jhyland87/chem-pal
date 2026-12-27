@@ -1,5 +1,6 @@
 import { translateAstToContainsFilter } from './translateAstToContainsFilter';
 import type { SearchAst } from '../types';
+import type { WixFilterNode } from '@/suppliers/SupplierBaseWix';
 
 /**
  * Translates a {@link SearchAst} into a Wix catalog filter tree.

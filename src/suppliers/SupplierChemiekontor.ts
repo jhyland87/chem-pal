@@ -1,4 +1,4 @@
-import { SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { parsePrice } from '@/helpers/currency';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -228,11 +228,7 @@ export class SupplierChemiekontor extends SupplierBase<Element, Product> impleme
     });
     const html = (await response?.text()) ?? '';
     const refreshed = this.applyProductPage(builder, html);
-    if (!refreshed) {
-      throw new SupplierResponseFormatError(
-        `Chemiekontor returned no price for product ${ref.cacheKey}`,
-      );
-    }
+    assertResponseFormat(refreshed, `Chemiekontor returned no price for product ${ref.cacheKey}`);
     const size = this.packSize(ref.title);
     return refreshed.setQuantity(size?.quantity ?? 1, size?.uom ?? UOM.EA);
   }

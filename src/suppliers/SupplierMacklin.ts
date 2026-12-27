@@ -1,11 +1,11 @@
 import {
-  ProductUnavailableError,
+  assertExpected,
+  assertNotEmptyResponse,
+  assertProductAvailable,
+  assertResponseFormat,
   SupplierAuthError,
-  SupplierEmptyResponseError,
   SupplierError,
   SupplierResponseError,
-  SupplierResponseFormatError,
-  SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
 import { AVAILABILITY } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
@@ -15,19 +15,666 @@ import { parseQuantity } from '@/helpers/quantity';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { isMinimalProduct } from '@/utils/typeGuards/common';
-import {
-  isAuthCheckEndpoint,
-  isAuthRequiredEndpoint,
-  isMacklinApiResponse,
-  isMacklinMsdsSearchResponse,
-  isMacklinProductDetailsResponse,
-  isMacklinProductInfo,
-  isMacklinSearchResult,
-  isTimestampStorage,
-} from '@/utils/typeGuards/macklin';
 import { md5 } from 'js-md5';
 import { getErrorMessage } from '@/helpers/exceptions';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+
+/**
+ * Base response wrapper for all Macklin API responses.
+ * All API endpoints return data in this format, with a status code,
+ * message, and typed data payload.
+ *
+ * @example
+ * ```json
+ * {
+ *   "code": 200,
+ *   "message": "success",
+ *   "data": { ... }
+ * }
+ * ```
+ */
+export interface MacklinApiResponse<T = unknown> {
+  /** HTTP status code returned by the API */
+  code: number;
+  /** Status message or error description */
+  message: string;
+  /** Typed response data */
+  data: T;
+}
+
+/**
+ * Response from the timestamp endpoint used for request signing.
+ * This timestamp is critical for API authentication and must be
+ * synchronized with the server.
+ */
+export interface TimestampResponse {
+  /** Server timestamp in Unix epoch seconds */
+  timestamp: number;
+}
+
+/**
+ * Local storage structure for timestamp synchronization.
+ * Stores both server and client timestamps to detect drift
+ * and trigger resynchronization when needed.
+ */
+export interface TimestampStorage {
+  /** Server timestamp in Unix epoch seconds */
+  serverTm: number;
+  /** Client timestamp in Unix epoch seconds */
+  clientTm: number;
+}
+
+/**
+ * Configuration options for making requests to the Macklin API.
+ * Supports both GET and POST/PUT requests with optional headers,
+ * URL parameters, and request body.
+ */
+export interface MacklinApiRequestOptions {
+  /** Optional HTTP headers to include in the request */
+  headers?: Partial<Record<string, string | number | boolean>>;
+  /** URL parameters for GET requests or query parameters */
+  params?: Record<string, string | number | boolean>;
+  /** Request body for POST/PUT requests */
+  body?: Record<string, unknown>;
+  /** HTTP method to use (defaults to GET) */
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+}
+
+/**
+ * Successful API response with additional metadata.
+ * Used internally to track response headers and status codes
+ * for debugging and error handling.
+ */
+export interface MacklinApiSuccessResponse<T> {
+  /** The typed response data */
+  data: T;
+  /** Response headers from the server */
+  headers: Headers;
+  /** HTTP status code */
+  status: number;
+}
+
+/**
+ * HTTP headers required for Macklin API requests.
+ * All requests must include these headers for authentication
+ * and request signing. The sign header is added automatically
+ * by the client.
+ */
+export type MacklinRequestHeaders = HttpHeaders & {
+  /** Server-synchronized timestamp */
+  'X-Timestamp'?: string;
+  /** User authentication token */
+  'X-User-Token'?: string;
+  /** Request language (e.g., "en", "zh") */
+  'X-Language'?: string;
+  /** Request signature generated from headers and params */
+  sign?: string;
+};
+
+/**
+ * Extended Error type for Macklin API errors.
+ * Includes additional error metadata like error codes
+ * and HTTP status codes for better error handling.
+ */
+export interface MacklinApiError extends Error {
+  /** Macklin-specific error code */
+  code?: number;
+  /** HTTP status code if applicable */
+  status?: number;
+  /** Additional error details or context */
+  details?: unknown;
+}
+
+/**
+ * Represents a Macklin product in the search results.
+ * Products are indexed by their CAS number, with each CAS number
+ * potentially having multiple variants (e.g., different purities,
+ * packaging sizes, etc.).
+ *
+ * @example
+ * ```json
+ * {
+ *   "16903-61-0": [
+ *     {
+ *       "item_code": "B803083",
+ *       "item_en_name": "Bis(triphenylphosphine)copper(I) borohydride",
+ *       ...
+ *     }
+ *   ]
+ * }
+ * ```
+ */
+export interface MacklinProduct {
+  /** Map of CAS numbers to arrays of product variants */
+  [cas: string]: MacklinProductVariant[];
+}
+
+/**
+ * Represents a single variant of a Macklin product.
+ * Contains detailed information about a specific product variant,
+ * including chemical properties, specifications, and identifiers.
+ */
+export interface MacklinProductVariant {
+  /** CAS registry number for the chemical */
+  chem_cas: CAS<string>;
+  /** Unique product code used in URLs and API calls */
+  item_code: string;
+  /** MDL number for the chemical */
+  chem_mdl: string;
+  /** Toxicity indicator (0 or 1) */
+  chem_if_toxic: number;
+  /** English version of product specification */
+  item_en_specification: string;
+  /** SMILES notation for the chemical structure */
+  smile_code: string;
+  /** Chinese name of the product */
+  item_cn_name: string;
+  /** Unique product identifier */
+  item_id: number;
+  /** Molecular formula with HTML subscripts */
+  chem_mf: string;
+  /** Chemical registration number (may be null) */
+  item_weihuaxuhao: string | null;
+  /** Product specification (e.g., purity) */
+  item_specification: string;
+  /** Biological indicator (0 or 1) */
+  item_if_bio: number;
+  /** Transport restrictions indicator */
+  item_transport: number;
+  /** Chemical identifier */
+  chem_id: number;
+  /** Product ordering number */
+  item_order: number;
+  /** English name of the product */
+  item_en_name: string;
+  /** Safety level indicator */
+  item_safe_level: number;
+  /** Product image URL */
+  item_upimg: string;
+  /** Product category identifier */
+  item_product_cate: number;
+  /** Special indicator (0 or 1) */
+  if_yj: number;
+  /** CAS registry number (duplicate of chem_cas) */
+  cas: CAS<string>;
+}
+
+/**
+ * Detailed product information returned by the product details endpoint.
+ * Contains comprehensive information about a specific product variant,
+ * including pricing, stock levels across different warehouses, and
+ * delivery information.
+ */
+export interface MacklinProductDetails {
+  /** Unique product identifier */
+  product_id: number;
+  /** Product code used in URLs and API calls */
+  product_code: string;
+  /** Base price of the product */
+  product_price: string;
+  /** Unit of measurement (e.g., "g", "kg") */
+  product_unit: string;
+  /** Stock that is currently locked/reserved */
+  product_locked_stock: string;
+  /** Estimated delivery time in days */
+  product_delivery_days: number;
+  /** Stock level at Shanghai warehouse */
+  product_stock_sh: string;
+  /** Stock level at Shandong warehouse */
+  product_stock_sd: string;
+  /** Stock level at Nanjing warehouse */
+  product_stock_nf: string;
+  /** Stock level at Chongqing warehouse */
+  product_stock_cq: string;
+  /** Stock level at Wuhan warehouse */
+  product_stock_wh: string;
+  /** Stock level at Harbin warehouse */
+  product_stock_hb: string;
+  /** Production status indicator */
+  product_if_production: number;
+  /** Total available stock */
+  product_stock: string;
+  /** Product weight */
+  product_weight: string;
+  /** Packaging information */
+  product_pack: string;
+  /** Product category identifier */
+  product_cate: number;
+  /** Item identifier (links to MacklinProductVariant) */
+  item_id: number;
+  /** Item code (links to MacklinProductVariant) */
+  item_code: string;
+  /** Safety level indicator */
+  item_safe_level: number;
+  /** Transport restrictions indicator */
+  item_transport: number;
+  /** Biological indicator */
+  item_if_bio: number;
+  /** Product category identifier */
+  item_product_cate: number;
+  /** Sales status indicator */
+  item_if_sell: number;
+  /** CAS registry number */
+  chem_cas: CAS<string>;
+  /** Stock status indicator */
+  item_if_stock: number;
+  /** Maximum package size */
+  item_max_package: string;
+  /** Package customization indicator */
+  item_can_pack: number;
+  /** Standard delivery time in days */
+  item_delivery_days: number;
+  /** Chinese name of the product */
+  item_cn_name: string;
+  /** English name of the product */
+  item_en_name: string;
+  /** Chemical registration number */
+  item_weihuaxuhao: string | null;
+  /** Product specification */
+  item_specification: string;
+  /** English version of specification */
+  item_en_specification: string;
+  /** Storage level indicator */
+  item_storage_level: number;
+  /** Rare item indicator */
+  item_if_rare: string | null;
+  /** Future discount percentage */
+  futures_discount: number;
+  /** Current sale price if on discount */
+  product_sales_price: string;
+  /** Discount rate percentage */
+  discount_rate: number;
+  /** Voucher price if applicable */
+  voucher_price: string;
+  /** Sales status indicator */
+  if_sales: number;
+  /** Real-time stock indicator */
+  sr_if_real: string;
+  /** Customer discount percentage */
+  sr_cus_discount: number;
+  /** Special price */
+  product_sr_price: number;
+  /** Actual delivery time in days */
+  delivery_days: number;
+  /** Item availability indicator */
+  have_in_item: number;
+  /** Delivery information and restrictions */
+  delivery_desc: string;
+  /** Pre-delivery information */
+  pre_delivery_desc: string;
+  /** Formatted delivery description for display */
+  delivery_desc_show: string;
+}
+
+/**
+ * Search results wrapper containing a list of products and total count.
+ * The list property is generic to support different product representations
+ * (e.g., MacklinProduct for search results, MacklinProductDetails for
+ * detailed product information).
+ */
+export interface MacklinSearchResult<T> {
+  /** The list of products, type depends on the endpoint */
+  list: T;
+  /** Total number of products matching the search */
+  total: number;
+}
+
+export type MacklinSearchResultProducts = MacklinSearchResult<MacklinProduct>;
+
+export type MacklinProductDetailsResponse = MacklinSearchResult<MacklinProductDetails[]>;
+
+/**
+ * `data` payload of the MSDS search endpoint
+ * (`/api/msds/search?keyword=<item_code>`), as returned by `request<T>` after
+ * it unwraps the `{ code, message, data }` envelope. Only the `code: 200`
+ * response carries `data.url`; error responses (e.g. code 1104 "MSDS
+ * temporarily does not exist", code 201 "please enter a valid item number")
+ * return `data: []`, which lacks `url`.
+ *
+ * @example
+ * ```json
+ * { "url": "https://www.macklin.cn/pdf/msds/download?lang=en&id=23884&item_id=819228" }
+ * ```
+ */
+export interface MacklinMsdsSearchResponse {
+  /** SDS document location (present only on a `200` response). */
+  url: string;
+}
+
+/**
+ * Item-level data from the product info endpoint (`POST /api/product/info`).
+ * Carries chemistry/physical fields not present in the search results, most
+ * notably the molecular weight (`chem_mw`). Only the fields currently
+ * consumed are typed; the payload includes many more.
+ */
+export interface MacklinProductInfoItem {
+  /** Unique item identifier */
+  item_id: number;
+  /** Product code used in URLs and API calls */
+  item_code: string;
+  /** CAS registry number */
+  chem_cas: CAS<string>;
+  /** Molecular formula (with HTML subscripts) */
+  chem_mf: string;
+  /** Molecular weight, e.g. "252.13" */
+  chem_mw: string;
+  /** MDL number, e.g. "MFCD00040346" */
+  chem_mdl: string;
+  /** Storage conditions, e.g. "2-8°C" */
+  item_storage: string;
+  /** English product name */
+  item_en_name: string;
+}
+
+/**
+ * `data` payload of the product info endpoint (`POST /api/product/info`,
+ * body `{ item_code }`). `request<T>` unwraps the envelope and returns this.
+ */
+export interface MacklinProductInfo {
+  /** The item-level chemistry/physical data. */
+  item: MacklinProductInfoItem;
+  /** Bulk packaging products (unused; often empty). */
+
+  bulk_product: unknown[];
+}
+
+/**
+ * Macklin API paths used by the supplier module, relative to its API host.
+ * @category Typeguards
+ * @example
+ * ```ts
+ * ApiEndpoints.SEARCH; // "/api/item/search"
+ * ```
+ * @source
+ */
+export enum ApiEndpoints {
+  TIMESTAMP = '/api/timestamp',
+  SEARCH = '/api/item/search',
+  USER_INFO = '/api/user/info',
+  FRUIT_HEAD = '/api/fruit/head',
+  FAVOURITE_ADD = '/api/favourite/add',
+  FRUIT_ADD = '/api/fruit/add',
+  QUICK_BUY = '/api/quick/buy',
+}
+
+/**
+ * Macklin API paths that only respond to an authenticated session. Kept apart
+ * from {@link ApiEndpoints} so callers can tell which requests need credentials.
+ * @category Typeguards
+ * @example
+ * ```ts
+ * AuthRequiredEndpoints.ORDER_LIST; // "/api/center/order_list"
+ * ```
+ * @source
+ */
+export enum AuthRequiredEndpoints {
+  ORDER_LIST = '/api/center/order_list',
+  EXPRESS = '/api/center/express',
+  PREPAY = '/api/center/prepay',
+  COUPON = '/api/center/coupon',
+  ADDRESS_LIST = '/api/address/list',
+  FRUIT_ORDER = '/api/fruit/order',
+}
+
+const timestampResponseSchema = v.object({
+  timestamp: v.number(),
+});
+
+/**
+ * Type guard to validate if data matches the Macklin timestamp response structure.
+ * The timestamp endpoint returns the server's current Unix timestamp.
+ *
+ * @category Typeguards
+ * @param data - The response data to validate
+ * @returns Type predicate indicating if the data is a valid TimestampResponse
+ * @example
+ * ```typescript
+ * const response = await fetch("/api/timestamp");
+ * const data = await response.json();
+ * if (isTimestampResponse(data.data)) {
+ *   console.log("Server time:", data.data.timestamp);
+ * }
+ * ```
+ * @source
+ */
+export function isTimestampResponse(data: unknown): data is TimestampResponse {
+  return v.safeParse(timestampResponseSchema, data).success;
+}
+
+const macklinApiResponseSchema = v.object({
+  code: v.number(),
+  message: v.string(),
+  data: v.custom((val) => val !== undefined),
+});
+
+/**
+ * Validates if a response matches the Macklin API response format.
+ * All API responses must have a code, message, and data field.
+ *
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns True if the response matches the MacklinApiResponse format
+ * @example
+ * ```ts
+ * const response = await fetch('/api/item/search');
+ * if (isMacklinApiResponse(response)) {
+ *   // TypeScript now knows response has code, message, and data
+ *   console.log(response.data);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinApiResponse<T>(data: unknown): data is MacklinApiResponse<T> {
+  return v.safeParse(macklinApiResponseSchema, data).success;
+}
+
+const macklinMsdsSearchResponseSchema = v.object({
+  url: v.string(),
+});
+
+/**
+ * Validates the unwrapped `data` payload of a successful MSDS search. `request`
+ * strips the `{ code, message, data }` envelope, so a success yields `{ url }`
+ * while error responses yield `[]`, which fails the `{ url }` shape — a positive
+ * result therefore means an SDS URL is present.
+ *
+ * @category Typeguards
+ * @param data - The unwrapped response data to validate
+ * @returns Type predicate indicating the data is a successful MacklinMsdsSearchResponse
+ * @example
+ * ```ts
+ * const data = await this.request("/api/msds/search", { params: { keyword } });
+ * if (isMacklinMsdsSearchResponse(data)) {
+ *   console.log(data.url);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinMsdsSearchResponse(data: unknown): data is MacklinMsdsSearchResponse {
+  return v.safeParse(macklinMsdsSearchResponseSchema, data).success;
+}
+
+const macklinProductInfoSchema = v.object({
+  item: v.object({ chem_mw: v.string() }),
+});
+
+/**
+ * Validates the `data` payload of the product info endpoint
+ * (`POST /api/product/info`). Confirms `item.chem_mw` (the molecular weight) is
+ * present so callers can safely read the chemistry fields.
+ *
+ * @category Typeguards
+ * @param data - The unwrapped response data to validate
+ * @returns Type predicate indicating the data is a valid MacklinProductInfo
+ * @example
+ * ```ts
+ * const data = await this.request("/api/product/info", { method: "POST", body: { item_code } });
+ * if (isMacklinProductInfo(data)) {
+ *   builder.setMoleweight(data.item.chem_mw);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinProductInfo(data: unknown): data is MacklinProductInfo {
+  return v.safeParse(macklinProductInfoSchema, data).success;
+}
+
+/**
+ * Validates if a URL requires authentication.
+ * These endpoints require a valid user token in the X-User-Token header.
+ *
+ * @category Typeguards
+ * @param url - The API endpoint URL to check
+ * @returns True if the endpoint requires authentication
+ * @example
+ * ```ts
+ * if (isAuthRequiredEndpoint('/api/center/order_list')) {
+ *   // Add authentication headers
+ * }
+ * ```
+ * @source
+ */
+export function isAuthRequiredEndpoint(url: string): boolean {
+  // TS narrows enum-value arrays to the enum union; widen to string[] so
+  // .includes accepts an arbitrary string argument.
+  return (Object.values(AuthRequiredEndpoints) as string[]).includes(url);
+}
+
+/**
+ * Validates if a URL is an authentication check endpoint.
+ * These endpoints are used to verify the user's authentication status
+ * and will return a specific error code (1005) if authentication fails.
+ *
+ * @category Typeguards
+ * @param url - The API endpoint URL to check
+ * @returns True if the endpoint is used for auth checks
+ * @example
+ * ```typescript
+ * if (isAuthCheckEndpoint("/api/user/info")) {
+ *   // Handle potential 1005 auth failure response
+ * }
+ * ```
+ * @source
+ */
+export function isAuthCheckEndpoint(url: string): boolean {
+  // Widen the enum-value array to string[] so .includes accepts an
+  // arbitrary string argument (the array element type is the enum union).
+  return (
+    [
+      ApiEndpoints.USER_INFO,
+      ApiEndpoints.FRUIT_HEAD,
+      ApiEndpoints.FAVOURITE_ADD,
+      ApiEndpoints.FRUIT_ADD,
+    ] as string[]
+  ).includes(url);
+}
+
+const macklinSearchResultSchema = v.object({
+  list: v.custom<object>((val) => typeof val === 'object' && val !== null),
+});
+
+/**
+ * Validates if data matches the Macklin search result format.
+ * Search results contain a list of products and a total count.
+ * The list property is generic to support different product types.
+ *
+ * @category Typeguards
+ * @param data - The data to validate
+ * @returns True if the data matches the search result format
+ * @example
+ * ```ts
+ * const response = await fetch('/api/item/search');
+ * if (isMacklinSearchResult(response.data)) {
+ *   // TypeScript now knows response.data has list and total
+ *   console.log(response.data.total);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinSearchResult<T>(data: unknown): data is MacklinSearchResult<T> {
+  return v.safeParse(macklinSearchResultSchema, data).success;
+}
+
+/**
+ * Validates if data matches the Macklin product details response format.
+ * Product details response contains a list of product details.
+ *
+ * @category Typeguards
+ * @param data - The data to validate
+ * @returns True if the data matches the product details response format
+ * @example
+ * ```typescript
+ * const response = await fetch("/api/product/list?code=B803083");
+ * const data = await response.json();
+ * if (isMacklinProductDetailsResponse(data.data)) {
+ *   console.log("Products:", data.data.list.length);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinProductDetailsResponse(
+  data: unknown,
+): data is MacklinProductDetailsResponse {
+  if (typeof data !== 'object' || data === null) return false;
+  if (!('list' in data) || !Array.isArray(data.list)) return false;
+  return data.list.every(isMacklinProductDetails);
+}
+
+const macklinProductDetailsSchema = v.object({
+  item_id: v.number(),
+  item_code: v.string(),
+  product_id: v.number(),
+  product_code: v.string(),
+  product_price: v.string(),
+  product_unit: v.string(),
+  product_locked_stock: v.string(),
+  product_pack: v.string(),
+  item_en_name: v.string(),
+  product_stock: v.string(),
+  chem_cas: v.string(),
+  delivery_desc_show: v.string(),
+});
+
+/**
+ * Validates if data matches the Macklin product details format.
+ * Product details contain comprehensive information about a specific
+ * product variant, including pricing, stock, and delivery information.
+ *
+ * @category Typeguards
+ * @param data - The data to validate
+ * @returns True if the data matches the product details format
+ * @example
+ * ```ts
+ * const details = await fetch('/api/product/list?code=B803083');
+ * if (isMacklinProductDetails(details)) {
+ *   // TypeScript now knows details has all product information
+ *   console.log(details.product_price);
+ * }
+ * ```
+ * @source
+ */
+export function isMacklinProductDetails(data: unknown): data is MacklinProductDetails {
+  return v.safeParse(macklinProductDetailsSchema, data).success;
+}
+
+/**
+ * Type guard for TimestampStorage objects stored in local state.
+ * @category Typeguards
+ * @param data - The value to check
+ * @returns Whether the value is a valid TimestampStorage
+ * @source
+ */
+export function isTimestampStorage(data: unknown): data is TimestampStorage {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'serverTm' in data &&
+    typeof data.serverTm === 'number' &&
+    'clientTm' in data &&
+    typeof data.clientTm === 'number'
+  );
+}
 
 /**
  * Macklin is a Chineese based chemical supply company. This module handles API requests with
@@ -476,17 +1123,11 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    */
   private async refreshPrices(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const itemCode = builder.get('uuid');
-    if (typeof itemCode !== 'string') {
-      throw new SupplierUnexpectedError('Macklin product ref has no item code');
-    }
+    assertExpected(typeof itemCode === 'string', 'Macklin product ref has no item code');
     const listVariants = await this.fetchProductList(itemCode);
-    if (!listVariants) {
-      throw new SupplierResponseFormatError('Invalid Macklin product list response');
-    }
+    assertResponseFormat(listVariants, 'Invalid Macklin product list response');
     const priced = this.applyListVariants(builder, itemCode, listVariants);
-    if (!priced) {
-      throw new ProductUnavailableError('Macklin has no in-stock size of the product');
-    }
+    assertProductAvailable(priced, 'Macklin has no in-stock size of the product');
     return priced;
   }
 
@@ -821,9 +1462,10 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
    */
   private async request<T>(path: string, options: MacklinApiRequestOptions = {}): Promise<T> {
     try {
-      if (!isTimestampStorage(this.localStorage.MklTmKey)) {
-        throw new SupplierUnexpectedError('Missing or invalid timestamp in localStorage');
-      }
+      assertExpected(
+        isTimestampStorage(this.localStorage.MklTmKey),
+        'Missing or invalid timestamp in localStorage',
+      );
       // X-Timestamp must track the *current* server time, not the value synced
       // at setup. The server compares it against its own clock with a tight
       // tolerance, and the frozen value goes stale across the batched phases
@@ -907,17 +1549,13 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
               host: this.apiURL,
             });
 
-      if (!httpResponse) {
-        throw new SupplierEmptyResponseError('No response from Macklin API');
-      }
+      assertNotEmptyResponse(httpResponse, 'No response from Macklin API');
 
       this.trackRateLimit(httpResponse.headers);
 
       const response: unknown = await httpResponse.json();
 
-      if (!isMacklinApiResponse<T>(response)) {
-        throw new SupplierResponseFormatError('Invalid API response format');
-      }
+      assertResponseFormat(isMacklinApiResponse<T>(response), 'Invalid API response format');
 
       // Handle authentication errors exactly like api-client.js
       if (isAuthCheckEndpoint(path) && response.code === 1005) {
@@ -1008,9 +1646,10 @@ export class SupplierMacklin extends SupplierBase<Product, Product> implements I
       host: this.apiURL,
     });
 
-    if (!isMacklinApiResponse<TimestampResponse>(response)) {
-      throw new SupplierResponseFormatError('Invalid API response format');
-    }
+    assertResponseFormat(
+      isMacklinApiResponse<TimestampResponse>(response),
+      'Invalid API response format',
+    );
 
     this.logger.debug('Received server timestamp response', { response });
 

@@ -12,7 +12,7 @@ order, `@example` format, and the `@category`/`@group` taxonomy are in
 
 Project-specific points the style guide doesn't make obvious:
 
-- No `as` / `!` — narrow with type guards (`src/utils/typeGuards/`), `in` checks, or generics.
+- No `as` / `!` — narrow with type guards (shared in `src/utils/typeGuards/`, supplier-specific in the supplier module), `in` checks, or generics.
 - A `catch` variable is `unknown`; use `getErrorMessage` from `src/helpers/exceptions.ts`.
 - Quantity has two layers: `quantity` + `uom` are the metric display pair (convert imperial at
   the store boundary with `toMetricQuantity`); `baseQuantity` is the sort scale

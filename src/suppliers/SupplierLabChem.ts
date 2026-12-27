@@ -1,8 +1,8 @@
 import {
-  ProductUnavailableError,
-  SupplierEmptyResponseError,
-  SupplierResponseFormatError,
-  SupplierUnexpectedError,
+  assertExpected,
+  assertNotEmptyResponse,
+  assertProductAvailable,
+  assertResponseFormat,
 } from '@/helpers/supplierErrors';
 import { AVAILABILITY, CACHE, UOM } from '@/constants/common';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
@@ -11,25 +11,245 @@ import { parseQuantity } from '@/helpers/quantity';
 import { findFormulaInText, findMolarMass } from '@/helpers/science';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { firstMap, htmlToAscii, mapDefined } from '@/helpers/utils';
-import type {
-  EpagesProductPage,
-  EpagesSearchProduct,
-  EpagesSearchResponse,
-  EpagesVariationItem,
-  EpagesVariationsResponse,
-} from '@/types/labchem';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { scoreAstMatch } from '@/utils/search-query/evaluateAst';
 import { cstorage } from '@/utils/storage';
 import { isQuantityObject } from '@/utils/typeGuards/common';
-import {
-  isEpagesProductPage,
-  isEpagesSearchResponse,
-  isEpagesVariationsResponse,
-} from '@/utils/typeGuards/labchem';
 import { type JsonValue } from 'type-fest';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import * as v from 'valibot';
+
+/** An ePages money value: a numeric amount plus its ISO currency code. */
+export interface EpagesMoney {
+  /** Tax treatment of the amount (e.g. "GROSS"). */
+  taxType?: string;
+  /** Preformatted, localized price string (e.g. "14,16 €"). */
+  formatted?: string;
+  /** Numeric amount (e.g. 14.16). */
+  amount: number;
+  /** ISO currency code (e.g. "EUR"). */
+  currency: string;
+}
+
+/** A HATEOAS-style link entry attached to ePages resources. */
+export interface EpagesLink {
+  /** Relation type (e.g. "self", "variations", "variation", "master"). */
+  rel: string;
+  /** Absolute URL of the related resource. */
+  href: string;
+  /** Optional link title. */
+  title?: string;
+}
+
+/** A selected variation attribute (e.g. size "500 ml"). */
+export interface EpagesAttributeSelection {
+  /** Internal attribute name (e.g. "Milliliter"). */
+  name: string;
+  /** Human-facing attribute label (e.g. "Größe"). */
+  displayName: string;
+  /** Raw value (e.g. "500 ml", "25_l"). */
+  value: string;
+  /** Localized display value (e.g. "500 ml", "2,5 l"). */
+  displayValue: string;
+}
+
+/** A single product image with its ePages size classifier. */
+export interface EpagesImage {
+  /** Image URL. */
+  url: string;
+  /** Size classifier (e.g. "Thumbnail", "Small", "Medium", "Large", "HotDeal"). */
+  classifier: string;
+  /** Pixel width, when reported. */
+  width?: number;
+  /** Pixel height, when reported. */
+  height?: number;
+}
+
+/**
+ * A product hit from the catalog search (`POST /api/v2/search`). For chemical
+ * products this is a variation master — its own price/stock fields are unreliable
+ * (all resolved from the per-variation product pages instead).
+ */
+export interface EpagesSearchProduct {
+  /** Product UUID; for a master this doubles as the variation-master id. */
+  productId: string;
+  /** Short product name. */
+  name: string;
+  /** Full product title (name + shop suffix). */
+  title?: string;
+  /** Product number / SKU. */
+  sku?: string;
+  /** HTML description containing the `<ul><li>` spec list (CAS, formula, molar mass, …). */
+  description?: string;
+  /** URL slug. */
+  slug?: string;
+  /** Whether the product is publicly visible; hidden products are filtered out. */
+  isVisible?: boolean;
+  /** Whether the product has purchasable variations to enumerate. */
+  hasVariations?: boolean;
+  /** Whether this product is a variation master. */
+  isVariationMaster?: boolean;
+  /** Proxied catalog thumbnail (not used for the final images). */
+  image?: { url: string; width?: number; height?: number };
+  /** Lowest variation price, when reported. */
+  lowestPrice?: EpagesMoney | null;
+  /** Highest variation price, when reported. */
+  highestPrice?: EpagesMoney | null;
+  /** Related-resource links (self, variations, …). */
+  links: EpagesLink[];
+}
+
+/** The catalog search response (`POST /api/v2/search`). */
+export interface EpagesSearchResponse {
+  /** The page's product hits. */
+  products: EpagesSearchProduct[];
+  /** Total number of products across all pages (drives pagination). */
+  totalNumberOfProducts: number;
+}
+
+/** A single entry in a master's variations list. */
+export interface EpagesVariationItem {
+  /** Link to the variation's product page (`rel` should be "variation"). */
+  link: EpagesLink;
+  /** Extra flags; `purchasable === false` excludes the variation. */
+  additionalAttributes?: { purchasable?: boolean };
+  /** The attribute values distinguishing this variation (e.g. size). */
+  attributeSelection?: EpagesAttributeSelection[];
+}
+
+/** A master product's variations list (`GET …/products/{masterId}/variations`). */
+export interface EpagesVariationsResponse {
+  /** Number of variation items. */
+  results: number;
+  /** The variation entries. */
+  items: EpagesVariationItem[];
+}
+
+/** Price information block on a product/variation page. */
+export interface EpagesPriceInfo {
+  /** The purchasable price (null on a master page). */
+  price?: EpagesMoney | null;
+  /** Lowest price, when reported. */
+  lowestPrice?: EpagesMoney | null;
+  /** Highest price, when reported. */
+  highestPrice?: EpagesMoney | null;
+}
+
+/**
+ * A per-variation (or master) product page
+ * (`GET …/products/{id}`). Carries the authoritative price, stock (`forSale`),
+ * quantity selection, permalink (`sfUrl`), and the full-resolution image set.
+ */
+export interface EpagesProductPage {
+  /** This variation's UUID. */
+  productId: string;
+  /** The parent master's UUID (null on a master page). */
+  productVariationMasterId?: string | null;
+  /** Product title. */
+  title?: string;
+  /** Whether the variation is actually for sale (the only stock flag we trust). */
+  forSale: boolean;
+  /** Storefront permalink for this variation. */
+  sfUrl?: string;
+  /** Product number / SKU (e.g. "011700-0500"). */
+  productNumber?: string;
+  /** The attribute values selected for this variation (e.g. size), used for quantity. */
+  productVariationSelection?: EpagesAttributeSelection[] | null;
+  /** Price information (`priceInfo.price.amount` is the purchasable price). */
+  priceInfo?: EpagesPriceInfo;
+  /** Full image set with size classifiers. */
+  images?: EpagesImage[];
+}
+
+const epagesSearchResponseSchema = v.object({
+  products: v.array(
+    v.looseObject({
+      productId: v.string(),
+      name: v.string(),
+      links: v.array(v.looseObject({ rel: v.string(), href: v.string() })),
+    }),
+  ),
+  totalNumberOfProducts: v.number(),
+});
+
+const epagesVariationsResponseSchema = v.object({
+  results: v.number(),
+  items: v.array(
+    v.looseObject({
+      link: v.looseObject({ rel: v.string(), href: v.string() }),
+    }),
+  ),
+});
+
+const epagesProductPageSchema = v.looseObject({
+  productId: v.string(),
+  forSale: v.boolean(),
+});
+/**
+ * Type guard for the ePages catalog search response
+ * (`POST /api/v2/search`). Verifies the `products` array (each with an id, name,
+ * and links) and the `totalNumberOfProducts` count used to drive pagination.
+ *
+ * @category Typeguards
+ * @param response - The value to validate
+ * @returns Type predicate indicating whether `response` is an EpagesSearchResponse
+ * @example
+ * ```typescript
+ * const json = await httpPostJson({ path: "/api/v2/search", body: { query: "" } });
+ * if (isEpagesSearchResponse(json)) {
+ *   console.log(`${json.totalNumberOfProducts} products in catalog`);
+ * }
+ * ```
+ * @source
+ */
+export function isEpagesSearchResponse(response: unknown): response is EpagesSearchResponse {
+  return v.safeParse(epagesSearchResponseSchema, response).success;
+}
+
+/**
+ * Type guard for a master product's variations list
+ * (`GET …/products/{masterId}/variations`). Verifies the `items` array, each
+ * entry carrying a `link` to its variation product page.
+ *
+ * @category Typeguards
+ * @param response - The value to validate
+ * @returns Type predicate indicating whether `response` is an EpagesVariationsResponse
+ * @example
+ * ```typescript
+ * const json = await httpGetJson({ path: `/rs/shops/${shopId}/products/${id}/variations` });
+ * if (isEpagesVariationsResponse(json)) {
+ *   const purchasable = json.items.filter((i) => i.additionalAttributes?.purchasable !== false);
+ * }
+ * ```
+ * @source
+ */
+export function isEpagesVariationsResponse(
+  response: unknown,
+): response is EpagesVariationsResponse {
+  return v.safeParse(epagesVariationsResponseSchema, response).success;
+}
+
+/**
+ * Type guard for a per-variation (or master) product page (`GET …/products/{id}`).
+ * Verifies the fields the enrichment step reads first — `productId` and the
+ * `forSale` stock flag.
+ *
+ * @category Typeguards
+ * @param response - The value to validate
+ * @returns Type predicate indicating whether `response` is an EpagesProductPage
+ * @example
+ * ```typescript
+ * const json = await httpGetJson({ path: variation.link.href });
+ * if (isEpagesProductPage(json) && json.forSale) {
+ *   console.log(json.priceInfo?.price?.amount);
+ * }
+ * ```
+ * @source
+ */
+export function isEpagesProductPage(response: unknown): response is EpagesProductPage {
+  return v.safeParse(epagesProductPageSchema, response).success;
+}
 
 /** ePages catalog-search endpoint (relative to `baseURL`). */
 const SEARCH_PATH = '/api/v2/search';
@@ -493,35 +713,33 @@ export class SupplierLabChem
    */
   private async refetchProduct(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const masterId = String(builder.get('id') ?? builder.get('cacheKey') ?? '');
-    if (!masterId) {
-      throw new SupplierUnexpectedError('LabChem product has no id');
-    }
+    assertExpected(masterId, 'LabChem product has no id');
 
     const variations = await this.fetchJsonStrict(`${this.apiUrl}products/${masterId}/variations`);
-    if (!isEpagesVariationsResponse(variations)) {
-      throw new SupplierResponseFormatError(`Invalid LabChem variations for ${masterId}`);
-    }
+    assertResponseFormat(
+      isEpagesVariationsResponse(variations),
+      `Invalid LabChem variations for ${masterId}`,
+    );
     const items = this.purchasableVariations(variations);
 
     const fetched = await Promise.all(
       items.map(async (item) => {
         const page = await this.fetchJsonStrict(item.link.href);
-        if (!isEpagesProductPage(page)) {
-          throw new SupplierResponseFormatError(`Invalid LabChem product page ${item.link.href}`);
-        }
+        assertResponseFormat(
+          isEpagesProductPage(page),
+          `Invalid LabChem product page ${item.link.href}`,
+        );
         return page;
       }),
     );
     const pages = fetched.filter((page) => page.forSale === true);
-    if (pages.length === 0) {
-      // The search path drops a product with nothing for sale, so it is unavailable.
-      throw new ProductUnavailableError('No LabChem variation for sale');
-    }
+    assertProductAvailable(pages.length > 0, 'No LabChem variation for sale');
 
     this.applyPages(builder, pages);
-    if (typeof builder.get('price') !== 'number') {
-      throw new SupplierResponseFormatError(`LabChem product ${masterId} has no price`);
-    }
+    assertResponseFormat(
+      typeof builder.get('price') === 'number',
+      `LabChem product ${masterId} has no price`,
+    );
     return builder;
   }
 
@@ -635,9 +853,7 @@ export class SupplierLabChem
       path: url,
       headers: { accept: 'application/json' },
     });
-    if (!response) {
-      throw new SupplierEmptyResponseError(`No response from ${url}`);
-    }
+    assertNotEmptyResponse(response, `No response from ${url}`);
     return response.json();
   }
 

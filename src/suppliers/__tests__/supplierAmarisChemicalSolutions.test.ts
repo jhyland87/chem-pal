@@ -2,6 +2,7 @@ import { AVAILABILITY } from '@/constants/common';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import { SupplierAmarisChemicalSolutions } from '..';
+import type { WooCommerceSearchResponseItem } from '@/suppliers/SupplierBaseWoocommerce';
 
 type AmarisInternals = {
   getAdditionalQuantityStrings: (item: WooCommerceSearchResponseItem) => string[];

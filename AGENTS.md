@@ -59,7 +59,9 @@ diff is real.
 ## Layout
 
 - `src/suppliers/` — one class per supplier plus shared `SupplierBase*` platform bases.
-  `index.ts` is the barrel that decides which suppliers are live.
+  `index.ts` is the barrel that decides which suppliers are live. A supplier's response types,
+  type guards and helpers are exported from its own module, above the class — not from
+  `src/types/` or `src/utils/typeGuards/`, which hold only shared ones.
   A supplier whose products can be refetched sets `public static readonly supportsPriceAlerts:
   boolean = true` literally on the concrete class, overrides `queryProductsById` (platform bases
   already do), and is exported from `priceAlertSuppliers.ts` (bundled into the service worker;
@@ -121,7 +123,10 @@ Project invariants beyond style, all of which have bitten before:
   request): a type guard rejected the shape → `SupplierResponseFormatError`; nothing usable in
   the body → `SupplierEmptyResponseError`; bad JSON/HTML → `SupplierParseError`; a refetched
   product is gone → `ProductUnavailableError`. Network, HTTP, 429, bot-check and abort errors
-  come from `SupplierBase.fetch`; don't construct them. The `httpGet*` helpers always throw
+  come from `SupplierBase.fetch`; don't construct them. Prefer the assert functions over an
+  `if (...) throw`: `assertResponseFormat(isFoo(body), 'Invalid foo response')` narrows `body`
+  (also `assertNotEmptyResponse`, `assertProductAvailable`, `assertParsed`, `assertResponse`,
+  `assertExpected`). The `httpGet*` helpers always throw
   on failure; they never return `undefined`.
 - **Logger calls are `(message, { details })`**: a message plus at most one details object, never
   a bare value as the second argument (ESLint `no-restricted-syntax` enforces it). For a caught

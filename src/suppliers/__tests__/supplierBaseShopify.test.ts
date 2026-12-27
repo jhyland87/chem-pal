@@ -15,6 +15,7 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import withVariantsResponse from '../__fixtures__/thelabstockroom/product-with-variants.json';
 import byIdResponse from '../__fixtures__/thelabstockroom/products-by-id.json';
+import type { ShopifyProductNode } from '@/suppliers/SupplierBaseShopify';
 
 // initProductBuilders is pure parsing (no cache/network); a light SupplierCache
 // stub keeps the constructor happy.

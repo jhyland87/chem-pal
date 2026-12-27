@@ -1,5 +1,8 @@
 import { decodeHTMLEntities } from '@/helpers/utils';
-import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
+import {
+  SupplierBaseWoocommerce,
+  type WooCommerceSearchResponseItem,
+} from './SupplierBaseWoocommerce';
 
 /** The label Lab Supply puts in front of a variation's pack size (`Size & Grade: ACETN 2.5L AR`). */
 const SIZE_LABEL_PATTERN = /^size\s*&\s*grade:\s*/i;

@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import {
   isItemListing,
@@ -5,7 +7,7 @@ import {
   isSearchaniseVariant,
   isValidSearchaniseApiObject,
   isValidSearchResponse,
-} from '../searchanise';
+} from '../SupplierBaseSearchanise';
 
 describe('Searchanise TypeGuards', () => {
   describe('isValidSearchResponse', () => {

@@ -779,3 +779,169 @@ export class SupplierUnexpectedError extends SupplierError {
 export function isSupplierError(error: unknown): error is SupplierError {
   return error instanceof SupplierError;
 }
+
+/**
+ * Asserts that the supplier answered with something usable at all, throwing a {@link SupplierResponseError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link SupplierResponseError} When the condition is falsy
+ * @example
+ * ```typescript
+ * assertResponse(isHttpResponse(response) && response.ok, 'Invalid POST response', { url });
+ * response.ok; // true, and `response` is a Response from here on
+ * ```
+ * @source
+ */
+export function assertResponse(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new SupplierResponseError(message, options);
+  }
+}
+
+/**
+ * Asserts that a response or its body has something in it, throwing a {@link SupplierEmptyResponseError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link SupplierEmptyResponseError} When the condition is falsy
+ * @example
+ * ```typescript
+ * const dom = createDOM(html);
+ * assertNotEmptyResponse(dom, 'No data found when loading HTML');
+ * dom.querySelector('.product'); // `dom` is no longer possibly undefined
+ * ```
+ * @source
+ */
+export function assertNotEmptyResponse(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new SupplierEmptyResponseError(message, options);
+  }
+}
+
+/**
+ * Asserts that a response body could be read as the format that was asked for, throwing a {@link SupplierParseError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link SupplierParseError} When the condition is falsy
+ * @example
+ * ```typescript
+ * assertParsed(isJsonResponse(response), 'GET response is not JSON', { url });
+ * await response.json(); // `response` is a JSON Response from here on
+ * ```
+ * @source
+ */
+export function assertParsed(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new SupplierParseError(message, options);
+  }
+}
+
+/**
+ * Asserts that a parsed response has the shape the supplier is expected to send, throwing a {@link SupplierResponseFormatError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link SupplierResponseFormatError} When the condition is falsy
+ * @example
+ * ```typescript
+ * const body: unknown = await response.json();
+ * assertResponseFormat(isSearchResponse(body), 'Invalid search response');
+ * body.products; // `body` is narrowed by the guard
+ * ```
+ * @source
+ */
+export function assertResponseFormat(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new SupplierResponseFormatError(message, options);
+  }
+}
+
+/**
+ * Asserts that a product being refetched is still listed and for sale, throwing a {@link ProductUnavailableError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link ProductUnavailableError} When the condition is falsy
+ * @example
+ * ```typescript
+ * const item = body.results.find((result) => result.sku === ref.cacheKey);
+ * assertProductAvailable(item, 'Product is no longer listed');
+ * item.sku; // `item` is no longer possibly undefined
+ * ```
+ * @source
+ */
+export function assertProductAvailable(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new ProductUnavailableError(message, options);
+  }
+}
+
+/**
+ * Asserts that something that should always hold does, such as an id being present on a product ref, throwing a {@link SupplierUnexpectedError} when it does not.
+ * Pass a type guard call or a possibly-missing value as the condition and it is narrowed after
+ * the call.
+ * @category Exceptions
+ * @group Supplier Errors
+ * @param condition - What must be truthy
+ * @param message - What went wrong, as a short phrase
+ * @param options - Context, the wrapped error, and level/retryable overrides
+ * @throws {@link SupplierUnexpectedError} When the condition is falsy
+ * @example
+ * ```typescript
+ * const id = builder.get('id');
+ * assertExpected(id != null, 'Product ref has no product id');
+ * String(id); // `id` is neither null nor undefined
+ * ```
+ * @source
+ */
+export function assertExpected(
+  condition: unknown,
+  message: string,
+  options?: SupplierErrorOptions,
+): asserts condition {
+  if (!condition) {
+    throw new SupplierUnexpectedError(message, options);
+  }
+}

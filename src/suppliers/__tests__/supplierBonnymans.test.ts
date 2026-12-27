@@ -2,6 +2,7 @@
 import '@/utils/ProductBuilder';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
 import { describe, expect, it, vi } from 'vitest';
+import type { ProductObject } from '../SupplierBaseWix';
 import searchResponse from '../__fixtures__/bonnymans/search.json';
 
 // initProductBuilders is pure parsing (no cache/network); a light SupplierCache

@@ -1,11 +1,85 @@
-import { ProductUnavailableError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertProductAvailable, assertResponseFormat } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import { decodeHTMLEntities, mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isHomeScienceToolsSearchResponse } from '@/utils/typeGuards/homesciencetools';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+
+/**
+ * One product in a Home Science Tools search response. The search service returns every value
+ * as a string, numbers included.
+ */
+export interface HomeScienceToolsItem {
+  /** The store's product id, e.g. "14843". */
+  uid: string;
+  /** The stock-keeping unit, e.g. "CH-NACL". */
+  sku: string;
+  /** Product name, ending in the pack size, e.g. "Sodium Chloride, 30 g". */
+  name: string;
+  /** Price in USD, e.g. "4.5". */
+  price: string;
+  /** Product page path, e.g. "/product/sodium-chloride/". */
+  url: string;
+  /** Top-level category, e.g. "Chemistry". */
+  category?: string;
+  /** "1" when the product is in stock. */
+  ss_in_stock?: string;
+  /** One-paragraph product summary, entity-encoded. */
+  custom_short_description?: string;
+  /** Small product image URL. */
+  thumbnailImageUrl?: string;
+  /** Average review score, e.g. "4.96". */
+  rating?: string;
+  /** Number of reviews, e.g. "49". */
+  ratingCount?: string;
+}
+
+/** A Home Science Tools search response. */
+export interface HomeScienceToolsSearchResponse {
+  /** The products on this page of results. */
+  results: HomeScienceToolsItem[];
+}
+
+const itemSchema = v.object({
+  uid: v.string(),
+  sku: v.string(),
+  name: v.string(),
+  price: v.string(),
+  url: v.string(),
+  category: v.optional(v.string()),
+  ss_in_stock: v.optional(v.string()),
+  custom_short_description: v.optional(v.string()),
+  thumbnailImageUrl: v.optional(v.string()),
+  rating: v.optional(v.string()),
+  ratingCount: v.optional(v.string()),
+});
+
+const searchResponseSchema = v.object({
+  results: v.array(itemSchema),
+});
+
+/**
+ * Type guard for a Home Science Tools search response: an object whose `results` are products
+ * with a string id, SKU, name, price and URL.
+ * @category Typeguards
+ * @param response - The parsed search response to test
+ * @returns True when `response` is a usable search response
+ * @example
+ * ```typescript
+ * isHomeScienceToolsSearchResponse({
+ *   results: [{ uid: '14843', sku: 'CH-NACL', name: 'Sodium Chloride, 30 g', price: '4.5', url: '/product/sodium-chloride/' }],
+ * }); // true
+ * isHomeScienceToolsSearchResponse({ results: [{ name: 'Sodium Chloride, 30 g' }] }); // false
+ * ```
+ * @source
+ */
+export function isHomeScienceToolsSearchResponse(
+  response: unknown,
+): response is HomeScienceToolsSearchResponse {
+  return v.safeParse(searchResponseSchema, response).success;
+}
 
 /**
  * Home Science Tools, a US seller of small-pack chemicals for home and school labs alongside
@@ -214,15 +288,12 @@ export class SupplierHomeScienceTools
       params: { siteId: SupplierHomeScienceTools.SITE_ID, 'bgfilter.sku': ref.cacheKey },
     });
     const body: unknown = await response?.json();
-    if (!isHomeScienceToolsSearchResponse(body)) {
-      throw new SupplierResponseFormatError(
-        `Home Science Tools returned no product list for ${ref.cacheKey}`,
-      );
-    }
+    assertResponseFormat(
+      isHomeScienceToolsSearchResponse(body),
+      `Home Science Tools returned no product list for ${ref.cacheKey}`,
+    );
     const item = body.results.find((result) => result.sku === ref.cacheKey);
-    if (!item) {
-      throw new ProductUnavailableError('Product is no longer listed');
-    }
+    assertProductAvailable(item, 'Product is no longer listed');
     return this.applyItem(builder, item);
   }
 

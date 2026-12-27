@@ -1,27 +1,425 @@
 import {
+  assertExpected,
+  assertResponseFormat,
   ProductUnavailableError,
   SearchAbortedError,
   SupplierAuthError,
   SupplierHttpError,
-  SupplierResponseFormatError,
-  SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
 import { AVAILABILITY } from '@/constants/common';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
 import { parseQuantity } from '@/helpers/quantity';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { detectTermType } from '@/utils/search-query/detectTermType';
-import {
-  isVWRAssetReferencesResponse,
-  isVWROrdertableResponse,
-  isVWRSearchResponse,
-  isVWRSpecificationResponse,
-  isVWRStockResponse,
-  isVWRSubstanceResponse,
-  isVWRTokenResponse,
-} from '@/utils/typeGuards/vwr';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
+import * as v from 'valibot';
+
+/**
+ * OAuth token response from the VWR (Avantor) authorization server.
+ * Returned by `POST /authorizationserver/oauth/token`.
+ *
+ * @example
+ * ```typescript
+ * const token: VWRTokenResponse = {
+ *   access_token: "PBPYm7hlpLqjKwN4s9H3HRLBNNU",
+ *   token_type: "bearer",
+ *   expires_in: 39047,
+ *   scope: "openid",
+ * };
+ * ```
+ */
+export interface VWRTokenResponse {
+  /** Bearer access token used in the `Authorization` header of subsequent calls. */
+  access_token: string;
+  /** Token type, always `"bearer"` for this API. */
+  token_type: string;
+  /** Lifetime of the token in seconds. */
+  expires_in: number;
+  /** OAuth scope granted to the token. */
+  scope?: string;
+}
+
+/** A product image reference returned inline on a VWR search product. */
+export interface VWRImage {
+  /** Absolute URL to the rendered image asset. */
+  url: string;
+  /** Image role, e.g. `"PRIMARY"`. */
+  imageType?: string;
+  /** Image format, e.g. `"original"`. */
+  format?: string;
+  /** Alt text for the image. */
+  altText?: string;
+}
+
+/** A per-unit-of-measure price entry on a VWR search product. */
+export interface VWRUomSpecificPrice {
+  /** Numeric price value. */
+  value: number;
+  /** ISO currency code, e.g. `"USD"`. */
+  currencyIso?: string;
+  /** Pre-formatted display price, e.g. `"$335.55"`. */
+  formattedValue?: string;
+  /** Human-readable unit description, e.g. `"Each (2,500ml)"`. */
+  uomDescription?: string;
+}
+
+/** Base-product stock summary embedded in a VWR search product. */
+export interface VWRSearchStock {
+  /** Stock status, e.g. `"inStock"`. */
+  stockLevelStatus?: string;
+}
+
+/**
+ * A single product entry in a VWR search response (`products[]`).
+ * The `baseProduct` id is used to fetch detail, asset, and substance data.
+ */
+export interface VWRSearchProduct {
+  /** Product/variant code, e.g. `"NA3626344"`. Matches an ordertable `productRows[].code`. */
+  code: string;
+  /** Base product id used for detail/asset/substance lookups, e.g. `"11805968"`. */
+  baseProduct: string;
+  /** Preferred display title. */
+  displayName?: string;
+  /** Fallback name when `displayName` is absent. */
+  name?: string;
+  /** Long description. */
+  description?: string;
+  /** Per-UOM price entries; the first is used as the representative price. */
+  uomSpecificPrices?: VWRUomSpecificPrice[];
+  /** Inline image references. */
+  images?: VWRImage[];
+  /** Base-product stock summary. */
+  stock?: VWRSearchStock;
+  /** VWR catalog number, e.g. `"80722-392"`. */
+  vwrCatalogNumber?: string;
+  /** Whether certificates (COA) are available. */
+  certificatesAvailable?: boolean;
+  /** Whether an SDS/MSDS is available. */
+  msdsAvailable?: boolean;
+  /** Whether the product is discontinued. */
+  discontinued?: boolean;
+  /** Whether the product is restricted (e.g. requires a license); excluded from results. */
+  restricted?: boolean;
+}
+
+/** Pagination metadata on a VWR search response. */
+export interface VWRSearchPagination {
+  /** Zero-based index of the current page. */
+  currentPage?: number;
+  /** Page size (the API caps this at 10 regardless of the requested value). */
+  pageSize?: number;
+  /** Total number of pages available for the query. */
+  totalPages?: number;
+  /** Total number of matching results across all pages. */
+  totalResults?: number;
+}
+
+/** Response envelope for `POST /products/search`. */
+export interface VWRSearchResponse {
+  /** Matching products for the current page. */
+  products: VWRSearchProduct[];
+  /** Pagination metadata used to walk subsequent pages. */
+  pagination?: VWRSearchPagination;
+}
+
+/** A price entry on a VWR ordertable product row. */
+export interface VWROrdertablePrice {
+  /** Numeric list price. */
+  listPrice: number;
+  /** Pre-formatted display price. */
+  formattedValue?: string;
+  /** ISO currency code, e.g. `"USD"`. */
+  currencyCode?: string;
+  /** Unit of measure code, e.g. `"EA"`. */
+  skuUOM?: string;
+  /** Human-readable unit description. */
+  uomDescription?: string;
+}
+
+/** A key/value cell in an ordertable row's `colCellMap.entry`. */
+export interface VWRColCellEntry {
+  /** Column key, e.g. `"o_size"` or `"o_pack_type"`. */
+  key: string;
+  /** Column value, e.g. `"2.5 L"`. */
+  value: string;
+}
+
+/** A purchasable variant row in a VWR ordertable response. */
+export interface VWRProductRow {
+  /** Variant code, e.g. `"NA2226459"`. */
+  code: string;
+  /** Catalog number used for stock-availability lookups, e.g. `"CA71008-946"`. */
+  catalogNumber: string;
+  /** Variant name. */
+  name?: string;
+  /** Column cells carrying pack type and size. */
+  colCellMap?: { entry: VWRColCellEntry[] };
+  /** Price entries for the variant. */
+  prices?: VWROrdertablePrice[];
+  /** Direct SDS download link for the variant. */
+  downloadSDSLink?: string;
+  /** Whether an SDS/MSDS is available for the variant. */
+  msdsAvailable?: boolean;
+  /** Whether the variant is discontinued. */
+  discontinued?: boolean;
+}
+
+/** Response envelope for `GET /api/product/ordertable`. */
+export interface VWROrdertableResponse {
+  /** Variant rows for the base product. */
+  productRows: VWRProductRow[];
+  /** Base-product SDS download link. */
+  downloadSDSLink?: string;
+}
+
+/** A document/certificate asset reference for a VWR base product. */
+export interface VWRAssetReference {
+  /** Asset category. */
+  assetType?: 'MSDS' | 'CERTIFICATE_OF_ANALYSIS' | 'CERTIFICATE_OF_QUALITY';
+  /** Absolute URL to the downloadable asset. */
+  url: string;
+  /** Languages the asset is available in, e.g. `["en_US", "en_CA"]`. */
+  languageLists?: string[];
+  /** Batch number for certificate-of-analysis assets. */
+  batchNumber?: string;
+  /** Product display name. */
+  productName?: string;
+  /** Base product number. */
+  productNumber?: string;
+}
+
+/** Response envelope for `GET /products/{baseProduct}/assetreferences`. */
+export interface VWRAssetReferencesResponse {
+  /** Document/certificate asset references. */
+  assetReferences: VWRAssetReference[];
+}
+
+/** A chemical/technical attribute for a VWR substance. */
+export interface VWRSubstanceAttribute {
+  /** Attribute code, e.g. `"c_cas"`, `"c_formula"`. */
+  code: string;
+  /** Human-readable attribute name, e.g. `"CAS"`, `"Formula"`, `"MW_value"`. */
+  name: string;
+  /** Attribute value, e.g. `"7664-93-9"`. */
+  value: string;
+}
+
+/** Response envelope for `GET /api/product/chemical/substance`. */
+export interface VWRSubstanceResponse {
+  /** Chemical/technical attributes (CAS, formula, molecular weight, etc.). */
+  substanceAttributes: VWRSubstanceAttribute[];
+}
+
+/** A single specification row (e.g. `{ name: "Purity", result: "> 98 %" }`). */
+export interface VWRSpecificationEntry {
+  /** Specification name, e.g. `"Purity"`, `"Heavy Metals"`. */
+  name: string;
+  /** Specification result/value, e.g. `"> 98 %"`. */
+  result: string;
+}
+
+/** Response body for `GET /api/product/chemical/specification` (a flat array of rows). */
+export type VWRSpecificationResponse = VWRSpecificationEntry[];
+
+/** Availability detail for a single catalog number in a stock response. */
+export interface VWRStockDetail {
+  /** Catalog number the availability applies to. */
+  catalogNumber: string;
+  /** Availability status and message. */
+  availability: {
+    /** Stock status, e.g. `"inStock"` or `"ON_ORDER"`. */
+    stockStatus?: string;
+    /** Human-readable availability message, e.g. `"Usually ships next day"`. */
+    availabilityMessage?: string;
+  };
+}
+
+/** Response envelope for `POST /api/product/getAnonymousStockAvailability`. */
+export interface VWRStockResponse {
+  /** Wrapper carrying the per-article availability details. */
+  articleAvailabilityDetails: {
+    /** One entry per requested catalog number. */
+    articleAvailabilityDetail: VWRStockDetail[];
+  };
+}
+
+const vwrTokenResponseSchema = v.object({
+  access_token: v.string(),
+  token_type: v.string(),
+  expires_in: v.number(),
+});
+
+/**
+ * Type guard validating a VWR OAuth token response. Requires a bearer `access_token`,
+ * a `token_type`, and a numeric `expires_in` lifetime.
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRTokenResponse
+ * @example
+ * ```typescript
+ * isVWRTokenResponse({ access_token: "abc", token_type: "bearer", expires_in: 39047 }); // true
+ * isVWRTokenResponse({ token_type: "bearer" }); // false
+ * ```
+ * @source
+ */
+export function isVWRTokenResponse(data: unknown): data is VWRTokenResponse {
+  return v.safeParse(vwrTokenResponseSchema, data).success;
+}
+
+const vwrSearchProductSchema = v.looseObject({
+  code: v.string(),
+  baseProduct: v.string(),
+});
+const vwrSearchResponseSchema = v.object({
+  products: v.array(vwrSearchProductSchema),
+});
+
+/**
+ * Type guard validating a VWR product search response. Requires a `products` array whose
+ * entries each carry at least a `code` and a `baseProduct` id (other fields are tolerated).
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRSearchResponse
+ * @example
+ * ```typescript
+ * isVWRSearchResponse({ products: [{ code: "NA3626344", baseProduct: "11805968" }] }); // true
+ * isVWRSearchResponse({ products: [{ code: "NA3626344" }] }); // false (missing baseProduct)
+ * ```
+ * @source
+ */
+export function isVWRSearchResponse(data: unknown): data is VWRSearchResponse {
+  return v.safeParse(vwrSearchResponseSchema, data).success;
+}
+
+const vwrProductRowSchema = v.looseObject({
+  code: v.string(),
+  catalogNumber: v.string(),
+});
+const vwrOrdertableResponseSchema = v.object({
+  productRows: v.array(vwrProductRowSchema),
+});
+
+/**
+ * Type guard validating a VWR ordertable (product detail) response. Requires a `productRows`
+ * array whose entries each carry at least a `code` and `catalogNumber`.
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWROrdertableResponse
+ * @example
+ * ```typescript
+ * isVWROrdertableResponse({ productRows: [{ code: "NA2226459", catalogNumber: "CA71008-946" }] }); // true
+ * isVWROrdertableResponse({ productRows: "nope" }); // false
+ * ```
+ * @source
+ */
+export function isVWROrdertableResponse(data: unknown): data is VWROrdertableResponse {
+  return v.safeParse(vwrOrdertableResponseSchema, data).success;
+}
+
+const vwrAssetReferenceSchema = v.looseObject({
+  url: v.string(),
+});
+const vwrAssetReferencesResponseSchema = v.object({
+  assetReferences: v.array(vwrAssetReferenceSchema),
+});
+
+/**
+ * Type guard validating a VWR asset-references response. Requires an `assetReferences` array
+ * whose entries each carry a `url` (the `assetType` and language fields are tolerated).
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRAssetReferencesResponse
+ * @example
+ * ```typescript
+ * isVWRAssetReferencesResponse({ assetReferences: [{ url: "https://x/coa.pdf" }] }); // true
+ * isVWRAssetReferencesResponse({ assetReferences: [{}] }); // false (missing url)
+ * ```
+ * @source
+ */
+export function isVWRAssetReferencesResponse(data: unknown): data is VWRAssetReferencesResponse {
+  return v.safeParse(vwrAssetReferencesResponseSchema, data).success;
+}
+
+const vwrSubstanceAttributeSchema = v.looseObject({
+  code: v.string(),
+  name: v.string(),
+  value: v.string(),
+});
+const vwrSubstanceResponseSchema = v.object({
+  substanceAttributes: v.array(vwrSubstanceAttributeSchema),
+});
+
+/**
+ * Type guard validating a VWR chemical substance response. Requires a `substanceAttributes`
+ * array whose entries each carry a `code`, `name`, and `value`.
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRSubstanceResponse
+ * @example
+ * ```typescript
+ * isVWRSubstanceResponse({ substanceAttributes: [{ code: "c_cas", name: "CAS", value: "7664-93-9" }] }); // true
+ * isVWRSubstanceResponse({ substanceAttributes: [{ code: "c_cas" }] }); // false
+ * ```
+ * @source
+ */
+export function isVWRSubstanceResponse(data: unknown): data is VWRSubstanceResponse {
+  return v.safeParse(vwrSubstanceResponseSchema, data).success;
+}
+
+const vwrSpecificationResponseSchema = v.array(
+  v.looseObject({
+    name: v.string(),
+    result: v.string(),
+  }),
+);
+
+/**
+ * Type guard validating a VWR chemical specification response (a flat array of `{name, result}`).
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRSpecificationResponse
+ * @example
+ * ```typescript
+ * isVWRSpecificationResponse([{ name: "Purity", result: "> 98 %" }]); // true
+ * isVWRSpecificationResponse({ name: "Purity" }); // false (not an array)
+ * ```
+ * @source
+ */
+export function isVWRSpecificationResponse(data: unknown): data is VWRSpecificationResponse {
+  return v.safeParse(vwrSpecificationResponseSchema, data).success;
+}
+
+const vwrStockResponseSchema = v.object({
+  articleAvailabilityDetails: v.object({
+    articleAvailabilityDetail: v.array(
+      v.looseObject({
+        catalogNumber: v.string(),
+        availability: v.looseObject({}),
+      }),
+    ),
+  }),
+});
+
+/**
+ * Type guard validating a VWR anonymous stock-availability response. Requires the nested
+ * `articleAvailabilityDetails.articleAvailabilityDetail` array of per-catalog-number availability.
+ * @category Typeguards
+ * @param data - The response to validate
+ * @returns Type predicate indicating whether `data` is a VWRStockResponse
+ * @example
+ * ```typescript
+ * isVWRStockResponse({
+ *   articleAvailabilityDetails: {
+ *     articleAvailabilityDetail: [{ catalogNumber: "80722-392", availability: { stockStatus: "inStock" } }],
+ *   },
+ * }); // true
+ * ```
+ * @source
+ */
+export function isVWRStockResponse(data: unknown): data is VWRStockResponse {
+  return v.safeParse(vwrStockResponseSchema, data).success;
+}
 
 /**
  * SupplierVWR - supplier implementation for VWR (Avantor Sciences).
@@ -515,18 +913,18 @@ export class SupplierVWR extends SupplierBase<VWRSearchProduct, Product> impleme
    */
   private async refetchProduct(builder: ProductBuilder<Product>): Promise<ProductBuilder<Product>> {
     const baseProduct = this.baseProductFromUrl(builder.get('url'));
-    if (!baseProduct) {
-      throw new SupplierUnexpectedError('VWR product url has no base product');
-    }
+    assertExpected(baseProduct, 'VWR product url has no base product');
 
     const ordertable = await this.fetchOrdertable(baseProduct);
-    if (!isVWROrdertableResponse(ordertable) || ordertable.productRows.length === 0) {
-      throw new SupplierResponseFormatError(`Invalid VWR ordertable for ${baseProduct}`);
-    }
+    assertResponseFormat(
+      isVWROrdertableResponse(ordertable) && ordertable.productRows.length > 0,
+      `Invalid VWR ordertable for ${baseProduct}`,
+    );
     await this.applyOrdertable(builder, ordertable);
-    if (typeof builder.get('price') !== 'number') {
-      throw new SupplierResponseFormatError(`VWR product ${baseProduct} has no price`);
-    }
+    assertResponseFormat(
+      typeof builder.get('price') === 'number',
+      `VWR product ${baseProduct} has no price`,
+    );
     return builder;
   }
 

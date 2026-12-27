@@ -1,3 +1,4 @@
+import { orUndefined } from '@/helpers/utils';
 import { isCAS } from '@/utils/typeGuards/common';
 import { executeSDQSearch } from '@/helpers/pubchem';
 import { Cactus } from '@/utils/Cactus';
@@ -245,8 +246,8 @@ export async function resolveSmiles(smiles: string): Promise<ResolvedStructure |
     const cactus = new Cactus(value);
     const [simpleNames, rawCas, rawInchikey] = await Promise.all([
       cactus.getSimpleNames(),
-      cactus.getCAS().catch(() => undefined),
-      cactus.getStdinchiKey().catch(() => undefined),
+      orUndefined(cactus.getCAS()),
+      orUndefined(cactus.getStdinchiKey()),
     ]);
 
     const name = simpleNames?.[0];

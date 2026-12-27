@@ -1,9 +1,10 @@
 import {
+  assertResponseFormat,
   SupplierChallengeError,
+  type SupplierError,
   SupplierHttpError,
   SupplierResponseFormatError,
   SupplierUnavailableError,
-  type SupplierError,
 } from '@/helpers/supplierErrors';
 import { httpErrorOptions } from '@/helpers/toSupplierError';
 import { AVAILABILITY, SUPPLIER_ERROR_CODE, UOM } from '@/constants/common';
@@ -19,13 +20,367 @@ import productsByIdQuery from '@/queries/shopify-products-by-id.gql';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { translateAstToShopifyQuery } from '@/utils/search-query/translators/translateAstToShopifyQuery';
 import { isQuantityObject } from '@/utils/typeGuards/common';
-import {
-  isShopifyNodesResponse,
-  isShopifyProductNode,
-  isValidShopifySearchResponse,
-} from '@/utils/typeGuards/shopify';
 import { print, type DocumentNode } from 'graphql';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+import { Logger } from '@/utils/Logger';
+
+/**
+ * Variables accepted by the `Catalog` Shopify GraphQL query
+ * (`@/queries/shopify-product-query.gql`).
+ *
+ * @example
+ * ```typescript
+ * const variables: ShopifyQueryVariables = { q: "sodium OR potassium", n: 200, cursor: null };
+ * ```
+ */
+export interface ShopifyQueryVariables {
+  /** Storefront search query (supports AND/OR/NOT and field filters like `title:*gold*`) */
+  q: string;
+  /** Maximum number of products to return in this page */
+  n: number;
+  /** Relay pagination cursor (`after`); null for the first page */
+  cursor: string | null;
+}
+
+/** A Shopify money value: a decimal amount string plus its ISO currency code. */
+export interface ShopifyMoney {
+  /** Numeric value as a string (e.g. "14.99") */
+  amount: string;
+  /** ISO currency code (e.g. "USD") */
+  currencyCode?: string;
+}
+
+/**
+ * A media node from the product's `media` connection. Only `MediaImage` nodes
+ * carry an `image`; other media types (video, model3d) leave it undefined.
+ */
+export interface ShopifyMediaNode {
+  id: string;
+  /** Media type discriminator, e.g. "IMAGE", "VIDEO" */
+  mediaContentType: string;
+  /** Alt text (present on MediaImage nodes) */
+  alt?: string | null;
+  /** The image payload (present on MediaImage nodes) */
+  image?: {
+    url: string;
+    width?: number | null;
+    height?: number | null;
+  } | null;
+}
+
+/**
+ * Represents a product variant node from the Shopify GraphQL Storefront API.
+ *
+ * @example
+ * ```typescript
+ * const variant: ShopifyVariantNode = {
+ *   id: "gid://shopify/ProductVariant/36127200805031",
+ *   title: "Default Title",
+ *   sku: "CHEM-001-500G",
+ *   availableForSale: true,
+ *   weight: 3.0,
+ *   weightUnit: "OUNCES",
+ *   price: { amount: "29.99", currencyCode: "USD" },
+ *   compareAtPrice: null,
+ *   selectedOptions: [{ name: "Title", value: "Default Title" }],
+ * };
+ * ```
+ */
+export interface ShopifyVariantNode {
+  /** Globally unique variant id, e.g. "gid://shopify/ProductVariant/36127200805031" */
+  id: string;
+  /** Display title of the variant (e.g. "Default Title", "500g Bottle") */
+  title: string;
+  /** Stock Keeping Unit identifier */
+  sku: string | null;
+  /** Whether the variant is currently available for purchase */
+  availableForSale: boolean;
+  /** Numeric weight value */
+  weight: number;
+  /** Unit of weight measurement */
+  weightUnit: 'POUNDS' | 'OUNCES' | 'GRAMS' | 'KILOGRAMS';
+  /** Selling price */
+  price: ShopifyMoney;
+  /** Compare-at (list) price, or null when not on sale */
+  compareAtPrice: ShopifyMoney | null;
+  /** The option values selected for this variant */
+  selectedOptions: Array<{ name: string; value: string }>;
+  /** Whether the variant is currently in stock */
+  currentlyNotInStock: boolean;
+}
+
+/**
+ * Represents a product node from the Shopify GraphQL Storefront API.
+ *
+ * @example
+ * ```typescript
+ * const product: ShopifyProductNode = {
+ *   id: "gid://shopify/Product/6047654445205",
+ *   title: "Gold Testing Kit",
+ *   handle: "gold-test-kit",
+ *   descriptionHtml: "<p>Professional gold testing kit</p>",
+ *   onlineStoreUrl: "https://www.example.com/products/gold-test-kit",
+ *   variants: { edges: [{ node: { title: "Default Title", sku: "GTK-001" } }] },
+ * };
+ * ```
+ */
+export interface ShopifyProductNode {
+  /** Shopify global ID (e.g. "gid://shopify/Product/6047654445205") */
+  id: string;
+  /** Display title of the product */
+  title: string;
+  /** URL-friendly slug for the product */
+  handle: string;
+  /** Manufacturer / brand */
+  vendor?: string;
+  /** Product type / category */
+  productType?: string;
+  /** Storefront tags */
+  tags?: string[];
+  /** Full product description as HTML */
+  descriptionHtml: string;
+  /** Whether any variant is available for sale */
+  availableForSale?: boolean;
+  /** Full URL to the product on the online store (null for unpublished products) */
+  onlineStoreUrl: string | null;
+  /** Min/max variant price range */
+  priceRange?: {
+    minVariantPrice: ShopifyMoney;
+    maxVariantPrice: ShopifyMoney;
+  };
+  /**
+   * The product's featured (primary) image, returned already transformed to a
+   * thumbnail size by the query's `url(transform: ...)` argument.
+   */
+  featuredImage?: {
+    url: string;
+    altText?: string | null;
+  } | null;
+  /** Product media (images etc.) in relay-style edges/node format */
+  media?: {
+    edges: Array<{ node: ShopifyMediaNode }>;
+  };
+  /** Product variants in Shopify's relay-style edges/node format */
+  variants: {
+    edges: Array<{ node: ShopifyVariantNode }>;
+  };
+}
+
+/**
+ * Represents the full response from a Shopify GraphQL product search query.
+ * May contain partial errors (e.g. permission-denied fields) alongside valid data.
+ */
+export interface ShopifySearchResponse {
+  /** Array of GraphQL errors (e.g. permission denied for specific fields) */
+  errors?: Array<{
+    /** Human-readable error message */
+    message: string;
+    /** Source locations in the query where the error occurred */
+    locations?: Array<{ line: number; column: number }>;
+    /** Path to the field that caused the error */
+    path?: (string | number)[];
+    /** Additional error metadata */
+    extensions?: {
+      /** Error code (e.g. "ACCESS_DENIED") */
+      code: string;
+      /** Link to relevant documentation */
+      documentation: string;
+      /** Description of required access scope */
+      requiredAccess: string;
+    };
+  }>;
+  /** The query result data */
+  data: {
+    /** Product search results in relay-style edges/node format */
+    products: {
+      /** Relay pagination info */
+      pageInfo?: {
+        hasNextPage: boolean;
+        endCursor: string | null;
+      };
+      /** Array of product edge objects */
+      edges: Array<{
+        /** The product node data */
+        node: ShopifyProductNode;
+      }>;
+    };
+  };
+  /** Query cost and performance metadata */
+  extensions?: {
+    /** API cost information */
+    cost?: {
+      /** The computed cost of the query */
+      requestedQueryCost: number;
+    };
+  };
+}
+
+const logger = new Logger('typeGuards.shopify');
+
+const shopifyVariantNodeSchema = v.object({
+  id: v.string(),
+  title: v.string(),
+  sku: v.nullable(v.string()),
+  availableForSale: v.boolean(),
+  currentlyNotInStock: v.boolean(),
+  weight: v.number(),
+  weightUnit: v.picklist(['POUNDS', 'OUNCES', 'GRAMS', 'KILOGRAMS']),
+  price: v.object({
+    amount: v.string(),
+  }),
+});
+
+/**
+ * Type guard to validate if an object is a valid Shopify variant node.
+ * Checks for the presence and correct types of all required variant properties
+ * including title, SKU, price, weight, and availability fields.
+ *
+ * @category Typeguards
+ * @param variant - The object to validate
+ * @returns Type predicate indicating if the object is a valid ShopifyVariantNode
+ * @example
+ * ```typescript
+ * const variant = {
+ *   id: "gid://shopify/ProductVariant/123",
+ *   title: "Default Title",
+ *   sku: "GTK-001",
+ *   availableForSale: true,
+ *   weight: 3.0,
+ *   weightUnit: "OUNCES",
+ *   price: { amount: "14.99" }
+ * };
+ *
+ * if (isShopifyVariantNode(variant)) {
+ *   console.log("Valid variant:", variant.sku);
+ * }
+ * ```
+ * @source
+ */
+export function isShopifyVariantNode(variant: unknown): variant is ShopifyVariantNode {
+  return v.safeParse(shopifyVariantNodeSchema, variant).success;
+}
+
+const shopifyProductNodeSchema = v.object({
+  id: v.string(),
+  title: v.string(),
+  handle: v.string(),
+  descriptionHtml: v.string(),
+  // Null for products not published to the online store; initProductBuilders
+  // falls back to `${baseURL}/products/${handle}`.
+  onlineStoreUrl: v.nullable(v.string()),
+  variants: v.object({
+    edges: v.array(
+      v.object({
+        node: shopifyVariantNodeSchema,
+      }),
+    ),
+  }),
+});
+
+/**
+ * Type guard to validate if an object is a valid Shopify product node.
+ * Checks for the presence and correct types of all required product properties
+ * and validates that all nested variant nodes are also valid.
+ *
+ * @category Typeguards
+ * @param product - The object to validate
+ * @returns Type predicate indicating if the object is a valid ShopifyProductNode
+ * @example
+ * ```typescript
+ * const product = {
+ *   id: "gid://shopify/Product/123",
+ *   title: "Gold Test Kit",
+ *   handle: "gold-test-kit",
+ *   descriptionHtml: "<p>A gold testing kit</p>",
+ *   onlineStoreUrl: "https://example.com/products/gold-test-kit",
+ *   variants: { edges: [{ node: validVariant }] }
+ * };
+ *
+ * if (isShopifyProductNode(product)) {
+ *   console.log("Valid product:", product.title);
+ * }
+ * ```
+ * @source
+ */
+export function isShopifyProductNode(product: unknown): product is ShopifyProductNode {
+  return v.safeParse(shopifyProductNodeSchema, product).success;
+}
+
+const shopifyNodesResponseSchema = v.object({
+  data: v.object({ nodes: v.array(v.unknown()) }),
+});
+
+/**
+ * Type guard for a Storefront API `nodes(ids:)` response. The nodes themselves are not checked:
+ * a missing product is `null` there.
+ *
+ * @category Typeguards
+ * @param response - The response to validate
+ * @returns Whether the response carries a list of nodes
+ * @example
+ * ```typescript
+ * isShopifyNodesResponse({ data: { nodes: [null] } }); // true
+ * isShopifyNodesResponse({ errors: [] }); // false
+ * ```
+ * @source
+ */
+export function isShopifyNodesResponse(
+  response: unknown,
+): response is { data: { nodes: unknown[] } } {
+  return v.is(shopifyNodesResponseSchema, response);
+}
+
+const shopifySearchResponseSchema = v.object({
+  data: v.object({
+    products: v.object({
+      edges: v.array(
+        v.object({
+          node: shopifyProductNodeSchema,
+        }),
+      ),
+    }),
+  }),
+  extensions: v.optional(
+    v.object({
+      cost: v.object({
+        requestedQueryCost: v.number(),
+      }),
+    }),
+  ),
+});
+
+/**
+ * Type guard to validate if a response from the Shopify GraphQL API is a valid
+ * ShopifySearchResponse. Checks for the nested data.products.edges structure and
+ * validates all product nodes within.
+ *
+ * @category Typeguards
+ * @param response - The response object to validate
+ * @returns Type predicate indicating if the response is a valid ShopifySearchResponse
+ * @example
+ * ```typescript
+ * const response = await fetch(shopifyGraphQLUrl, { method: "POST", body: query });
+ * const json = await response.json();
+ *
+ * if (isValidShopifySearchResponse(json)) {
+ *   const products = json.data.products.edges.map(e => e.node);
+ *   console.log(`Found ${products.length} products`);
+ * }
+ * ```
+ * @source
+ */
+export function isValidShopifySearchResponse(response: unknown): response is ShopifySearchResponse {
+  const parsed = v.safeParse(shopifySearchResponseSchema, response);
+  if (!parsed.success) {
+    logger.warn('isValidShopifySearchResponse: response is not a valid ShopifySearchResponse', {
+      response,
+      parsed,
+      issues: parsed.issues,
+    });
+  }
+  return parsed.success;
+}
 
 /** Width (px) requested from the Shopify CDN for derived image thumbnails. */
 const SHOPIFY_THUMBNAIL_WIDTH = 200;
@@ -290,11 +645,9 @@ export abstract class SupplierBaseShopify
     const response = await this.postGraphQL(productsByIdQuery, {
       ids: refs.map((ref) => ref.cacheKey),
     });
-    if (!isShopifyNodesResponse(response)) {
-      throw new SupplierResponseFormatError('Invalid Shopify products response', {
-        cause: { response },
-      });
-    }
+    assertResponseFormat(isShopifyNodesResponse(response), 'Invalid Shopify products response', {
+      cause: { response },
+    });
 
     // Nodes come back in request order.
     const nodes: ShopifyProductNode[] = [];

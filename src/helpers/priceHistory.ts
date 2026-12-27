@@ -355,6 +355,22 @@ async function doRecordProductPrices(
 }
 
 /**
+ * Stops tracking a price-history write once it settles, whether it succeeded or not.
+ * @param task - The pending write, already added to `pendingWrites`
+ * @returns Resolves once the write settles; never rejects
+ * @source
+ */
+async function untrackWhenSettled(task: Promise<void>): Promise<void> {
+  try {
+    await task;
+  } catch {
+    // The caller holds the same promise and sees the failure there.
+  } finally {
+    pendingWrites.delete(task);
+  }
+}
+
+/**
  * Record the current USD price of each product (and its variants) into the
  * price-history store. Fire-and-forget: the caller wraps this in `void` from the
  * search flow, but the returned promise is also tracked internally so
@@ -378,7 +394,7 @@ export function recordProductPrices(
 ): Promise<void> {
   const task = doRecordProductPrices(products, settings);
   pendingWrites.add(task);
-  void task.finally(() => pendingWrites.delete(task));
+  void untrackWhenSettled(task);
   return task;
 }
 

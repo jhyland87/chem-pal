@@ -1,5 +1,5 @@
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import { SupplierBaseShopify, type ShopifyProductNode } from './SupplierBaseShopify';
 
 /**
  * SupplierStellarChemical class that extends SupplierBaseShopify.

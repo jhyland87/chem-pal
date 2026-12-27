@@ -1,5 +1,7 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, it } from 'vitest';
-import { isSearchResultItem } from '../onyxmet';
+import { isSearchResultItem } from '../SupplierOnyxmet';
 
 describe.concurrent('OnyxMet TypeGuards', () => {
   describe('isSearchResultItem', () => {

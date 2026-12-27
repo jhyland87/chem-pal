@@ -6,11 +6,71 @@ import { SchemaOrgData, type SchemaNode } from '@/helpers/schema-org';
 import { findFormulaInText, formatFormula, parseGrade } from '@/helpers/science';
 import { mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isHttpResponse } from '@/utils/typeGuards/common';
-import { isScienceLabAttributeResponse } from '@/utils/typeGuards/sciencelab';
+import { isHttpResponse, isPopulatedObject } from '@/utils/typeGuards/common';
 import { SupplierBase } from './SupplierBase';
 import { getErrorMessage } from '@/helpers/exceptions';
 import { SearchAbortedError } from '@/helpers/supplierErrors';
+
+/**
+ * A single price block from the ScienceLab (BigCommerce) product-attributes
+ * endpoint. `value` is the numeric amount; `formatted` is the display string.
+ */
+export interface ScienceLabPrice {
+  formatted?: string;
+  value?: number;
+  currency?: string;
+}
+
+/**
+ * The `data` payload of the BigCommerce `remote/v1/product-attributes/{id}`
+ * response, describing the selected variant (attribute combination). Every
+ * field is optional; the supplier only reads the price and stock flags.
+ */
+export interface ScienceLabAttributeData {
+  sku?: string;
+  mpn?: string;
+  instock?: boolean;
+  purchasable?: boolean;
+  /** Price of the selected variant, before tax. */
+  price?: {
+    without_tax?: ScienceLabPrice;
+    with_tax?: ScienceLabPrice;
+    tax_label?: string;
+  };
+}
+
+/**
+ * Response shape of the BigCommerce product-attributes AJAX endpoint
+ * (`POST remote/v1/product-attributes/{product_id}`) used to price one size
+ * variant. `data` carries the selected combination's price and stock.
+ */
+export interface ScienceLabAttributeResponse {
+  content?: string;
+  data?: ScienceLabAttributeData;
+}
+
+/**
+ * Type guard for the ScienceLab (BigCommerce) product-attributes AJAX response.
+ * Narrows an unknown parsed value to {@link ScienceLabAttributeResponse} by
+ * requiring that it be an object carrying a `data` object. The variant price is
+ * read from `data.price.without_tax.value`, which callers still null-check.
+ * @category Typeguards
+ * @param value - The parsed AJAX response to test
+ * @returns True when `value` carries a `data` object
+ * @example
+ * ```typescript
+ * const parsed = await this.httpPostJson({ path, body });
+ * if (isScienceLabAttributeResponse(parsed)) {
+ *   const price = parsed.data?.price?.without_tax?.value;
+ * }
+ * ```
+ * @source
+ */
+export function isScienceLabAttributeResponse(
+  value: unknown,
+): value is ScienceLabAttributeResponse {
+  return isPopulatedObject(value) && isPopulatedObject(value.data);
+}
 
 // --- Slug → name recovery -------------------------------------------------
 // ScienceLab has no usable search API, so the catalog is pulled from the XML

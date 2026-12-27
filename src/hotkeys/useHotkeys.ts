@@ -73,27 +73,21 @@ export interface UseHotkeysOptions {
 }
 
 /**
- * Installs a single global `keydown` listener on `document` that dispatches
- * to the supplied handler map based on the application's hotkey config.
- *
- * The hook is intentionally generic: it has no knowledge of the concrete
- * actions. Callers pass a `handlers` map keyed by the `id` field from
- * `config.json`, and the hook takes care of:
- * - Skipping events originating from inputs / textareas / contentEditable hosts
- * - Matching modifier combos strictly (so `ctrl+s` won't fire on `ctrl+shift+s`)
- * - Calling `preventDefault` + `stopPropagation` when a binding fires
- * - Awaiting async handlers and logging any errors
- * @param handlers - Map of hotkey action id → handler.
- * @param options - Optional hooks, e.g. `onTriggered` for status-bar feedback.
- * @example
- * ```ts
- * useHotkeys(
- *   { showHotkeyHelp: () => setHelpOpen(true) },
- *   { onTriggered: (cfg) => cfg.flash && flashStatusText(cfg.flash) },
- * );
- * ```
+ * Waits for an async hotkey handler and logs its rejection, so a failed action is recorded
+ * instead of becoming an unhandled rejection.
+ * @param result - The promise the handler returned
+ * @param id - The id of the hotkey that ran
+ * @returns Resolves once the handler settles; never rejects
  * @source
  */
+async function logHandlerRejection(result: Promise<unknown>, id: string): Promise<void> {
+  try {
+    await result;
+  } catch (error) {
+    logger.error(`Hotkey handler "${id}" failed: ${getErrorMessage(error)}`, { error });
+  }
+}
+
 /**
  * Invokes a matched hotkey's handler (when one is registered) and notifies
  * `onTriggered`. A hotkey with only a `flash` and no handler still notifies,
@@ -116,11 +110,7 @@ function invokeHandler(
     try {
       const result = handler();
       if (result instanceof Promise) {
-        result.catch((error) => {
-          logger.error(`Hotkey handler "${config.id}" failed: ${getErrorMessage(error)}`, {
-            error,
-          });
-        });
+        void logHandlerRejection(result, config.id);
       }
     } catch (error) {
       logger.error(`Hotkey handler "${config.id}" threw: ${getErrorMessage(error)}`, { error });
@@ -139,6 +129,28 @@ function isActionable(config: HotkeyConfig, handlers: HotkeyHandlers): boolean {
   return Boolean(handlers[config.id]) || Boolean(config.flash);
 }
 
+/**
+ * Installs a single global `keydown` listener on `document` that dispatches
+ * to the supplied handler map based on the application's hotkey config.
+ *
+ * The hook is intentionally generic: it has no knowledge of the concrete
+ * actions. Callers pass a `handlers` map keyed by the `id` field from
+ * `config.json`, and the hook takes care of:
+ * - Skipping events originating from inputs / textareas / contentEditable hosts
+ * - Matching modifier combos strictly (so `ctrl+s` won't fire on `ctrl+shift+s`)
+ * - Calling `preventDefault` + `stopPropagation` when a binding fires
+ * - Awaiting async handlers and logging any errors
+ * @param handlers - Map of hotkey action id → handler.
+ * @param options - Optional hooks, e.g. `onTriggered` for status-bar feedback.
+ * @example
+ * ```ts
+ * useHotkeys(
+ *   { showHotkeyHelp: () => setHelpOpen(true) },
+ *   { onTriggered: (cfg) => cfg.flash && flashStatusText(cfg.flash) },
+ * );
+ * ```
+ * @source
+ */
 export function useHotkeys(handlers: HotkeyHandlers, options: UseHotkeysOptions = {}): void {
   // Trusted static config: JSON import infers literal types that don't widen to
   // HotkeyConfig[]; shape is validated by config.json's authored structure.

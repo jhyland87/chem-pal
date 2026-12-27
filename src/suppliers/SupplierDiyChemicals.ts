@@ -1,6 +1,9 @@
 import { findPdfHref, stripPdfLink } from '@/helpers/utils';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseWoocommerce } from './SupplierBaseWoocommerce';
+import {
+  SupplierBaseWoocommerce,
+  type WooCommerceSearchResponseItem,
+} from './SupplierBaseWoocommerce';
 
 /**
  * Supplier class for DIY Chemicals, a chemical supplier using the WooCommerce platform.

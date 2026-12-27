@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, it } from 'vitest';
 import productInfoFixture from '@/suppliers/__fixtures__/macklin/product-info.json';
 import {
@@ -12,7 +14,7 @@ import {
   isMacklinProductInfo,
   isMacklinSearchResult,
   isTimestampResponse,
-} from '../macklin';
+} from '../SupplierMacklin';
 
 describe.concurrent('Macklin TypeGuards', () => {
   describe('isTimestampResponse', () => {

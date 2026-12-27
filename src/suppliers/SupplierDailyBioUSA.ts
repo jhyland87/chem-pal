@@ -1,5 +1,5 @@
 import { parseQuantity } from '@/helpers/quantity';
-import { SupplierBaseWix } from './SupplierBaseWix';
+import { SupplierBaseWix, type ProductObject } from './SupplierBaseWix';
 
 // Daily Bio USA encodes the pack size in the SKU as a "SIZE" segment: "A932.SIZE.500G",
 // "L011.SIZE.1L". The separator is usually a dot but the catalog has comma typos too

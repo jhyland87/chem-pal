@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import sodiumDichromateFixture from '@/__mocks__/responses/synthetika.com/sodium-dichromate-7670.json';
 import {
@@ -6,7 +8,7 @@ import {
   isSynthetikaProduct,
   isSynthetikaProductPrice,
   isSynthetikaSearchResponse,
-} from '../synthetika';
+} from '../SupplierSynthetika';
 
 const buildValidProduct = () => ({
   id: 1,

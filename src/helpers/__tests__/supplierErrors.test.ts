@@ -18,6 +18,7 @@ import {
   SupplierTimeoutError,
   SupplierUnexpectedError,
 } from '@/helpers/supplierErrors';
+import { assertNotEmptyResponse } from '@/helpers/supplierErrors';
 import { describe, expect, it, vi } from 'vitest';
 
 const CLASSES = [
@@ -206,5 +207,39 @@ describe('isSupplierError', () => {
     expect(isSupplierError(new SupplierParseError('x'))).toBe(true);
     expect(isSupplierError(new TypeError('x'))).toBe(false);
     expect(isSupplierError('user_aborted')).toBe(false);
+  });
+});
+
+describe('supplier assert functions', () => {
+  it.each([
+    ['assertResponse', 'SupplierResponseError'],
+    ['assertNotEmptyResponse', 'SupplierEmptyResponseError'],
+    ['assertParsed', 'SupplierParseError'],
+    ['assertResponseFormat', 'SupplierResponseFormatError'],
+    ['assertProductAvailable', 'ProductUnavailableError'],
+    ['assertExpected', 'SupplierUnexpectedError'],
+  ] as const)('%s throws %s only for a falsy condition', async (assertName, errorName) => {
+    const errors = await import('@/helpers/supplierErrors');
+    const assert: (condition: unknown, message: string, options?: object) => void =
+      errors[assertName];
+
+    expect(() => assert(true, 'fine')).not.toThrow();
+    expect(() => assert({}, 'fine')).not.toThrow();
+    for (const falsy of [false, undefined, null, 0, '']) {
+      expect(() => assert(falsy, 'broken', { url: 'https://a.example' })).toThrow(
+        errors[errorName],
+      );
+    }
+    try {
+      assert(false, 'broken', { url: 'https://a.example', status: 500 });
+    } catch (error) {
+      expect(error).toMatchObject({ message: 'broken', url: 'https://a.example', status: 500 });
+    }
+  });
+
+  it('narrows the value it checked', () => {
+    const value: string | undefined = ['body'].at(0);
+    assertNotEmptyResponse(value, 'No body');
+    expect(value.length).toBe(4);
   });
 });

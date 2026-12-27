@@ -1,5 +1,5 @@
 import { getErrorMessage } from '@/helpers/exceptions';
-import { SearchAbortedError, SupplierResponseFormatError } from '@/helpers/supplierErrors';
+import { assertResponseFormat, SearchAbortedError } from '@/helpers/supplierErrors';
 import { AVAILABILITY, UOM } from '@/constants/common';
 import { findCAS } from '@/helpers/cas';
 import type { ProductLookup, ProductRef } from '@/helpers/productRef';
@@ -7,8 +7,108 @@ import { parseQuantity } from '@/helpers/quantity';
 import { createDOM } from '@/helpers/request';
 import { htmlToAscii, mapDefined } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isFichemaProductRefresh, isFichemaSearchResponse } from '@/utils/typeGuards/fichema';
 import { SupplierBase } from './SupplierBase';
+import * as v from 'valibot';
+
+/** One product in a Fichema (PrestaShop) search response. */
+export interface FichemaProduct {
+  /** The store's product id, e.g. "721". */
+  id_product: string | number;
+  /** Product name with its pack size, e.g. "Kyselina vinná 0,1 kg (hroznová, E334)". */
+  name: string;
+  /** Price in CZK including VAT, e.g. 59. */
+  price_amount: number;
+  /** Product page URL. */
+  url: string;
+  /** The store's reference code, e.g. "04156". */
+  reference?: string | null;
+  /** Short product description as HTML. */
+  description_short?: string | null;
+  /** The product's main image in each of the store's sizes. */
+  cover?: {
+    bySize?: Record<string, { url?: string }>;
+  } | null;
+}
+
+/** A Fichema search response page. */
+export interface FichemaSearchResponse {
+  /** The products on this page, twelve at most. */
+  products: FichemaProduct[];
+  pagination: {
+    /** The number of products matching the search; null when there are none. */
+    total_items?: string | number | null;
+  };
+}
+
+/** The PrestaShop product `refresh` response for one product. */
+export interface FichemaProductRefresh {
+  /** HTML fragment holding the product's price as schema.org microdata. */
+  product_prices: string;
+  /** The product's current URL, whose slug follows the product name. */
+  product_url?: string;
+}
+
+const productSchema = v.object({
+  id_product: v.union([v.string(), v.number()]),
+  name: v.string(),
+  price_amount: v.number(),
+  url: v.string(),
+  reference: v.nullish(v.string()),
+  description_short: v.nullish(v.string()),
+  cover: v.nullish(
+    v.object({
+      bySize: v.optional(v.record(v.string(), v.object({ url: v.optional(v.string()) }))),
+    }),
+  ),
+});
+
+const searchResponseSchema = v.object({
+  products: v.array(productSchema),
+  pagination: v.object({
+    total_items: v.nullish(v.union([v.string(), v.number()])),
+  }),
+});
+
+const productRefreshSchema = v.object({
+  product_prices: v.string(),
+  product_url: v.optional(v.string()),
+});
+
+/**
+ * Type guard for a Fichema search response page: a product list plus its pagination block.
+ * @category Typeguards
+ * @param response - The parsed search response to test
+ * @returns True when `response` is a usable search response
+ * @example
+ * ```typescript
+ * isFichemaSearchResponse({
+ *   products: [{ id_product: '721', name: 'Kyselina vinná 0,1 kg', price_amount: 59, url: 'https://fichema.cz/…' }],
+ *   pagination: { total_items: '76' },
+ * }); // true
+ * isFichemaSearchResponse({ products: [] }); // false
+ * ```
+ * @source
+ */
+export function isFichemaSearchResponse(response: unknown): response is FichemaSearchResponse {
+  return v.safeParse(searchResponseSchema, response).success;
+}
+
+/**
+ * Type guard for the PrestaShop product `refresh` response: an object carrying the
+ * `product_prices` HTML fragment.
+ * @category Typeguards
+ * @param response - The parsed refresh response to test
+ * @returns True when `response` carries a `product_prices` HTML string
+ * @example
+ * ```typescript
+ * isFichemaProductRefresh({ product_prices: '<span itemprop="price" content="59">' }); // true
+ * isFichemaProductRefresh({ product_url: 'https://fichema.cz/…' }); // false
+ * ```
+ * @source
+ */
+export function isFichemaProductRefresh(response: unknown): response is FichemaProductRefresh {
+  return v.safeParse(productRefreshSchema, response).success;
+}
 
 /** A pack size below one kilogram or litre, written with a decimal comma or point (`0,1 kg`). */
 const FRACTIONAL_PACK_PATTERN = /\b0[.,](\d+)\s*(kg|l)\b/i;
@@ -251,11 +351,7 @@ export class SupplierFichema extends SupplierBase<FichemaProduct, Product> imple
             ?.getAttribute('content'),
         )
       : Number.NaN;
-    if (!(price > 0)) {
-      throw new SupplierResponseFormatError(
-        `Fichema returned no price for product ${ref.cacheKey}`,
-      );
-    }
+    assertResponseFormat(price > 0, `Fichema returned no price for product ${ref.cacheKey}`);
 
     // The refresh response has no product name, so the pickup-only marker is read from its URL.
     const pickupOnly =

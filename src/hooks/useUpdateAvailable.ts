@@ -140,6 +140,20 @@ async function runPoll(state: UpdateCheckState): Promise<UpdateInfo | undefined>
 }
 
 /**
+ * Runs one poll and frees the shared slot when it settles, so the next caller polls again.
+ * @param state - The current stored check state.
+ * @returns The newer release, or `undefined` when up to date.
+ * @source
+ */
+async function runSharedPoll(state: UpdateCheckState): Promise<UpdateInfo | undefined> {
+  try {
+    return await runPoll(state);
+  } finally {
+    pollPromise = undefined;
+  }
+}
+
+/**
  * Deduplicates concurrent polls. StrictMode's double-mount cancels the first
  * effect run before its request lands, so simply skipping the second run would
  * drop the result entirely; instead every caller awaits the same promise.
@@ -148,9 +162,7 @@ async function runPoll(state: UpdateCheckState): Promise<UpdateInfo | undefined>
  * @source
  */
 function pollOnce(state: UpdateCheckState): Promise<UpdateInfo | undefined> {
-  pollPromise ??= runPoll(state).finally(() => {
-    pollPromise = undefined;
-  });
+  pollPromise ??= runSharedPoll(state);
   return pollPromise;
 }
 
@@ -171,6 +183,22 @@ function readCachedNotes(
 }
 
 /**
+ * Fetches a version's release notes and frees the shared slot when the request settles.
+ * @param version - The staged version to look up.
+ * @returns The notes and release URL, or `undefined` if the lookup failed.
+ * @source
+ */
+async function fetchSharedNotes(
+  version: string,
+): Promise<{ releaseUrl: string; notes: ReleaseSection[] } | undefined> {
+  try {
+    return await getReleaseNotes(version);
+  } finally {
+    notesPromise = undefined;
+  }
+}
+
+/**
  * Fetches the release notes for a staged Web Store update and caches them.
  * Deduplicated the same way as the poll, so two mounts share one request.
  * @param state - The stored check state, carried forward into the write.
@@ -182,9 +210,7 @@ async function fetchNotesOnce(
   state: UpdateCheckState,
   version: string,
 ): Promise<{ releaseUrl: string; notes: ReleaseSection[] } | undefined> {
-  notesPromise ??= getReleaseNotes(version).finally(() => {
-    notesPromise = undefined;
-  });
+  notesPromise ??= fetchSharedNotes(version);
   const result = await notesPromise;
   if (!result) return undefined;
 

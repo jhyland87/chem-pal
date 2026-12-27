@@ -1,3 +1,4 @@
+import { orUndefined } from '@/helpers/utils';
 import { NIST_STRUCTURE_URL } from '@/constants/hazards';
 import { lookupOshaChemical, type OshaChemical } from '@/helpers/oshaChemicalDb';
 import {
@@ -283,7 +284,7 @@ async function resolveCid(
   if (isCAS(lookupTerm)) return (await getCidsByCas(lookupTerm))?.[0];
   const byName = await getCidByName(lookupTerm);
   if (byName !== undefined) return byName;
-  const oshaCas = await osha.catch(() => undefined);
+  const oshaCas = await orUndefined(osha);
   if (oshaCas?.cas === undefined || !isCAS(oshaCas.cas)) return undefined;
   return (await getCidsByCas(oshaCas.cas))?.[0];
 }

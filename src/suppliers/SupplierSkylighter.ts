@@ -1,6 +1,6 @@
 import { parseQuantity, toMetricQuantity } from '@/helpers/quantity';
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import { SupplierBaseShopify, type ShopifyProductNode } from './SupplierBaseShopify';
 
 /** The Shopify product type Skylighter files most of its chemicals under. */
 const CHEMICAL_PRODUCT_TYPE = 'Chemicals';

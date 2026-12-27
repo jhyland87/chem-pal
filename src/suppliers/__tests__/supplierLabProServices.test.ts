@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import bySku from '../__fixtures__/labproservices/products-by-sku.json';
 import benzoicSearch from '../__fixtures__/labproservices/benzoic-search.json';
 import { SupplierLabProServices } from '../SupplierLabProServices';
+import type { Magento2ProductItem } from '@/suppliers/SupplierBaseMagento2';
 
 type LabProInternals = {
   initProductBuilders(items: Magento2ProductItem[]): ProductBuilder<Product>[];

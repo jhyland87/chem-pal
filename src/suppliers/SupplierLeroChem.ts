@@ -1,5 +1,5 @@
 import { getErrorMessage } from '@/helpers/exceptions';
-import { SearchAbortedError, SupplierEmptyResponseError } from '@/helpers/supplierErrors';
+import { assertNotEmptyResponse, SearchAbortedError } from '@/helpers/supplierErrors';
 import { CURRENCY_SYMBOL_MAP } from '@/constants/currency';
 import { FUZZ_SCORERS, type FuzzScorerFn } from '@/constants/fuzzScorers';
 import { findCAS } from '@/helpers/cas';
@@ -9,8 +9,99 @@ import { SchemaOrgData } from '@/helpers/schema-org';
 import { findFormulaInHtml, formatFormula, parseLocalizedNumber } from '@/helpers/science';
 import { firstMap, htmlToAscii, mapDefined, tryParseJson } from '@/helpers/utils';
 import { ProductBuilder } from '@/utils/ProductBuilder';
-import { isLeroChemDataProduct, isLeroChemVariantRefresh } from '@/utils/typeGuards/lerochem';
 import { SupplierBase } from './SupplierBase';
+import { isPopulatedObject } from '@/utils/typeGuards/common';
+
+/**
+ * A single attribute of a PrestaShop product combination, keyed by attribute
+ * group id in {@link LeroChemDataProduct.attributes}. For LeroChem the only
+ * group is "Size/capacity", whose `name` is a pack size like "1 L" or "5 L".
+ */
+export interface LeroChemAttribute {
+  id_attribute?: string;
+  id_attribute_group?: string;
+  /** Human label of the selected value, e.g. "1 L". */
+  name?: string;
+  /** Group label, e.g. "Size/capacity". */
+  group?: string;
+}
+
+/**
+ * The JSON held in the `#product-details` element's `data-product` dataset
+ * (and re-emitted inside the variant `refresh` AJAX response). Describes the
+ * currently-selected combination of a PrestaShop product.
+ */
+export interface LeroChemDataProduct {
+  id?: number | string;
+  id_product?: number | string;
+  id_product_attribute?: number | string;
+  name?: string;
+  /** Numeric price of the selected combination, e.g. 5.2. */
+  price_amount?: number;
+  /** Display price with currency, e.g. "5.20 €". */
+  price?: string;
+  /** Contains "… CAS <number> …" for most chemicals. */
+  meta_description?: string;
+  description?: string;
+  description_short?: string;
+  link?: string;
+  /** Selected combination's attributes, keyed by attribute group id. */
+  attributes?: Record<string, LeroChemAttribute>;
+}
+
+/**
+ * Response shape of the PrestaShop product `refresh` AJAX endpoint
+ * (`controller=product&action=refresh`) used to price a non-default size.
+ * `product_details` is an HTML fragment carrying the selected combination's
+ * `data-product` dataset.
+ */
+export interface LeroChemVariantRefresh {
+  id_product_attribute?: number | string;
+  product_title?: string;
+  product_url?: string;
+  product_details?: string;
+}
+
+/**
+ * Type guard for the `#product-details` `data-product` dataset (a PrestaShop
+ * product combination). Narrows an unknown parsed value to
+ * {@link LeroChemDataProduct}; only requires that it be a populated object, as
+ * every field is optional.
+ * @category Typeguards
+ * @param value - The parsed `data-product` value to test
+ * @returns True when `value` is an object usable as a LeroChem data-product
+ * @example
+ * ```typescript
+ * const parsed: unknown = JSON.parse(el.getAttribute("data-product") ?? "null");
+ * if (isLeroChemDataProduct(parsed)) {
+ *   console.log(parsed.price_amount);
+ * }
+ * ```
+ * @source
+ */
+export function isLeroChemDataProduct(value: unknown): value is LeroChemDataProduct {
+  return isPopulatedObject(value);
+}
+
+/**
+ * Type guard for the PrestaShop product `refresh` AJAX response. Narrows an
+ * unknown parsed value to {@link LeroChemVariantRefresh} by requiring that it be
+ * an object carrying a string `product_details` HTML fragment.
+ * @category Typeguards
+ * @param value - The parsed AJAX response to test
+ * @returns True when `value` carries a `product_details` HTML string
+ * @example
+ * ```typescript
+ * const parsed = await this.httpPostJson({ path, params, body });
+ * if (isLeroChemVariantRefresh(parsed)) {
+ *   const dom = createDOM(parsed.product_details ?? "");
+ * }
+ * ```
+ * @source
+ */
+export function isLeroChemVariantRefresh(value: unknown): value is LeroChemVariantRefresh {
+  return isPopulatedObject(value) && typeof value.product_details === 'string';
+}
 
 /**
  * Supplier implementation for LeroChem, a Lithuania-based chemical supplier
@@ -246,9 +337,7 @@ export class SupplierLeroChem extends SupplierBase<Partial<Product>, Product> im
    */
   protected parseSearchCards(html: string): Element[] {
     const dom = createDOM(html);
-    if (!dom) {
-      throw new SupplierEmptyResponseError('No data found when loading search HTML');
-    }
+    assertNotEmptyResponse(dom, 'No data found when loading search HTML');
     return Array.from(dom.querySelectorAll('article.product-miniature'));
   }
 

@@ -1,4 +1,4 @@
-import { SupplierEmptyResponseError } from '@/helpers/supplierErrors';
+import { assertNotEmptyResponse } from '@/helpers/supplierErrors';
 import { AVAILABILITY, type Availability } from '@/constants/common';
 import { FUZZ_SCORERS, type FuzzScorerFn } from '@/constants/fuzzScorers';
 import { findCAS } from '@/helpers/cas';
@@ -190,9 +190,7 @@ export class SupplierWarchem extends SupplierBase<Partial<Product>, Product> imp
   protected fuzzHtmlResponse(query: string, response: string): Element[] {
     // Create a new DOM to do the travesing/parsing
     const parsedHTML = createDOM(response);
-    if (!parsedHTML || parsedHTML === null) {
-      throw new SupplierEmptyResponseError('No data found when loading HTML');
-    }
+    assertNotEmptyResponse(parsedHTML, 'No data found when loading HTML');
 
     const productContainers = parsedHTML.querySelectorAll(
       // This selector excludes any results that have product restriction warnings, which are stored in the .LiniaOpisu element.

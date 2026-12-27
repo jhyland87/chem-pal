@@ -1,5 +1,5 @@
 import type { ProductBuilder } from '@/utils/ProductBuilder';
-import { SupplierBaseShopify } from './SupplierBaseShopify';
+import { SupplierBaseShopify, type ShopifyProductNode } from './SupplierBaseShopify';
 
 /** Matches the `Purity Grade: Food Grade` line ChemicalShop puts in its product descriptions. */
 const PURITY_GRADE_PATTERN = /Purity Grade:\s*([^<\n]+)/i;

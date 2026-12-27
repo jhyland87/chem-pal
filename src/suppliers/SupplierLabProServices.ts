@@ -3,7 +3,7 @@ import labproProductsQuery from '@/queries/labpro-products.gql';
 import { ProductBuilder } from '@/utils/ProductBuilder';
 import { extractAllPositiveTerms } from '@/utils/search-query/extractPositiveTerms';
 import type { DocumentNode } from 'graphql';
-import { SupplierBaseMagento2 } from './SupplierBaseMagento2';
+import { SupplierBaseMagento2, type Magento2ProductItem } from './SupplierBaseMagento2';
 
 /**
  * SupplierLabProServices — labproservices.com, a US lab-chemical reseller (Spectrum

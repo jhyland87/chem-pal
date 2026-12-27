@@ -1,3 +1,5 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
 import {
   isATGResponse,
@@ -5,7 +7,8 @@ import {
   isSearchResultItem,
   isValidProductResponse,
   isValidSearchResponse,
-} from '../carolina';
+  type CarolinaSearchResult,
+} from '../SupplierCarolina';
 
 // Types are declared globally in carolina.d.ts
 // No need to import them

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import searchResponse from '../__fixtures__/labsupply/search.json';
 import variationResponse from '../__fixtures__/labsupply/variations.json';
 import { SupplierLabSupply } from '../SupplierLabSupply';
+import type { WooCommerceSearchResponseItem } from '@/suppliers/SupplierBaseWoocommerce';
 
 const items = searchResponse as unknown as WooCommerceSearchResponseItem[];
 const variations = variationResponse as unknown as WooCommerceSearchResponseItem[];

@@ -1,5 +1,12 @@
+// ProductBuilder must load before SupplierBase to avoid the module-init cycle.
+import '@/utils/ProductBuilder';
 import { describe, expect, it } from 'vitest';
-import { isProductItem, isProductSelection, isValidSearchResponse, isWixProduct } from '../wix';
+import {
+  isProductItem,
+  isProductSelection,
+  isValidSearchResponse,
+  isWixProduct,
+} from '../SupplierBaseWix';
 
 describe('Wix TypeGuards', () => {
   describe('isValidSearchResponse', () => {

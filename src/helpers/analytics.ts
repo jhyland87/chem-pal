@@ -557,6 +557,30 @@ async function readStoredSessionId(): Promise<StoredSessionId | undefined> {
 let sessionWriteChain: Promise<string> = Promise.resolve('');
 
 /**
+ * Returns the stored session id, or mints and stores a new one, once the previous
+ * creation has settled.
+ * @param previous - The session-id creation queued before this one
+ * @returns The current session's `$session_id`
+ * @source
+ */
+async function mintSessionIdAfter(previous: Promise<string>): Promise<string> {
+  await previous;
+  // Re-check: a concurrent call in this same context may have already minted a fresh id
+  // while this one waited its turn.
+  const latest = await readStoredSessionId();
+  if (latest && Date.now() - latest.createdAt < SESSION_MAX_AGE_MS) {
+    return latest.id;
+  }
+  const fresh: StoredSessionId = { id: generateUuidV7(), createdAt: Date.now() };
+  try {
+    await cstorage.session.set({ [CACHE.ANALYTICS_SESSION_ID]: fresh });
+  } catch {
+    // Best-effort: a missed persist just means the next call regenerates.
+  }
+  return fresh.id;
+}
+
+/**
  * Reads (or creates) the current `$session_id`, mirroring `errorBuffer.ts`'s
  * read/write pattern: stored in `chrome.storage.session` (dropped when the
  * browser closes), with a fresh UUIDv7 minted when absent or older than
@@ -587,21 +611,7 @@ export async function getSessionId(): Promise<string> {
     return current.id;
   }
 
-  sessionWriteChain = sessionWriteChain.then(async () => {
-    // Re-check inside the chain: a concurrent call in this same context may
-    // have already minted a fresh id while this one waited its turn.
-    const latest = await readStoredSessionId();
-    if (latest && Date.now() - latest.createdAt < SESSION_MAX_AGE_MS) {
-      return latest.id;
-    }
-    const fresh: StoredSessionId = { id: generateUuidV7(), createdAt: Date.now() };
-    try {
-      await cstorage.session.set({ [CACHE.ANALYTICS_SESSION_ID]: fresh });
-    } catch {
-      // Best-effort: a missed persist just means the next call regenerates.
-    }
-    return fresh.id;
-  });
+  sessionWriteChain = mintSessionIdAfter(sessionWriteChain);
   return sessionWriteChain;
 }
 
