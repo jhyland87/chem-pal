@@ -3022,6 +3022,7 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *     params: { q: query }
    *   });
    *
+   *   assertNotEmptyResponse(html, 'Empty search page');
    *   const cards = Array.from(createDOM(html).querySelectorAll('.product-item'));
    *
    *   return cards.slice(0, limit).map((card) => {
