@@ -281,6 +281,18 @@ export default ({ mode }: { mode: string }) => {
             if (id.includes('node_modules/three/')) return 'vendor-three';
             return undefined;
           },
+          // The popup and options entries share one chunk (React, MUI, theme). Rollup
+          // would name it after an arbitrary module inside it (`themeIcon`), so name it
+          // for the app instead. Naming only; this does not change what goes in it.
+          chunkFileNames: (chunk) =>
+            chunk.moduleIds.some((id) => id.includes('node_modules/react-dom/'))
+              ? 'assets/chempal-[hash].js'
+              : 'assets/[name]-[hash].js',
+          // Vite names that chunk's stylesheet after the chunk's original name.
+          assetFileNames: (asset) =>
+            asset.names.includes('themeIcon.css')
+              ? 'assets/chempal-[hash][extname]'
+              : 'assets/[name]-[hash][extname]',
         },
       },
     },
