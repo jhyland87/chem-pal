@@ -3022,29 +3022,20 @@ export abstract class SupplierBase<S, T extends Product> implements ISupplier {
    *     params: { q: query }
    *   });
    *
-   *   if (!html) return;
+   *   assertNotEmptyResponse(html, 'Empty search page');
+   *   const cards = Array.from(createDOM(html).querySelectorAll('.product-item'));
    *
-   *   const $ = cheerio.load(html);
-   *   const products: ProductBuilder<Product>[] = [];
-   *
-   *   $('.product-item').each((_, el) => {
-   *     if (products.length >= limit) return false;
-   *
-   *     const $el = $(el);
+   *   return cards.slice(0, limit).map((card) => {
    *     const builder = new ProductBuilder<Product>(this.baseURL);
    *     builder
    *       .setBasicInfo(
-   *         $el.find('.title').text(),
-   *         $el.find('a').attr('href'),
+   *         card.querySelector('.title')?.textContent ?? '',
+   *         card.querySelector('a')?.getAttribute('href') ?? '',
    *         this.supplierName
    *       )
-   *       .setPricing(
-   *         $el.find('.price').text()
-   *       );
-   *     products.push(builder);
+   *       .setPricing(card.querySelector('.price')?.textContent ?? '');
+   *     return builder;
    *   });
-   *
-   *   return products;
    * }
    * ```
    * @source

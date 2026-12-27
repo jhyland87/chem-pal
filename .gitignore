@@ -55,3 +55,4 @@ chem-pal-*-unpacked.zip
 
 public/mockServiceWorker.js
 build-e2e-migration
+.vscode/v-tree.local.*.json
